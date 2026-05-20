@@ -1,0 +1,43 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>修整历史记录界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">修整历史记录界面
+            <hr>
+            <p>系统会自动记录并汇编每次砂轮修整任务的核心技术参数，涵盖修整工艺、砂轮几何特征及附件配置等，用于追溯加工过程或快速恢复历史修整状态。</p>
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S34D01">当前活跃记录行号</a></td><td>推荐设置：系统自动分配</td></tr>
+                    <tr><td>取值范围</td><td>0 ~ 50</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    指示当前修整任务所占用的数据存储索引。修整周期成功结束后，系统将自动在该索引处固化当前参数，并为下一次修整预分配顺序行号。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S34D02">恢复目标行号</a></td><td>推荐设置：手动指定</td></tr>
+                    <tr><td>取值范围</td><td>0 ~ 50</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    设置技术人员意图回溯并加载的历史数据索引。通过执行“恢复数据”操作，系统将从该索引中提取下述数据并覆盖当前动态参数：<br>
+                    - <b class="highlight">齿形几何信息</b>：齿形名称、齿高、新砂轮抬刀安全高度。<br>
+                    - <b class="highlight">砂轮装配参数</b>：砂轮外径、磨杆总长、调整垫圈厚度、砂轮基体厚度。<br>
+                    <br>
+                    [!IMPORTANT]<br>
+                    执行恢复后，砂轮状态将被系统强制重置为“新砂轮”，必须重新进行修整基准校准方可开始加工。<br>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

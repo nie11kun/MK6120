@@ -1,0 +1,330 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>螺旋槽磨削界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">螺旋槽磨削界面
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D01">螺纹旋向</a></td>
+                        <td>推荐设置：根据图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>右旋 / 左旋</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置螺旋槽或螺纹的旋转方向。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D02">工件头数</a></td>
+                        <td>推荐设置：根据工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>1 ~ 6 (头)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置工件的螺旋槽头数（多头螺旋加工）。最大支持6头。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D03">标准螺旋距</a></td>
+                        <td>推荐设置：根据图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">输入螺旋槽的标准导程或螺距数值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D04">工件起始.Z</a></td>
+                        <td>推荐设置：根据实际确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床Z轴行程范围 (mm)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">螺旋槽加工在 Z 轴方向的起始机械位置坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D05">安全抬高.Y</a></td>
+                        <td>推荐设置：5 ~ 10</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">程序运行中，在退刀循环时砂轮的安全抬高坐标或增量位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D06">头架中心.X</a></td>
+                        <td>推荐设置：根据对刀仪确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床X轴行程范围 (mm)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">工件旋转中心在 X 轴方向的机械参考坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D07">C轴起始角</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0 ~ 360 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削开始时，头架 C 轴的初始旋转相位角度。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D08">初始磨削接触.Y</a></td>
+                        <td>推荐设置：根据对刀确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床Y轴行程范围 (mm)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">对刀完成后，砂轮与工件初次接触时的 Y 轴进给坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D09">起始偏置.Z</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">针对 Z 轴起点的额外人为偏置微调补偿值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D10">起始偏置.Y</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">针对 Y 轴磨削接触位的额外人为偏置微调补偿值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D11">终点补偿.Z</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削加工到达终点位置时，在 Z 轴方向执行的补偿调整量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D12">磨削位.A</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">螺旋槽磨削时 A 轴的角度位置坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D13">升角补偿.A</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据螺旋升角对 A 轴位置进行的理论修正补偿值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D14">磨削位.B</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">螺旋槽磨削时 B 轴的角度位置坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D15">升角补偿.B</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据螺旋升角对 B 轴位置进行的理论修正补偿值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D16">修-磨.角度差</a></td>
+                        <td>推荐设置：根据修整确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">砂轮修整齿中心与实际磨削位置之间的角度相位差补偿。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D17">螺旋铲磨</a></td>
+                        <td>推荐设置：根据工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>关 (螺纹) / 开 (丝锥)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">选择加工模式。关：普通螺纹加工。开：带有铲磨动作的丝锥加工。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D18">槽数</a></td>
+                        <td>推荐设置：根据图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">丝锥加工时的圆周槽位分布总数。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D19">槽类型</a></td>
+                        <td>推荐设置：根据工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>直槽 / 螺旋槽</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">选择加工槽的几何定义：直槽(0)或螺旋槽(1)。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D20">螺旋槽旋向</a></td>
+                        <td>推荐设置：根据工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>右旋 / 左旋</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">具体定义加工槽位的旋转方向分支。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D21">螺旋槽升角</a></td>
+                        <td>推荐设置：根据计算确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值 (°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">螺旋槽位的理论导程角或升角具体数值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D22">当前磨削接触.Y</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">系统当前实时计算出的 Y 轴实际磨削进给坐标。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D23">当前磨削接触.Z</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">系统当前实时计算出的 Z 轴实际磨削对刀坐标。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S11D24">批量首件工件</a></td>
+                        <td>推荐设置：根据阶段确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>是 / 否</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">标记当前是否正在进行批量加工中的首件试加工，以启用特定的校准逻辑。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

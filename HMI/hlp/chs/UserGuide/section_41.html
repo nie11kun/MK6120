@@ -1,0 +1,92 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>测头校准界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">测头校准界面
+            <hr>
+            <p>测头校准是确保自动对刀精度的核心环节。通过对标准参考位（如已知径向/轴向基准）的探测，系统自动计算并修正测针球心相对于砂轮回转中心的几何偏置参数。</p>
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D01">校准起始坐标.X</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>机床X轴行程上限</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    测头校准循环启动时的X轴起始探测目标位。需确保在此位置测针能安全避障并准确逼近校准基准面。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D02">校准起始坐标.Y</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>机床Y轴行程上限</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    测头校准循环启动时的Y轴起始探测目标位。应设定在校准平面的有效探测量程内。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D03">校准起始坐标.Z</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>机床Z轴行程上限</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    测头校准循环启动时的Z轴起始参考坐标。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D04">基准测针半径</a></td><td>推荐设置：标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 mm</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    当前用于校准的硬质合金探测球标称半径。系统将以此为基准消除探测过程中的接触厚度偏差。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D05">基准杆有效长度</a></td><td>推荐设置：标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 mm</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    探测系统从物理接口端面至球头的标称长度。它是计算Z轴回转中心基准的物理常数。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D06">虚拟球心相对偏置.X</a></td><td>推荐设置：系统自动计算</td></tr>
+                    <tr><td>取值范围</td><td>显示计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    由校准程序自动修正后的测头球心相对于机床砂轮回转中心在X轴方向的几何偏差。数值越小表示物理安装对中性越好。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D07">虚拟球心相对偏置.Y</a></td><td>推荐设置：系统自动计算</td></tr>
+                    <tr><td>取值范围</td><td>显示计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    由校准程序自动修正后的测头球心相对于机床砂轮回转中心在Y轴方向的几何偏差。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S41D08">零杠长参考基准.Z</a></td><td>推荐设置：系统自动计算</td></tr>
+                    <tr><td>取值范围</td><td>显示计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    当测量杆长度定义为0时，探测触发平面相对于砂轮回转中心在Z轴方向的物理映射位。用于不同长度测杆的统一动态补偿。<br>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

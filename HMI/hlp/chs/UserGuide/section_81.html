@@ -1,0 +1,72 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>基准校准</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">基准校准
+                <hr>
+                <p>具体参数设置请参考<a href="section_51.html" class="highlight">基准校准参数</a>和<a href="section_50.html" class="highlight">基准数据参数</a></p>
+                <hr>
+                <div class="head4">基准校准概述
+                    <p class="parameterExplain">
+                        基准校准用于精确测量砂轮与测头之间的相对位置关系。<br>
+                        校准结果存储在<a href="section_50.html" class="highlight">基准数据</a>中，用于后续自动对刀和自动计算磨削位。<br>
+                        校准流程由<b>D_OPERATION_AUTO_CALC_GR.SPF</b>程序执行，<br>
+                        通过在不同A轴角度下测量磨杆和测头与量块的接触坐标，计算出砂轮回转中心和测头球心的空间位置关系。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">基准校准操作流程
+                    <ol class="list">
+                        <li>安装校准用磨杆和量块</li><br><img src="resources/img/pic81_1.png" height="300"><br><br>
+                        <li>打开磨削基准界面，选择基准校准页面</li><br><img src="resources/img/pic81_2.png" height="40"><br><br>
+                        <li>砂轮1校准参数设置：</li>
+                        <ol class="list">
+                            <li>输入<a href="section_51.html#S51D01" class="highlight">磨杆长度</a>、<a href="section_51.html#S51D02" class="highlight">垫圈厚度</a></li>
+                            <li>输入<a href="section_51.html#S51D03" class="highlight">砂轮直径</a>、<a href="section_51.html#S51D04" class="highlight">砂轮厚度</a></li>
+                            <li>设置校准位坐标(<a href="section_51.html#S51D05" class="highlight">X</a>、<a href="section_51.html#S51D06" class="highlight">Y</a>、<a href="section_51.html#S51D07" class="highlight">Z</a>、<a href="section_51.html#S51D09" class="highlight">A</a>、<a href="section_51.html#S51D10" class="highlight">B</a>)</li>
+                            <li>设置<a href="section_51.html#S51D08" class="highlight">校准搜索速度</a></li>
+                        </ol>
+                        <li>砂轮2校准参数设置（如需厚度方向修整）：</li>
+                        <ol class="list">
+                            <li>输入砂轮2的<a href="section_51.html#S51D13" class="highlight">磨杆长度</a>、<a href="section_51.html#S51D14" class="highlight">垫圈厚度</a>等</li>
+                            <li>设置砂轮2的校准位坐标</li>
+                        </ol>
+                        <li>测头参数设置：</li>
+                        <ol class="list">
+                            <li>设置<a href="section_51.html#S51D25" class="highlight">测头1测量杆总长</a>和<a href="section_51.html#S51D26" class="highlight">测头半径</a></li>
+                            <li>设置<a href="section_51.html#S51D27" class="highlight">A轴测量角度</a></li>
+                        </ol>
+                        <li>选择<a href="section_51.html#S51D35" class="highlight">校准模式</a>（全部/仅砂轮1/仅砂轮2等）</li>
+                        <li>启动校准程序</li><br><img src="resources/img/pic81_3.png" height="40"><br><br>
+                        <li>校准完成后检查<a href="section_50.html" class="highlight">基准数据</a>是否合理</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">校准原理
+                    <p class="parameterExplain">
+                        系统通过在两个不同A轴角度(0°和90°)下测量磨杆端面与量块的接触坐标，<br>
+                        利用几何计算推导出砂轮回转中心(B轴)的精确位置。<br>
+                        同样通过测量测头在不同角度下与量块的接触坐标，计算出测头球心相对回转中心的位置。<br>
+                        最终得到测头球心与砂轮外圆面在径向、轴向、垂直三个方向的距离关系。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>校准前确保磨杆、量块、测头安装牢固</li>
+                        <li>校准过程中砂轮需低速旋转</li>
+                        <li>B轴回转中心参数需正确设置，出厂时已标定</li>
+                        <li>更换砂轮或测头后必须重新校准</li>
+                        <li>校准完成后务必检查基准数据中各距离值是否合理</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

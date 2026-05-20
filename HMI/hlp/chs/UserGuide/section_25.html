@@ -1,0 +1,81 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>齿端平面/吸铁台面/内圆加工工艺参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">齿端平面/吸铁台面/内圆加工工艺参数界面
+            <hr>
+            <p>本界面为通用加工工艺界面，适用于<b class="highlight">齿端平面磨削</b>、<b class="highlight">吸铁台面磨削</b>以及<b class="highlight">内圆磨削</b>模式。</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D01">磨削进刀方向</a></td><td>推荐设置：根据需求</td></tr>
+                </table>
+                <p class="parameterExplain">设定磨削过程中的进刀方向(单向/双向)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D02">循环次数</a></td><td>推荐设置：根据余量</td></tr>
+                </table>
+                <p class="parameterExplain">磨削各阶段(粗/半/精)的往复运动循环次数。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D03">进给深度</a></td><td>推荐设置：0.005~0.05</td></tr>
+                </table>
+                <p class="parameterExplain">磨削各阶段单次循环的进刀量(mm)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D04">磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
+                </table>
+                <p class="parameterExplain">磨削加工时的进给运动速度(mm/min)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D05">几次磨削后修整</a></td><td>推荐设置：根据磨损</td></tr>
+                </table>
+                <p class="parameterExplain">执行设定次数的磨削循环后自动触发砂轮修整。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D06">砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
+                </table>
+                <p class="parameterExplain">磨削时砂轮的运行线速度设定(m/s)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D07">头架转速</a></td><td>推荐设置：无</td></tr>
+                </table>
+                <p class="parameterExplain">磨削过程中工件头架的运行转速(只读)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D08">砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
+                </table>
+                <p class="parameterExplain">磨削过程中砂轮的每分钟转速(RPM)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D09">累计磨削总量</a></td><td>推荐设置：只读</td></tr>
+                </table>
+                <p class="parameterExplain">当前工艺下实际执行出的累计加工余量总量。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D10">工艺磨削总量</a></td><td>推荐设置：只读</td></tr>
+                </table>
+                <p class="parameterExplain">当前工艺各阶段设定的理论磨削总量之和。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D11">工件计数</a></td><td>推荐设置：0</td></tr>
+                </table>
+                <p class="parameterExplain">加工周期完成后自动累加的工件件数。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D12">几件后修整</a></td><td>推荐设置：根据磨损</td></tr>
+                </table>
+                <p class="parameterExplain">连续加工设定件数的工件后自动进行砂轮修整。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D13">需加工余量设定(前刃)</a></td><td>推荐设置：根据工件</td></tr>
+                </table>
+                <p class="parameterExplain">设定前刃磨削加工需要完成的总余量(mm)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D14">需加工余量设定(后背)</a></td><td>推荐设置：根据工件</td></tr>
+                </table>
+                <p class="parameterExplain">设定后背磨削加工需要完成的总余量(mm)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S25D15">修整后空磨</a></td><td>推荐设置：否</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮修整完成后是否执行一次不进刀的光磨行程。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

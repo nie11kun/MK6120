@@ -1,37 +1,150 @@
-﻿<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
-        <title>磨削主界面</title>
-        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-    </head>
-    
-    <body>
-        <div class="head1"><a href="index.html">HMI界面参数定义</a>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>磨削主界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">磨削主界面
             <hr>
-            <div class="head2"><a href="index.html">磨削参数</a>
-                <hr>
-                <div class="head2">磨削主界面
-                    <hr>
-                    <p>具体操作步骤请参考<a href="section_90.html" class="highlight">加工磨削</a></p>
-                    <hr>
-                    <div class="parameterCell">
-                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                            <tr>
-                                <td><a class="var_mark" name="S01D01">退刀位置.X</a></td>
-                                <td>推荐设置：X轴向后移动到正向极限的坐标</td>
-                            </tr>
-                            <tr>
-                                <td>取值范围</td>
-                                <td></td>
-                            </tr>
-                        </table>
-                        <p class="parameterExplain">
-                            此参数是程序开始和结束X轴优先移动到的安全位置<br>
-                            为保证安全，推荐设置为<b class="highlight">X轴正向极限</b>坐标<br>
-                        </p>
-                    </div>
-                </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D01">退刀位置.X</a></td>
+                        <td>推荐设置：向后移动到X轴正极限附近</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床X轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    磨削完成后X轴退刀位置<br>
+                    可通过坐标写入键将当前X轴实际坐标写入<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D02">退刀位置.Y</a></td>
+                        <td>推荐设置：向上移动到Y轴正极限附近</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床Y轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    磨削完成后Y轴退刀位置<br>
+                    可通过坐标写入键将当前Y轴实际坐标写入<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D03">退刀位置.Z</a></td>
+                        <td>推荐设置：移动到Z轴中间位置附近</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床Z轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    磨削完成后Z轴退刀位置<br>
+                    可通过坐标写入键将当前Z轴实际坐标写入<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D04">头架安全.C</a></td>
+                        <td>推荐设置：方便上下工件的角度</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0~360°</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    程序结束后头架C轴调整到的安全角度<br>
+                    仅在圆拉刀模式/安装有摇篮机构下有效<br>
+                    可通过坐标写入键将当前C轴实际坐标写入<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D05">拉刀类型</a></td>
+                        <td>推荐设置：根据工件类型选择</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>平面拉刀/圆拉刀</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    选择当前加工的拉刀类型<br>
+                    平面拉刀：不需要C轴分度，无槽数概念<br>
+                    圆拉刀：需要C轴分度，有槽数和外径参数<br>
+                    此选项仅在机床配置有圆拉刀功能时显示<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D06">加工选择</a></td>
+                        <td>推荐设置：根据工艺需求选择</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>前角/通磨/平刃后角/铲背/齿背/齿端平面/吸铁台面/内圆加工/螺旋槽</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    选择当前需要进行的磨削加工工序<br>
+                    不同加工选择将打开对应的磨削参数和工艺参数界面<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D07">加工模式</a></td>
+                        <td>推荐设置：根据生产需求选择</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>单件调整/批量生产</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    单件调整：适用于首件试加工或单件修正，启动程序后按照上次最后磨削接触位置继续加工。<br>
+                    批量生产：适用于连续批量加工，启动程序后按照程序设定的起始位置开始加工。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S01D08">加工方向</a></td>
+                        <td>推荐设置：根据工件安装方向确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>从左到右/从右到左</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    设置磨削加工的进给方向<br>
+                    从左到右：从工件左侧往右侧方向加工<br>
+                    从右到左：从工件右侧往左侧方向加工<br>
+                </p>
             </div>
         </div>
-    </body>
+    </div>
+</body>
+
 </html>

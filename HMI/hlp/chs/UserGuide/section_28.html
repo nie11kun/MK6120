@@ -1,0 +1,158 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>螺旋槽工艺参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">螺旋槽工艺参数界面
+            <hr>
+            <p>螺旋槽工艺包括<b class="highlight">槽底磨削</b>和<b class="highlight">槽侧磨削</b>两个子界面。</p>
+            <hr>
+            <div class="head2">螺旋槽底面工艺参数
+                <hr>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D01">底面进刀方向</a></td><td>推荐设置：根据需求</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽底面磨削的进刀方式(单向/双向)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D02">底面循环次数</a></td><td>推荐设置：根据余量</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽底面磨削各阶段的往复循环次数。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D03">底面进给深度</a></td><td>推荐设置：0.01~0.05</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽底面磨削各阶段单次循环的进刀深度(mm)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D04">底面磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽底面磨削时的进给速度(mm/min)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D05">底面几次修整</a></td><td>推荐设置：根据磨损</td></tr>
+                    </table>
+                    <p class="parameterExplain">底面磨削过程中自动触发砂轮修整的频率。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D06">底面砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
+                    </table>
+                    <p class="parameterExplain">底面磨削时砂轮的运行线速度设定(m/s)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D07">底面头架转速</a></td><td>推荐设置：无</td></tr>
+                    </table>
+                    <p class="parameterExplain">底面磨削时工件头架的运行转速(只读)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D08">底面砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
+                    </table>
+                    <p class="parameterExplain">底面磨削时砂轮每分钟运行转速(RPM)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D09">底面累计总量</a></td><td>推荐设置：只读</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽底面实际执行出的累计加工余量总量。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D10">底面工艺总量</a></td><td>推荐设置：只读</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽底面各阶段设定的理论磨削总量之和。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D11">底面修整后空磨</a></td><td>推荐设置：否</td></tr>
+                    </table>
+                    <p class="parameterExplain">底面砂轮修整后是否执行一次不进刀的光磨。<br></p>
+                </div>
+            </div>
+            <hr>
+            <div class="head2">螺旋槽侧面工艺参数
+                <hr>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D12">侧面进刀方向</a></td><td>推荐设置：根据需求</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽侧面磨削的进刀方式(单向/双向)。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D13">侧面循环次数</a></td><td>推荐设置：根据余量</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽侧面磨削各阶段的循环次数。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D14">侧面进给深度</a></td><td>推荐设置：0.005~0.02</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽侧面磨削各阶段单次循环的进刀深度。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D15">侧面磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽侧面磨削时的进给速度。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D16">侧面几次修整</a></td><td>推荐设置：根据磨损</td></tr>
+                    </table>
+                    <p class="parameterExplain">侧面磨削过程中自动触发砂轮修整的频率。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D17">侧面砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
+                    </table>
+                    <p class="parameterExplain">侧面磨削时砂轮的运行线速度设定。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D18">侧面头架转速</a></td><td>推荐设置：无</td></tr>
+                    </table>
+                    <p class="parameterExplain">侧面磨削时工件头架的运行转速。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D19">侧面砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
+                    </table>
+                    <p class="parameterExplain">侧面磨削时砂轮每分钟运行转速。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D20">侧面累计总量</a></td><td>推荐设置：只读</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽侧面实际执行出的累计加工余量总量。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D21">侧面工艺总量</a></td><td>推荐设置：只读</td></tr>
+                    </table>
+                    <p class="parameterExplain">螺旋槽侧面各阶段设定的理论磨削总量之和。<br></p>
+                </div>
+                <div class="parameterCell">
+                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><td><a class="var_mark" name="S28D22">侧面修整后空磨</a></td><td>推荐设置：否</td></tr>
+                    </table>
+                    <p class="parameterExplain">侧面砂轮修整后是否执行一次不进刀的光磨。<br></p>
+                </div>
+        </div>
+    </div>
+</body>
+
+</html>

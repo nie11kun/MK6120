@@ -1,0 +1,61 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>自动对刀</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">自动对刀
+                <hr>
+                <p>具体参数设置请参考<a href="section_40.html" class="highlight">自动对刀参数</a></p>
+                <hr>
+                <div class="head4">自动对刀概述
+                    <p class="parameterExplain">
+                        自动对刀功能用于自动测量工件上的齿形位置，精确获取每个齿槽的前刃面、底面、后角面坐标。<br>
+                        测量结果用于自动计算磨削起始位置，实现精确的齿距磨削。<br>
+                        自动对刀流程由<b>MK6120.MPF</b>主程序调用<b>B_OPERATION.SPF</b>对刀主程序，<br>
+                        再依据界面设置调用<b>C_OPERATION_AUTO.SPF</b>自动对刀程序完成测量。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">自动对刀操作流程
+                    <ol class="list">
+                        <li>确保<a href="section_50.html" class="highlight">基准数据</a>已正确校准完成</li>
+                        <li>确保测头已安装并完成<a href="section_82.html" class="highlight">测头校准</a></li>
+                        <li>打开自动对刀界面</li><br><img src="resources/img/pic80_1.png" height="40"><br><br>
+                        <li>设置<a href="section_40.html#S40D02" class="highlight">测量模式</a>：全测/前角/前角+底面/前角+后角等</li><br><img src="resources/img/pic80_2.png" height="300"><br><br>
+                        <li>设置<a href="section_40.html#S40D03" class="highlight">测量齿数</a>：全部齿或第一齿</li>
+                        <li>设置首齿测量位置各坐标(<a href="section_40.html#S40D05" class="highlight">X</a>、<a href="section_40.html#S40D06" class="highlight">Y</a>、<a href="section_40.html#S40D07" class="highlight">Z</a>、<a href="section_40.html#S40D08" class="highlight">A</a>、<a href="section_40.html#S40D09" class="highlight">B</a>)：</li>
+                        <ol class="list">
+                            <li>手动将测头移动到第一齿前刃附近</li>
+                            <li>用坐标写入键将当前坐标写入各坐标参数</li>
+                        </ol>
+                        <li>设置<a href="section_40.html#S40D11" class="highlight">测头半径</a>和<a href="section_40.html#S40D12" class="highlight">测量杆总长</a></li>
+                        <li>设置<a href="section_40.html#S40D13" class="highlight">安全抬高.Y</a>和<a href="section_40.html#S40D14" class="highlight">接触反向距离</a></li>
+                        <li>设置测量偏置参数(<a href="section_40.html#S40D15" class="highlight">前角偏置.Z</a>、<a href="section_40.html#S40D16" class="highlight">底面偏置.Z</a>、<a href="section_40.html#S40D17" class="highlight">顶面偏置.Z</a>)</li>
+                        <li>点亮对刀键后启动程序</li><br><img src="resources/img/pic80_3.png" height="40"><br><br>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">测量结果查看
+                    <ol class="list">
+                        <li>自动对刀完成后，打开<a href="section_42.html" class="highlight">测量坐标</a>界面查看每齿的测量结果</li>
+                        <li>测量数据自动存储在系统变量中，磨削时将自动使用这些数据</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>自动对刀前必须先完成基准校准，否则测量结果不可靠</li>
+                        <li>首齿测量位置必须准确，测头应位于第一齿前刃附近且不接触工件</li>
+                        <li>安全抬高量要足够保证测头在齿间移动时不碰撞工件</li>
+                        <li>如测量过程中出现报警，检查测头是否正确安装、测量参数是否合理</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,181 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>后角工艺参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">后角工艺参数界面
+            <hr>
+            <p>设置后角加工时的工艺参数，包括粗磨、半粗磨、半精磨及精磨各段的循环逻辑与速度控制。</p>
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D01">单/双向磨削</a></td>
+                        <td>推荐设置：双向</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>单向 / 双向</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置后角磨削各工艺段的进刀模式。单向：仅在一个行程进刀；双向：往返行程均有进刀动作。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D02">循环次数</a></td>
+                        <td>推荐设置：根据余量确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角各磨削工艺段的往复加工次数。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D03">进给深度</a></td>
+                        <td>推荐设置：0.01~0.05</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm / 次</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角磨削各工艺阶段中，每次循环周期的进刀深度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D04">磨削速度</a></td>
+                        <td>推荐设置：根据工艺控制</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm/min</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角磨削时的进给运动速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D05">磨削几次修整</a></td>
+                        <td>推荐设置：根据砂轮损耗确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置在后角加工循环中，每执行多少次磨削后自动进行砂轮修整。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D06">砂轮线速度</a></td>
+                        <td>推荐设置：根据砂轮规格</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>m/s</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角加工时的砂轮恒定线速度。系统根据实时直径自动校正轴转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D07">头架转速</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">针对圆拉刀加工时，系统根据工艺自动核算出的工件头架主轴转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D08">砂轮转速</a></td>
+                        <td>推荐设置：根据砂轮规格</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角磨削时，砂轮轴实际运行的旋转转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D09">累计磨削总量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角实际已完成执行的累计进给总量统计值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D10">工艺磨削总量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据后角设定的各磨削段次数与进刀量叠加得出的额定理论总量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D11">磨削工件计数</a></td>
+                        <td>推荐设置：实际加工数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">后角磨削完成后的已加工工件累积统计数量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D12">工件修整间隔</a></td>
+                        <td>推荐设置：根据工艺要求</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设定磨削完成指定枚数的工件后，自动切换执行砂轮修整动作。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S22D13">修砂轮不进刀</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>否 (0) / 是 (1)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">砂轮修整完毕后，是否在零进给的情况下执行一次光磨行程。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

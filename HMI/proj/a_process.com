@@ -16,13 +16,13 @@
 					IF GRIND_CHOICE.VAL==3;铲背
 						LM("MASK7","a_process.com")
 					ELSE
-						IF GRIND_CHOICE.VAL==4;后背
+						IF GRIND_CHOICE.VAL==4;齿背
 							LM("MASK3","a_process.com")
 						ELSE
-							IF (GRIND_CHOICE.VAL==5) OR (GRIND_CHOICE.VAL==6) OR (GRIND_CHOICE.VAL==7);齿平面、吸铁台面、内圆
+							IF (GRIND_CHOICE.VAL==5) OR (GRIND_CHOICE.VAL==6) OR (GRIND_CHOICE.VAL==7);齿端平面、吸铁台面、内圆
 								LM("MASK8","a_process.com")
 							ELSE;
-								LM("MASK9","a_process.com");螺纹
+								LM("MASK9","a_process.com");螺旋槽
 							ENDIF
 						ENDIF
 					ENDIF
@@ -2443,7 +2443,7 @@
 
 //END
 
-;**********************MASK5:工艺参数_平刃后角;**********************
+;**********************MASK5:工艺参数_后角;**********************
 //M(Mask5/$85021//)
 	
 	DEF MAINPIC = (V///,$85200////0,0,600,370/0,0,0)
@@ -4411,7 +4411,7 @@
 
 //END
 
-;**********************MASK9:工艺参数_螺纹_底面;**********************
+;**********************MASK9:工艺参数_螺旋槽_底面;**********************
 //M(Mask9/$85021//)
 	
 	DEF MAINPIC = (V///,$85202////0,0,600,370/0,0,0)
@@ -4733,7 +4733,7 @@
 
 //END
 
-;**********************MASK10:工艺参数_螺纹_侧面;**********************
+;**********************MASK10:工艺参数_螺旋槽_侧面;**********************
 //M(Mask10/$85021//)
 	
 	DEF MAINPIC = (V///,$85202////0,0,600,370/0,0,0)

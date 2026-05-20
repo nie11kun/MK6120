@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>螺旋槽磨削</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">螺旋槽磨削
+                <hr>
+                <p>具体参数设置请参考<a href="section_9.html" class="highlight">螺旋槽磨削参数</a>和<a href="section_28.html" class="highlight">螺旋槽工艺参数</a></p>
+                <hr>
+                <div class="head4">螺旋槽磨削概述
+                    <p class="parameterExplain">
+                        螺旋槽磨削用于加工螺旋形齿槽。<br>
+                        与其他磨削工序不同，螺旋槽磨削需要工件(C轴)旋转同时Z轴进给，实现螺旋运动。<br>
+                        自动对刀时系统会测量2倍头数的齿来计算实际导程和B轴螺旋升角。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">操作流程
+                    <ol class="list">
+                        <li>将<a href="section_1.html#S01D01" class="highlight">加工选择</a>设置为<b class="highlight">螺旋槽</b></li>
+                        <li>设置工件参数：</li>
+                        <ol class="list">
+                            <li>设置<a href="section_2.html#S02D01" class="highlight">齿数</a>（即头数）</li>
+                            <li>设置螺旋相关参数</li>
+                        </ol>
+                        <li>设置螺旋槽磨削参数</li>
+                        <li>执行自动对刀测量导程</li>
+                        <li>启动磨削程序</li><br><img src="resources/img/pic99_1.png" height="40"><br><br>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">自动对刀特殊处理
+                    <p class="parameterExplain">
+                        螺旋槽自动对刀时测量2倍头数的齿，用于计算每头的实际导程：<br>
+                        导程 = 齿距方向 × (第N+头数齿Z坐标 - 第N齿Z坐标)<br>
+                        B轴螺旋升角由第一头导程和工件外径自动计算。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>螺旋槽磨削必须先进行自动对刀以测量实际导程</li>
+                        <li>工件安装时确保螺旋方向（左旋/右旋）与参数设置一致</li>
+                        <li>C轴(头架)旋转速度影响加工精度，需合理设置</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

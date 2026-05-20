@@ -1,0 +1,156 @@
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>基准数据界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">基准数据界面
+            <hr>
+            <p>磨削基准数据定义了砂轮在特定B轴角度下相对于机床头架旋转中心的坐标位置，以及测头与砂轮之间的空间位移。这些参数是系统进行自动对刀补偿和工艺路径计算的物理基础。</p>
+            <hr>
+            
+            <p class="subHead">砂轮一 B=0° 坐标基准</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D01">砂轮一-基准.X</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴处于0°位置时，砂轮一中心点相对于头架旋转中心的X轴位置。由基准校准程序自动修正。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D02">砂轮一-基准.Y</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴处于0°位置时，砂轮一中心点相对于头架旋转中心的Y轴位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D03">砂轮一-基准.Z</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴处于0°位置时，砂轮一中心点相对于头架旋转中心的Z轴位置。<br></p>
+            </div>
+
+            <p class="subHead">砂轮二 B=0° 坐标基准</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D04">砂轮二-基准.X</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴处于0°位置时，砂轮二中心点相对于头架旋转中心的X轴位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D05">砂轮二-基准.Y</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴处于0°位置时，砂轮二中心点相对于头架旋转中心的Y轴位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D06">砂轮二-基准.Z</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴处于0°位置时，砂轮二中心点相对于头架旋转中心的Z轴位置。<br></p>
+            </div>
+
+            <p class="subHead">砂轮一 B=90° 坐标基准</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D07">砂轮一-基准.X</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴偏转至90°时，砂轮一相对于头架中心的X轴物理位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D08">砂轮一-基准.Y</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴偏转至90°时，砂轮一相对于头架中心的Y轴物理位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D09">砂轮一-基准.Z</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴偏转至90°时，砂轮一相对于头架中心的Z轴物理位置。<br></p>
+            </div>
+
+            <p class="subHead">砂轮二 B=-90° 坐标基准</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D10">砂轮二-基准.X</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴偏转至-90°时，砂轮二相对于头架中心的X轴物理位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D11">砂轮二-基准.Y</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴偏转至-90°时，砂轮二相对于头架中心的Y轴物理位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D12">砂轮二-基准.Z</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">当B轴偏转至-90°时，砂轮二相对于头架中心的Z轴物理位置。<br></p>
+            </div>
+
+            <p class="subHead">测头-砂轮一 基准间距</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D13">径向距离</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头球心与砂轮一工作外圆面在径向方向上的物理偏差量。用于测量循环中砂轮切入位的自动转换。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D14">轴向距离</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头球心与砂轮一端面在轴向轴（Z轴）方向上的物理间距。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D15">垂直距离</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头球心与砂轮一相对垂直平面的高度差。<br></p>
+            </div>
+
+            <p class="subHead">测头-砂轮二 基准间距</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D16">径向距离</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头球心与砂轮二工作面在径向方向上的物理间距。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D17">轴向距离</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头球心与砂轮二端面在轴向轴（Z轴）方向上的物理偏移。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S50D18">垂直距离</a></td><td>推荐设置：系统计算</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头球心与砂轮二相对垂直平面的高度差。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

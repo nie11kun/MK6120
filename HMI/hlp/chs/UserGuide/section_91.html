@@ -1,0 +1,59 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>前角磨削</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">前角磨削
+                <hr>
+                <p>具体参数设置请参考<a href="section_3.html" class="highlight">前角磨削参数</a>和<a href="section_20.html" class="highlight">前角工艺参数</a></p>
+                <hr>
+                <div class="head4">前角磨削操作流程
+                    <ol class="list">
+                        <li>将<a href="section_1.html#S01D01" class="highlight">加工选择</a>设置为<b class="highlight">前角</b></li><br><img src="resources/img/pic91_1.png" height="300"><br><br>
+                        <li>设置<a href="section_2.html" class="highlight">工件参数</a>（齿数、齿距等）</li>
+                        <li>设置前角磨削参数：</li>
+                        <ol class="list">
+                            <li>手动将砂轮移动到第一齿前角接触位，用坐标写入键写入<a href="section_3.html#S03D01" class="highlight">首齿起始.Z</a>和<a href="section_3.html#S03D02" class="highlight">初始磨削接触.Y</a></li>
+                            <li>设置<a href="section_3.html#S03D03" class="highlight">磨削起始.X</a>和<a href="section_3.html#S03D04" class="highlight">磨削终点.X</a></li>
+                            <li>设置<a href="section_3.html#S03D05" class="highlight">A轴磨削位</a>和<a href="section_3.html#S03D06" class="highlight">B轴磨削位</a></li>
+                            <li>设置<a href="section_3.html#S03D07" class="highlight">安全抬高.Y</a></li>
+                        </ol>
+                        <li>设置前角工艺参数：</li>
+                        <ol class="list">
+                            <li>底面工艺：设置<a href="section_20.html#S20D02" class="highlight">循环次数</a>、<a href="section_20.html#S20D03" class="highlight">进给深度</a>、<a href="section_20.html#S20D04" class="highlight">磨削速度</a>（粗/半粗/半精/精四档）</li>
+                            <li>侧面工艺（如适用）：设置与底面类似的工艺参数</li>
+                        </ol>
+                        <li>启动砂轮修整（如需要）</li>
+                        <li>执行自动对刀（如需要）</li>
+                        <li>启动磨削程序</li><br><img src="resources/img/pic91_2.png" height="40"><br><br>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">特殊功能
+                    <ol class="list">
+                        <li><b>齿升量</b>：开启<a href="section_3.html#S03D18" class="highlight">齿升量</a>后底面将按齿升进刀</li>
+                        <li><b>斜线进刀</b>：开启<a href="section_3.html#S03D19" class="highlight">斜线进刀</a>按设定角度斜向进刀</li>
+                        <li><b>靠磨后背</b>：开启<a href="section_3.html#S03D22" class="highlight">靠磨后背</a>在前角加工时直接靠磨齿背</li>
+                        <li><b>齿距模式</b>：<a href="section_3.html#S03D20" class="highlight">齿距模式</a>可选标准(等距)或测量(实际齿距)</li>
+                        <li><b>CNC插补磨削</b>：开启<a href="section_3.html#S03D29" class="highlight">CNC插补磨削</a>后使用齿形程序进行插补磨削</li>
+                        <li><b>自动计算起点位</b>：基准校准完成后可用<a href="section_3.html#S03D39" class="highlight">自动计算起点位</a>功能自动计算磨削位</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>首齿起始位置必须准确，建议先手动试接触确认</li>
+                        <li>斜线进刀和靠磨后背不可同时开启</li>
+                        <li>CNC插补磨削需要提前准备齿形程序</li>
+                        <li>圆拉刀模式下部分参数（A轴磨削位、磨削终点.X）由系统自动计算</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

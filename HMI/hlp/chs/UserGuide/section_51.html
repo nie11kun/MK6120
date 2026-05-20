@@ -1,0 +1,269 @@
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>基准校准界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">基准校准界面
+            <hr>
+            <p>本界面用于设定机床基准标定所需的几何参数。通过对标准参考件（基准磨杆）的精确探测，系统自动计算砂轮与测头的空间位置关系，确保全机床坐标系统的一致性。</p>
+            <hr>
+
+            <p class="subHead">砂轮一 基准校准数据</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D01">磨杆长度</a></td><td>推荐设置：实测标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮一校准用标准磨杆的有效长度。需确保磨杆1长于磨杆2。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D02">磨杆直径</a></td><td>推荐设置：实测标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">基准磨杆的精确直径。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D03">B0_A0_向前接触.X</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">在B轴0°、A轴0°姿态下，砂轮一向前逼近磨杆触发的X轴物理位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D04">B0_A0_向左接触.Z</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">在B轴0°、A轴0°姿态下，砂轮一向左探测触发的Z轴位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D05">B0_A0_向下接触.Y</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">在B轴0°、A轴0°姿态下，砂轮一向下探测触发的Y轴位置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D06">B0_A90_向左接触.Z</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">在B轴0°、A轴90°姿态下，砂轮一轴向探测触发位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D07">B0_A90_向下接触.Y</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">在B轴0°、A轴90°姿态下，砂轮一径向探测触发位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D08">磨杆长0-基准长度</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">自动计算出的砂轮一在磨杆长度为零时的等效基准长度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D09">磨杆距回转中心偏移</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">由校准周期拟合出的磨杆轴线相对于机床主轴回转中心的安装偏差。<br></p>
+            </div>
+
+            <p class="subHead">砂轮二 基准校准数据</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D10">磨杆长度</a></td><td>推荐设置：实测标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二校准用基准磨杆长度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D11">磨杆直径</a></td><td>推荐设置：实测标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二基准磨杆直径。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D12">B0_A0_向前接触.X</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二在B轴0°姿态下的向前向接触探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D13">B180_A0_向左接触.Z</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二在B轴180°姿态下的轴向接触探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D14">B180_A0_向下接触.Y</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二在B轴180°姿态下的径向接触探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D15">B180_A90_向左接触.Z</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二在B轴180°和A轴90°复合姿态下的轴向探测结果。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D16">B180_A90_向下接触.Y</a></td><td>推荐设置：试切/实测</td></tr>
+                    <tr><td>取值范围</td><td>坐标值 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二在B轴180°和A轴90°复合姿态下的径向探测结果。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D17">磨杆长0-基准长度</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">自动计算出的砂轮二关键几何基准。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D18">磨杆距回转中心偏移</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮二校准获得的安装偏心量。<br></p>
+            </div>
+
+            <p class="subHead">测头校准 设置与数据</p>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D19">A轴测量角度1</a></td><td>推荐设置：> 0°</td></tr>
+                    <tr><td>取值范围</td><td>角度值</td></tr>
+                </table>
+                <p class="parameterExplain">执行测头校准时，A轴旋转到的第一个参考相位。用于拟合测头球心轨迹。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D20">A轴测量角度2</a></td><td>推荐设置：大于角度1</td></tr>
+                    <tr><td>取值范围</td><td>角度值</td></tr>
+                </table>
+                <p class="parameterExplain">执行测头校准时，A轴旋转到的第二个参考相位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D21">测头1-测头总长</a></td><td>推荐设置：标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头1从接口端面到球体前端的物理总长度（包含测球半径）。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D22">测头1-测头半径</a></td><td>推荐设置：标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头1触点测球的标称半径。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D23">B0_A角度1_向前接触.X</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">在B0和角度1状态下，测头1接触基准面时的X轴反馈坐标。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D24">B0_A角度1_向右接触.Z</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">测头1在标定位的Z轴探测坐标。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D25">B0_A角度1_向下接触.Y</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">测头1在标定位的Y轴探测坐标。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D26">测头2-测头总长</a></td><td>推荐设置：标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头2的标称物理长度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D27">测头2-测头半径</a></td><td>推荐设置：标称值</td></tr>
+                    <tr><td>取值范围</td><td>> 0 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头2测球标称半径。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D28">B0_A角度1_向右接触.Z</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">测头2在第一测量角度下的Z轴探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D29">B0_A角度1_向下接触.Y</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">测头2在第一测量角度下的Y轴探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D30">B0_A角度2_向右接触.Z</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">测头2在第二测量角度下的Z轴探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D31">B0_A角度2_向下接触.Y</a></td><td>推荐设置：实测写入</td></tr>
+                    <tr><td>取值范围</td><td>坐标值</td></tr>
+                </table>
+                <p class="parameterExplain">测头2在第二测量角度下的Y轴探测位。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D32">A0-测杆垂直夹角</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (°)</td></tr>
+                </table>
+                <p class="parameterExplain">当A轴为0°时，测杆中心线与垂直方向的实际安装夹角。由标定程序计算。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D33">测杆长0-基准长度</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头系统在测针长度为0时的几何投影基准。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D34">测杆距回转中心偏移</a></td><td>推荐设置：只读</td></tr>
+                    <tr><td>取值范围</td><td>计算结果 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">测头探测中心轴线相对于机床回转中心的水平偏移距离。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S51D35">测头-砂轮-相对位置计算</a></td><td>推荐设置：1 (是)</td></tr>
+                    <tr><td>取值范围</td><td>0 (否) / 1 (是)</td></tr>
+                </table>
+                <p class="parameterExplain">控制系统是否在当前数据基础上执行全局相对位置更新计算。开启后将同步刷新磨削基准数据。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

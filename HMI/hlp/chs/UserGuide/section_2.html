@@ -1,0 +1,364 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>工件参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">工件参数界面
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D01">总齿数</a></td>
+                        <td>推荐设置：根据表格中定义的各组齿数自动累加</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数(由各组齿数自动累加)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件拉刀的总齿数<br>
+                    由各组齿数自动累加计算<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D02">需加工齿数</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数(自动计算)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    根据起始磨削齿和终止磨削齿自动计算得出的需要加工的齿数<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D03">已加工齿数</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    当前已经加工完成的齿数<br>
+                    加工过程中自动累加<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D04">全长齿升量</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>自动计算(mm)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件全长的齿升量总和<br>
+                    由各组齿数乘以对应齿升量自动累加计算<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D05">全长齿距</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>自动计算(mm)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件全长的齿距总和<br>
+                    由各组齿数乘以对应齿距自动累加计算<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D06">起始磨削齿</a></td>
+                        <td>推荐设置：新工件1，返修工件已加工齿数+1</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>1~总齿数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    设置从第几个齿开始磨削<br>
+                    不能大于终止磨削齿<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D07">终止磨削齿</a></td>
+                        <td>推荐设置：总齿数</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>起始磨削齿~总齿数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    设置磨削到第几个齿结束<br>
+                    不能小于起始磨削齿，不能大于总齿数<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D08">起始磨削槽</a></td>
+                        <td>推荐设置：新工件1，返修工件已加工槽数+1</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>1~槽数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    圆拉刀模式下设置从第几个槽开始磨削<br>
+                    仅在圆拉刀模式下有效<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D09">终止磨削槽</a></td>
+                        <td>推荐设置：槽数</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>起始磨削槽~槽数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    圆拉刀模式下设置磨削到第几个槽结束<br>
+                    仅在圆拉刀模式下有效<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D10">需加工槽数(圆拉刀)</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读(自动计算)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    圆拉刀模式下根据起始/终止磨削槽自动计算的需加工槽数<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D11">已加工槽数(圆拉刀)</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    圆拉刀模式下当前已加工完成的槽数<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D12">前角角度</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0~90度</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件齿形前角齿面和垂直方向的夹角<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D13">齿背角度</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0~90度</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件齿背齿面和水平方向的夹角<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D14">后角角度</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0~90度</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件齿顶后角齿面和水平方向的夹角<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D15">齿厚</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件齿背的厚度参数<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D16">齿深</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    工件的齿高(齿深)参数<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D17">外径(圆拉刀)</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm(大于0)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    圆拉刀的外径尺寸<br>
+                    仅在圆拉刀模式下有效<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D18">槽数(圆拉刀)</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数(大于0)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    圆拉刀的槽数<br>
+                    仅在圆拉刀模式下有效<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D19">磨削顺序</a></td>
+                        <td>推荐设置：从前往后</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>从前往后/从后往前</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    加工计数方向选择<br>
+                    从前往后：递增计数方向加工，从前面的齿往后加工<br>
+                    从后往前：递减计数方向加工，从后面的齿往前加工<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D20">拉刀每组齿数</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0~(正整数)，最多10组</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    设置每一组的齿数<br>
+                    最多支持10组齿数设置<br>
+                    总齿数为各组齿数之和<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D21">拉刀每组齿升量</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    设置每一组的齿升量(Y方向)<br>
+                    全长齿升量由各组齿数乘以对应齿升量累加<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S02D22">拉刀每组齿距</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    设置每一组的齿距(Z方向)<br>
+                    全长齿距由各组齿数乘以对应齿距累加<br>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,185 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>修整主界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">修整主界面
+            <hr>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D01">粗修次数</a></td><td>推荐设置：5~20</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 1000 次</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮在粗修程序中进行的往返修整循环总次数。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D02">粗修整量</a></td><td>推荐设置：0.01~0.03</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 0.5 mm</td></tr>
+            </table>
+            <p class="parameterExplain">粗修整时，修整器每次切入砂轮的单次进刀深度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D03">粗修速度</a></td><td>推荐设置：300~600</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 1000 mm/min</td></tr>
+            </table>
+            <p class="parameterExplain">粗修整过程中，修整工具沿砂轮轴面的横向移动速度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D04">精修次数</a></td><td>推荐设置：2~5</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 1000 次</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮在精修程序中进行的修整循环次数，用于确保砂轮的最终几何精度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D05">精修整量</a></td><td>推荐设置：0.005~0.01</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 0.5 mm</td></tr>
+            </table>
+            <p class="parameterExplain">精修整时，修整工具对砂轮极少量的单次切入深度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D06">精修速度</a></td><td>推荐设置：100~300</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 1000 mm/min</td></tr>
+            </table>
+            <p class="parameterExplain">精修整过程中较高的移动稳定性要求下的进给速度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D07">砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 80 m/s</td></tr>
+            </table>
+            <p class="parameterExplain">修整及磨削时砂轮边缘的切向速度。系统将根据此值及当前砂轮直径实时计算主轴转速。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D08">修整时砂轮转速</a></td><td>推荐设置：自动/手动设置</td></tr>
+                <tr><td>取值范围</td><td>依据机床配置</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮主轴在修整时的旋转速度。若砂轮恒速模式开启，则此项为主要控制参数。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D09">存储位置</a></td><td>推荐设置：内部</td></tr>
+                <tr><td>取值范围</td><td>内部/后USB/前USB/CF卡</td></tr>
+            </table>
+            <p class="parameterExplain">存储或调取的齿形修整子程序所在的物理介质选择。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D10">文件夹名称</a></td><td>推荐设置：根据文件结构确定</td></tr>
+            </table>
+            <p class="parameterExplain">存储齿形修整子程序的具体文件夹路径（仅针对外部存储生效）。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D11">程序名称</a></td><td>推荐设置：无</td></tr>
+            </table>
+            <p class="parameterExplain">调取的齿形修整主程序的具体文件全名。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D12">修整齿高</a></td><td>推荐设置：根据牙形图纸确定</td></tr>
+                <tr><td>取值范围</td><td>mm</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮修整后所能达到的牙形法向总高度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D13">抬刀高度</a></td><td>推荐设置：大于齿高</td></tr>
+                <tr><td>取值范围</td><td>mm</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮在每次往复循环结束后，退出工件或规圆时的抬刀安全高度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D14">滚压齿高</a></td><td>推荐设置：根据图纸确定</td></tr>
+                <tr><td>取值范围</td><td>mm</td></tr>
+            </table>
+            <p class="parameterExplain">使用滚压轮修整模式时，对应的砂轮成型牙型深度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D15">加工选择</a></td><td>推荐设置：根据当前工序确定</td></tr>
+                <tr><td>取值范围</td><td>多项选择</td></tr>
+            </table>
+            <p class="parameterExplain">关联当前需要磨削的工序环节（如前角、齿背等），系统将自动加载该环节对应的修整参数集。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D16">修整模式</a></td><td>推荐设置：直径方向</td></tr>
+                <tr><td>取值范围</td><td>直径方向/厚度方向</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮损耗的补偿维度。直径方向补偿砂轮径向减小，厚度方向补偿砂轮轴向变薄。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D17">新砂轮直径</a></td><td>推荐设置：实测值</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 1000 mm</td></tr>
+            </table>
+            <p class="parameterExplain">更换新的完整砂轮后，所需输入的原始直径值。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D18">最小砂轮直径</a></td><td>推荐设置：根据工艺安全下限</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮允许被修整到的最小临界直径值，触及此值系统将强制更换提示。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D19">新砂轮厚度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">更换新砂轮后，输入的砂轮轴向原始宽度值。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D20">当前砂轮厚度</a></td><td>推荐设置：系统自动更新</td></tr>
+            </table>
+            <p class="parameterExplain">经过修整补偿运算后，系统内部实时记录的砂轮实际厚度值（只读）。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D21">最小砂轮厚度</a></td><td>推荐设置：根据砂轮座宽度确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮允许被修整到的最小临界厚度极限值。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D22">基准砂轮直径</a></td><td>推荐设置：基准值</td></tr>
+            </table>
+            <p class="parameterExplain">厚度修整时的参考外径面，用于辅助计算端面位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D23">砂轮锥度角</a></td><td>推荐设置：根据砂轮几何形状</td></tr>
+            </table>
+            <p class="parameterExplain">带有锥度的砂轮在进行厚度补偿时需输入的原始侧向锥角。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D24">修整器类型</a></td><td>推荐设置：由硬件决定</td></tr>
+                <tr><td>取值范围</td><td>插补/滚压/金刚笔</td></tr>
+            </table>
+            <p class="parameterExplain">定义当前机床激活使用的物理修整装置类型。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S30D25">砂轮状态</a></td><td>推荐设置：正常使用选旧砂轮</td></tr>
+                <tr><td>取值范围</td><td>新砂轮/旧砂轮</td></tr>
+            </table>
+            <p class="parameterExplain">标记位。设为新砂轮时，系统将重置累计修整量并加载新直径/厚度参数。<br></p>
+        </div>
+        </div>
+    </div>
+</body>
+
+</html>

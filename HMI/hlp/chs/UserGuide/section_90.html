@@ -1,0 +1,68 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>加工磨削</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">加工磨削
+                <hr>
+                <p>具体参数设置请参考<a href="section_1.html" class="highlight">磨削参数</a>和<a href="section_20.html" class="highlight">工艺参数</a></p>
+                <hr>
+                <div class="head4">加工磨削概述
+                    <p class="parameterExplain">
+                        MK6120数控拉刀磨床支持多种磨削加工工序，由主程序<b>A_GRINDING.SPF</b>统一调度。<br>
+                        根据<a href="section_1.html#S01D01" class="highlight">加工选择</a>参数设定，调用不同的磨削子程序完成对应工序：<br><br>
+                        <b>0-前角</b>：磨削齿的前刃面<br>
+                        <b>1-通磨</b>：齿形平磨（齿槽侧面）<br>
+                        <b>2-后角</b>：磨削齿顶后刃面（平刃后角）<br>
+                        <b>3-铲背</b>：磨削齿侧后刃<br>
+                        <b>4-齿背</b>：磨削齿背面<br>
+                        <b>5-齿端平面</b>：磨削齿两端平面<br>
+                        <b>6-吸铁台面</b>：磨削吸铁台面<br>
+                        <b>7-内圆加工</b>：内圆面磨削<br>
+                        <b>8-螺旋槽</b>：螺旋槽磨削<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">磨削通用流程
+                    <ol class="list">
+                        <li>在磨削主界面选择<a href="section_1.html#S01D01" class="highlight">加工选择</a>工序</li><br><img src="resources/img/pic90_1.png" height="300"><br><br>
+                        <li>设置<a href="section_2.html" class="highlight">工件参数</a>（齿数、齿距、螺旋升角等）</li>
+                        <li>设置对应工序的<a href="section_3.html" class="highlight">磨削参数</a>（起始位置、安全高度等）</li><br><img src="resources/img/pic90_2.png" height="300"><br><br>
+                        <li>设置对应工序的<a href="section_20.html" class="highlight">工艺参数</a>（循环次数、进给深度、磨削速度等）</li><br><img src="resources/img/pic90_3.png" height="300"><br><br>
+                        <li>确保砂轮已修整</li>
+                        <li>如需自动对刀，先完成<a href="section_80.html" class="highlight">自动对刀</a></li>
+                        <li>启动程序开始磨削</li><br><img src="resources/img/pic90_4.png" height="40"><br><br>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">磨削工艺流程(程序执行)
+                    <p class="parameterExplain">
+                        程序执行顺序：机床初始化 → 参数初始化 → 砂轮启动 → 磨削循环 → 结束<br><br>
+                        <b>磨削循环</b>按四档工艺依次执行：<br>
+                        ① <b>粗磨</b>：大进给量快速去除余量<br>
+                        ② <b>半粗磨</b>：中等进给量过渡<br>
+                        ③ <b>半精磨</b>：小进给量接近最终尺寸<br>
+                        ④ <b>精磨</b>：微量进给至最终尺寸<br><br>
+                        每档工艺可独立设置循环次数、进给深度、磨削速度、砂轮线速度。<br>
+                        磨削过程中可根据设置自动修整砂轮（磨削几次后修整/磨削几件后修整）。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="alarm1">通用注意事项
+                    <ol class="list">
+                        <li>磨削前确保工件参数（齿数、齿距）设置正确</li>
+                        <li>首次磨削新工件时建议先用小进给量试磨</li>
+                        <li>安全抬高量必须足够避免砂轮在分度移动时碰撞工件</li>
+                        <li>磨削过程中如报警请先停机排查</li>
+                        <li>程序运行中可通过退刀键紧急退出</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

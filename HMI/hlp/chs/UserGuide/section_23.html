@@ -1,0 +1,196 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>通磨工艺参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">通磨工艺参数界面
+            <hr>
+            <p>设置通磨加工时的工艺参数，包括粗磨、半粗磨、半精磨及精磨各阶段的循环逻辑、速度控制及圆拉刀特有的加工方式选择。</p>
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D01">单/双向磨削</a></td>
+                        <td>推荐设置：双向</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>单向 / 双向</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置通磨磨削各工艺段的进刀模式。单向：仅在一个行程进刀；双向：往返行程均有磨削进刀动作。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D02">循环次数</a></td>
+                        <td>推荐设置：根据余量确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨各加工工艺段的往复往返循环次数。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D03">进给深度</a></td>
+                        <td>推荐设置：0.01~0.05</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm / 次</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨加工各工艺阶段中，每次循环周期的径向进刀深度量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D04">磨削速度</a></td>
+                        <td>推荐设置：根据工艺控制</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm/min</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨工作时的进给运动移动速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D05">磨削几次修整</a></td>
+                        <td>推荐设置：根据砂轮损耗确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置在通磨加工循环中，每执行多少次磨削行程后自动触发砂轮修整动作。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D06">砂轮线速度</a></td>
+                        <td>推荐设置：根据砂轮规格</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>m/s</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨加工时设定的砂轮恒定切削线速度值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D07">头架转速</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">对于圆拉刀通磨加工，由系统根据工艺设置自动核算出的工件头架旋转速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D08">砂轮转速</a></td>
+                        <td>推荐设置：根据砂轮规格</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨加工时砂轮旋转轴的实际运行转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D09">累计磨削总量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨加工中实际已经完成核算的累计径向进给总量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D10">工艺磨削总量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据通磨设定的各工艺段次数与进刀深度的乘积之和算出的额定理论总量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D11">磨削工件计数</a></td>
+                        <td>推荐设置：实际加工数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">通磨周期完成后的已加工工件累计数量统计统计值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D12">工件修整间隔</a></td>
+                        <td>推荐设置：根据经验确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设定磨削完成指定枚数的工件后，自动触发一次砂轮修整动作逻辑。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D13">磨削方式选择</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>按槽计数 (0) / 按圈计数 (1)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置圆拉刀通磨时的进给与计数逻辑：<br>
+                0. <b>按槽计数</b>：系统依次遍历每个待加工的齿槽位置进行磨削。<br>
+                1. <b>按圈计数</b>：系统在工件旋转一周的过程中保持连续或分次进刀模式。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S23D14">修砂轮不进刀</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>否 (0) / 是 (1)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">砂轮修整动作执行完毕后，是否在零进给的情况下执行一次空走的光磨动作行程。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

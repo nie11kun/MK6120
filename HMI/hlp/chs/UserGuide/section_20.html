@@ -1,0 +1,485 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>前角工艺参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">前角工艺参数界面
+            <hr>
+            <p>前角工艺参数分为<b class="highlight">底面</b>、<b class="highlight">侧面</b>和<b class="highlight">靠后背侧面</b>三个子界面，分别独立设置磨削工艺流程。</p>
+            <hr>
+            <h3>1. 底面工艺参数</h3>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D01">单/双向磨削 (底面)</a></td>
+                        <td>推荐设置：双向</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>单向 / 双向</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置底面磨削各工艺段（粗/半粗/半精/精）的进刀模式。单向：仅在一个行程进刀；双向：往返时均进刀。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D02">循环次数 (底面)</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削各工艺段的加工循环往复次数。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D03">进给深度 (底面)</a></td>
+                        <td>推荐设置：根据精度控制</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm / 次</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削各工艺段每次循环的进刀深度量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D04">磨削速度 (底面)</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm/min</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削各工艺段的工作进给速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D05">磨削几次修整 (底面)</a></td>
+                        <td>推荐设置：根据砂轮损耗确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面加工过程中，每磨削多少次间隔触发一次砂轮修整动作。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D06">砂轮线速度 (底面)</a></td>
+                        <td>推荐设置：根据砂轮规格确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>m/s</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削时砂轮的恒定线速度。系统根据砂轮直径实时换算转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D07">头架转速 (底面)</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">圆拉刀底面加工时，由系统自动计算出的工件头架旋转速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D08">砂轮转速 (底面)</a></td>
+                        <td>推荐设置：根据砂轮规格确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削时砂轮的实际旋转转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D09">累计磨削总量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削中实际已经执行完毕的进给总量累计值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D10">工艺磨削总量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据各工艺段设定的次数与深度计算出的底面加工额定理论总量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D11">磨削工件计数</a></td>
+                        <td>推荐设置：实际加工数</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>正整数 (件)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面磨削已累计完成的工件数量统计计数器。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D12">工件修整间隔</a></td>
+                        <td>推荐设置：根据经验确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>件 (次)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设定磨削多少件工件后，在开始下一件加工前自动执行一次修整。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D13">修砂轮不进刀</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>否 (0) / 是 (1)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设定修整动作完成后，是否在不进刀的情况下空走一次加工行程。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D14">水平相对加工量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">底面斜线进刀时，同步在 Z 轴方向计算出的补偿加工位移量。<br></p>
+            </div>
+
+            <hr>
+            <h3>2. 侧面工艺参数</h3>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D15">单/双向磨削 (侧面)</a></td>
+                        <td>推荐设置：双向</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">同底面参数，设置侧面磨削各工艺段的进刀模式。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D16">循环次数 (侧面)</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削各工艺段的加工循环往复次数。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D17">进给深度 (侧面)</a></td>
+                        <td>推荐设置：根据精度控制</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削各工艺段每次循环的侧向进刀深度量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D18">磨削速度 (侧面)</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削各工艺段的工作进给速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D19">磨削几次修整 (侧面)</a></td>
+                        <td>推荐设置：根据砂轮损耗确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面加工过程中，触发砂轮中途修整的频率。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D20">砂轮线速度 (侧面)</a></td>
+                        <td>推荐设置：根据砂轮规格确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削时的砂轮恒定线速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D21">头架转速 (侧面)</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>rpm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">圆拉刀侧面加工时，由系统自动计算出的工件头架转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D22">砂轮转速 (侧面)</a></td>
+                        <td>推荐设置：根据砂轮规格确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削时的砂轮旋转转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D23">累计磨削总量 (侧面)</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                         <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削实际已经完成的累计进给量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D24">工艺磨削总量 (侧面)</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                         <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">由各工艺段设定的次数与深度计算出的侧面额定磨削理论总量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D25">垂直相对加工量</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                    <tr>
+                         <td>取值范围</td>
+                        <td>mm (只读)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面斜线进刀加工时，同步计算出的 Y 轴方向相对位移位移量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D26">磨削工件计数 (侧面)</a></td>
+                        <td>推荐设置：实际加工数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削模式下的累计工件数量计数器。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D27">工件修整间隔 (侧面)</a></td>
+                        <td>推荐设置：根据需求设定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面模式下磨削多少枚工件后自动执行一次修整逻辑。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D28">修砂轮不进刀 (侧面)</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">侧面磨削修整完成后是否光磨一次。<br></p>
+            </div>
+
+            <hr>
+            <h3>3. 靠后背侧面工艺参数</h3>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D29">单/双向磨削 (靠后背)</a></td>
+                        <td>推荐设置：根据图纸确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">设置靠后背模式下各工艺段的进刀加工模式。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D30">循环次数 (靠后背)</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背模式下各工艺段的往复加工循环次数。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D31">进给深度 (靠后背)</a></td>
+                        <td>推荐设置：根据精度控制</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背模式下各工艺段每次循环的侧向进刀深度量。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D32">磨削速度 (靠后背)</a></td>
+                        <td>推荐设置：根据工艺确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背各工艺段的工作进给速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D33">磨削几次修整 (靠后背)</a></td>
+                        <td>推荐设置：根据砂轮损耗确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背加工中，触发砂轮中途修整的频率设置。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D34">砂轮线速度 (靠后背)</a></td>
+                        <td>推荐设置：根据砂轮规格确定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背磨削时的砂轮恒定旋转线速度。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D35">头架转速 (靠后背)</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背侧面加工时，由系统自动换算计算出的头架对应转速值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D36">砂轮转速 (靠后背)</a></td>
+                        <td>推荐设置：根据砂轮规格计算</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背磨削时的砂轮实际旋转轴转速。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D37">工艺磨削总量 (靠后背)</a></td>
+                        <td>推荐设置：实时更新</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背侧面模式下设定的磨削总余量累计值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D38">计数 (靠后背)</a></td>
+                        <td>推荐设置：实际加工数</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背磨削模式下的累计已加工工件数量统计。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D39">几件后修整 (靠后背)</a></td>
+                        <td>推荐设置：根据需求限定</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背模式下，间隔多少枚工件触发修整动作。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D40">粗磨进给量上限</a></td>
+                        <td>推荐设置：0.05</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">限制各循环工艺段中粗磨进给深度的最大允许设定值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D41">粗磨进给量下限</a></td>
+                        <td>推荐设置：0.002</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">限制各循环工艺段中精磨或粗磨进给深度的最小设置阈值。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S20D42">修整后空磨 (靠后背)</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">靠后背模式修整完成后，是否进行一次不进给的行程空走。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

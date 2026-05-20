@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>测头校准</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">测头校准
+                <hr>
+                <p>具体参数设置请参考<a href="section_41.html" class="highlight">测头校准参数</a></p>
+                <hr>
+                <div class="head4">测头校准概述
+                    <p class="parameterExplain">
+                        测头校准用于校准测头的实际安装位置偏差。<br>
+                        由于测头安装后可能存在微量的位置偏差，需要通过校准来补偿。<br>
+                        校准流程通过接触标准基准面获取测头实际坐标偏差。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">测头校准操作流程
+                    <ol class="list">
+                        <li>在自动对刀界面，将<a href="section_40.html#S40D01" class="highlight">测头校准</a>设置为<b class="highlight">是</b></li><br><img src="resources/img/pic82_1.png" height="300"><br><br>
+                        <li>打开测头校准界面</li><br><img src="resources/img/pic82_2.png" height="40"><br><br>
+                        <li>设置校准参数：</li>
+                        <ol class="list">
+                            <li>设置校准位置坐标(X、Y、Z、A、B)：手动将测头移动到基准面附近，用坐标写入键写入</li>
+                            <li>设置<a href="section_41.html#S41D06" class="highlight">校准搜索速度</a></li>
+                            <li>设置<a href="section_41.html#S41D07" class="highlight">校准方向</a></li>
+                        </ol>
+                        <li>启动程序，系统将自动完成测头校准</li>
+                        <li>校准完成后，测头位置偏差将自动补偿到后续测量中</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>测头校准的基准面必须是已知的精确平面</li>
+                        <li>校准位置应确保测头不会发生碰撞</li>
+                        <li>每次更换测头后需要重新校准</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

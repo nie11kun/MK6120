@@ -1,0 +1,574 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>前角磨削界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">前角磨削界面
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D01">首齿起始.Z</a></td>
+                        <td>推荐设置：根据实际工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床Z轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">工件起始位置(Z轴)<br>砂轮与工件第一齿前角接触时的Z轴坐标<br>可通过坐标写入键将当前坐标写入<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D02">初始磨削接触.Y</a></td>
+                        <td>推荐设置：根据实际工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床Y轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">砂轮与工件首齿前角底面初始接触时的Y轴坐标<br>可通过坐标写入键将当前坐标写入<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D03">磨削起始.X</a></td>
+                        <td>推荐设置：根据实际工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床X轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角磨削的X轴起始位置，需要整个砂轮在工件外，防止干涉。起始位置设置在工件后方，即X轴正方向。<br>
+                    可通过坐标写入键将当前坐标写入<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D04">磨削终点.X</a></td>
+                        <td>推荐设置：根据实际工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>机床X轴行程范围</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角磨削的X轴终点位置，需要整个砂轮在工件外，防止干涉。终点位置设置在工件前方，即X轴负方向。<br>
+                    可通过坐标写入键将当前坐标写入<br>圆拉刀模式下此参数隐藏<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D05">A轴磨削位</a></td>
+                        <td>推荐设置：根据前角角度和实际砂轮修整形状确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值(°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角磨削时A轴的角度位置<br>圆拉刀模式下由系统自动计算，一般用碗形砂轮加工前角<br>可通过坐标写入键将当前坐标写入<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D06">B轴磨削位</a></td>
+                        <td>推荐设置：根据实际确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值(°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角磨削时B轴的角度位置，平拉刀一般是0度，圆拉刀根据螺旋角和砂轮修整形状确定<br>可通过坐标写入键将当前坐标写入<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D07">安全抬高.Y</a></td>
+                        <td>推荐设置：大于齿高</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm(大于0)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削过程中砂轮在齿间移动时Y轴的安全抬高量<br>确保砂轮在分度移动时不碰撞工件<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D08">斜线进刀角度</a></td>
+                        <td>推荐设置：介于前角角度和后背角度之间</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">斜线进刀时的角度设置，用于前角和后背同时加工出来的工艺<br>仅在斜线进刀模式开启时有效<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D09">C轴起始角</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>0~360°</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">C轴(头架)的安装起始角度<br>仅在圆拉刀模式下或有摇篮机构下有效<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D10">起始偏置.Z</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削起始位置的Z轴偏置量<br>用于微调磨削起始位置<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D11">起始偏置.Y</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削起始位置的Y轴偏置量<br>用于微调磨削起始位置<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D12">轴向偏移角.Y</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值(°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削X方向的锥度调整角度，用于加工x方向齿面是倾斜的工件。加工中需要Y轴上下移动。<br>
+                    X终点大于X起点，角度值为正。X终点小于X起点，角度值为负。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D13">轴向补偿角.X</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值(°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削X方向的补偿角度，每个齿在X方向逐渐偏移加工的情况。齿向后偏移则角度为正，向前偏移则角度为负。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D14">轴向补偿角.Z</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值(°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    磨削Z方向的补偿角度每个齿在X方向不是垂直的，则需要补偿。从X磨削起点加工到终点过程中，需要向Z轴负向移动，则角度为正，向Z轴正向移动，则角度为负。<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D15">A轴补偿角(圆拉刀)</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>角度值(°)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">圆拉刀前角加工时A轴的额外补偿角度<br>仅在圆拉刀模式下有效<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D16">齿型宽度补偿</a></td>
+                        <td>推荐设置：砂轮实际加工中在齿高方向上的砂轮厚度</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角直接靠磨后背时的齿型宽度补偿量<br>仅在开启"靠磨后背"功能时有效<br>
+                    例如：砂轮在实际加工的姿态下，在齿高高度上的砂轮厚度为10mm，则齿型宽度补偿设置为10mm</p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D17">叠加补偿</a></td>
+                        <td>推荐设置：根据实际加工情况</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">齿型宽度补偿的叠加补偿量<br>仅在开启"靠磨后背"功能时有效<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D18">是否有齿升量</a></td>
+                        <td>推荐设置：根据工件确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>无/有</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">加工是否有齿升量<br>无：无齿升进刀<br>有：有齿升进刀<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D19">斜线进刀</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>否/是</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前刃加工是否采用斜向进刀方式<br>开启斜线进刀时不可同时开启靠磨后背<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D20">齿距模式</a></td>
+                        <td>推荐设置：标准</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>测量/标准</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">磨削齿距计算模式<br>标准：使用标准齿距值进行等距磨削<br>测量：使用自动对刀测量的实际齿距进行磨削<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D21">齿升设置</a></td>
+                        <td>推荐设置：同步齿升</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>同步齿升/底有顶无/底无顶有</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">
+                    齿顶齿底进刀量设置模式<br>同步齿升：顶面后角和底面前角同步调用齿升量设置<br>底有顶无：底面前角加工有齿升但顶面后角无齿升量<br>底无顶有：顶面后角加工有齿升但底面前角无齿升量<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D22">靠磨后背</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>否/是</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角加工时是否直接靠磨后背<br>不可与斜线进刀同时开启<br>开启后需设置齿型宽度补偿参数<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D25">新砂轮修整后校准</a></td>
+                        <td>推荐设置：关</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>关/开</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">新砂轮修整后是否自动校准磨削位<br>开启后系统将在下次启动磨削程序自动计算并更新磨削起始位置<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D26">当前首齿起始接触.Z</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读(自动计算)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">当前首齿起始接触的Z坐标<br>由系统根据修整状态和基准数据自动计算<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D27">当前首齿起始接触.Y</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读(自动计算)</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">当前首齿起始接触的Y坐标<br>由系统根据修整状态和基准数据自动计算<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D28">当前砂轮直径</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">当前砂轮的实际直径<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D29">CNC插补磨削</a></td>
+                        <td>推荐设置：否</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>否/是</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角是否使用CNC插补磨削方式<br>开启后需设置齿形程序路径和相关参数<br>圆拉刀模式下此功能不可用<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D30">程序路径</a></td>
+                        <td>推荐设置：内部</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>内部/后USB/前USB/CF卡</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">CNC插补磨削齿形程序的存储位置<br>仅在CNC插补磨削开启时有效<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D31">程序目录</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>文件夹名称</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">CNC插补磨削齿形程序所在文件夹名称<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D32">程序名称</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>程序名称</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">CNC插补磨削齿形程序的文件名<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D33">齿高</a></td>
+                        <td>推荐设置：根据工件图纸确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">修整齿形的齿高参数<br>用于CNC插补磨削的齿形计算<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D34">磨削类型</a></td>
+                        <td>推荐设置：根据工艺需求确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>砂轮顶圆弧YZ插补/砂轮半径YX插补</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">CNC插补磨削类型选择<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D35">砂轮圆弧半径</a></td>
+                        <td>推荐设置：根据砂轮规格确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">CNC插补磨削-砂轮顶圆弧半径<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D36">磨削步距</a></td>
+                        <td>推荐设置：根据精度要求确定</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">CNC插补磨削时X方向的步距<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D37">砂轮当前直径</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>只读</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">砂轮半径YX插补模式下的当前砂轮直径<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D38">半径补偿</a></td>
+                        <td>推荐设置：0</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">砂轮半径YX插补模式的半径补偿值<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D39">自动计算起点.Z/Y</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>按钮</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据测量数据和砂轮参数自动计算磨削起始位置(Z和Y)<br>将计算结果写入首齿起始位置<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D40">砂轮尖水平距离.Z</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角砂轮尖到修整起点的水平距离(Z方向)<br>用于自动计算磨削位<br>
+                    如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。</p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D41">砂轮尖垂直距离.Y</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">前角砂轮尖到修整起点的垂直距离(Y方向)<br>用于自动计算磨削位<br>
+                    如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。</p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D42">齿深偏移距离</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">待加工的工件当前实际齿深<br>用于自动计算磨削位<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D43">自动计算起点位.X</a></td>
+                        <td>推荐设置：无</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>按钮</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">根据测量数据自动计算X方向的磨削起始位置<br></p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr>
+                        <td><a class="var_mark" name="S03D44">砂轮基准偏移.X</a></td>
+                        <td>推荐设置：自动计算</td>
+                    </tr>
+                    <tr>
+                        <td>取值范围</td>
+                        <td>mm</td>
+                    </tr>
+                </table>
+                <p class="parameterExplain">自动计算磨削位时前角砂轮基准的X偏移量<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

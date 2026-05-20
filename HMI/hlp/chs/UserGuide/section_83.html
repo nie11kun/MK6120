@@ -1,0 +1,71 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>自动测量</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">自动测量
+                <hr>
+                <p>具体参数设置请参考<a href="section_40.html" class="highlight">自动对刀参数</a>和<a href="section_42.html" class="highlight">测量坐标参数</a></p>
+                <hr>
+                <div class="head4">自动测量流程
+                    <p class="parameterExplain">
+                        自动测量是自动对刀的核心功能，由<b>C_OPERATION_AUTO.SPF</b>程序控制。<br>
+                        程序按照以下流程依次对每个齿槽进行测量：<br>
+                    </p>
+                    <ol class="list">
+                        <li>移动测头到首齿测量位置(X/Y/Z/A/B坐标)</li>
+                        <li>根据<a href="section_40.html#S40D02" class="highlight">测量模式</a>决定对每齿测量的面：</li>
+                        <ol class="list">
+                            <li><b>前角面测量</b>：测头沿Y轴向下接触前刃面获取Y坐标</li>
+                            <li><b>底面测量</b>：测头沿Z方向偏移<a href="section_40.html#S40D16" class="highlight">底面偏置.Z</a>后向下接触底面</li>
+                            <li><b>后角面测量</b>：测头沿Z方向偏移<a href="section_40.html#S40D17" class="highlight">顶面偏置.Z</a>后向上接触后角面</li>
+                        </ol>
+                        <li>每次接触使用快速接近+慢速精测两段速度</li>
+                        <li>接触后反向退回<a href="section_40.html#S40D14" class="highlight">接触反向距离</a>后再次慢速精测</li>
+                        <li>记录测量结果到系统变量</li>
+                        <li>Y轴抬高<a href="section_40.html#S40D13" class="highlight">安全抬高.Y</a>后移动到下一齿</li>
+                        <li>循环直到<a href="section_40.html#S40D03" class="highlight">测量齿数</a>完成</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">测量结果使用
+                    <p class="parameterExplain">
+                        测量完成后，系统将根据测量数据：<br>
+                        ① 计算每齿的实际齿距（测量齿距模式下使用）<br>
+                        ② 确定磨削起始位置（配合基准数据计算）<br>
+                        ③ 圆拉刀通磨模式下，可进行齿轮精度分析（分度误差、齿向误差、外径直线度）<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">基准XY测量（可选）
+                    <p class="parameterExplain">
+                        当开启<a href="section_40.html#S40D04" class="highlight">测量第一齿基准</a>后，系统将额外测量第一齿侧面坐标：<br>
+                    </p>
+                    <ol class="list">
+                        <li>移动测头到基准测量位置(<a href="section_40.html#S40D21" class="highlight">X</a>、<a href="section_40.html#S40D22" class="highlight">Y</a>、<a href="section_40.html#S40D23" class="highlight">Z</a>)</li>
+                        <li>根据<a href="section_40.html#S40D24" class="highlight">测量角度</a>选择测量方式：</li>
+                        <ol class="list">
+                            <li>角度=0°：直接测量垂直面</li>
+                            <li>角度≠0°：使用<a href="section_40.html#S40D25" class="highlight">标准棒</a>测量</li>
+                        </ol>
+                        <li>测量结果用于通磨磨削起始位置计算</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>测量前确保工件已正确装夹，齿形朝上</li>
+                        <li>首齿测量位应使测头位于第一齿前刃附近且不接触工件</li>
+                        <li>测量过程中禁止触碰工件和测头</li>
+                        <li>如测量结果异常，检查测头半径、测量杆长度等参数是否正确</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

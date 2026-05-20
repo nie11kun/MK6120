@@ -1,0 +1,68 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>铲背工艺参数界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">铲背工艺参数界面
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D01">磨削进刀方向</a></td><td>推荐设置：根据需求</td></tr>
+                </table>
+                <p class="parameterExplain">铲背加工时的进刀方向设定(单向/双向)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D02">循环次数</a></td><td>推荐设置：根据余量</td></tr>
+                </table>
+                <p class="parameterExplain">铲背各阶段(粗/半/精)的往复循环次数。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D03">进给深度</a></td><td>推荐设置：0.01~0.05</td></tr>
+                </table>
+                <p class="parameterExplain">铲背各阶段单次循环的进刀深度(mm)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D04">磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
+                </table>
+                <p class="parameterExplain">铲背磨削时的进给运动速度(mm/min)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D05">几次磨削后修整</a></td><td>推荐设置：根据磨损</td></tr>
+                </table>
+                <p class="parameterExplain">铲背过程中自动修整砂轮的设定频率。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D06">砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
+                </table>
+                <p class="parameterExplain">铲背磨削时砂轮的运行线速度设定(m/s)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D07">砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
+                </table>
+                <p class="parameterExplain">铲背磨削时砂轮每分钟的运行转速(RPM)。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D08">累计磨削总量</a></td><td>推荐设置：只读</td></tr>
+                </table>
+                <p class="parameterExplain">铲背实际执行出的累计加工余量总量。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D09">工艺磨削总量</a></td><td>推荐设置：只读</td></tr>
+                </table>
+                <p class="parameterExplain">铲背各阶段设定的理论磨削总量之和。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D10">工件计数</a></td><td>推荐设置：0</td></tr>
+                </table>
+                <p class="parameterExplain">完成一个铲背磨削周期后的工件件数计数。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D11">几件后修整</a></td><td>推荐设置：根据磨损</td></tr>
+                </table>
+                <p class="parameterExplain">加工设定件数后触发的砂轮自动修整频率。<br></p>
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S24D12">修整后空磨</a></td><td>推荐设置：否</td></tr>
+                </table>
+                <p class="parameterExplain">砂轮修整后是否执行一次不进刀的光磨行程。<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>插补修整界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">插补修整界面
+            <hr>
+            <p>插补修整用于通过XZ/YZ两轴联动修整砂轮齿形。此界面包含修整基准坐标、滚轮参数和修整轮参数设置。</p>
+            <hr>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D01">修整位.X (砂轮1)</a></td><td>推荐设置：实测/对刀确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮1在进行插补修整时，X 轴所在的机械坐标位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D02">修整基准.Y (砂轮1)</a></td><td>推荐设置：实测确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮1插补修整的 Y 轴起始参考基准位坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D03">修整基准.Z (砂轮1)</a></td><td>推荐设置：实测确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮1插补修整的 Z 轴起始参考基准位坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D04">修整位.A (砂轮1)</a></td><td>推荐设置：坐标写入确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮1插补修整时 A 轴的角度姿态，用于补偿螺旋角或倾斜度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D05">修整位.B (砂轮1)</a></td><td>推荐设置：坐标写入确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮1插补修整时 B 轴的角度姿态。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D06">修整位.X (砂轮2)</a></td><td>推荐设置：实测确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮2（通常为厚度方向砂轮）在插补修整时的 X 轴坐标位。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D07">修整基准.Y (砂轮2)</a></td><td>推荐设置：实测确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮2插补修整的 Y 轴起始参考基准位坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D08">修整基准.Z (砂轮2)</a></td><td>推荐设置：实测确定</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮2插补修整的 Z 轴起始参考基准位坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D09">修整位.A (砂轮2)</a></td><td>推荐设置：坐标写入</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮2插补修整时 A 轴的角度姿态。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D10">修整位.B (砂轮2)</a></td><td>推荐设置：坐标写入</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮2插补修整时 B 轴的角度姿态。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D11">砂轮选择</a></td><td>推荐设置：根据实修砂轮选</td></tr>
+                <tr><td>取值范围</td><td>砂轮一/砂轮二</td></tr>
+            </table>
+            <p class="parameterExplain">切换当前进行参数配置或执行动作的砂轮组。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D12">滚轮选择</a></td><td>推荐设置：根据物理配置选</td></tr>
+                <tr><td>取值范围</td><td>左前/左后/右前/右后</td></tr>
+            </table>
+            <p class="parameterExplain">选择激活使用的修整滚轮物理位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D13">修整位.X</a></td><td>推荐设置：根据选定滚轮实测</td></tr>
+            </table>
+            <p class="parameterExplain">当前选中滚轮在 X 轴方向的修整原始对刀点坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D14">修整基准.Y</a></td><td>推荐设置：根据选定滚轮实测</td></tr>
+            </table>
+            <p class="parameterExplain">当前选中滚轮在 Y 轴方向的修整基准参考坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D15">端面基准.Z</a></td><td>推荐设置：端面碰触确定</td></tr>
+            </table>
+            <p class="parameterExplain">滚轮端面与工件主轴端面重合时的 Z 轴机械坐标值，用于计算轴向修整零位。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D16">修整位.X (备用/二)</a></td><td>推荐设置：无</td></tr>
+            </table>
+            <p class="parameterExplain">针对特定工况或第二砂轮设定的 X 轴修整位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D17">修整基准.Y (备用/二)</a></td><td>推荐设置：无</td></tr>
+            </table>
+            <p class="parameterExplain">针对特定工况或第二砂轮设定的 Y 轴修整位。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D18">端面基准.Z (备用/二)</a></td><td>推荐设置：无</td></tr>
+            </table>
+            <p class="parameterExplain">针对特定工况或第二砂轮设定的 Z 轴端面基准。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D19"></a><a class="var_mark" name="S31D20"></a><a class="var_mark" name="S31D21"></a><a class="var_mark" name="S31D22"></a><a class="var_mark" name="S31D23"></a><a class="var_mark" name="S31D24"></a>厚度方向特定基准</td><td>推荐设置：对刀确定</td></tr>
+            </table>
+            <p class="parameterExplain">这组参数（S31D19至S31D24）定义了砂轮在进行轴向厚度修整时，各滚轮对应的 X/Y/Z 轴特定补偿基准坐标。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D25">滚轮圆弧半径</a></td><td>推荐设置：实测/证书值</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 10 mm</td></tr>
+            </table>
+            <p class="parameterExplain">修整滚轮工作面的圆弧几何半径，对修整精度有直接影响。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D26">修整轮直径</a></td><td>推荐设置：实测值</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 500 mm</td></tr>
+            </table>
+            <p class="parameterExplain">当前选中滚轮的实际外径值。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D27">滚轮垫圈厚度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">安装在滚轮座上的垫圈厚度，用于辅助计算轴向对中心位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D28">端面到圆弧厚度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">滚轮侧端面到其几何圆弧中心的轴向距离。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D29">全局垫圈厚度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">在进行 Z 轴基准自动计算时引用的全局滚轮垫圈配置参数。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D30">全局端面圆弧距</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">在进行 Z 轴基准自动计算时引用的全局端面到圆弧中心参数。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D31">磨杆长度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">安装砂轮的磨杆几何长度，用于辅助计算轴向位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D32">磨杆垫圈厚度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">磨杆上安装的垫圈厚度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D33">砂轮厚度</a></td><td>推荐设置：实测值</td></tr>
+            </table>
+            <p class="parameterExplain">当前安装砂轮的标称轴向厚度或实测厚度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D34">滚轮旋转方向</a></td><td>推荐设置：正向</td></tr>
+                <tr><td>取值范围</td><td>正向/反向</td></tr>
+            </table>
+            <p class="parameterExplain">设置修整滚轮的主轴旋转方向，需与砂轮旋向配合以达到最佳修整效果。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D35">圆弧半径</a></td><td>推荐设置：根据工艺要求</td></tr>
+            </table>
+            <p class="parameterExplain">砂轮齿形顶部的特定圆弧半径参数（非滚轮半径）。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D36">初始接触.Y</a></td><td>推荐设置：自动计算</td></tr>
+            </table>
+            <p class="parameterExplain">系统根据修整基准、滚轮直径等参数预估的砂轮与滚轮初次接触的 Y 轴位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D37">当前接触.Y</a></td><td>推荐设置：无（只读）</td></tr>
+            </table>
+            <p class="parameterExplain">随修整循环进行，实时更新的当前修整实际 Y 轴接触位置。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D38">修整轮直径</a></td><td>推荐设置：实测值</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 500 mm</td></tr>
+            </table>
+            <p class="parameterExplain">工作用修整轮（插补修整模式下）的实际外径。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D39">修整轮线速度</a></td><td>推荐设置：15~40</td></tr>
+                <tr><td>取值范围</td><td>0 ~ 60 m/s</td></tr>
+            </table>
+            <p class="parameterExplain">修整轮工作时的边缘切向速度。<br></p>
+        </div>
+        <div class="parameterCell">
+            <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                <tr><td><a class="var_mark" name="S31D40">修整轮转速</a></td><td>推荐设置：自动更新</td></tr>
+            </table>
+            <p class="parameterExplain">依据线速度和直径自动换算的修整轮主轴旋转转速。<br></p>
+        </div>
+        </div>
+    </div>
+</body>
+
+</html>

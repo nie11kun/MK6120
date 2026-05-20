@@ -1,0 +1,61 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>插补修整</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">插补修整
+                <hr>
+                <p>具体参数设置请参考<a href="section_31.html" class="highlight">插补修整参数</a>和<a href="section_30.html" class="highlight">修整主界面参数</a></p>
+                <hr>
+                <div class="head4">插补修整操作流程
+                    <ol class="list">
+                        <li>选择<b class="highlight">加工选择</b>为对应的磨削工序</li><br><img src="resources/img/pic71_1.png" height="300"><br><br>
+                        <li>打开修整界面</li><br><img src="resources/img/pic71_2.png" height="40"><br><br>
+                        <li>将<b class="highlight">修整器类型</b>设置为<b class="highlight">插补</b></li><br><img src="resources/img/pic71_3.png" height="300"><br><br>
+                        <li>选择<b class="highlight">修整模式</b>：直径方向或厚度方向</li>
+                        <li>打开插补/滚压/金刚笔界面，设置插补修整相关参数</li><br><img src="resources/img/pic71_4.png" height="300"><br><br>
+                        <li>修整参数设置：</li>
+                        <ol class="list">
+                            <li>设置<a href="section_31.html#S31D01" class="highlight">X轴修整位</a>：将砂轮移动到修整轮正上方，记录X坐标写入</li>
+                            <li>设置<a href="section_31.html#S31D02" class="highlight">修整基准.Y</a>：修整轮与砂轮接触时的Y坐标</li>
+                            <li>设置<a href="section_31.html#S31D03" class="highlight">修整基准.Z</a>：修整轮与砂轮端面对齐时的Z坐标</li>
+                            <li>设置<a href="section_31.html#S31D38" class="highlight">修整轮直径</a>：根据修整轮规格填入</li>
+                            <li>设置<a href="section_31.html#S31D39" class="highlight">修整轮线速度</a>：根据修整轮规格填入</li>
+                        </ol>
+                        <li>新砂轮情况下：在修整主界面将<b class="highlight">砂轮状态</b>设置为<b class="highlight">新砂轮</b>，输入<a href="section_30.html#S30D17" class="highlight">新砂轮直径</a></li>
+                        <li>设置粗修/精修次数和速度</li>
+                        <li>齿形程序设置：</li>
+                        <ol class="list">
+                            <li>选择<a href="section_30.html#S30D09" class="highlight">程序路径</a>：内部或外部存储</li>
+                            <li>设置<a href="section_30.html#S30D10" class="highlight">程序目录</a>和<a href="section_30.html#S30D11" class="highlight">程序名称</a></li>
+                            <li>设置<a href="section_30.html#S30D12" class="highlight">齿高</a></li>
+                        </ol>
+                        <li>点亮修整键后启动程序</li><br><img src="resources/img/pic71_5.png" height="40"><br><br>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">插补修整工作原理
+                    <p class="parameterExplain">
+                        插补修整通过Y-Z两轴联动（或Y-X联动），按照齿形程序定义的轨迹对砂轮进行修整。<br>
+                        修整轮沿编程轨迹运行，将齿形轮廓修整到砂轮上。<br>
+                        系统自动根据修整量叠加进给，直至完成设定的粗修和精修次数。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>插补修整前必须确保齿形程序已正确加载到指定路径</li>
+                        <li>新砂轮首次修整时需要设置正确的新砂轮直径，否则修整轮接触位置计算将不正确</li>
+                        <li>修整轮直径必须准确填入，否则初始接触位计算将出现偏差</li>
+                        <li>如果修整后砂轮齿形不正确，检查修整基准坐标Y/Z是否设置正确</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

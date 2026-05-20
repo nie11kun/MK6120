@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset="UTF-8"/>
+        <title>滚压修整</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">滚压修整
+                <hr>
+                <p>具体参数设置请参考<a href="section_31.html" class="highlight">插补/滚压/金刚笔参数</a>和<a href="section_30.html" class="highlight">修整主界面参数</a></p>
+                <hr>
+                <div class="head4">滚压修整操作流程
+                    <ol class="list">
+                        <li>选择<b class="highlight">加工选择</b>为对应的磨削工序</li>
+                        <li>打开修整界面</li><br><img src="resources/img/pic72_1.png" height="40"><br><br>
+                        <li>将<b class="highlight">修整器类型</b>设置为<b class="highlight">滚压</b></li><br><img src="resources/img/pic72_2.png" height="300"><br><br>
+                        <li>选择<b class="highlight">修整模式</b>：直径方向或厚度方向</li>
+                        <li>打开插补/滚压/金刚笔界面，选择对应的<a href="section_31.html#S31D12" class="highlight">滚轮</a></li><br><img src="resources/img/pic72_3.png" height="300"><br><br>
+                        <li>滚轮参数设置：</li>
+                        <ol class="list">
+                            <li>设置<a href="section_31.html#S31D13" class="highlight">滚压修整位.X</a>：砂轮与滚轮对齐时的X坐标</li>
+                            <li>设置<a href="section_31.html#S31D14" class="highlight">滚轮修整基准.Y</a>：滚轮与砂轮接触时的Y坐标</li>
+                            <li>设置<a href="section_31.html#S31D15" class="highlight">滚轮端面碰主轴端面坐标.Z</a></li>
+                            <li>根据滚轮规格设置<a href="section_31.html#S31D25" class="highlight">滚轮圆弧半径</a>、<a href="section_31.html#S31D26" class="highlight">修整轮直径</a>、<a href="section_31.html#S31D27" class="highlight">垫圈厚度</a>等参数</li>
+                        </ol>
+                        <li>新砂轮情况下：设置<b class="highlight">砂轮状态</b>为<b class="highlight">新砂轮</b>，输入<a href="section_30.html#S30D17" class="highlight">新砂轮直径</a></li>
+                        <li>设置粗修/精修次数和速度</li>
+                        <li>点亮修整键后启动程序</li><br><img src="resources/img/pic72_4.png" height="40"><br><br>
+                    </ol>
+                </div>
+                <hr>
+                <div class="head4">修整中心距计算方法
+                    <p class="parameterExplain">
+                        安装新砂轮到磨杆，测量当前砂轮直径D1，输入到修整界面新砂轮直径里<br>
+                        根据滚轮图纸标识，将滚轮直径D2输入滚轮界面，输入滚轮齿高到界面<br>
+                        移动机床将砂轮接触滚轮外沿，记录当前X轴坐标X1，输入到<b class="highlight">当前接触.X</b>中<br>
+                        修整中心距=绝对值(X1+D1/2+D2/2)<br>
+                        设置后观察滚轮界面的初始接触值是否等于刚才输入到 当前接触.X 的坐标，如果相等则修整中心距设置正确<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="head4">滚压修整工作原理
+                    <p class="parameterExplain">
+                        滚压修整通过成型滚轮与砂轮在Y方向的接触挤压来修整砂轮齿形。<br>
+                        滚轮齿形为砂轮齿形的反形，通过滚压将齿形轮廓转印到砂轮上。<br>
+                        每次修整进给量在Y方向叠加。<br>
+                    </p>
+                </div>
+                <hr>
+                <div class="alarm1">注意事项
+                    <ol class="list">
+                        <li>滚压修整前必须确保滚轮参数(直径、圆弧半径、垫圈厚度等)设置正确</li>
+                        <li>修整中心距必须精确计算，否则初始接触位置将不正确</li>
+                        <li>新砂轮首次滚压修整需要更多次数以成形</li>
+                        <li>注意滚轮旋转方向的设置</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

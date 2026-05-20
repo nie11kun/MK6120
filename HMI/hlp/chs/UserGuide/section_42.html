@@ -1,0 +1,47 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
+    <title>测量坐标界面</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+</head>
+
+<body>
+    <div class="head1"><a href="index.html">HMI界面参数定义</a>
+        <hr>
+        <div class="head2">测量结果数据界面
+            <hr>
+            <p>本界面实时显示测头系统经过校准和实际探测后，转换生成的虚拟几何参数和工艺坐标结果。这些数据对于验证对刀精度及磨削定位至关重要。</p>
+            <hr>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S42D01">测头系统虚拟半径</a></td><td>推荐设置：系统自动计算</td></tr>
+                    <tr><td>取值范围</td><td>只读 (mm)</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    根据校准程序拟合出的测头球心相对于砂轮回转中心在XY平面上的矢量半径。该数值是实现跨轴联动测量补偿的数学核心。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S42D02">虚拟半径与测杆夹角</a></td><td>推荐设置：系统自动计算</td></tr>
+                    <tr><td>取值范围</td><td>只读 (°)</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    反映物理测量杆中心线与系统虚拟径向矢量之间的相位偏差。该角度用于在旋转工作台（A轴）旋转时，实时校准测点坐标的投影精度。<br>
+                </p>
+            </div>
+            <div class="parameterCell">
+                <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                    <tr><td><a class="var_mark" name="S42D03">垂直向下参照夹角</a></td><td>推荐设置：系统自动计算</td></tr>
+                    <tr><td>取值范围</td><td>只读 (°)</td></tr>
+                </table>
+                <p class="parameterExplain">
+                    指示测头在标准测量姿态（通常为虚拟半径垂直向下）时的初始相位角。它是多维坐标转换循环的起始零位参考。<br>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
