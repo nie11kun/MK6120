@@ -97,7 +97,7 @@ ELSE
                                         ENDIF
                                     ELSE;螺纹加工
                                         TECHNOLOGY[241]=TECHNOLOGY[241]+DRESSER[14]*SIN(LADAO[13]);z轴磨削起始计算
-                                        INI[6]=TECHNOLOGY[241]+TECHNOLOGY[284];工件左端
+                                        INI[6]=TECHNOLOGY[241]+TECHNOLOGY[284]+LADAO[506];工件左端
                                         TECHNOLOGY[246]=TECHNOLOGY[246]-DRESSER[14]*COS(LADAO[13]);初始进刀位置计算
                                         TECHNOLOGY[247]=TECHNOLOGY[247]-DRESSER[14]*COS(LADAO[13]);当前接触Y
                                     ENDIF
@@ -172,7 +172,7 @@ ELSE
                                             ENDIF
                                         ELSE
                                             TECHNOLOGY[241]=TECHNOLOGY[241]+DRESSER[15]*SIN(LADAO[13]);z轴磨削起始计算
-                                            INI[6]=TECHNOLOGY[241]+TECHNOLOGY[284];工件左端
+                                            INI[6]=TECHNOLOGY[241]+TECHNOLOGY[284]+LADAO[506];工件左端
                                             TECHNOLOGY[246]=TECHNOLOGY[246]-DRESSER[15]*COS(LADAO[13]);初始进刀位置计算
                                             TECHNOLOGY[247]=TECHNOLOGY[247]-DRESSER[15]*COS(LADAO[13]);当前接触Y
                                         ENDIF
