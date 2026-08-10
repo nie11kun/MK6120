@@ -890,12 +890,12 @@
 |TECHNOLOGY[300]||有圆拉刀-平面拉刀-当前c轴安装角(除过- 内圆加工 螺旋槽)
 |TECHNOLOGY[301]||螺旋槽-导程模式(0标准导程、1测量导程)
 |TECHNOLOGY[302]||螺旋槽-升角补偿.B
-|TECHNOLOGY[303]||螺旋槽-第1头测量导程
-|TECHNOLOGY[304]||螺旋槽-第2头测量导程
-|TECHNOLOGY[305]||螺旋槽-第3头测量导程
-|TECHNOLOGY[306]||螺旋槽-第4头测量导程
-|TECHNOLOGY[307]||螺旋槽-第5头测量导程
-|TECHNOLOGY[308]||螺旋槽-第6头测量导程
+|TECHNOLOGY[303]||
+|TECHNOLOGY[304]||
+|TECHNOLOGY[305]||
+|TECHNOLOGY[306]||
+|TECHNOLOGY[307]||
+|TECHNOLOGY[308]||
 |TECHNOLOGY[309]||几何轴排列选择(0XYZ/1YZX)
 |TECHNOLOGY[310]||螺纹加工-当前工件起始.Z
 |TECHNOLOGY[311]||螺纹加工-斜线进刀(0否1是)
@@ -1938,6 +1938,8 @@
 |LADAO[504]||历史记录-是否恢复工件数据(0否1是)
 |LADAO[505]||历史记录-工件数据存储计数
 |LADAO[506]||螺旋槽-起点补偿.Z
+|LADAO[507]||螺旋槽-螺旋角模式(0标准1测量)
+|LADAO[508]||螺旋槽-分度角模式(0标准1测量)
 |||
 |MEASURE_RESULT[0]||底面测量结果1
 |MEASURE_RESULT[149]||底面测量结果150
@@ -1968,7 +1970,17 @@
 |MEASURE_RESULT[1950]||顶部后刃测量累计偏移1
 |MEASURE_RESULT[2099]||顶部后刃测量累计偏移150
 |MEASURE_RESULT[2100]||底面测量累计偏移1
-|MEASURE_RESULT[2250]||底面测量累计偏移150
+|MEASURE_RESULT[2249]||底面测量累计偏移150
+|MEASURE_RESULT[2250]||齿轮测量-分度误差1
+|MEASURE_RESULT[2399]||齿轮测量-分度误差150
+|MEASURE_RESULT[2400]||螺旋槽-第1头测量导程
+|MEASURE_RESULT[2449]||螺旋槽-第50头测量导程
+|MEASURE_RESULT[2450]||螺旋槽-测量螺旋角-1
+|MEASURE_RESULT[2499]||螺旋槽-测量螺旋角-50
+|MEASURE_RESULT[2500]||螺旋槽-测量分度角-1
+|MEASURE_RESULT[2549]||螺旋槽-测量分度角-50
+|MEASURE_RESULT[2550]||螺旋槽-分度角误差-1
+|MEASURE_RESULT[2599]||螺旋槽-分度角误差-50
 |||
 |GRIND_RESULT[0]||前刃底面当前接触Y1
 |GRIND_RESULT[149]||前刃底面当前接触Y150
