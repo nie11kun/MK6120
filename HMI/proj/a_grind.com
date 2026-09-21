@@ -634,24 +634,24 @@
 
 			GRIND_A_ADDON.WR=2
 
-			GRIND_A.WR=1
-			POS_INPUT_6.WR=1
+			;GRIND_A.WR=1
+			;POS_INPUT_6.WR=1
 
-			;******************************************************
-			TEMP_1=COS(SRAD(QIAN_ANG));
-			TEMP_2=HEIGHT/TEMP_1; L
-			TEMP_3=WHEEL_DIA-WHEEL_RAD*3;将圆弧半径作为砂轮直径补偿量--近似计算
+			;;******************************************************
+			;TEMP_1=COS(SRAD(QIAN_ANG));
+			;TEMP_2=HEIGHT/TEMP_1; L
+			;TEMP_3=WHEEL_DIA-WHEEL_RAD*3;将圆弧半径作为砂轮直径补偿量--近似计算
 
-			TEMP_4=(2*YUAN_DIA-2*TEMP_2*TEMP_1)*(2*YUAN_DIA-2*TEMP_2*TEMP_1)-4*TEMP_3*TEMP_3;    a
-			TEMP_5=2*TEMP_2*TEMP_2*(2*YUAN_DIA-2*TEMP_2*TEMP_1)+8*TEMP_3*TEMP_3*TEMP_2*TEMP_1;   b
-			TEMP_6=TEMP_2*TEMP_2*TEMP_2*TEMP_2-4*TEMP_3*TEMP_3*TEMP_2*TEMP_2;                    c
+			;TEMP_4=(2*YUAN_DIA-2*TEMP_2*TEMP_1)*(2*YUAN_DIA-2*TEMP_2*TEMP_1)-4*TEMP_3*TEMP_3;    a
+			;TEMP_5=2*TEMP_2*TEMP_2*(2*YUAN_DIA-2*TEMP_2*TEMP_1)+8*TEMP_3*TEMP_3*TEMP_2*TEMP_1;   b
+			;TEMP_6=TEMP_2*TEMP_2*TEMP_2*TEMP_2-4*TEMP_3*TEMP_3*TEMP_2*TEMP_2;                    c
 
-			TEMP_7=(-(TEMP_5)+SQRT(TEMP_5*TEMP_5-4*TEMP_4*TEMP_6))/(2*TEMP_4);  x
-			TEMP_8=SQRT(TEMP_7*TEMP_7+TEMP_2*TEMP_2-2*TEMP_7*TEMP_2*TEMP_1);    y
+			;TEMP_7=(-(TEMP_5)+SQRT(TEMP_5*TEMP_5-4*TEMP_4*TEMP_6))/(2*TEMP_4);  x
+			;TEMP_8=SQRT(TEMP_7*TEMP_7+TEMP_2*TEMP_2-2*TEMP_7*TEMP_2*TEMP_1);    y
 
-			TEMP_9=SDEG(CALC_ASIN(SIN(SRAD(QIAN_ANG))*TEMP_7/TEMP_8));       beita
+			;TEMP_9=SDEG(CALC_ASIN(SIN(SRAD(QIAN_ANG))*TEMP_7/TEMP_8));       beita
 
-			GRIND_A.VAL=QIAN_ANG+TEMP_9;
+			;GRIND_A.VAL=QIAN_ANG+TEMP_9;
 			;******************************************************
 		ENDIF
 	END_LOAD
@@ -1031,24 +1031,24 @@
 
 			GRIND_A_ADDON.WR=2
 
-			GRIND_A.WR=1
-			POS_INPUT_6.WR=1
+			;GRIND_A.WR=1
+			;POS_INPUT_6.WR=1
 
-			;******************************************************
-			TEMP_1=COS(SRAD(QIAN_ANG));
-			TEMP_2=HEIGHT/TEMP_1; L
-			TEMP_3=WHEEL_DIA-WHEEL_RAD*3;将圆弧半径作为砂轮直径补偿量--近似计算
+			;;******************************************************
+			;TEMP_1=COS(SRAD(QIAN_ANG));
+			;TEMP_2=HEIGHT/TEMP_1; L
+			;TEMP_3=WHEEL_DIA-WHEEL_RAD*3;将圆弧半径作为砂轮直径补偿量--近似计算
 
-			TEMP_4=(2*YUAN_DIA-2*TEMP_2*TEMP_1)*(2*YUAN_DIA-2*TEMP_2*TEMP_1)-4*TEMP_3*TEMP_3;    a
-			TEMP_5=2*TEMP_2*TEMP_2*(2*YUAN_DIA-2*TEMP_2*TEMP_1)+8*TEMP_3*TEMP_3*TEMP_2*TEMP_1;   b
-			TEMP_6=TEMP_2*TEMP_2*TEMP_2*TEMP_2-4*TEMP_3*TEMP_3*TEMP_2*TEMP_2;                    c
+			;TEMP_4=(2*YUAN_DIA-2*TEMP_2*TEMP_1)*(2*YUAN_DIA-2*TEMP_2*TEMP_1)-4*TEMP_3*TEMP_3;    a
+			;TEMP_5=2*TEMP_2*TEMP_2*(2*YUAN_DIA-2*TEMP_2*TEMP_1)+8*TEMP_3*TEMP_3*TEMP_2*TEMP_1;   b
+			;TEMP_6=TEMP_2*TEMP_2*TEMP_2*TEMP_2-4*TEMP_3*TEMP_3*TEMP_2*TEMP_2;                    c
 
-			TEMP_7=(-(TEMP_5)+SQRT(TEMP_5*TEMP_5-4*TEMP_4*TEMP_6))/(2*TEMP_4);  x
-			TEMP_8=SQRT(TEMP_7*TEMP_7+TEMP_2*TEMP_2-2*TEMP_7*TEMP_2*TEMP_1);    y
+			;TEMP_7=(-(TEMP_5)+SQRT(TEMP_5*TEMP_5-4*TEMP_4*TEMP_6))/(2*TEMP_4);  x
+			;TEMP_8=SQRT(TEMP_7*TEMP_7+TEMP_2*TEMP_2-2*TEMP_7*TEMP_2*TEMP_1);    y
 
-			TEMP_9=SDEG(CALC_ASIN(SIN(SRAD(QIAN_ANG))*TEMP_7/TEMP_8));       beita
+			;TEMP_9=SDEG(CALC_ASIN(SIN(SRAD(QIAN_ANG))*TEMP_7/TEMP_8));       beita
 
-			GRIND_A.VAL=QIAN_ANG+TEMP_9;
+			;GRIND_A.VAL=QIAN_ANG+TEMP_9;
 			;******************************************************
 		ENDIF
 	END_LOAD
