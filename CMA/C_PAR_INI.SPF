@@ -556,7 +556,11 @@ IF PROCESS[0]==0;选择界面工艺时执行判断,选择DIY时在DIY内执行�
 								ELSE
 									IF LADAO[37]==7
 									ELSE
-										LADAO[17]=TECHNOLOGY[310]-INI[6];磨削偏移z向累计
+										IF LADAO[510]==0;螺旋槽侧面进刀模式(0:Z向/1:X向)
+											LADAO[17]=TECHNOLOGY[310]-INI[6];磨削偏移z向累计
+										ELSE
+											LADAO[17]=LADAO[511]-LADAO[199];磨削偏移X向累计
+										ENDIF
 										PROCESS[4]=TECHNOLOGY[247]
 									ENDIF
 

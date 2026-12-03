@@ -2563,6 +2563,7 @@
 	DEF PITCH_MODE=(I/*0=$85096,1=$85097//$85095,$85095,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[302]"/200,30,100/280,30,60/,"#ffc5c5"/);螺旋槽-导程模式(0标准导程、1测量导程)
 	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/200,50,100/280,50,60/,"#ffc5c5"/);螺旋槽-分度角模式(0标准1测量)
 	;DEF HELIX_MODE=(I/*0=$85096,1=$85097//$85071,$85071,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[508]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽-螺旋角模式(0标准1测量)
+	DEF JINDAO_MODE=(I/*0=$85114,1=$85115//$85113,$85113,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[511]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽侧面进刀模式(0:Z向/1:X向)
 
 	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D01");螺纹旋向
 	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D02");工件头数,最大50头
@@ -2607,8 +2608,9 @@
 	DEF CAN_XISHU=(R/0,//$86013,$86013,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[15]"/10,250,210/120,250,60//);铲磨比例系数
 	DEF CAN_CANBEI=(R/0,//$86014,$86014,,$85043/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[16]"/10,270,210/120,270,110//);铲磨量
 
-	DEF VAR19=(R///$85158,$85158,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[248]"/10,330,210/120,330,60//"UserGuide/section_11.html","S11D22");当前磨削接触位.Y
-	DEF VAR19_Z=(R///$85173,$85173,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[311]"/10,350,210/120,350,60//"UserGuide/section_11.html","S11D23");当前磨削接触位.Z
+	DEF VAR19=(R///$85158,$85158,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[248]"/10,310,210/120,310,60//"UserGuide/section_11.html","S11D22");当前磨削接触位.Y
+	DEF VAR19_Z=(R///$85173,$85173,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[311]"/10,330,210/120,330,60//"UserGuide/section_11.html","S11D23");当前磨削接触位.Z
+	DEF VAR19_X=(R///$85174,$85174,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/LADAO[512]"/10,350,210/120,350,60//"UserGuide/section_11.html","S11D23");当前磨削接触位.X
 	DEF SHOUJIAN=(I/*0=$85087,1=$85088/0/$85089,$85039,,/WR4,ac4/"panel_1_24_chs.png"/"/NC/_N_NC_GD2_ACX/TOOL_SET[58]"/190,350,20/210,350,70//"UserGuide/section_11.html","S11D24");是否是首件工件
 
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
