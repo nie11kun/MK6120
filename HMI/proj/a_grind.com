@@ -122,14 +122,14 @@
 	DEF MAINPIC = (V///,$85123////0,0,600,370/0,0,0)
 
 	DEF SLOT_AMOUNT=(I///$85903,$85903,,/WR1//"/NC/_N_NC_GD2_ACX/RING[2]"/190,10,110/280,10,60//"UserGuide/section_2.html","S02D01");总槽数
-	DEF SLOT_NEED=(I///$85906,$85906,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[390]"/10,60,110/90,60,60//"UserGuide/section_2.html","S02D02");需加工槽数
-	DEF SLOT_CURRENT=(I///$85907,$85907,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[391]"/10,80,110/90,80,60//"UserGuide/section_2.html","S02D03");已加工槽数
+	DEF SLOT_NEED=(I///$85906,$85906,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[390]"/10,70,110/90,70,60//"UserGuide/section_2.html","S02D02");需加工槽数
+	DEF SLOT_CURRENT=(I///$85907,$85907,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[391]"/10,90,110/90,90,60//"UserGuide/section_2.html","S02D03");已加工槽数
 
 	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[73]"/10,10,110/90,10,110//"UserGuide/section_2.html","S02D04");全长齿升量
 	DEF CIJU_AMOUNT=(R4///$85996,$85996,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[370]"/10,30,110/90,30,110//"UserGuide/section_2.html","S02D05");全长齿距
 
-	DEF SLOT_INIT=(I/0,//$85904,$85904,,/WR2//"/NC/_N_NC_GD2_ACX/RING[3]"/190,60,110/280,60,60//"UserGuide/section_2.html","S02D06");起始磨削齿
-	DEF SLOT_END=(I/0,//$85905,$85905,,/WR2//"/NC/_N_NC_GD2_ACX/RING[4]"/190,80,110/280,80,60//"UserGuide/section_2.html","S02D07");终止磨削齿
+	DEF SLOT_INIT=(I/0,//$85904,$85904,,/WR2//"/NC/_N_NC_GD2_ACX/RING[3]"/190,70,110/280,70,60//"UserGuide/section_2.html","S02D06");起始磨削齿
+	DEF SLOT_END=(I/0,//$85905,$85905,,/WR2//"/NC/_N_NC_GD2_ACX/RING[4]"/190,90,110/280,90,60//"UserGuide/section_2.html","S02D07");终止磨削齿
 
 	;DEF INFO_MSG=(I///,$85986,,/WR4///10,150,110/0,0,0//);MSG
 	DEF CAO_INIT=(I/0,//$85185,$85185,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[260]"/190,120,110/280,120,60//"UserGuide/section_2.html","S02D08");起始磨削槽
@@ -147,6 +147,7 @@
 	DEF CAO_COUNT=(I/0,//$85184,$85184,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/390,140,110/470,140,60/,"#d3e8ff"/"UserGuide/section_2.html","S02D18");圆拉刀-槽数
 
 	DEF GRIND_COUNT_MODE=(I/*0=$85684,1=$85685//$85683,$85683,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[471]"/190,30,110/280,30,70/,"#ffc5c5"/"UserGuide/section_2.html","S02D19");加工计数方向(0递增计数 1递减计数)
+	DEF YUAN_FENGDU_MODE=(I/*1=$85655,-1=$85656//$85654,$85654,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[510]"/190,50,110/280,50,70/,"#ffc5c5"/"UserGuide/section_2.html","S02D19");圆拉刀分度模式(1:头架正向/-1:头架负向)
 
 	;环形槽组槽数
 	DEF SLOTS_1=(I/0,//$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[12]"/0,0,0/115,191,60//"UserGuide/section_2.html","S02D20");
@@ -203,7 +204,7 @@
 	DEF MO_CIBEI=(I////WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[348]"/0,0,0/0,0,0//);前角-直接靠磨后背(0否1是)
 
 	LOAD
-		LINE(0,55,370,55,"#ff0000",1);实线
+		LINE(0,69,370,69,"#ff0000",1);实线
 		LINE(0,115,560,115,"#ff0000",1);实线
 		LINE(370,0,370,170,"#ff0000",1);实线
 		
@@ -218,6 +219,7 @@
 			CAO_CURRENT.WR=4
 			YUAN_DIA.WR=4
 			CAO_COUNT.WR=4
+			YUAN_FENGDU_MODE.WR=4
 		ELSE
 			INFO_MSG.WR=1
 			CAO_INIT.WR=2
@@ -226,6 +228,11 @@
 			CAO_CURRENT.WR=1
 			YUAN_DIA.WR=2
 			CAO_COUNT.WR=2
+			YUAN_FENGDU_MODE.WR=2
+		ENDIF
+
+		IF YUAN_FENGDU_MODE.VAL==0
+			YUAN_FENGDU_MODE.VAL=1
 		ENDIF
 	END_LOAD
 
@@ -2558,7 +2565,7 @@
 
 	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D01");螺纹旋向
 	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D02");工件头数,最大50头
-	DEF VAR7=(R3/0,50//$85104,$85104,$85043,/WR2,ac4/"panel_1_6_chs.png"/"/NC/_N_NC_GD2_ACX/INI[5]"/360,50,202/460,50,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D03");工件螺距输入
+	DEF VAR7=(R3/0,//$85104,$85104,$85043,/WR2,ac4/"panel_1_6_chs.png"/"/NC/_N_NC_GD2_ACX/INI[5]"/360,50,202/460,50,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D03");工件螺距输入
 
 	DEF VAR8=(R3///$85108,$85108,,/WR2,ac4/"panel_1_7_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[242]"/360,70,202/460,70,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D04");工件起点
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,70,15/);坐标写入键

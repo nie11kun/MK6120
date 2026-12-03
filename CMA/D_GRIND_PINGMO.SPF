@@ -80,7 +80,7 @@ IF LADAO[219]==0;拉刀类型(0平面拉刀/1圆拉刀)
 	ENDIF
 ELSE
 	IF LADAO[281]==0;圆拉刀-通磨-加工方式(0通磨槽/1通磨外圆)
-		ANG_SLICE=360/LADAO[258];每个槽角度
+		ANG_SLICE=360/LADAO[258]*LADAO[509];每个槽角度
 		IF LADAO[158]==0;圆拉刀-通磨槽-磨削方式(0按槽计数/1按圈计数)
 			GRIND_TIMES=0;循环次数
 		ELSE
