@@ -120,7 +120,6 @@ ELSE;螺旋槽测量2倍头数的齿
 	ENDFOR
 
 	TECHNOLOGY[244]=MEASURE_RESULT[2450];B轴螺旋升角-按照第一头导程计算
-	TOOL_SET[4]=INI[87];第一头起始角C等于测量角度C
 ENDIF
 
 RET
