@@ -4,25 +4,33 @@ PROC E_CYCLE_MESSAGE DISPLOF
 ;*当前循环次数，头数，进刀量，剩余次数
 ;****************************
 
+DEF STRING[60] GRIND_INFO
+
+IF LADAO[18]==0;进刀方向(0垂直/1水平)
+    GRIND_INFO="螺旋槽底面--"
+ELSE
+    GRIND_INFO="螺旋槽侧面--"
+ENDIF
+
 CASE PROCESS[2] OF 0 GOTOF MESSAGE_0 1 GOTOF MESSAGE_1 2 GOTOF MESSAGE_2 3 GOTOF MESSAGE_3 4 GOTOF MESSAGE_4 DEFAULT GOTOF MESSAGE_5
 MESSAGE_0:;粗磨信息
-MSG("粗磨中-->正在进行第"<<TECH_TIME[0]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[10]-TECH_TIME[0]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
+MSG(GRIND_INFO<<"粗磨中-->正在进行第"<<TECH_TIME[0]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[10]-TECH_TIME[0]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
 GOTOF MESSAGE_5
 ;
 MESSAGE_1:;半精磨信息
-MSG("半精磨中-->正在进行第"<<TECH_TIME[1]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[11]-TECH_TIME[1]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
+MSG(GRIND_INFO<<"半精磨中-->正在进行第"<<TECH_TIME[1]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[11]-TECH_TIME[1]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
 GOTOF MESSAGE_5
 ;
 MESSAGE_2:;精磨信息
-MSG("精磨中-->正在进行第"<<TECH_TIME[2]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[12]-TECH_TIME[2]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
+MSG(GRIND_INFO<<"精磨中-->正在进行第"<<TECH_TIME[2]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[12]-TECH_TIME[2]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
 GOTOF MESSAGE_5
 ;
 MESSAGE_3:;终磨信息
-MSG("终磨中-->正在进行第"<<TECH_TIME[3]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[13]-TECH_TIME[3]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
+MSG(GRIND_INFO<<"终磨中-->正在进行第"<<TECH_TIME[3]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<TECHNOLOGY[13]-TECH_TIME[3]<<"次,进给量:"<<PROCESS[8]<<"mm"); ifIsCHS
 GOTOF MESSAGE_5
 ;
 MESSAGE_4:;自定义磨削,信息显示
-MSG("自定义磨削-->正在进行第"<<PROCESS[5]<<"次工序,第"<<TECH_TIME[4]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<DIY[1]-TECH_TIME[4]<<"次,进给量:"<<PROCESS[8]<<"mm");
+MSG(GRIND_INFO<<"自定义磨削-->正在进行第"<<PROCESS[5]<<"次工序,第"<<TECH_TIME[4]<<"次循环,第"<<WORK[1]+1<<"头,"<<"剩余"<<DIY[1]-TECH_TIME[4]<<"次,进给量:"<<PROCESS[8]<<"mm");
 ;
 MESSAGE_5:;
 
