@@ -38,11 +38,11 @@ ELSE
     LUOWEN_ORI=-1
 ENDIF
 
-WORK[1]=0;当前头
+WORK[1]=LADAO[259]-1;当前头
 WORK[2]=360/WORK[0];每头累加角度
 INI[47]=1;磨削中不正常退出标记
 
-WHILE(WORK[1]<WORK[0])
+WHILE(WORK[1]<LADAO[260])
 	IF TECHNOLOGY[301]==0;螺旋槽-导程模式(0标准导程、1测量导程)
 		INI[5]=WORK[0]*INI[4];导程
 	ELSE
