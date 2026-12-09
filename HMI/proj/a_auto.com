@@ -67,6 +67,9 @@
 	DEF MEAS_1ST_DING_Z=(R///$85519,$85519,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[496]"/10,340,202/130,340,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D29");测量第一齿顶面测量.Z
 	DEF POS_INPUT_13=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,340,15/);坐标写入键
 
+	DEF MEAS_LUOXUAN_DAOCHENG_MODE=(I/*0=$85190,1=$85191//$85663,$85663,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[514]"/10,160,202/130,160,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D04");自动对刀-螺旋槽-测量导程(0否1是)
+	DEF MEAS_LUOXUAN_DAOCHENG_LENGTH=(R/0,//$85664,$85664,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[515]"/10,180,202/130,180,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D19");自动对刀-螺旋槽-测量导程-Z向移动距离
+
 	DEF MEAS_FENGDU=(I/*0=$85190,1=$85738,2=$85739//$85697,$85697,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[324]"/10,160,202/130,160,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D30");自动测量-是否测量齿轮齿槽精度(0否1是)
 	DEF CAO_LENGTH=(R///$85698,$85698,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[325]"/10,180,202/130,180,60/,"#e1ffe3"/"UserGuide/section_40.html","S40D31");自动测量-测量齿轮齿槽-齿槽长度
 	DEF MEAS_MAX_FENGDU=(R4///$85735,$85735,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[322]"/10,200,202/130,200,60/"#5ded67"/"UserGuide/section_40.html","S40D32");自动测量-通磨槽-最大分度误差
@@ -119,6 +122,9 @@
 				AUTO_CHOICE.WR=1
 				AUTO_CI_NUM.WR=1
 				MEAS_1ST_SIDE.WR=1
+
+				MEAS_LUOXUAN_DAOCHENG_MODE.WR=2
+				MEAS_LUOXUAN_DAOCHENG_LENGTH.WR=2
 			ENDIF
 		ENDIF
 
