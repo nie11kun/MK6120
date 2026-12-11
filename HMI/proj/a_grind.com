@@ -144,7 +144,8 @@
 	DEF HOU_LENGTH=(R///$85151,$85151,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[33]"/390,70,110/470,70,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D15");齿形参数：后背厚度
 	DEF HEIGHT=(R///$85154,$85154,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[36]"/390,90,110/470,90,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D16");齿形参数：齿高
 	DEF YUAN_DIA=(R/0,//$85988,$85988,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[262]"/390,120,110/470,120,60/,"#d3e8ff"/"UserGuide/section_2.html","S02D17");圆拉刀-外径
-	DEF CAO_COUNT=(I/0,//$85184,$85184,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/390,140,110/470,140,60/,"#d3e8ff"/"UserGuide/section_2.html","S02D18");圆拉刀-槽数
+	DEF CAO_COUNT=(I/0,50//$85184,$85184,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/390,140,110/470,140,60/,"#d3e8ff"/"UserGuide/section_2.html","S02D18");圆拉刀-槽数
+	DEF LUOXUAN_TOUSHU=(I////WR4,ac4//"/NC/_N_NC_GD2_ACX/WORK[1]"/0,0,0/0,0,0//);工件头数,最大50头
 
 	DEF GRIND_COUNT_MODE=(I/*0=$85684,1=$85685//$85683,$85683,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[471]"/190,30,110/280,30,70/,"#ffc5c5"/"UserGuide/section_2.html","S02D19");加工计数方向(0递增计数 1递减计数)
 	DEF YUAN_FENGDU_MODE=(I/*1=$85655,-1=$85656//$85654,$85654,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[510]"/190,50,110/280,50,70/,"#ffc5c5"/"UserGuide/section_2.html","S02D19");圆拉刀分度模式(1:头架正向/-1:头架负向)
@@ -413,6 +414,8 @@
 	END_SUB
 
 	SUB(UP4)
+		LUOXUAN_TOUSHU.VAL=CAO_COUNT.VAL
+
 		IF CAO_COUNT.VAL<=0;槽个数小于等于零
 			CAO_COUNT.VAL=1;强制有一个槽
 		ENDIF
@@ -2607,6 +2610,7 @@
 	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D01");螺纹旋向
 	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D02");工件头数,最大50头
 	DEF VAR7=(R3/0,//$85104,$85104,$85043,/WR2,ac4/"panel_1_6_chs.png"/"/NC/_N_NC_GD2_ACX/INI[5]"/360,50,202/460,50,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D03");工件螺距输入
+	DEF CAO_COUNT=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/0,0,0/0,0,0//);圆拉刀-槽数
 
 	DEF VAR8=(R3///$85108,$85108,,/WR2,ac4/"panel_1_7_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[242]"/360,70,202/460,70,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D04");工件起点
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,70,15/);坐标写入键
@@ -2659,6 +2663,10 @@
 		LS("MENU_2");默认调用 MENU_1
 		VS3.SE=3
 	END_LOAD
+	
+	CHANGE(VAR6)
+		CAO_COUNT.VAL=VAR6.VAL
+	END_CHANGE
 	
 	CHANGE(VAR11)
 		IF VAR11.VAL==2
