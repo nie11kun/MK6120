@@ -2602,6 +2602,7 @@
 	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/200,50,100/280,50,60/,"#ffc5c5"/);螺旋槽-分度角模式(0标准1测量)
 	;DEF HELIX_MODE=(I/*0=$85096,1=$85097//$85071,$85071,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[508]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽-螺旋角模式(0标准1测量)
 	DEF JINDAO_MODE=(I/*0=$85114,1=$85115//$85113,$85113,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[511]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽侧面进刀模式(0:Z向/1:X向)
+	DEF GRIND_ZUIDU_Y=(R///$85913,$85913,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[517]"/200,90,100/280,90,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D06");螺旋槽-轴向锥度角.Y
 
 	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D01");螺纹旋向
 	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D02");工件头数,最大50头
