@@ -4,6 +4,7 @@ PROC B_RESTORE_WORK DISPLOF
 ;****************************
 
 DEF STRING[100] RESTORE_PATH
+DEF INT RESTORE_IDX
 
 IF $AN_LANGUAGE_ON_HMI==3
     MSG("Current Program: Workpiece Restore")
@@ -27,7 +28,22 @@ ELSE
     ENDIF
 ENDIF
 
-RESTORE_PATH="/_N_SPF_DIR/_N_"<<"WORKPIECE_PAR"<<"_DIR/_N_"<<"NO_"<<LADAO[499]<<"_"<<SHAPE_NAME[CUR_SHAPE]<<"_SPF"
+RESTORE_IDX=ROUND(LADAO[499])
+IF (RESTORE_IDX<1) OR (RESTORE_IDX>50)
+    IF $AN_LANGUAGE_ON_HMI==3
+        MSG("Invalid restore row no.")
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            MSG("Неверный номер строки восст.")
+        ELSE
+            MSG("恢复行号无效")
+        ENDIF
+    ENDIF
+    M0
+    RET
+ENDIF
+
+RESTORE_PATH="/_N_SPF_DIR/_N_"<<"WORKPIECE_PAR"<<"_DIR/_N_"<<"NO_"<<RESTORE_IDX<<"_"<<SHAPE_NAME[RESTORE_IDX]<<"_SPF"
 CALL(RESTORE_PATH);
 
 RET

@@ -7,7 +7,7 @@ PROC D_OPERATION_AUTO_CALC(REAL HOU_ENABLE) DISPLOF
 DEF REAL A_Z,A_Y,B_Z,B_Y,C_Z,C_Y,D_Z,D_Y
 DEF REAL TEMP_1,TEMP_2
 
-IF LADAO[27]<=RING[1];不是最后一个齿背
+IF LADAO[27]<=LADAO[337];不是最后一个齿背
     ;前刃坐标校准
     LADAO[73]=LADAO[73]+LADAO[36]*COS(LADAO[30])*LADAO[98]
     LADAO[74]=LADAO[74]+LADAO[36]*SIN(LADAO[30])
@@ -24,7 +24,7 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
     LADAO[77]=LADAO[77]
     LADAO[78]=LADAO[78]-LADAO[36]
 
-	IF LADAO[27]<=RING[1];不是最后一个齿背
+	IF LADAO[27]<=LADAO[337];不是最后一个齿背
         ;顶刃坐标校准
         LADAO[79]=LADAO[79]-LADAO[36]*SIN(LADAO[33])*LADAO[98]
         LADAO[80]=LADAO[80]-LADAO[36]*COS(LADAO[33])
@@ -36,7 +36,7 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
 ENDIF
 
 IF (LADAO[93]==2) OR (LADAO[93]==4);自动测量-测量位置(0全测/1前刃/2前刃and底面/3前角and后角/4前角and底面and后角)
-    IF LADAO[27]<=RING[1];不是最后一个齿背
+    IF LADAO[27]<=LADAO[337];不是最后一个齿背
         ;底面坐标校准
         LADAO[77]=LADAO[77]
         LADAO[78]=LADAO[78]-LADAO[36]
@@ -44,7 +44,7 @@ IF (LADAO[93]==2) OR (LADAO[93]==4);自动测量-测量位置(0全测/1前刃/2�
 ENDIF
 
 IF (LADAO[93]==3) OR (LADAO[93]==4);自动测量-测量位置(0全测/1前刃/2前刃and底面/3前角and后角/4前角and底面and后角)
-    IF LADAO[27]<=RING[1];不是最后一个齿背
+    IF LADAO[27]<=LADAO[337];不是最后一个齿背
         ;顶刃坐标校准
         LADAO[79]=LADAO[79]-LADAO[36]*SIN(LADAO[33])*LADAO[98]
         LADAO[80]=LADAO[80]-LADAO[36]*COS(LADAO[33])
@@ -52,7 +52,7 @@ IF (LADAO[93]==3) OR (LADAO[93]==4);自动测量-测量位置(0全测/1前刃/2�
 ENDIF
 
 ;点位计算
-IF LADAO[27]<=RING[1];不是最后一个齿背
+IF LADAO[27]<=LADAO[337];不是最后一个齿背
     IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃)
         ;(LADAO[73]-A_Z)/(A_Y-LADAO[74])=TAN(LADAO[30])*LADAO[98]
         ;(A_Y-LADAO[80])/(LADAO[79]-A_Z)=TAN(LADAO[33])*LADAO[98]
@@ -86,7 +86,7 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃)
 ENDIF
 
 ;最终参数计算
-IF LADAO[27]<=RING[1];不是最后一个齿背
+IF LADAO[27]<=LADAO[337];不是最后一个齿背
     MEASURE_RESULT[300+LADAO[27]-1]=A_Z;前刃上Z
     MEASURE_RESULT[1350+LADAO[27]-1]=B_Z;前刃下Z
 ENDIF
@@ -99,7 +99,7 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃)
         MEASURE_RESULT[1500+LADAO[27]-1-1]=D_Z;后背下Z
     ENDIF
 
-    IF LADAO[27]<=RING[1];不是最后一个齿背
+    IF LADAO[27]<=LADAO[337];不是最后一个齿背
         MEASURE_RESULT[900+LADAO[27]-1]=A_Y;顶刃Y
         MEASURE_RESULT[1200+LADAO[27]-1]=MEASURE_RESULT[900+LADAO[27]-1]-MEASURE_RESULT[0+LADAO[27]-1];齿高
     ENDIF
@@ -115,7 +115,7 @@ ENDIF
 
 IF LADAO[27]==1;第一齿
 ELSE
-    IF LADAO[27]<=RING[1];不是最后一个齿背
+    IF LADAO[27]<=LADAO[337];不是最后一个齿背
         MEASURE_RESULT[450+LADAO[27]-1]=LADAO[98]*(MEASURE_RESULT[300+LADAO[27]-1]-MEASURE_RESULT[300+LADAO[27]-1-1]);前刃测量相对偏移
 
         D_RING_Z_RELATED_POS(LADAO[27],LADAO[157],LADAO[34]);计算当前齿的齿距和距离第一齿标准齿距的距离
@@ -144,7 +144,7 @@ ELSE
     ENDIF
 ENDIF
 
-IF LADAO[27]<=RING[1];不是最后一个齿背
+IF LADAO[27]<=LADAO[337];不是最后一个齿背
     IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃)
         TEMP_1=SQRT(POT(B_Z-LADAO[89])+POT(LADAO[90]-B_Y))
         TEMP_2=LADAO[90]-B_Y

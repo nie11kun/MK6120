@@ -4,7 +4,7 @@ PROC C_ALARM DISPLOF
 ;*系统所有报警的处理，及显示
 ;****************************
 
-CASE DRESSER[6] OF 1 GOTOF ALARM_1 2 GOTOF ALARM_2 3 GOTOF ALARM_3 4 GOTOF ALARM_4 5 GOTOF ALARM_5 6 GOTOF ALARM_6 7 GOTOF ALARM_7 8 GOTOF ALARM_8 9 GOTOF ALARM_9 10 GOTOF ALARM_10 11 GOTOF ALARM_11 12 GOTOF ALARM_12 DEFAULT GOTOF ALARM_ABORT
+CASE DRESSER[6] OF 1 GOTOF ALARM_1 2 GOTOF ALARM_2 3 GOTOF ALARM_3 4 GOTOF ALARM_4 5 GOTOF ALARM_5 6 GOTOF ALARM_6 7 GOTOF ALARM_7 8 GOTOF ALARM_8 9 GOTOF ALARM_9 10 GOTOF ALARM_10 11 GOTOF ALARM_11 12 GOTOF ALARM_12 13 GOTOF ALARM_13 14 GOTOF ALARM_14 15 GOTOF ALARM_15 DEFAULT GOTOF ALARM_ABORT
 
 ALARM_1:
 ;
@@ -158,6 +158,45 @@ ELSE
         MSG("Прав. край длинный, проверьте установку")
     ELSE
         MSG("工件右端过长，检查是否放置有误或重新设置右端磨削位置")
+    ENDIF
+ENDIF
+GOTOF ALARM_DELAY
+
+ALARM_13:
+;
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect workpiece (X)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит деталь по оси X")
+    ELSE
+        MSG("测头X轴方向检测不到工件")
+    ENDIF
+ENDIF
+GOTOF ALARM_DELAY
+
+ALARM_14:
+;
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect tooth (C)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит зуб по оси C")
+    ELSE
+        MSG("测头C轴方向无法检测到齿")
+    ENDIF
+ENDIF
+GOTOF ALARM_DELAY
+
+ALARM_15:
+;
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect tooth (Y)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит зуб по оси Y")
+    ELSE
+        MSG("测头Y轴方向无法检测到齿")
     ENDIF
 ENDIF
 GOTOF ALARM_DELAY

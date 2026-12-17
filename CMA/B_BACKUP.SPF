@@ -4,7 +4,7 @@ PROC B_BACKUP DISPLOF
 ;****************************
 
 DEF INT ERR
-DEF STRING[50] BACKUP_PATH
+DEF STRING[100] BACKUP_PATH
 
 IF $AN_LANGUAGE_ON_HMI==3
     MSG("Current Program: Parameter Backup")
@@ -56,7 +56,7 @@ ELSE
     ELSE
         IF BACKUP_POS==2
             BACKUP_PATH="/dev/ext/9/"<<BACKUP_DIR<<"/"<<BACKUP_NAME<<".SPF";
-            EXTOPEN(ERR,BACKUP_PATH,"SYN","SHARED")
+            EXTOPEN(ERR,BACKUP_PATH,"SYN","SHARED","OVR")
             IF ERR==0
                 C_BACKUP_PARA(BACKUP_PATH)
                 EXTCLOSE(ERR,BACKUP_PATH)
@@ -86,7 +86,7 @@ ELSE
             ENDIF
         ELSE
             BACKUP_PATH="LOCAL_DRIVE/"<<BACKUP_DIR<<"/"<<BACKUP_NAME<<".SPF";
-            EXTOPEN(ERR,BACKUP_PATH,"SYN","SHARED")
+            EXTOPEN(ERR,BACKUP_PATH,"SYN","SHARED","OVR")
             IF ERR==0
                 C_BACKUP_PARA(BACKUP_PATH)
                 EXTCLOSE(ERR,BACKUP_PATH)

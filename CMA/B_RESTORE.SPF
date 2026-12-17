@@ -3,7 +3,7 @@ PROC B_RESTORE DISPLOF
 ;*参数恢复程序
 ;****************************
 
-DEF STRING[50] RESTORE_PATH
+DEF STRING[100] RESTORE_PATH
 
 IF $AN_LANGUAGE_ON_HMI==3
     MSG("Current Program: Parameter Restore")

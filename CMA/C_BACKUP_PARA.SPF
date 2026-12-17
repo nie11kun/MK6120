@@ -1,4 +1,4 @@
-PROC C_BACKUP_PARA(STRING[50] BACKUP_PATH) DISPLOF
+PROC C_BACKUP_PARA(STRING[100] BACKUP_PATH) DISPLOF
 ;**********程序功能**********
 ;*参数备份程序
 ;*经测试最大自定义变量表备份参数个数为790个

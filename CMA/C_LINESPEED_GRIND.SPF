@@ -10,9 +10,21 @@ D_GRINDWHEEL_DIACURNT;当前砂轮直径计算
 
 IF INI[144]==0;砂轮是否恒转速(0否1是)
     IF LADAO[38]==0;砂轮类型
-        WHEEL_RPM=PROCESS[10]*60000/($PI*DRESSER[24])
+        IF DRESSER[24]>0
+            WHEEL_RPM=PROCESS[10]*60000/($PI*DRESSER[24])
+        ELSE
+            WHEEL_RPM=0
+        ENDIF
     ELSE
-        WHEEL_RPM=PROCESS[10]*60000/($PI*LADAO[114])
+        IF PROCESS[21]>0
+            WHEEL_RPM=PROCESS[10]*60000/($PI*PROCESS[21])
+        ELSE
+            IF LADAO[114]>0
+                WHEEL_RPM=PROCESS[10]*60000/($PI*LADAO[114])
+            ELSE
+                WHEEL_RPM=0
+            ENDIF
+        ENDIF
     ENDIF
 ELSE
     WHEEL_RPM=PROCESS[10]

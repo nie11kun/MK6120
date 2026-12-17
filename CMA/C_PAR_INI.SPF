@@ -330,6 +330,7 @@ ELSE
 				TECHNOLOGY[300]=TECHNOLOGY[296];c轴安装角
             ELSE;
 				IF LADAO[37]==4;后背
+					LENGTH_X=LADAO[59]-LADAO[58]
 					IF LADAO[219]==0;拉刀类型(0平面拉刀/1圆拉刀)
 						PIANYI_Y=ABS(LENGTH_X*TAN(LADAO[132]))
 						D_RING_Z_RELATED_POS(RING[2]+RING[5],LADAO[157],LADAO[34]);计算当前齿的齿距和距离第一齿标准齿距的距离
@@ -363,8 +364,6 @@ ELSE
 					IF (TECH_ADDED[129]==0) OR (TECH_ADDED[128]<TECH_ADDED[129]);修整为零或当前几件小于设定值
 						INI[75]=0;标记位
 					ENDIF
-					
-					LENGTH_X=LADAO[59]-LADAO[58]
 
 					IF LADAO[56]<LADAO[35];安全抬刀小于齿高
 						LADAO[56]=LADAO[35]
