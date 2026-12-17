@@ -61,7 +61,7 @@
 	END_PRESS
 	
 	PRESS(HS6)
-		LM("MASK32","a_centerduanmian.com")
+		LM("MASK1","a_auto_pos.com")
 	END_PRESS
 	
 	PRESS(HS7)
@@ -146,7 +146,7 @@
 	END_PRESS
 	
 	PRESS(HS6)
-		LM("MASK32","a_centerduanmian.com")
+		LM("MASK1","a_auto_pos.com")
 	END_PRESS
 	
 	PRESS(HS7)
@@ -227,7 +227,7 @@
 	END_PRESS
 	
 	PRESS(HS6)
-		LM("MASK32","a_centerduanmian.com")
+		LM("MASK1","a_auto_pos.com")
 	END_PRESS
 	
 	PRESS(HS7)
@@ -310,7 +310,7 @@
 	END_PRESS
 	
 	PRESS(HS6)
-		LM("MASK32","a_centerduanmian.com")
+		LM("MASK1","a_auto_pos.com")
 	END_PRESS
 	
 	PRESS(HS7)

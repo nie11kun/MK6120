@@ -25,8 +25,8 @@
                     <hr>
                     <ol class="list">
                         <li>Open <a href="section_28.html" class="highlight">Parameter Backup &amp; Restore</a> and set <b class="highlight">Mode Select</b> to <b class="highlight">Backup</b>.</li>
-                        <li>Choose <b class="highlight">Backup Path</b> (Internal SPF / Front USB / CF Card), enter an <b class="highlight">existing Backup Dir</b> (NC will NOT auto-create missing folders), and an ASCII <b class="highlight">File Name</b> without extension (keep Dir + File Name &lt;= 23 chars in Internal mode).</li>
-                        <li>Choose <b class="highlight">Backup Mode</b>: <b class="highlight">All Vars</b> saves core settings &amp; R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are excluded); <b class="highlight">Custom Vars</b> reads <b class="highlight">List Dir / List File / List Lines</b> (must be the EXACT total line count including <b>;</b> comments and blank lines).</li>
+                        <li>Choose <b class="highlight">Backup Path</b> (Internal SPF / Front USB / CF Card), enter an <b class="highlight">existing Backup Dir</b> (NC will NOT auto-create missing folders), and an ASCII <b class="highlight">File Name</b> without extension (100-byte path buffer).</li>
+                        <li>Choose <b class="highlight">Backup Mode</b>: <b class="highlight">All Vars</b> saves core settings, R0–R299, Measure/Grind data tables, Dressing History, and CNC profile names (excluding only transient <b>GEAR_1</b> and backup-control flags); <b class="highlight">Custom Vars</b> reads <b class="highlight">List Dir / List File / List Lines</b> (must be the EXACT total line count including <b>;</b> comments and blank lines).</li>
                         <li>Run the main program in AUTO until <b class="highlight">Data saved</b> appears, then switch <b class="highlight">Mode Select</b> back to <b class="highlight">Grind</b>.</li>
                     </ol>
                 </div>

@@ -71,7 +71,7 @@ blocks:
       rec: Internal
       range: 0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card
       var: LADAO[157]
-      text: Storage medium for dressing profile programs (defaults to 0 = Internal and is read-only on this panel).
+      text: Storage medium for dressing profile programs (0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card; keep channel setting MD42480=0 when executing external USB/CF profiles with G41 cutter compensation).
     - id: S20D10
       name: Program Dir
       rec: Per file directory structure

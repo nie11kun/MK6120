@@ -31,21 +31,21 @@ blocks:
       range: Backup folder name
       var: BACKUP_DIR
       ac: 4
-      text: Must be an **existing** folder name (NC will NOT auto-create missing directories). In Internal SPF mode keep Dir + File Name <= 23 ASCII characters (50-byte path buffer).
+      text: Must be an **existing** folder name (NC will NOT auto-create missing directories). Path buffer is upgraded to 100 bytes; keep directory and file names concise pure ASCII.
     - id: S28D4
       name: File Name
       rec: None
       range: Backup filename
       var: BACKUP_NAME
       ac: 4
-      text: ASCII backup file name without extension.
+      text: ASCII backup file name without extension (existing files of the same name are overwritten cleanly in both Internal and external USB/CF modes).
     - id: S28D5
       name: Backup Mode
       rec: None
       range: 0 = All Vars, 1 = Custom Vars
       var: BACKUP_TYPE
       ac: 4
-      text: '**All Vars** archives core GUD configuration and R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are NOT included); **Custom Vars** reads the explicit variable list below.'
+      text: '**All Vars** archives core GUD configuration, R0–R299, Measure/Grind data tables (`MEASURE_RESULT`/`GRIND_RESULT`), Dressing History, and CNC profile names (excluding only transient `GEAR_1` and backup-control flags); **Custom Vars** reads the explicit variable list below.'
     - id: S28D6
       name: List Dir
       rec: None

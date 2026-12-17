@@ -2313,7 +2313,6 @@
 
 	PRESS(VS3)
 		LM("MASK20","a_dressware.com")
-		ENDIF
 	END_PRESS
 
 	PRESS(VS8)

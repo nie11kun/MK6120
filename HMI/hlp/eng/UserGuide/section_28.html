@@ -62,7 +62,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Must be an <b class="highlight">existing</b> folder name (NC will NOT auto-create missing directories). In Internal SPF mode keep Dir + File Name &lt;= 23 ASCII characters (50-byte path buffer).<br>
+                            Must be an <b class="highlight">existing</b> folder name (NC will NOT auto-create missing directories). Path buffer is upgraded to 100 bytes; keep directory and file names concise pure ASCII.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -78,7 +78,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            ASCII backup file name without extension.<br>
+                            ASCII backup file name without extension (existing files of the same name are overwritten cleanly in both Internal and external USB/CF modes).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -94,7 +94,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            <b class="highlight">All Vars</b> archives core GUD configuration and R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are NOT included); <b class="highlight">Custom Vars</b> reads the explicit variable list below.<br>
+                            <b class="highlight">All Vars</b> archives core GUD configuration, R0–R299, Measure/Grind data tables (<b>MEASURE_RESULT</b>/<b>GRIND_RESULT</b>), Dressing History, and CNC profile names (excluding only transient <b>GEAR_1</b> and backup-control flags); <b class="highlight">Custom Vars</b> reads the explicit variable list below.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
