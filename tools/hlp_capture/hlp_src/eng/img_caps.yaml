@@ -1,4 +1,3 @@
-welcome_main.png: 'Red box: Right-hand vertical softkeys open module screens (Auto Meas, Datum, Dress History, Backup/Restore,
-  Machine Info); bottom softkeys switch extended pages'
+welcome_main.png: 'Red box: Right vertical softkeys open Machine Info, Backup Restore, and >> extend menu (Machine Config); bottom User Menu enters grinding screens'
 dress_main.png: 'Red box: Standalone rough/finish dressing parameters and wheel diameter/thickness setup fields'
-proc_rake_root.png: 'Red box: Process parameter table across Rough, Semi-Rough, Semi-Finish, and Finish stages'
+proc_rake_root.png: 'Red box: Process parameter table across Rough, Semi-Fin, Fine, and Finish stages'

@@ -17,29 +17,29 @@
                 <div class="head3">砂轮与滚轮工位选配说明
                     <hr>
                     <p>
-                        滚轮插补和滚压界面均支持<b class="highlight">砂轮选择</b>（砂轮一 / 砂轮二）及多工位<b class="highlight">滚轮选择</b>（左-前、左-后、右-前、右-后；其中左-后工位需在<a href="section_29.html" class="highlight">机床配置界面</a>中启用）。每个工位均可独立保存修整基准 X/Y、端面基准 Z、圆弧半径、滚轮直径、滚轮垫圈厚度及端面到圆弧厚度。<br>
+                        滚轮插补和滚压界面支持<b class="highlight">砂轮选择</b>（砂轮一 / 砂轮二）与多工位<b class="highlight">滚轮选择</b>（左-前、左-后、右-前、右-后；左-后工位需在<a href="section_29.html" class="highlight">机床配置界面</a>中开启）。参数表右侧分为<b class="highlight">直径方向</b>与<b class="highlight">厚度方向</b>两列基准/A/B 位，根据主界面的修整模式自动选用对应列。<br>
                     </p>
                     <p class="parameterExplain">
-                        换装砂轮磨杆或垫圈后，请务必同步更新磨杆长度、磨杆垫圈厚度及砂轮厚度，系统会自动反算新的接触基准位。<br>
+                        更改磨杆长度、磨杆垫圈厚度或砂轮厚度后，界面会在数值变更时自动反算端面修整基准.Z 并刷新只读基准表。<br>
                     </p>
                 </div>
                 <div class="head3">滚轮插补修整操作流程
                     <hr>
                     <ol class="list">
-                        <li>进入<a href="section_21.html" class="highlight">滚轮插补修整参数</a>，选定当前使用的<b class="highlight">砂轮选择</b>与<b class="highlight">滚轮选择</b>工位。</li>
-                        <li>输入当前安装滚轮的<b class="highlight">圆弧半径</b>、<b class="highlight">修整轮直径</b>、<b class="highlight">滚轮垫圈厚度</b>及<b class="highlight">滚轮端面到圆弧厚度</b>。</li>
-                        <li>在手动试切找正砂轮与滚轮接触点后，分别使用界面对应的“坐标写入”与“计算直径方向基准.Z”功能写入<b class="highlight">修整基准.X / Y</b>与<b class="highlight">端面基准.Z</b>。</li>
-                        <li>回到<a href="section_20.html" class="highlight">砂轮修整主界面</a>，选择<b class="highlight">程序路径</b>（内部 / 前后 USB / CF 卡）、<b class="highlight">程序目录</b>及齿形<b class="highlight">程序名称</b>，确认<b class="highlight">齿高</b>及<b class="highlight">修整线速度 / 滚轮旋转方向</b>。</li>
-                        <li>切换自动模式启动修整，系统控制修整滚轮与砂轮按齿形截面曲线完成粗、精插补修整。</li>
+                        <li>进入<a href="section_21.html" class="highlight">滚轮插补修整参数</a>，选定<b class="highlight">砂轮选择</b>与<b class="highlight">滚轮选择</b>工位及<b class="highlight">修整位.A / B</b>。</li>
+                        <li>输入所选滚轮的<b class="highlight">圆弧半径</b>、<b class="highlight">修整轮直径</b>、<b class="highlight">滚轮垫圈厚度</b>、<b class="highlight">滚轮端面到圆弧厚度</b>以及<b class="highlight">磨杆长度 / 垫圈厚度 / 砂轮厚度</b>。</li>
+                        <li>手动试切找出砂轮外圆/端面与滚轮接触点后，在左侧输入对应滚轮的<b class="highlight">修整基准.X / Y</b> 与<b class="highlight">端面基准.Z</b>（对应滚轮碰触砂轮主轴端面的 Z 坐标），右侧<b class="highlight">直径方向/厚度方向</b>只读基准会自动刷新。</li>
+                        <li>回到<a href="section_20.html" class="highlight">砂轮修整主界面</a>，核对<b class="highlight">程序路径</b>（默认内部）、<b class="highlight">程序目录</b>（如 SHAPE）、<b class="highlight">程序名称</b>（不含 .SPF）及<b class="highlight">齿高</b>（须符合实际齿形高度以免碰撞）。</li>
+                        <li>确认<b class="highlight">滚轮旋转方向</b>与<b class="highlight">修整轮线速度</b>后，在自动模式按循环启动执行粗、精插补修整。</li>
                     </ol>
                 </div>
                 <div class="head3">滚轮滚压修整操作流程
                     <hr>
                     <ol class="list">
-                        <li>进入<a href="section_22.html" class="highlight">滚轮滚压修整参数</a>，选定对应的<b class="highlight">砂轮选择</b>、<b class="highlight">滚轮选择</b>与 A/B 轴<b class="highlight">修整位角度</b>。</li>
-                        <li>确认<b class="highlight">滚轮垫圈厚度</b>、<b class="highlight">滚轮端面到槽底厚度</b>与砂轮磨杆装配尺寸无误，完成试切标定并确认<b class="highlight">当前接触.Y</b> 与<b class="highlight">修整基准.Z</b>。</li>
-                        <li>设定<b class="highlight">修整停留时间</b>（切入到达终点后的无进给光磨等待时间，通常 0.5 ~ 3 s）与<b class="highlight">修整轮线速度</b>。</li>
-                        <li>启动滚压修整循环，砂轮轴按指定进给切入滚轮成形，到达终点并停留计时完成后自动退刀。</li>
+                        <li>进入<a href="section_22.html" class="highlight">滚轮滚压修整参数</a>，选定<b class="highlight">砂轮选择</b>、<b class="highlight">滚轮选择</b>及对应列的<b class="highlight">修整位.A / B</b>。</li>
+                        <li>确认<b class="highlight">滚轮垫圈厚度</b>、<b class="highlight">滚轮端面到槽底厚度</b>与砂轮磨杆装配尺寸无误，输入<b class="highlight">修整基准.X / Y</b> 与<b class="highlight">端面基准.Z</b> 并核对<b class="highlight">当前接触.Y</b>。</li>
+                        <li>设定<b class="highlight">修整停留时间</b>（切入到达终点后的光磨等待时间，推荐 0.5 ~ 3 s）与<b class="highlight">修整轮线速度</b>。</li>
+                        <li>按循环启动执行滚压修整，砂轮沿 Y 向切入成形、停留计时结束后自动退刀。</li>
                     </ol>
                 </div>
             </div>

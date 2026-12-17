@@ -13,51 +13,51 @@ blocks:
       rec: Per actual workpiece
       range: Z-axis travel range (mm)
       var: LADAO[141]
-      text: 'Root Z-axis start coordinate for tooth-end face grinding.
-
-        Teachable from current position.'
+      text: |-
+        Root Z-axis start coordinate for tooth-end face grinding.
+        Teachable from current position.
     - id: S9D2
       name: Grind Start.Y
       rec: Per actual workpiece
       range: Y-axis travel range (mm)
       var: LADAO[146]
-      text: 'Initial Y-axis wheel-to-workpiece contact coordinate.
-
-        Teachable from current position.'
+      text: |-
+        Initial Y-axis wheel-to-workpiece contact coordinate.
+        Teachable from current position.
     - id: S9D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range (mm)
       var: LADAO[143]
-      text: 'X-axis start coordinate for tooth-end face grinding (+X rear side).
-
-        Teachable.'
+      text: |-
+        X-axis start coordinate for tooth-end face grinding (+X rear side).
+        Teachable.
     - id: S9D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range (mm)
       var: LADAO[144]
-      text: 'X-axis end coordinate for tooth-end face grinding (-X front side).
-
-        Teachable.'
+      text: |-
+        X-axis end coordinate for tooth-end face grinding (-X front side).
+        Teachable.
     - id: S9D5
       name: Grind Pos.A
       rec: Determined by process
       range: Angle value (°)
       unit: °
       var: LADAO[147]
-      text: 'A-axis angle for tooth-end face grinding.
-
-        Teachable from current position.'
+      text: |-
+        A-axis angle for tooth-end face grinding.
+        Teachable from current position.
     - id: S9D6
       name: Grind Pos.B
       rec: Determined by process
       range: Angle value (°)
       unit: °
       var: LADAO[148]
-      text: 'B-axis angle for tooth-end face grinding.
-
-        Teachable from current position.'
+      text: |-
+        B-axis angle for tooth-end face grinding.
+        Teachable from current position.
     - id: S9D7
       name: Safe Lift.Y
       rec: Greater than tooth height
@@ -75,17 +75,17 @@ blocks:
     - id: S9D9
       name: Shift Step.Z
       rec: Per precision requirement
-      range: '>= 0 (mm)'
+      range: '> 0 (mm)'
       unit: mm
       var: LADAO[149]
-      text: Z-axis step-over distance per pass during tooth-end face grinding.
+      text: Z step size for land grinding; must be strictly > 0 to avoid divide-by-zero.
     - id: S9D10
       name: Work Setup Ang.C
       rec: '0'
       range: 0 ~ 360 (°)
       unit: °
       var: TECHNOLOGY[299]
-      text: Initial C-axis mounting orientation angle in the fixture.
+      text: Active only in Flat Broach mode with round-broach option installed; hidden in Round Broach mode.
     - id: S9D11
       name: Start Offset.Z
       rec: '0'
@@ -106,7 +106,7 @@ blocks:
       range: Angle value (°)
       unit: °
       var: LADAO[151]
-      text: Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y > X start Y.
+      text: 'Y height taper across X: ΔY = -(X_end - X_start) * tan(angle).'
     - id: S9D14
       name: Comp Angle.X
       rec: Measured adjustment
@@ -123,7 +123,7 @@ blocks:
       text: Z-axis compensation angle per tooth progression along X.
     - id: S9D16
       name: Grind Position
-      rec: Per actual setup
+      rec: 1st Face
       range: 1 = 1st Face, -1 = Last Face
       var: LADAO[152]
       text: Selects whether tooth-end face grinding targets the first tooth face or last tooth face.
@@ -132,13 +132,13 @@ blocks:
       rec: Per actual setup
       range: mm
       readonly: true
-      text: Theoretical Z-axis compensation value for the last tooth end face.
+      text: Bottom-left read-only reference distance from 1st to last tooth using theoretical pitch (display only; not auto-added).
     - id: S9D18
       name: Last Meas Comp.Z
       rec: Per actual setup
       range: mm
       readonly: true
-      text: Measured Z-axis end-face compensation value for the last tooth.
+      text: Bottom-left read-only reference distance using measured pitch (display only; not auto-added).
     - id: S9D19
       name: Total Tooth Rise
       rec: Determined by process

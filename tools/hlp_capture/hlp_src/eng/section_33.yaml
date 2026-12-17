@@ -1,37 +1,32 @@
 title: Datum & Probe Calibration Guide
 head1: Machine Function Guide
-refs: '[Grinding Datum & Reference Calibration](section_27.html) · [Auto Tool-Setting & Probe Calibration](section_25.html)
-  · [Auto & Manual Tool-Setting Guide](section_34.html)'
+refs: '[Grinding Datum & Reference Calibration](section_27.html) · [Auto Tool-Setting & Probe Calibration](section_25.html) · [Auto & Manual Tool-Setting Guide](section_34.html)'
 blocks:
 - img:
     src: datum_calib.png
     h: 280
-- h3: When Reference Calibration Is Required
+- h3: When Datum Calibration Is Required
   body:
-  - p: 'Datum calibration establishes the exact geometric offsets between the **workhead centerline**, **Wheel 1 / Wheel 2**,
-      and **Probe 1 / Probe 2** ball centers. Recalibrate whenever:'
+  - p: 'Datum calibration establishes the exact spatial relationship between **Wheel 1 / Wheel 2 spindle centers** and the **probe ball center**. Recalibrate whenever:'
   - steps:
-    - t: Commissioning a new machine or after servicing the workhead, wheelhead, or probe head.
-    - t: Changing stylus length or mounting a different calibration datum arbor.
-    - t: Auto-calculated grinding positions show a consistent fixed offset across parts.
-- h3: Master Arbor & Probe Datum Calibration
+    - t: Initial commissioning or mechanical rebuild of the wheelhead, headstock, or probe arm.
+    - t: Replacing the probe stylus length or wheel calibration arbor.
+    - t: A systematic fixed offset appears between auto-measured start positions and actual wheel grind marks.
+- h3: Reference Datum Calibration (Spindle Arbor vs Fixed Gauge Block)
   body:
   - steps:
-    - t: Mount a precision **calibration arbor** in the workhead, open [Grinding Datum & Reference Calibration](section_27.html),
-        and enter **Arbor Length** and **Arbor Dia** for Wheel 1 / Wheel 2.
-    - t: Indicate and touch the arbor with each wheel at B=0° (and B=180°, A=0°/90°) and record forward X, leftward Z, and
-        downward Y coordinates.
-    - t: Probe the same arbor with Probe 1 (and Probe 2 if equipped) at two A-axis angles (**Angle 1** and **Angle 2**, both
-        > 0° with Angle 2 > Angle 1), recording contact X/Z/Y plus **Probe Length** and **Probe Rad**.
-    - t: Set **Datum Calibrate** to Yes to compute updated Wheel-to-Workhead and Probe-to-Wheel datums, then return the switch
-        to No.
-- h3: Dynamic Probe Position Calibration
+    - t: Open Datum Calib in [Grinding Datum](section_27.html), mount the precision **calibration arbor on the wheel spindle** (NOT headstock), and enter **Arbor Length** and **Arbor Dia**.
+    - t: Manually position the wheelhead at B=0/A=0 and B=0/A=90 (and B=180/A=0, B=180/A=90 for Wheel 2) to touch a fixed **gauge block** and record the X, Z, and Y coordinates.
+    - t: Touch the same fixed **gauge block** with two different probe stylus lengths at **Angle 1** and **Angle 2** (Angle 2 > Angle 1 > 0); enter total stylus lengths (including ball radius) and probe radii.
+    - t: Set **Datum Calib** (top-right) to Yes, run the main program in AUTO mode (**press Cycle Start twice**), verify the updated Probe-Wheel distances, and manually reset **Datum Calib** back to No.
+- h3: Dynamic Probe Calibration (Fixed Reference Sphere)
   body:
-  - p: When replacing a stylus tip, enable **Probe Calib** on [Auto Tool-Setting & Probe Calibration](section_25.html) after
-      setting **Calib Start X/Y/Z**, **Datum Probe Rad**, **Datum Stylus Len**, and **Calib Pin Dia**.
-  - alarm: Calibration & Probe Alarms
+  - p: On the **Probe Calib** tab of [Auto Tool-Setting](section_25.html), configure the fixed reference sphere's **Meas Start X/Y/Z**, **Ref Probe Radius**, **Ref Probe Length**, and **manual Pivot Center Ref X/Y/Z** (Pin Dia is NOT used here; if 2nd Ref Probe is enabled in Machine Config, X/Y calibration uses probe channel 2 while Z calibration uses probe channel 1).
+  - steps:
+    - t: Verify the fixed reference sphere is clean and burr-free, and the probe start position has safe clearance.
+    - t: Set **Probe Calib** = Yes and start an Auto Measure cycle; NC probes the sphere and updates **Probe-Wheel distances** and virtual radius/angles (without overwriting Pivot Center Ref X/Y/Z).
+    - t: '**Important**: **Probe Calib** does **NOT auto-reset to No** after probing and continues into workpiece measurement; stop the cycle and manually reset **Probe Calib** to No if you only intended calibration or if an overtravel occurs.'
+  - alarm: Calibration Alarms
     items:
-    - t: '**Probe cannot reach meas pos (Y)** — Stylus hit an obstacle before reaching Y target height. Increase clearance
-        height and check setup.'
-    - t: '**Probe signal not detected (X)** — No probe trigger detected within X search range. Verify probe power/I/O channel
-        and pin coordinates.'
+    - t: '**Probe Y-axis collision entering position** — Obstruction encountered during Y descent; raise Meas Start Y.'
+    - t: '**Probe signal not detected (X/Z/Y)** — Search stroke ended without probe trigger; check probe power, I/O mode, and start coordinates.'

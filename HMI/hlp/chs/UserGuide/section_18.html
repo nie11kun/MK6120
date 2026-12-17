@@ -21,7 +21,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S18D1">磨削进刀方向</a></td>
-                                <td>推荐设置：根据需求</td>
+                                <td>推荐设置：按工艺与机床模式设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -29,8 +29,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设定磨削过程中的进刀方向(单向/双向)。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -41,7 +40,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>整数 &gt;= 0</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -86,7 +85,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>整数 &gt;= 0</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -105,15 +104,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            显示当前工序各加工阶段设定的砂轮运行线速度基准。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S18D7">粗磨 / 半精磨 / 精磨 / 终磨头架转速</a></td>
-                                <td>推荐设置：内圆或旋转工序按工件外径合理设定</td>
+                                <td>推荐设置：仅齿端平面+圆拉刀手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -121,7 +119,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设定齿端平面、吸铁台面或内圆加工各阶段工件头架主轴转速。<br>
+                            仅在“齿端平面”且“圆拉刀”模式下可见并手动输入头架转速；吸铁台面与内圆加工模式下隐藏且头架不转。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -137,8 +135,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            根据砂轮线速度与当前砂轮直径自动换算显示的砂轮主轴转速。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -181,11 +178,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>整数 &gt;= 0（单位：齿）</td>
+                                <td>非负整数（齿 / 槽）（单位：齿）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            统计当前工序已完成的磨削件数或齿数计数，每完成一次主加工自动累加 1。<br>
+                            本页面中该计数器由后台固定隐藏并每次归零，仅供内部兼容预留。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -196,11 +193,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>整数 &gt;= 0（单位：齿）</td>
+                                <td>非负整数（齿）（单位：齿）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设定在加工计数达到指定次数后，于下一循环开始前自动触发一次砂轮精修。<br>
+                            本页面中该字段固定隐藏并每次归零，通用加工请使用主工艺表的“磨削几次修整”。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -215,7 +212,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿端平面磨削时实时显示当前基准位置与首齿或尾齿之间的 Y 向差值。<br>
+                            当前齿端磨削位置 Y 相对<b class="highlight">首齿</b>根部基准的垂直高度差值（仅齿端平面有效，只读）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -230,7 +227,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿端平面磨削时实时显示当前基准位置与首齿或尾齿之间的 Y 向差值。<br>
+                            当前齿端磨削位置 Y 相对<b class="highlight">尾齿</b>根部基准的垂直高度差值（仅齿端平面有效，只读）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -245,7 +242,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。<br>
+                            设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。<br>
                         </p>
                     </div>
                 </div>

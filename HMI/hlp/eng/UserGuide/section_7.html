@@ -140,7 +140,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workhead C-axis mounting reference angle for round broach machining.<br>
+                            Active only in Flat Broach mode when the round-broach option is installed; hidden in Round Broach mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -207,7 +207,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D13">Start Comp.Z</a></td>
-                                <td>Recommended setting: 20</td>
+                                <td>Recommended setting: -20 (Left-&gt;Right) / +20 (Right-&gt;Left)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -215,14 +215,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis stroke approach offset before the nominal start coordinate.<br>
+                            Start Z extension outside Tooth 1 (OPPOSITE sign to End Comp.Z): enter negative for Left-&gt;Right and positive for Right-&gt;Left. Using the same sign starts inside Tooth 1.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D14">End Comp.Z</a></td>
-                                <td>Recommended setting: 20</td>
+                                <td>Recommended setting: +20 (Left-&gt;Right) / -20 (Right-&gt;Left)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -230,7 +230,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis stroke extension offset beyond the nominal end coordinate.<br>
+                            End Z extension past the last tooth (OPPOSITE sign to Start Comp.Z) so the wheel exits cleanly.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -252,15 +252,15 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D16">Axial Comp Coef.X</a></td>
-                                <td>Recommended setting: 0</td>
+                                <td>Recommended setting: Signed factor (e.g. 0)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Coefficient (0 ~ 1)</td>
+                                <td>Signed real number</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Axial X compensation factor relative to total rise (1.0 gives a 1:1 X shift vs rise).<br>
+                            Proportional X compensation factor multiplied by each tooth's actual tooth-rise increment.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -301,11 +301,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 = Through Groove, 1 = Through OD</td>
+                                <td>0 = Thru Groove, 1 = Through OD</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Through-grinding type (round broach only): Through Flute (indexed) or Through OD (continuous C rotation).<br>
+                            Selects flute-by-flute through grinding or continuous OD cylindrical grinding.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -331,7 +331,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 = Convex Arc, 1 = Concave Arc</td>
+                                <td>0 = Convex, 1 = Concave</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -426,7 +426,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.<br>
+                            One-shot new-wheel changeover switch; auto-resets OFF after cycle start. Keep OFF for routine dressing.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -441,7 +441,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked actual through-grinding start Z coordinate.<br>
+                            Read-only Z start snapshot from the last completed through-grinding cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -457,7 +457,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked actual through-grinding start Y coordinate.<br>
+                            Read-only Y start snapshot from the last completed through-grinding cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -473,7 +473,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked active grinding wheel diameter snapshot.<br>
+                            Read-only wheel diameter snapshot from the last completed cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -511,7 +511,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D33">Wheel Offs.X</a></td>
-                                <td>Recommended setting: Enter as required</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -526,7 +526,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D34">Wheel Offs.X</a></td>
-                                <td>Recommended setting: Enter as required</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -556,7 +556,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D36">Wheel Offs.Y</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -601,7 +601,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D39">Start-Tip.Z</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -616,7 +616,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D40">Start-Tip.Y</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>

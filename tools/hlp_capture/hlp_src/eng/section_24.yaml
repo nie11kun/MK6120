@@ -11,22 +11,22 @@ blocks:
     - id: S24D1
       name: Current Row
       rec: Assigned automatically
-      range: 0 ~ 50
+      range: 1 ~ 50
       var: CUR_SHAPE
-      text: Active dressing history record index (1–50). Automatically stores parameters upon completion of a new profile.
+      text: Active history slot index (1~50). Advances only when profile name (Interp) or tooth height (Form Roll) changes. Diamond Pen, Thickness mode, ID Grind, and Helical workpiece data are not archived here.
     - id: S24D2
       name: Restore Row No.
       rec: Specify manually
-      range: 0 ~ 50
+      range: 1 ~ 50 (valid row)
       var: LADAO[500]
-      text: 'Target dressing history index (1–50) to restore geometry and arbor parameters. Important: wheel state is reset
-        to New Wheel upon restore; verify datum before running.'
+      text: Target row index (1~50; do NOT enter 0) to restore. Restore Dress Data writes profile, diameter (into New Wheel Dia), arbor/spacer params, and saved Process Select, forces New Whl, and jumps to the roller screen to recompute XYZ datums.
     - id: S24D3
       name: History Table & Restore Confirmation
-      rec: Verify profile name, height, lift, and wheel dimensions before restoring
-      range: Read-only table / confirmation dialog
-      ac: 4
+      rec: Use Restore Dress Data or Restore Workpiece per target
+      range: Editable table / softkeys
+      ac: 7
       nofield: true
-      text: Displays up to 50 recent wheel-profile dressing records. Enter the target line number to restore and press the
-        Restore softkey; confirm the prompt to load the archived profile and wheel parameters back into the active dressing
-        screen.
+      text: |-
+        Displays rows 1–50 (table cells are editable). The two restore softkeys behave differently:
+        - **Restore Dress Data**: clicking OK writes archived dressing/arbor params immediately via HMI (not supported for Diamond Pen).
+        - **Restore Workpiece**: keep the dialog open and press **NC Cycle Start** to execute the restore program (press Cycle Start again past M0 if prompted); pressing OK/Cancel without running NC only clears the flag without restoring.

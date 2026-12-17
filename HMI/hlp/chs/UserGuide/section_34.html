@@ -21,20 +21,23 @@
                         自动对刀通过触发式测头自动扫描拉刀各齿前角、齿背、齿底、齿顶或分度齿槽位置，计算实际齿距与齿升曲线并换算磨削初始起点。<br>
                     </p>
                     <ol class="list">
-                        <li>在<a href="section_3.html" class="highlight">工件参数界面</a>准确填写总齿数、分组齿数/齿升/齿距或槽数等工件几何参数。</li>
+                        <li>在<a href="section_3.html" class="highlight">工件参数界面</a>准确填写总齿数（最大 149 齿）、分组齿数/齿升/齿距或槽数等工件几何参数。</li>
                         <li>进入<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>，手动移动测头对准第一齿推荐位置后录入<b class="highlight">首齿测量.X / Y / Z / A / B（及圆拉刀 C）</b>。</li>
-                        <li>核对<b class="highlight">测头半径</b>、<b class="highlight">测量杆总长</b>、<b class="highlight">安全抬高.Y</b>、<b class="highlight">接触反向距离</b>以及前角/底面/顶面<b class="highlight">Z向测量偏置</b>。</li>
-                        <li>选择<b class="highlight">测量模式</b>（全测 / 前角 / 前角+底面 / 前角+后角 / 前+底+后）与<b class="highlight">测量齿数</b>（全部齿或仅第一齿）；若为圆拉刀通磨齿槽且需检分度/直线度，可启用<b class="highlight">齿轮精度测量</b>。</li>
-                        <li>在自动方式下按下自动对刀/测量触发键并按循环启动；测量过程中界面实时显示<b class="highlight">当前测量齿</b>，结束后结果自动写入<a href="section_26.html" class="highlight">磨削与测量数据表界面</a>。</li>
+                        <li>核对<b class="highlight">测头半径</b>、<b class="highlight">测量杆总长</b>（含球头半径）、<b class="highlight">安全抬高.Y</b>、<b class="highlight">接触反向距离</b>以及正值的<b class="highlight">测量前角偏置.Z</b>（须 &gt; 0，切勿填 0 以免第 2 齿下探撞针）与底面/顶面 Z 偏置。</li>
+                        <li>合理选择<b class="highlight">测量模式</b>：仅<b class="highlight">全测</b>完整探测齿背、前刃圆弧与顶面并计算真实齿高与前后角尖基准；前角或前角+底面不探测顶面。按需设<b class="highlight">测量齿数</b>（全部齿 / 第一齿）；圆拉刀通磨直槽可开<b class="highlight">齿轮精度测量</b>，螺旋槽可开<b class="highlight">测量导程</b>。</li>
+                        <li>当使用<b class="highlight">测量第一齿基准</b>且<b class="highlight">测量角度 ≠ 0°</b> 探测标准棒时，务必先确认<b class="highlight">测量安全位.Y</b> 与棒顶间距小于 <b class="highlight">1 倍标准棒直径</b>（Y 向搜索行程固定等于 1 倍棒径）。</li>
+                        <li>在自动方式下按下自动测量触发键并按循环启动；结束后实测数据写入<a href="section_26.html" class="highlight">磨削与测量数据表界面</a>。</li>
                     </ol>
                 </div>
-                <div class="head3">手动对刀
+                <div class="head3">安全手动对刀（手轮贴靠 + 界面坐标写入）
                     <hr>
+                    <p>
+                        警告：当前系统默认启用自动测头配置，面板原有“手动对刀”硬件开关在磨削/螺旋槽分支中不可直接进入标准手动对刀，误触发可能在确认提示后直接启动自动磨削循环。人工手动对刀请严格按以下步骤在界面完成：<br>
+                    </p>
                     <ol class="list">
-                        <li>在<a href="section_2.html" class="highlight">磨削设定界面</a>选好加工选择及对应工序后，核对起磨位置与手轮倍率。</li>
-                        <li>按下手动对刀激活键并启动程序，机床首先按螺旋升角摆正 A/B 轴并开至对刀起始位。</li>
-                        <li>界面提示<b class="highlight">手动对刀已启动,请进行对刀操作</b>后，切至手轮/点动方式缓慢操作砂轮轻触工件待磨基准面（支持静止对刀或螺旋插补同步对刀）。</li>
-                        <li>确认轻触火花后记录或退刀结束对刀，系统自动读取当前轴坐标与起始角并更新首齿起始位置。</li>
+                        <li>在手轮（JOG/手摇脉冲）方式下缓慢移动砂轮轻触工件待磨第一齿（或第一螺旋槽）基准面观察火花，切勿按下自动循环或旧式“手动对刀”硬件触发键。</li>
+                        <li>打开对应工序的磨削参数画面（如<a href="section_4.html" class="highlight">前角</a>、<a href="section_7.html" class="highlight">通磨</a>或<a href="section_12.html" class="highlight">螺旋槽</a>），点击相关位置栏旁的<b class="highlight">坐标写入键（↩）</b>直接将当前机床坐标（Z / Y / X / A / B / C）写入首齿起始或初始接触字段。</li>
+                        <li>建议先切入<b class="highlight">单件调整</b>模式并用小进给或偏置试切首齿，核实尺寸后再切至<b class="highlight">批量生产</b>。</li>
                     </ol>
                 </div>
                 <div class="head3">对刀常见报警排查
@@ -42,9 +45,9 @@
                     <div class="alarm1">自动测量中断报警
                         <ol class="list">
                             <li><b class="highlight">Y轴安全高度过低,请检查</b> —— 测头在齿间 Z 向横移过程中触碰齿顶。增大<b class="highlight">安全抬高.Y</b> 后重试。</li>
-                            <li><b class="highlight">测头Y轴方向无法进入齿内</b> —— Y 向下探过程碰壁或槽宽不足。核对首齿测量.Z 位置及前/后齿偏置距离。</li>
-                            <li><b class="highlight">测头Z轴方向检测不到前角 / 检测不到齿背 / 测头Y轴方向检测不到齿底</b> —— 测头在规定行程内未触到目标面，或测头信号线/通道未接通。核对齿距、齿深设定及信号检测开关。</li>
-                            <li><b class="highlight">测头C轴方向无法检测到齿</b> / <b class="highlight">外圆跳动过大</b> —— 圆拉刀/齿轮槽测量时未检测到侧刃或跳动超出允许阈值，请重新找正工件跳动。</li>
+                            <li><b class="highlight">测头Y轴方向无法进入齿内</b> —— Y 向下探碰撞（亦包含圆拉刀测量中 C/X/Y 未找正齿槽的情况），请核对<b class="highlight">首齿测量.Z</b>、<b class="highlight">测量前角偏置.Z</b>（不可为 0）及圆周起始角。</li>
+                            <li><b class="highlight">测头Z/Y/X轴方向检测不到前角/后角/齿底/工件/量棒</b> —— 探测超行程未触发信号，核对齿距、槽宽、测头使能/信号模式及<b class="highlight">标准棒安全位.Y</b>（需在 1 倍棒径内）。</li>
+                            <li><b class="highlight">前刃 R 计算异常 / 前刃斜边直线误差过大</b> —— 全测模式下斜扫圆弧/直边拟合失败，核对测头半径与前刃直边参数；若提示测头使能或回退报警，立即检查测头信号继电器是否可靠吸合与复位。</li>
                         </ol>
                     </div>
                 </div>

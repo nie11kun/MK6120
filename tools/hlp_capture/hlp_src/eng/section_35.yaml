@@ -5,65 +5,65 @@ blocks:
 - img:
     src: grind_setup.png
     h: 280
-- h3: Supported Grinding Processes
+- h3: Overview of the 9 Grinding Processes
   body:
-  - p: 'Select **Broach Type** (Flat or Round Broach) and **Process Choice** on [Grinding Setup](section_2.html):'
+  - p: 'MK6120 provides 9 dedicated broach grinding processes selectable in **Process** on [Grinding Setup](section_2.html) for Flat and Round broaches:'
   - table:
-    - - Process Choice
-      - Application
-      - Setup Screen
+    - - Process
+      - Purpose
+      - Params Screen
       - Process Screen
       - Guide
     - - Rake Face
-      - Rake face and gullet grinding (with optional Back-Side Relief)
-      - '[Rake Face](section_4.html)'
+      - Rake face & gullet root grinding (incl. Back Touch)
+      - '[Rake Params](section_4.html)'
       - '[Rake Process](section_13.html)'
-      - '[Rake & Back](section_36.html)'
+      - '[Rake & Back Guide](section_36.html)'
     - - Tooth Back
-      - Sloped tooth back face grinding
-      - '[Tooth Back](section_5.html)'
-      - '[Tooth Back Process](section_14.html)'
-      - '[Rake & Back](section_36.html)'
-    - - Flat Relief
-      - Tooth crest relief face and tooth-rise grinding
-      - '[Flat Relief](section_6.html)'
+      - Inclined tooth back & root transition grinding
+      - '[Back Params](section_5.html)'
+      - '[Back Process](section_14.html)'
+      - '[Rake & Back Guide](section_36.html)'
+    - - Relief
+      - Flat land top-edge relief & tooth-rise grinding
+      - '[Relief Params](section_6.html)'
       - '[Relief Process](section_15.html)'
-      - '[Relief & Backing](section_37.html)'
-    - - Through Grind
-      - Through-slot, round OD, and convex/concave arc grinding
-      - '[Through Grind](section_7.html)'
+      - '[Relief & Back-off](section_37.html)'
+    - - Through
+      - Through groove / OD cylindrical & convex/concave arc
+      - '[Through Params](section_7.html)'
       - '[Through Process](section_16.html)'
       - '[Through & End](section_38.html)'
-    - - Backing Off
-      - Straight or indexed relief-backing grinding
-      - '[Backing Off](section_8.html)'
-      - '[Backing Process](section_17.html)'
-      - '[Relief & Backing](section_37.html)'
-    - - Tooth End Face
-      - First or last tooth end-face truing
-      - '[Tooth End Face](section_9.html)'
+    - - Back-off
+      - Straight/indexing Z or C tooth-top back-off
+      - '[Back-off Params](section_8.html)'
+      - '[Back-off Process](section_17.html)'
+      - '[Relief & Back-off](section_37.html)'
+    - - Tooth End
+      - 1st or last tooth root land flattening
+      - '[Tooth End Params](section_9.html)'
       - '[Common Process](section_18.html)'
       - '[Through & End](section_38.html)'
     - - Mag Chuck
-      - Magnetic chuck table self-resurfacing
-      - '[Mag Chuck](section_10.html)'
+      - Magnetic chuck surface self-truing grind
+      - '[Mag Chuck Params](section_10.html)'
       - '[Common Process](section_18.html)'
-      - '[Chuck & ID](section_39.html)'
+      - '[Chuck & ID Guide](section_39.html)'
     - - ID Grind
-      - Internal bore grinding cycle
-      - '[ID Grind](section_11.html)'
+      - Vertical Y-axis planetary helical bore grinding
+      - '[ID Grind Params](section_11.html)'
       - '[Common Process](section_18.html)'
-      - '[Chuck & ID](section_39.html)'
-    - - Helical Flute
-      - Helical flutes and optional helical relief backing
-      - '[Helical Flute](section_12.html)'
+      - '[Chuck & ID Guide](section_39.html)'
+    - - Helical
+      - Multi-start helical flutes & helical relief
+      - '[Helical Params](section_12.html)'
       - '[Helical Process](section_19.html)'
       - '[Helical Guide](section_40.html)'
-- h3: General Safety & Production Workflow
+- h3: General Safety & Single vs Batch Workflow
   body:
   - steps:
-    - t: Clamp the workpiece securely and fill in all tooth counts, group pitches/rises, and angles in [Workpiece Parameters](section_3.html).
-    - t: Teach safe **Retract Pos X / Y / Z** on [Grinding Setup](section_2.html) and verify **Grind Mode** (Single Piece
-        for first-article setup; Batch Prod for series production) and **Grind Dir / Order**.
-    - t: Dry-run or single-block tooth 1 with coolant/mist extraction verified before engaging full unattended batch execution.
-    - t: If interrupting via the Retract switch, check **Processed Teeth** and **Start Tooth / End Tooth** before resuming.
+    - t: '**Setup & Workpiece**: Clamp the broach and complete total teeth (<=149), groups, rise/pitch, and angles in [Workpiece Parameters](section_3.html).'
+    - t: '**Retract & Direction**: Verify safe **Retract Pos X/Y/Z**, **Broach Type** (Flat/Round), **Grind Mode** (Single/Batch), **Grind Dir**, and **Grind Order** in [Grinding Setup](section_2.html).'
+    - t: '**Single vs Batch**: Use **Single** for first-piece trial cuts; once qualified, switch to **Batch** so every new part restarts cleanly from the initial datum.'
+    - t: '**Dry Check**: Verify coolant flow and single-block the first tooth/flute before continuous AUTO operation.'
+    - t: '**Mid-Cycle Abort**: Use safe retract if stopping mid-cycle; check **Ground** tooth counts before resuming.'

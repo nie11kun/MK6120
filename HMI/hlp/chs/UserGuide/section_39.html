@@ -20,21 +20,21 @@
                         在<a href="section_10.html" class="highlight">吸铁台面磨削参数</a>界面对电磁吸盘工作台平面进行定期修平，以恢复装夹平面度基准。<br>
                     </p>
                     <ol class="list">
-                        <li>彻底清理电磁吸盘表面铁屑、油污及磕碰毛刺，通电充磁使台面处于正常吸合受力状态，并确保台面上无任何工装压板或测头伸出物。</li>
-                        <li>手轮轻触吸盘表面对刀后设定<b class="highlight">磨削起点.Z / 终点.Z</b>、<b class="highlight">磨削起始.Y</b> 及<b class="highlight">磨削起点.X / 终点.X</b>，确保砂轮完全覆盖待修整工作台区域并在行程两端留出安全越程。</li>
-                        <li>按砂轮实际宽度设定合理的<b class="highlight">平移步距.X</b>（一般取砂轮有效宽度的 1/3 ~ 1/2），若存在纵向微斜可通过<b class="highlight">锥度.Y</b> 微调。</li>
-                        <li>在<a href="section_18.html" class="highlight">通用工艺参数</a>设定较小的粗/精磨单次切深（推荐 0.005 ~ 0.015 mm）及足够冷却流量，确认无干涉后启动磨削。</li>
+                        <li>彻底清理电磁吸盘表面铁屑、油污及磕碰毛刺，通电充磁使台面处于正常吸合状态，并确保台面上无压板或测头伸出物。</li>
+                        <li>手轮轻触吸盘表面对刀后设定<b class="highlight">磨削起点.Z / 终点.Z</b>、<b class="highlight">磨削起始.Y</b> 及<b class="highlight">磨削起点.X / 终点.X</b>，确保砂轮完整覆盖工作台待修区域并留出安全越程。</li>
+                        <li>设定<b class="highlight">平移步距.X</b>（一般取砂轮有效宽度的 1/3 ~ 1/2）；如有纵向微斜可用<b class="highlight">锥度.Y</b>（单位为 mm 高度差，非角度）微调。</li>
+                        <li>在<a href="section_18.html" class="highlight">通用工艺参数</a>设定较小的粗/精磨切深（推荐 0.005 ~ 0.015 mm）及足够冷却流量后启动磨削。</li>
                     </ol>
                 </div>
-                <div class="head3">内圆加工操作流程
+                <div class="head3">内圆加工操作流程（竖直 Y 轴行星螺旋内插磨削）
                     <hr>
                     <p>
-                        当配备内圆砂轮及安装于头架旋转中心的内孔工件时，通过<a href="section_11.html" class="highlight">内圆加工参数</a>执行内孔圆弧往复磨削。<br>
+                        <a href="section_11.html" class="highlight">内圆加工参数</a>执行<b class="highlight">竖直轴线行星螺旋内插磨削</b>：内孔中心轴沿<b class="highlight">竖直 Y 轴</b>方向，砂轮在水平 <b class="highlight">X–Z 平面</b>按行星圆轨迹圆弧插补，并随<b class="highlight">磨削圈数</b>沿 <b class="highlight">-Y</b> 轴向向下进给至孔深；头架 C 轴不旋转。<br>
                     </p>
                     <ol class="list">
-                        <li>使用千分表找正内孔工件中心，将当前内圆中心坐标录入<b class="highlight">圆心.X / Y / Z</b>（确保砂轮处于内孔轴线中心位置）。</li>
-                        <li>测量并设定孔内侧<b class="highlight">右侧磨削接触.Z</b>、单向磨削<b class="highlight">磨削深度.Y</b> 及加工<b class="highlight">磨削圈数</b>（确保退出时砂轮不会碰撞孔壁或卡盘端面）。</li>
-                        <li>确认<b class="highlight">磨削位.A / B</b> 使砂轮轴线与工件内孔轴线保持水平平行，启动前先空运行验证退出轨迹。</li>
+                        <li>将内孔工件按竖直孔轴线装夹找正，测量孔中心在水平 X/Z 的坐标及孔顶面起始 Y 坐标，并手动输入<b class="highlight">圆心.X / Y / Z</b>。</li>
+                        <li>手动将砂轮靠至内孔 <b class="highlight">+Z 侧</b>孔壁并录入<b class="highlight">右侧磨削接触.Z</b>（系统以此定位水平行星半径，注意每次工艺进给都会自动向右+Z扩孔更新该值），再设定沿 <b class="highlight">-Y</b> 向孔深的轴向总深<b class="highlight">磨削深度.Y</b>（mm）及<b class="highlight">磨削圈数</b>。</li>
+                        <li>手动设定<b class="highlight">磨削位.A / B</b> 使砂轮轴与竖直内孔安全对正（不得误将砂轮水平摆入），空运行确认孔内切入及退回中心无碰撞后启动。</li>
                     </ol>
                 </div>
             </div>

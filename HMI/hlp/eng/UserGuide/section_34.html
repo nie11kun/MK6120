@@ -15,32 +15,39 @@
                 </p>
                 <hr>
                 <img src="resources/img/auto_meas.png" height="280"><br>
-                <div class="head3">Automatic Probing &amp; Tool-Setting
+                <div class="head3">Auto Measurement &amp; Probing
                     <hr>
+                    <p>
+                        Auto measurement uses the touch probe to scan tooth rake, back, root, top land, or helical flutes and compute measured pitch/rise curves and grind start datums.<br>
+                    </p>
                     <ol class="list">
-                        <li>Enter accurate tooth/flute geometry on <a href="section_3.html" class="highlight">Workpiece Parameters</a> first.</li>
-                        <li>Jog the probe to the recommended tooth-1 start gap and teach <b class="highlight">Tooth1 Meas X / Y / Z / A / B</b> (plus <b class="highlight">C</b> for round broaches) on <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a>.</li>
-                        <li>Verify <b class="highlight">Probe Rad</b>, <b class="highlight">Stylus Len</b>, <b class="highlight">Safe Retract Y</b>, <b class="highlight">Backoff Dist</b>, and Z probing offsets.</li>
-                        <li>Select <b class="highlight">Meas Mode</b> (All / Rake / Rake+Bottom / Rake+Relief / Rake+Btm+Rel) and <b class="highlight">Meas Teeth</b> (All Teeth or First Tooth). For round-broach spline inspection, enable <b class="highlight">Gear Acc Meas</b>.</li>
-                        <li>Select AUTO mode, engage the auto-probing trigger switch, and press Cycle Start. Live progress appears in <b class="highlight">Curr Meas Tooth</b>, and results populate <a href="section_26.html" class="highlight">Grinding &amp; Measurement Data Tables</a>.</li>
+                        <li>Enter total teeth (max 149), grouped tooth/rise/pitch values, and flutes in <a href="section_3.html" class="highlight">Workpiece Parameters</a>.</li>
+                        <li>Jog the probe to Tooth 1 on <a href="section_25.html" class="highlight">Auto Tool-Setting</a> and record <b class="highlight">1st Meas X / Y / Z / A / B (and C for round broaches)</b>.</li>
+                        <li>Verify <b class="highlight">Probe Radius</b>, <b class="highlight">Probe Length</b> (base to ball tip INCLUDING ball radius), <b class="highlight">Safe Lift.Y</b>, <b class="highlight">Touch Retract</b>, and strictly positive <b class="highlight">Meas Rake Offs.Z</b> (MUST be &gt; 0; 0 causes a tooth crash on tooth 2+).</li>
+                        <li>Select <b class="highlight">Meas. Mode</b>: only <b class="highlight">0 = All</b> probes tooth back, fillet R, top land, and computes true tooth height &amp; rake-tip datum (Modes 1–2 do not probe the top land). Select <b class="highlight">All Teeth / 1st Tooth</b>, plus Gear/Straightness or <b class="highlight">Meas Lead</b> where applicable.</li>
+                        <li>When using <b class="highlight">Meas 1st Datum</b> with <b class="highlight">Meas Angle != 0</b>, ensure <b class="highlight">Safe Y</b> is within <b class="highlight">1x Pin Dia</b> above the pin top (search stroke = 1x Pin Dia).</li>
+                        <li>Press Auto Measure and Cycle Start in AUTO; results populate <a href="section_26.html" class="highlight">Measure Data</a>.</li>
                     </ol>
                 </div>
-                <div class="head3">Manual Tool-Setting
+                <div class="head3">Safe Manual Touch-Off (Jog + Coordinate Write ↩)
                     <hr>
+                    <p>
+                        WARNING: Because auto-probing hardware mode is enabled by default, the legacy PLC Manual Tool-Setting switch is unreachable/unsafe and can start automatic grinding immediately after M0 in ops 5–8. Always perform manual touch-off via HMI as follows:<br>
+                    </p>
                     <ol class="list">
-                        <li>Select the target <b class="highlight">Process Choice</b> on <a href="section_2.html" class="highlight">Grinding Setup</a>, engage manual tool-setting mode, and start the cycle.</li>
-                        <li>Once the prompt <b class="highlight">Manual tool-set active, jog to touch</b> appears, use MPG handwheel carefully to bring the wheel into light spark touch with tooth 1.</li>
-                        <li>Retract or confirm to store updated Z/Y/C starting contact coordinates.</li>
+                        <li>In JOG / MPG handwheel mode, carefully touch the grinding wheel to Tooth 1 / Flute 1 (do NOT press the legacy PLC Manual Tool-Set key).</li>
+                        <li>Open the target grinding screen (<a href="section_4.html" class="highlight">Rake</a>, <a href="section_7.html" class="highlight">Through</a>, or <a href="section_12.html" class="highlight">Helical</a>) and press the <b class="highlight">Coordinate Write (↩)</b> buttons beside each axis field to record live positions.</li>
+                        <li>Verify the first tooth in <b class="highlight">Single</b> mode before switching to <b class="highlight">Batch</b> mode.</li>
                     </ol>
                 </div>
-                <div class="head3">Tool-Setting Alarms
+                <div class="head3">Common Probing Alarms
                     <hr>
-                    <div class="alarm1">Auto-Probing Alarm Messages
+                    <div class="alarm1">Auto-Measurement Alarms
                         <ol class="list">
-                            <li><b class="highlight">Y safe height too low, check!</b> — Probe contacted a tooth crest while indexing along Z. Increase <b class="highlight">Safe Retract Y</b>.</li>
-                            <li><b class="highlight">Probe cannot enter tooth gap (Y)</b> — Stylus hit tooth wall entering the gullet. Verify tooth-1 Z position and Z offsets.</li>
-                            <li><b class="highlight">Probe failed to detect rake face (Z)</b> / <b class="highlight">Probe failed to detect tooth back (Z)</b> / <b class="highlight">Probe failed to detect root (Y)</b> / <b class="highlight">Probe failed to detect relief face (Y)</b> — Search stroke finished without trigger. Check tooth pitch/depth and I/O probe channel.</li>
-                            <li><b class="highlight">Probe failed to detect tooth (C)</b> / <b class="highlight">OD runout &gt; limit</b> — Re-indicate round broach concentricity before re-probing.</li>
+                            <li><b class="highlight">Safe Y height too low</b> — Probe triggered during Z traverse; increase <b class="highlight">Safe Lift.Y</b>.</li>
+                            <li><b class="highlight">Probe cannot enter tooth gap (Y)</b> — Collision during Y entry (or C-axis tooth search failure); check <b class="highlight">1st Meas.Z</b> and ensure <b class="highlight">Meas Rake Offs.Z &gt; 0</b>.</li>
+                            <li><b class="highlight">Probe failed to detect rake / relief / root / workpiece / pin</b> — Stroke ended without trigger; check pitch, probe signal relay, and pin <b class="highlight">Safe Y</b> (within 1x Pin Dia).</li>
+                            <li><b class="highlight">Fillet R / straightness fit error / probe enable alarm</b> — Check probe radius, contact offsets, and probe relay enable/reset signals.</li>
                         </ol>
                     </div>
                 </div>

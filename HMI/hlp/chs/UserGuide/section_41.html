@@ -18,24 +18,24 @@
                 <div class="head3">何时使用参数备份与恢复
                     <hr>
                     <p>
-                        每当完成一种新规格拉刀的完整试切、工艺调试、或重大基准标定与配置调整后，强烈建议立即执行<b class="highlight">参数备份</b>，以便在换型复产或误改参数时快速完整恢复。<br>
+                        每当完成一种新规格拉刀的完整试切、工艺调试、或重大基准标定与配置调整后，强烈建议立即执行<b class="highlight">参数备份</b>，以便在换型复产或误改参数时快速恢复核心工艺设置。<br>
                     </p>
                 </div>
                 <div class="head3">参数备份标准步骤
                     <hr>
                     <ol class="list">
                         <li>打开<a href="section_28.html" class="highlight">参数备份与恢复界面</a>，将<b class="highlight">模式选择</b>设为“备份”。</li>
-                        <li>选择<b class="highlight">备份路径</b>（内部 SPF / 前 USB / CF 卡），输入<b class="highlight">备份目录</b>（目录需真实存在）与易识别的<b class="highlight">文件名称</b>（不含扩展名）。</li>
-                        <li>选择<b class="highlight">备份模式</b>：常规完整存档推荐选“所有变量”；仅备份特定工艺列表时选“自定义变量”，此时系统将读取<b class="highlight">列表目录 / 列表名称 / 列表行数</b>中指定的清单。</li>
-                        <li>在自动方式下启动主程序或按下对应触发开关执行备份，底部消息栏实时提示正在写入的文件与进度；完成后务必将<b class="highlight">模式选择</b>切回“加工”。</li>
+                        <li>选择<b class="highlight">备份路径</b>（内部 SPF / 前 USB / CF 卡），输入<b class="highlight">必须已真实存在的备份目录</b>与纯 ASCII <b class="highlight">文件名称</b>（不含扩展名；内部 SPF 模式下目录+文件名建议不超过 23 个字符）。</li>
+                        <li>选择<b class="highlight">备份模式</b>：“所有变量”备份核心配置与 R 参数（注意：<b class="highlight">测量/磨削结果表、修整历史 1~50 行及 CNC 齿形文件名</b>不包含在内）；“自定义变量”则按<b class="highlight">列表目录 / 列表名称 / 列表行数</b>（须为含 <b>;</b> 注释与空行的精确总行数）读取清单备份。</li>
+                        <li>在自动方式下启动主程序执行备份，状态栏提示“数据保存完成”；结束后务必将<b class="highlight">模式选择</b>切回“加工”。</li>
                     </ol>
                 </div>
                 <div class="head3">参数恢复操作与注意事项
                     <hr>
                     <ol class="list">
-                        <li>将<b class="highlight">模式选择</b>设为“恢复”，选定<b class="highlight">恢复路径</b>（内部 SPF / 后 USB / 前 USB / CF 卡）并准确填入已有备份的<b class="highlight">恢复目录</b>与<b class="highlight">文件名称</b>。</li>
-                        <li>启动恢复循环后系统将逐项写回保存的参数并提示恢复完成；注意<b class="highlight">工件数据（或部分全局基准）是否覆写</b>取决于当前备份集范围，重要基准参数建议单独留档。</li>
-                        <li>恢复完成后必须先将<b class="highlight">模式选择</b>切回“加工”，再切换屏幕核对核心工件参数与基准坐标，切勿在未复核状态直接启动磨削循环！</li>
+                        <li>将<b class="highlight">模式选择</b>设为“恢复”，选定<b class="highlight">恢复路径</b>（内部 SPF / 后 USB / 前 USB / CF 卡）并准确填入<b class="highlight">恢复目录</b>与<b class="highlight">文件名称</b>。</li>
+                        <li>启动主程序执行恢复直至提示完成；注意是否覆写工件/全局基准取决于该备份文件的包含范围，测头/磨削数据表与修整历史需单独关注。</li>
+                        <li>恢复完成后必须先将<b class="highlight">模式选择</b>切回“加工”，再逐页核对核心工件参数与基准坐标，确认无误后方可启动磨削！</li>
                     </ol>
                 </div>
             </div>

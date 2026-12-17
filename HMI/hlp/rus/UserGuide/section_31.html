@@ -11,33 +11,35 @@
             <div class="head2">Руководство по интерполяционной и врезной правке роликом
                 <hr>
                 <p>
-                    <a href="section_21.html" class="highlight">Параметры интерполяционной правки роликом</a> · <a href="section_22.html" class="highlight">Параметры врезной правки роликом</a> · <a href="section_30.html" class="highlight">Обзор правки круга</a><br>
+                    <a href="section_21.html" class="highlight">Параметры интерполяционной правки роликом</a> · <a href="section_22.html" class="highlight">Параметры врезной правки роликом</a> · <a href="section_30.html" class="highlight">Обзор правки круга и общий порядок работы</a><br>
                 </p>
                 <hr>
-                <div class="head3">Выбор круга и позиции ролика
+                <div class="head3">Выбор круга и позиции правящего ролика
                     <hr>
                     <p>
-                        Экраны интерполяционной и врезной правки поддерживают <b class="highlight">Выбор круга</b> (Круг 1 / Круг 2) и несколько позиций <b class="highlight">Выбора ролика</b> (Лев-Пер., Лев-Задн., Прав-Пер., Прав-Задн.; позиция Лев-Задн. включается в <a href="section_29.html" class="highlight">Экране конфигурации станка</a>). Для каждой позиции сохраняются базы X/Y/Z и геометрия ролика.<br>
+                        Экраны интерполяционной и врезной правки поддерживают <b class="highlight">Выбор круга</b> (Круг 1 / Круг 2) и <b class="highlight">Выбор ролика</b> (Лев-Пер, Лев-Зад, Пр-Пер, Пр-Зад; Лев-Зад включается в <a href="section_29.html" class="highlight">Конфигурации станка</a>). Два столбца таблицы соответствуют режимам <b class="highlight">Диаметр</b> и <b class="highlight">Толщина</b>.<br>
                     </p>
                     <p class="parameterExplain">
-                        После замены оправки круга или шайб обязательно обновите параметры «Длина оправки», «Толщина шайбы» и «Толщина круга».<br>
+                        При изменении длины оправки, толщины проставки или круга расчёт баз по Z выполняется автоматически при вводе значения.<br>
                     </p>
                 </div>
-                <div class="head3">Интерполяционная правка роликом
+                <div class="head3">Порядок интерполяционной правки роликом
                     <hr>
                     <ol class="list">
-                        <li>Откройте <a href="section_21.html" class="highlight">Параметры интерполяционной правки роликом</a> и выберите активный <b class="highlight">Круг</b> и <b class="highlight">Ролик</b>.</li>
-                        <li>Введите измеренные <b class="highlight">Радиус дуги</b>, <b class="highlight">Диаметр ролика</b>, <b class="highlight">Шайба ролика</b> и <b class="highlight">Толщ. до дуги</b>.</li>
-                        <li>Выполните пробное касание круга с роликом и запишите <b class="highlight">База правки X / Y</b> и <b class="highlight">Торц. база Z</b>.</li>
-                        <li>На <a href="section_20.html" class="highlight">Главном экране правки</a> укажите <b class="highlight">Путь / Папку / Имя программы профиля</b>, <b class="highlight">Высоту зуба</b> и <b class="highlight">Скорость / Направление ролика</b>, затем запустите правку в режиме AUTO.</li>
+                        <li>На экране <a href="section_21.html" class="highlight">Интерполяционной правки</a> выберите <b class="highlight">Круг</b>, <b class="highlight">Ролик</b> и задайте <b class="highlight">Углы правки A / B</b>.</li>
+                        <li>Введите <b class="highlight">Радиус</b>, <b class="highlight">Диам. ролика</b>, <b class="highlight">Шайба ролика</b>, <b class="highlight">Торец до дуги</b>, а также <b class="highlight">Длину оправки / шайбу / толщину круга</b>.</li>
+                        <li>После пробного касания введите <b class="highlight">База X / Y</b> и <b class="highlight">База торца Z</b> (касание торца ролика со шпинделем круга) — расчётные базы в таблице обновятся автоматически.</li>
+                        <li>На <a href="section_20.html" class="highlight">Главном экране правки</a> проверьте <b class="highlight">Путь УП</b> (Внутр.), <b class="highlight">Каталог</b> (напр. SHAPE), <b class="highlight">Имя УП</b> (без .SPF) и <b class="highlight">Высоту зуба</b>.</li>
+                        <li>Проверьте направление вращения и скорость ролика, затем запустите цикл в AUTO.</li>
                     </ol>
                 </div>
-                <div class="head3">Врезная правка накатного типа
+                <div class="head3">Порядок фасонной врезной правки роликом
                     <hr>
                     <ol class="list">
-                        <li>Откройте <a href="section_22.html" class="highlight">Параметры врезной правки роликом</a> и проверьте выбранный <b class="highlight">Круг</b>, <b class="highlight">Ролик</b> и углы A/B.</li>
-                        <li>Проверьте <b class="highlight">Шайба ролика</b>, <b class="highlight">От торца до дна</b> и текущие координаты контакта <b class="highlight">Тек. контакт Y</b> / <b class="highlight">База правки Z</b>.</li>
-                        <li>Задайте <b class="highlight">Время выхаживания</b> (обычно 0.5–5 с) и <b class="highlight">Линейную скорость ролика</b>, затем запустите цикл.</li>
+                        <li>На экране <a href="section_22.html" class="highlight">Врезной правки</a> выберите <b class="highlight">Круг</b>, <b class="highlight">Ролик</b> и <b class="highlight">Углы правки A / B</b>.</li>
+                        <li>Проверьте размеры шайбы/оправки, <b class="highlight">Базы X / Y / Z</b> и <b class="highlight">Тек. контакт.Y</b>.</li>
+                        <li>Задайте <b class="highlight">Время выдержки</b> (рекомендуется 0.5 ~ 3 s) и <b class="highlight">Лин. ск. ролика</b>.</li>
+                        <li>Запустите цикл в AUTO: круг врежется по оси Y, выдержит паузу и автоматически отойдёт.</li>
                     </ol>
                 </div>
             </div>

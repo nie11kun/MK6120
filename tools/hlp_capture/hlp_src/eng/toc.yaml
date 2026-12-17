@@ -22,7 +22,7 @@ parts:
   - ref: section_7.html
     title: Through-Grinding Parameters
   - ref: section_8.html
-    title: Relief-Backing Grinding Parameters
+    title: Back-off Grinding Parameters
   - ref: section_9.html
     title: Tooth-End Face Grinding Parameters
   - ref: section_10.html
@@ -40,7 +40,7 @@ parts:
   - ref: section_16.html
     title: Through-Grinding Process Parameters
   - ref: section_17.html
-    title: Relief-Backing Process Parameters
+    title: Back-off Process Parameters
   - ref: section_18.html
     title: End-Face / Chuck / ID Process Parameters
   - ref: section_19.html
@@ -82,7 +82,7 @@ parts:
   - ref: section_36.html
     title: Rake Face & Tooth Back Grinding Guide
   - ref: section_37.html
-    title: Relief Face & Relief-Backing Grinding Guide
+    title: Relief Face & Back-off Grinding Guide
   - ref: section_38.html
     title: Through-Grinding & Tooth-End Face Guide
   - ref: section_39.html

@@ -7,24 +7,23 @@ blocks:
     h: 280
 - h3: Access Levels & Authorization
   body:
+  - p: 'MK6120 enforces Siemens standard access levels to protect machine safety and hardware configuration integrity:'
   - table:
     - - Access Level
       - Typical Role
       - Permitted Operations
     - - Key Switch 0–1
       - Machine Operator
-      - Routine monitoring, pass counts/infeed adjustments, workpiece specs, cycle triggers
-    - - Key Switch 3 (ac4)
-      - Setter / Supervisor
-      - Base offsets, advanced dressing/datum setup, and password entry screen access
-    - - After Password Auth
+      - View status, routine passes/feeds, workpiece dims, trigger dressing & probing
+    - - Key Switch 3
+      - Process Setter / Lead
+      - Advanced offsets, helical/indexing setup, and [Backup & Restore](section_28.html)
+    - - User Password (Level 3) + Config Code
       - Commissioning / Service
-      - Geometry axis order, round-broach option, I/O channel, 2nd probe, Left-Rear dresser, factory reset
-- h3: Configuration Precautions
+      - 'Extended Menu [Machine Config](section_29.html): axis order, round-broach, I/O mode, 2nd probe, L-Rear dresser & Reset Config'
+- h3: Configuration & Reset Cautions
   body:
   - steps:
-    - t: Never alter **Geometry Axis Choice** or **I/O Signal Mode** unless matched to the machine's electrical/PLC schematics.
-    - t: When enabling **Round Broach**, **2nd Datum Probe**, or **Left-Rear Dresser**, immediately inspect newly exposed
-        screens and datum calibration parameters.
-    - t: Always perform a full backup in [Parameter Backup & Restore Screen](section_28.html) before triggering **Reset Data
-        to Machine Default Configuration**.
+    - t: Before changing **Geometry Axis Order** or **I/O Signal Mode**, verify wiring diagrams and PLC logic so axis mapping and interlocks remain valid.
+    - t: After adding/removing round-broach hardware or the **Left-Rear Dresser**, update [Machine Configuration](section_29.html); **2nd Ref Probe** affects X/Y [Probe Calib](section_25.html) channel selection only.
+    - t: '**Reset Config** resets only the 6 Machine Config switches on this screen to 0 (it does not clear grinding/datum parameters), though backing up via [Backup & Restore](section_28.html) beforehand is good practice.'

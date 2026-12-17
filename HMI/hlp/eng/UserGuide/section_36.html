@@ -14,21 +14,27 @@
                     <a href="section_4.html" class="highlight">Rake Face Grinding Parameters</a> · <a href="section_5.html" class="highlight">Tooth Back Grinding Parameters</a> · <a href="section_13.html" class="highlight">Rake Face Process Parameters</a> · <a href="section_14.html" class="highlight">Tooth Back Process Parameters</a><br>
                 </p>
                 <hr>
-                <div class="head3">Rake Face Grinding (Bottom, Side &amp; Back-Side Relief)
+                <div class="head3">Rake Face Workflow (Root, Side &amp; Back Touch)
                     <hr>
+                    <p>
+                        <a href="section_4.html" class="highlight">Rake Face Grinding</a> executes <b class="highlight">Bottom (vertical)</b> stages first, then <b class="highlight">Side (horizontal)</b> stages; enabling <b class="highlight">Back Touch</b> also touches up the adjacent tooth back during side grinding.<br>
+                    </p>
                     <ol class="list">
-                        <li>Confirm <b class="highlight">Grind Pos A / B</b> and <b class="highlight">Work Mount C</b> on <a href="section_4.html" class="highlight">Rake Face Grinding Parameters</a>. Enable <b class="highlight">CNC Interp</b> only when scanning flat-broach profiles by contour program.</li>
-                        <li>Select <b class="highlight">Pitch Mode</b> (Measured recommended after probing), <b class="highlight">Tooth Rise</b>, and <b class="highlight">Rise Setting</b> (Sync Rise / BtmOnly / TopOnly).</li>
-                        <li>Use the auto-start calculation keys with <b class="highlight">Tip-to-Wheel Offset Z / Y</b> and <b class="highlight">Wheel Datum Shift X</b> to compute Tooth-1 Start positions, then refine <b class="highlight">Start Offset Z / Y</b> after trial passes.</li>
-                        <li>Optionally enable <b class="highlight">Back-Side Relief</b> (incompatible with <b class="highlight">Inclined Feed</b>) to finish adjacent tooth backs during batch rake side grinding; set <b class="highlight">Tooth Width Comp</b> carefully.</li>
+                        <li>Set <b class="highlight">Grind Pos.A / B</b> manually (NOT auto-calculated in Round mode) and <b class="highlight">Workpiece Angle.C</b> (Flat Broach with round-broach option only); enable <b class="highlight">CNC Interpol.</b> only when scanning CNC profiles.</li>
+                        <li>Verify tooth counts/rises in <a href="section_3.html" class="highlight">Workpiece Parameters</a>, then verify <b class="highlight">Pitch Mode</b>, <b class="highlight">Tooth Rise</b>, and <b class="highlight">Rise Mode</b> (Sync Rise / Root Only / Top Only) on <a href="section_4.html" class="highlight">Rake Face Grinding</a>.</li>
+                        <li>Use auto-start calculation with <b class="highlight">Start-Tip.Z / Y</b> and <b class="highlight">Wheel Offs.X</b>, verify Tooth 1 in Single mode, and fine-tune <b class="highlight">Start Offset.Z / Y</b>.</li>
+                        <li>Trim X-axis taper with <b class="highlight">Axial Offs Ang.Y</b> and <b class="highlight">Comp Angle.X / Z</b>. Turn <b class="highlight">New Wheel Calib</b> ON only once when changing to a newly mounted wheel (it auto-resets OFF; keep OFF during routine dressing).</li>
                     </ol>
                 </div>
-                <div class="head3">Tooth Back Grinding
+                <div class="head3">Tooth Back Workflow
                     <hr>
+                    <p>
+                        <a href="section_5.html" class="highlight">Tooth Back Grinding</a> separates Bottom and Side stages in <a href="section_14.html" class="highlight">Tooth Back Process</a>:<br>
+                    </p>
                     <ol class="list">
-                        <li>Set <b class="highlight">Start X / End X</b>, <b class="highlight">Grind Pos A / B</b>, and <b class="highlight">Tooth1 Start Z / Y</b> on <a href="section_5.html" class="highlight">Tooth Back Grinding Parameters</a>.</li>
-                        <li>Configure <b class="highlight">Inclined Feed</b> and <b class="highlight">Inclined Angle</b> if plunging diagonally along the back slope.</li>
-                        <li>Monitor <b class="highlight">Diff to Rake Y</b> on <a href="section_14.html" class="highlight">Tooth Back Process Parameters</a> to keep back height aligned with rake root datum.</li>
+                        <li>Verify <b class="highlight">1st Tooth Start.Z / Y</b>, <b class="highlight">Grind Start/End.X</b>, and A/B angles.</li>
+                        <li>Configure <b class="highlight">Inclined Feed</b> and <b class="highlight">Inclined Angle</b> (between Rake Angle and 90° - Back Angle from vertical).</li>
+                        <li>Monitor <b class="highlight">Diff to Rake.Y</b> on <a href="section_14.html" class="highlight">Tooth Back Process</a> to ensure smooth root blend.</li>
                     </ol>
                 </div>
             </div>

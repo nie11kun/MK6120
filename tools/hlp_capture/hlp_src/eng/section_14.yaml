@@ -5,63 +5,60 @@ blocks:
 - img:
     src: proc_back_root.png
     h: 300
-- note: This screen is organized into tabs for Bottom Grinding and Side Grinding (plus Back-Side Relief where applicable).
-    Every process supports independent Rough, Semi-Rough, Semi-Finish, and Finish stage settings.
+- note: Organized into Bottom and Side tabs for independent tooth-back process stages.
 - h3: Screen Parameter Definitions
   body:
   - params:
     - id: S14D1
-      name: Rough
-      rec: Two-Way
+      name: 1-Way / 2-Way Mode (Bottom)
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECH_ADDED[121], TECH_ADDED[131], TECH_ADDED[141], TECH_ADDED[151]
-      readonly: true
-      text: Sets One-Way or Two-Way pass mode for tooth-back bottom grinding stages.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S14D2
-      name: Rough
+      name: Cycles (Bottom)
       rec: Determined by stock allowance
       range: Positive integer (cycles)
       var: TECH_ADDED[122], TECH_ADDED[132], TECH_ADDED[142], TECH_ADDED[152]
       text: Pass count per stage during tooth-back bottom grinding.
     - id: S14D3
-      name: Rough
+      name: Feed Depth (Bottom)
       rec: 0.01 ~ 0.05
       range: mm / pass
       var: TECH_ADDED[123], TECH_ADDED[133], TECH_ADDED[143], TECH_ADDED[153]
       text: Vertical infeed depth per pass during tooth-back bottom grinding.
     - id: S14D4
-      name: Rough
+      name: Grind Speed (Bottom)
       rec: Per precision target
       range: mm/min
       var: TECH_ADDED[124], TECH_ADDED[134], TECH_ADDED[144], TECH_ADDED[154]
       text: Feedrate per stage during tooth-back bottom grinding.
     - id: S14D5
-      name: Rough
+      name: Dress Set (Bottom)
       rec: Per wheel wear rate
       range: Positive integer (cycles)
       var: TECH_ADDED[125], TECH_ADDED[135], TECH_ADDED[145], TECH_ADDED[155]
       text: Pass interval triggering automatic wheel dressing during bottom grinding.
     - id: S14D6
-      name: Rough
+      name: Wheel Line Spd (Bottom)
       rec: Per wheel specification
       range: '>= 0 (m/s)'
       var: TECH_ADDED[126], TECH_ADDED[136], TECH_ADDED[146], TECH_ADDED[156]
-      readonly: true
-      text: Configured constant wheel surface speed for bottom grinding.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S14D7
-      name: Rough
-      rec: Updated in real time
-      range: rpm (read-only)
+      name: Head RPM (Bottom)
+      rec: Manual RPM for round broach
+      range: '>= 0 (manual input)'
       var: TECHNOLOGY[258], TECHNOLOGY[259], TECHNOLOGY[260], TECHNOLOGY[261]
       ac: 4
-      text: Workhead rotation speed during round broach bottom grinding.
+      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      unit: rpm
     - id: S14D8
-      name: Rough
+      name: Wheel RPM (Bottom)
       rec: Per wheel specification
       range: '>= 0 (rpm)'
       var: TECH_ADDED[127], TECH_ADDED[137], TECH_ADDED[147], TECH_ADDED[157]
-      readonly: true
-      text: Grinding wheel spindle RPM during bottom grinding.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S14D9
       name: 1st Tooth Cumul.
       rec: Updated in real time
@@ -80,14 +77,14 @@ blocks:
     - id: S14D11
       name: Ground
       rec: Actual processed count
-      range: Real number
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[129]
-      text: Accumulated processed tooth/workpiece count for bottom grinding.
+      text: Teeth (or flutes) already completed in the active cycle; resets to 0 on cycle start.
     - id: S14D12
       name: Dress Set
       rec: Per operator experience
-      range: Real number
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[130]
       text: Number of teeth/parts between automatic dressings triggered during bottom grinding.
@@ -103,59 +100,57 @@ blocks:
       rec: 'Recommended: Yes after finish dressing'
       range: 0 = No, 1 = Yes
       var: LADAO[161]
-      text: Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.
+      text: When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).
     - id: S14D15
-      name: Rough
-      rec: Two-Way
+      name: 1-Way / 2-Way Mode (Side)
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECH_ADDED[161], TECH_ADDED[171], TECH_ADDED[181], TECH_ADDED[191]
-      readonly: true
-      text: Sets One-Way or Two-Way infeed per stage for tooth-back side grinding.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S14D16
-      name: Rough
+      name: Cycles (Side)
       rec: As required
-      range: Real number
+      range: Positive integer (cycles)
       var: TECH_ADDED[162], TECH_ADDED[172], TECH_ADDED[182], TECH_ADDED[192]
       text: Pass count per stage during tooth-back side grinding.
     - id: S14D17
-      name: Rough
+      name: Feed Depth (Side)
       rec: 0.005 ~ 0.02
       range: Real number
       var: TECH_ADDED[163], TECH_ADDED[173], TECH_ADDED[183], TECH_ADDED[193]
       text: Lateral infeed depth per pass during tooth-back side grinding.
     - id: S14D18
-      name: Rough
+      name: Grind Speed (Side)
       rec: Determined by process
       range: Real number
       var: TECH_ADDED[164], TECH_ADDED[174], TECH_ADDED[184], TECH_ADDED[194]
       text: Feedrate per stage during tooth-back side grinding.
     - id: S14D19
-      name: Rough
+      name: Dress Set (Side)
       rec: Set per wheel wear
-      range: Real number
+      range: Positive integer (cycles)
       var: TECH_ADDED[165], TECH_ADDED[175], TECH_ADDED[185], TECH_ADDED[195]
       text: Pass interval triggering automatic wheel dressing during side grinding.
     - id: S14D20
-      name: Rough
+      name: Wheel Line Spd (Side)
       rec: Per wheel specification
       range: '>= 0'
       var: TECH_ADDED[166], TECH_ADDED[176], TECH_ADDED[186], TECH_ADDED[196]
-      readonly: true
-      text: Configured constant wheel surface speed for side grinding.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S14D21
-      name: Rough
-      rec: Updated in real time
-      range: rpm (read-only)
+      name: Head RPM (Side)
+      rec: Manual RPM for round broach
+      range: '>= 0 (manual input)'
       var: TECHNOLOGY[262], TECHNOLOGY[263], TECHNOLOGY[264], TECHNOLOGY[265]
       ac: 4
-      text: Workhead rotation speed for round broach side grinding.
+      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      unit: rpm
     - id: S14D22
-      name: Rough
+      name: Wheel RPM (Side)
       rec: Per wheel specification
       range: '>= 0'
       var: TECH_ADDED[167], TECH_ADDED[177], TECH_ADDED[187], TECH_ADDED[197]
-      readonly: true
-      text: Active wheel spindle RPM during side grinding.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S14D23
       name: 1st Tooth Cumul.
       rec: Updated in real time

@@ -15,39 +15,38 @@
                 </p>
                 <hr>
                 <img src="resources/img/dress_main.png" height="280"><br><span class="parameterExplain">Red box: Standalone rough/finish dressing parameters and wheel diameter/thickness setup fields</span><br>
-                <div class="head3">Dressing Modes &amp; Dresser Types
+                <div class="head3">Dresser Types &amp; Diameter vs Thickness Modes
                     <hr>
                     <p>
-                        The MK6120 CNC Broach Grinder supports three wheel dressing methods: <b class="highlight">Interpolation</b> (contour profile dressing using a diamond roller), <b class="highlight">Forming</b> (plunge dressing with a profiled diamond roller), and <b class="highlight">Diamond</b> (single/dual-flank diamond point dressing). Dressing runs either as <b class="highlight">Standalone Dressing</b> or <b class="highlight">In-Cycle Auto Dressing</b> triggered by pass or tooth intervals.<br>
+                        MK6120 supports <b class="highlight">Interpol.</b> (CNC profile interpolation), <b class="highlight">Form Roll</b> (plunge forming roller), and <b class="highlight">Diamond</b> (single-point/face) dressing in two modes: <b class="highlight">Diameter</b> (peripheral/profile wheels for rake, back, through, back-off, helical; deducts 2×dY) and <b class="highlight">Thickness</b> (tilted dish/cup wheels dressed on the end face for relief grinding; deducts 1×dY).<br>
                     </p>
                     <table class="tableStyle" border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><th>Dressing Method</th><th>Typical Application</th><th>Parameter Screen</th><th>Operation Guide</th></tr>
-                        <tr><td>Roller Interpolation</td><td>Complex or standard rake, tooth-back, and custom gullet profiles</td><td><a href="section_21.html" class="highlight">Roller Interpolation</a></td><td><a href="section_31.html" class="highlight">Roller Dressing Guide</a></td></tr>
-                        <tr><td>Roller Forming</td><td>High-volume fixed arc grooves or uniform form slots</td><td><a href="section_22.html" class="highlight">Roller Plunge Forming</a></td><td><a href="section_31.html" class="highlight">Roller Dressing Guide</a></td></tr>
-                        <tr><td>Diamond Point</td><td>Flat relief, angular flanks, and OD/thickness truing</td><td><a href="section_23.html" class="highlight">Diamond Point Dressing</a></td><td><a href="section_32.html" class="highlight">Diamond Dressing Guide</a></td></tr>
+                        <tr><th>Dressing Type</th><th>Application</th><th>Parameter Screen</th><th>Operation Guide</th></tr>
+                        <tr><td>Interpol.</td><td>Rake, tooth back &amp; custom CNC profiles</td><td><a href="section_21.html" class="highlight">Roller Interp Params</a></td><td><a href="section_31.html" class="highlight">Roller Dressing Guide</a></td></tr>
+                        <tr><td>Form Roll</td><td>High-volume fixed arc or form grooves</td><td><a href="section_22.html" class="highlight">Roller Plunge Params</a></td><td><a href="section_31.html" class="highlight">Roller Dressing Guide</a></td></tr>
+                        <tr><td>Diamond</td><td>Flat/angled periphery &amp; side face truing</td><td><a href="section_23.html" class="highlight">Diamond Pen Params</a></td><td><a href="section_32.html" class="highlight">Diamond Dressing Guide</a></td></tr>
                     </table>
                 </div>
-                <div class="head3">Standalone Dressing Procedure
+                <div class="head3">Standalone Dressing Workflow
                     <hr>
                     <ol class="list">
-                        <li>Verify the workpiece and probe are retracted clear of wheel interference zones.</li>
-                        <li>Open <a href="section_20.html" class="highlight">Wheel Dressing Main Screen</a>, confirm <b class="highlight">Process Choice</b>, <b class="highlight">Dress Mode</b> (Diameter or Thickness), and <b class="highlight">Dresser Type</b> (Interpolation / Forming / Diamond).</li>
-                        <li>Verify <b class="highlight">Wheel State</b>: select <b class="highlight">New Wheel</b> after mounting a new or uncalibrated wheel and enter measured <b class="highlight">New Wheel Dia</b>, <b class="highlight">New Wheel Width</b>, <b class="highlight">New Wheel Lift</b>, <b class="highlight">Datum Wheel Dia</b>, and <b class="highlight">Curr.Wheel Dia</b>. Keep <b class="highlight">Old Wheel</b> for subsequent dressings.</li>
-                        <li>Configure standalone <b class="highlight">Rough Passes / Infeed / Feed</b>, <b class="highlight">Finish Passes / Infeed / Feed</b>, and <b class="highlight">Wheel Speed</b> (spindle RPM updates automatically from current diameter).</li>
-                        <li>Confirm <b class="highlight">Wheel Choice</b>, <b class="highlight">Roller Choice</b>, and dressing datum/angle coordinates on the active dresser sub-screen.</li>
-                        <li>Engage the panel Dress trigger switch, switch to AUTO mode, and press Cycle Start. After completion, the controller updates contact datums and automatically resets Wheel State to Old Wheel.</li>
+                        <li>Retract the workpiece and probe clear of the wheel interference zone.</li>
+                        <li>On <a href="section_20.html" class="highlight">Wheel Dressing Main Screen</a>, select <b class="highlight">Process</b> (wear compensation target), <b class="highlight">Dress Mode</b> (Diameter / Thickness), and <b class="highlight">Dresser Type</b> (Interpol. / Form Roll / Diamond).</li>
+                        <li>Verify <b class="highlight">Wheel State</b>: select <b class="highlight">New Whl</b> when mounting a fresh wheel and enter measured <b class="highlight">New Wheel Dia</b> (or <b class="highlight">New Wheel Thk</b>, <b class="highlight">Ref Wheel Dia</b>, <b class="highlight">Wheel Taper</b> in Thickness mode) and <b class="highlight">New Wheel Lift</b> allowance (<b class="highlight">Curr Wheel Dia</b> and <b class="highlight">Curr Wheel Thk</b> are read-only auto updates). Keep <b class="highlight">Used Whl</b> otherwise.</li>
+                        <li>Configure <b class="highlight">Rough Times / Depth / Speed</b>, <b class="highlight">Fine Times / Depth / Speed</b>, and <b class="highlight">Wheel Line Spd</b> (or <b class="highlight">Wheel RPM</b> in constant-RPM mode).</li>
+                        <li>In the active sub-screen, verify <b class="highlight">Wheel Select</b>, <b class="highlight">Roller Select</b>, the Diameter/Thickness datum columns, and A/B angles.</li>
+                        <li>Trigger dressing and press Cycle Start in AUTO mode; NC performs rough/fine passes, updates wear coordinates, and resets <b class="highlight">Wheel State</b> to <b class="highlight">Used Whl</b>.</li>
                     </ol>
                     <p class="parameterExplain">
-                        Note: In-cycle automatic dressing triggered during grinding uses only the finish parameters configured in the active process screen (rough passes are skipped).<br>
+                        Mid-cycle automatic dressing always executes Fine dressing parameters (no rough passes).<br>
                     </p>
                 </div>
-                <div class="head3">Dressing Alarms &amp; Troubleshooting
+                <div class="head3">Common Alarms &amp; Recovery
                     <hr>
-                    <div class="alarm1">Common Wheel Size &amp; Position Alarms
+                    <div class="alarm1">Wheel Size Alarms
                         <ol class="list">
-                            <li><b class="highlight">Wheel too small, replace wheel!</b> — Active wheel diameter dropped below <b class="highlight">Wheel Min Dia</b> (or width below minimum thickness). Mount a new wheel, enter dimensions, and recalibrate contact datum.</li>
-                            <li><b class="highlight">Wheel too large, dress below max dia!</b> — Active wheel OD exceeds the allowed maximum grinding diameter. Perform standalone dressing until within range.</li>
-                            <li>When restoring an older profile from <a href="section_24.html" class="highlight">Dressing History Log</a>, verify the target record line, arbor length, spacer width, and tooth height before starting.</li>
+                            <li><b class="highlight">Wheel too small, replace new wheel!</b> — <b class="highlight">Curr Wheel Dia</b> dropped below <b class="highlight">Min Wheel Dia</b> (or thickness below <b class="highlight">Min Wheel Thk</b>). Mount a new wheel and re-establish datums.</li>
+                            <li>When reusing archived profiles in <a href="section_24.html" class="highlight">Dressing History</a>, distinguish <b class="highlight">Restore Dress Data</b> vs <b class="highlight">Restore Workpiece</b> and recalibrate roller datums before grinding.</li>
                         </ol>
                     </div>
                 </div>

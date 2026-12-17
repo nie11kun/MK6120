@@ -25,11 +25,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Positive integer (auto-summed across groups)</td>
+                                <td>1 ~ 149 (auto-summed)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total tooth count of the broach, automatically summed from all groups.<br>
+                            Total tooth count summed across Groups 1–10; hard NC upper limit is 149 teeth (read-only).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -77,7 +77,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total rise over full broach length, automatically summed from all group tooth counts × rises.<br>
+                            Auto-calculated total tooth rise: (Group 1 Teeth - 1) * Group 1 Rise + sum of (Teeth * Rise) for Groups 2–10 (N teeth have N-1 pitch steps, read-only).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -93,7 +93,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total pitch length over full broach, automatically summed from all group tooth counts × pitches.<br>
+                            Auto-calculated total pitch length: (Group 1 Teeth - 1) * Group 1 Pitch + sum of (Teeth * Pitch) for Groups 2–10 (read-only).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -105,11 +105,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>1 ~ Total Teeth</td>
+                                <td>1 ~ Total Teeth (Total Teeth + 1 allowed in non-CNC Rake)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            First tooth index to grind (must not exceed End Tooth).<br>
+                            First tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -120,11 +120,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Start Tooth ~ Total Teeth</td>
+                                <td>Start Tooth ~ Total Teeth (Total Teeth + 1 allowed in non-CNC Rake)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Last tooth index to grind (between Start Tooth and Total Teeth).<br>
+                            Last tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -244,7 +244,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workpiece tooth-back thickness parameter.<br>
+                            Axial tooth thickness along the Z axis.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -295,18 +295,31 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S3D19">Grind Order / Index Mode</a></td>
-                                <td>Recommended setting: Front-&gt;Back</td>
+                                <td><a class="var_mark" name="S3D19">Grind Order</a></td>
+                                <td>Recommended setting: 1st-&gt;Last</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 = Front-&gt;Back, 1 = Back-&gt;Front; 1 = Head+, -1 = Head-</td>
+                                <td>0 = 1st-&gt;Last, 1 = Last-&gt;1st</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Grinding tooth/flute progression order:<br>
-                            Front to Back: ascending order from front teeth rearward.<br>
-                            Back to Front: descending order from rear teeth forward.<br>
+                            Sets tooth progression order (1st-&gt;Last or Last-&gt;1st).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D23">Index Mode</a></td>
+                                <td>Recommended setting: Per headstock direction</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 = Head+, -1 = Head-</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Round broach mode only: selects headstock C-axis indexing direction (+ or -).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -336,7 +349,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Tooth rise per tooth (Y) for each group; summed into Total Rise.<br>
+                            Per-tooth rise increment for Groups 1–10 (Group 1 applies across Group 1 Teeth - 1 intervals).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -351,7 +364,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Tooth pitch (Z) per group; summed into Total Pitch.<br>
+                            Theoretical axial Z pitch per tooth for Groups 1–10 (Group 1 spans Group 1 Teeth - 1 intervals).<br>
                         </p>
                     </div>
                 </div>

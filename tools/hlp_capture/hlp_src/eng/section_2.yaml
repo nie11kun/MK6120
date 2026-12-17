@@ -13,34 +13,32 @@ blocks:
       rec: Retract near the positive X limit
       range: X-axis travel range
       var: LADAO[13]
-      text: 'X-axis park/retract position after machining.
-
-        Teachable from current X position.'
+      text: |-
+        X-axis park/retract position after machining.
+        Teachable from current X position.
     - id: S2D2
       name: Retract Pos.Y
       rec: Move upward near the positive Y limit
       range: Y-axis travel range
       var: INI[24]
-      text: 'Y-axis park/retract position after machining.
-
-        Teachable from current Y position.'
+      text: |-
+        Y-axis park/retract position after machining.
+        Teachable from current Y position.
     - id: S2D3
       name: Retract Pos.Z
       rec: Move near middle Z travel
       range: Z-axis travel range
       var: LADAO[472]
-      text: 'Z-axis park/retract position after machining.
-
-        Teachable from current Z position.'
+      text: |-
+        Z-axis park/retract position after machining.
+        Teachable from current Z position.
     - id: S2D4
       name: Head Safe.C
       rec: Convenient angle for loading/unloading
       range: 0 ~ 360°
       var: INI[28]
       ac: 4
-      text: 'Safe C-axis park angle moved to at program end (round broach / rotary cradle only).
-
-        Teachable from current position.'
+      text: Enabled only in Round Broach mode on machines with the round-broach option; sets the headstock C-axis safe parking angle after retract. Inactive in Flat Broach mode.
     - id: S2D5
       name: Broach Type
       rec: Select per workpiece type
@@ -50,17 +48,17 @@ blocks:
     - id: S2D6
       name: Process Select
       rec: Select per process requirement
-      range: 0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind
+      range: 0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind, 8 = Helical
       var: LADAO[38]
-      text: Selects the active grinding operation and switches grinding/process screens accordingly.
+      text: Selects the active grinding operation. 8 = Helical is available when the round-broach option is enabled.
     - id: S2D7
       name: Grind Mode
       rec: Select per production demand
       range: 0 = Single, 1 = Batch
       var: INI[27]
-      text: 'Single Piece: for first-article setup or rework; resumes from the last active contact position.
-
-        Batch Prod: for series production; always starts from the programmed initial workpiece contact.'
+      text: |-
+        Single Piece: for first-article setup or rework; resumes from the last active contact position.
+        Batch Prod: for series production; always starts from the programmed initial workpiece contact.
     - id: S2D8
       name: Grind Dir
       rec: Per workpiece mounting orientation
@@ -74,18 +72,18 @@ blocks:
       unit: '%'
       text: Live display of grinding spindle load percentage to monitor cutting force and touch-off contact.
     - id: S2D10
-      name: Spindle RPM
+      name: Spindle
       rec: Read-only display
       range: Read live by controller
       unit: rpm
       var: $R[299]
       readonly: true
-      text: Live read-only display of actual grinding wheel spindle speed (rpm).
+      text: Displays live wheel spindle speed in RPM (read-only).
     - id: S2D11
-      name: Dresser RPM
+      name: Dresser
       rec: Read-only display
       range: Read live by controller
       unit: rpm
       var: $R[297]
       readonly: true
-      text: Live read-only display of actual diamond dressing roller speed (rpm).
+      text: Displays live dressing roller speed in RPM (read-only).

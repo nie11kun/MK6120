@@ -17,24 +17,24 @@
                 <div class="head3">平刃后角磨削操作流程
                     <hr>
                     <p>
-                        <a href="section_6.html" class="highlight">平刃后角磨削参数</a>用于平面或圆拉刀齿顶平刃的后角磨削，支持通过<b class="highlight">齿升量模式</b>自动跟踪前后角测量所得齿升变化或标准理论齿升。<br>
+                        <a href="section_6.html" class="highlight">平刃后角磨削参数</a>用于平面或圆拉刀齿顶平刃的后角磨削（通常配合厚度方向修整的碗形/碟形砂轮），支持通过<b class="highlight">齿升量模式</b>自动跟踪实测或理论齿升。<br>
                     </p>
                     <ol class="list">
-                        <li>输入<b class="highlight">磨削位.A / B</b>、<b class="highlight">安全抬高.Y</b> 及首齿起始.Z / Y、起止.X。</li>
+                        <li>手动输入<b class="highlight">磨削位.A / B</b>、<b class="highlight">安全抬高.Y</b> 及首齿起始.Z / Y、磨削起/终点.X（圆拉刀模式下头架转速须在工艺画面手动输入）。</li>
                         <li>选择<b class="highlight">齿距模式</b>（测量 / 标准）与<b class="highlight">齿升量模式</b>（后角测量 / 前角测量 / 标准）。</li>
-                        <li>注意核对<b class="highlight">标记砂轮直径</b>与<b class="highlight">当前砂轮直径</b>及<b class="highlight">砂轮宽度补偿</b>，避免宽面砂轮偏移误差影响相邻齿顶刃带。</li>
-                        <li>试磨首段若干齿并检测实际齿升与后角刃宽后，利用<b class="highlight">起始偏置.Z / Y</b>、<b class="highlight">轴向偏移角.Y</b> 与<b class="highlight">轴向补偿角.X / Z</b> 精调平直度。</li>
+                        <li>核对<b class="highlight">标记砂轮直径/厚度</b>、厚度方向<b class="highlight">当前砂轮直径</b>与<b class="highlight">砂轮宽度补偿</b>，确保砂轮有效刃宽与相邻齿干涉校验无误。</li>
+                        <li>试磨首段若干齿并实测齿升与后角刃带后，微调<b class="highlight">起始偏置.Z / Y</b>、<b class="highlight">轴向偏移角.Y</b> 与<b class="highlight">轴向补偿角.X / Z</b>。</li>
                     </ol>
                 </div>
                 <div class="head3">铲背磨削操作流程
                     <hr>
                     <p>
-                        <a href="section_8.html" class="highlight">铲背磨削参数</a>主要用于需要周期性铲削以获得后角容屑空间或刃背落差的直槽/圆拉刀工件。<br>
+                        <a href="section_8.html" class="highlight">铲背磨削参数</a>用于对直槽平面或分度圆拉刀齿背顶面执行周期性退让铲背磨削。<br>
                     </p>
                     <ol class="list">
-                        <li>确认<b class="highlight">拉刀类型</b>及<a href="section_29.html" class="highlight">机床配置界面</a>开关：开启“铲背进刀方向设置显示”后可选择<b class="highlight">进刀方向</b>（Y负向 / X正向 / X负向）；圆拉刀铲背需设置<b class="highlight">铲背方向</b>（Z向或C向）、<b class="highlight">工件头数</b>与<b class="highlight">分度模式</b>（标准 / 测量）。</li>
-                        <li>若有奇数齿与偶数齿分度或中心微差需求，可填写<b class="highlight">偶数齿补偿角.C</b>。</li>
-                        <li>利用<b class="highlight">全长齿升量</b>、<b class="highlight">齿前补偿.Z</b>、<b class="highlight">齿后补偿.Z</b> 控制单齿铲削区域不碰伤前刃尖，确认安全抬高.Y 后启动循环。</li>
+                        <li>核对<b class="highlight">拉刀类型</b>：若在<a href="section_29.html" class="highlight">机床配置界面</a>开启“铲背进刀方向设置显示”可切换<b class="highlight">进刀方向</b>（Y负向 / X正向 / X负向）；<b class="highlight">铲背方向</b>（Z向 / C向）仅在<b class="highlight">圆拉刀</b>下启用并需确保本页头数与<a href="section_3.html" class="highlight">工件参数</a>“槽数”一致。</li>
+                        <li>若圆拉刀奇/偶数齿有分度微差，可填写<b class="highlight">偶数齿补偿角.C</b>。</li>
+                        <li>设定<b class="highlight">齿前补偿</b>与<b class="highlight">齿后补偿</b>（Z 向模式为 mm，圆拉刀 C 向模式为 °）避让前刃尖，并确保<b class="highlight">安全抬高.Y</b> &gt;= 齿深。</li>
                     </ol>
                 </div>
             </div>

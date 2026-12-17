@@ -1,57 +1,43 @@
 title: Wheel Dressing Overview & General Workflow
 head1: Machine Function Guide
-refs: '[Wheel Dressing Main Screen](section_20.html) · [Roller Interpolation & Plunge Dressing Guide](section_31.html) · [Diamond
-  Dressing & Custom Profile Guide](section_32.html)'
+refs: '[Wheel Dressing Main Screen](section_20.html) · [Roller Interpolation & Plunge Dressing Guide](section_31.html) · [Diamond Dressing & Custom Profile Guide](section_32.html)'
 blocks:
 - img:
     src: dress_main.png
     h: 280
-- h3: Dressing Modes & Dresser Types
+- h3: Dresser Types & Diameter vs Thickness Modes
   body:
-  - p: 'The MK6120 CNC Broach Grinder supports three wheel dressing methods: **Interpolation** (contour profile dressing using
-      a diamond roller), **Forming** (plunge dressing with a profiled diamond roller), and **Diamond** (single/dual-flank
-      diamond point dressing). Dressing runs either as **Standalone Dressing** or **In-Cycle Auto Dressing** triggered by
-      pass or tooth intervals.'
+  - p: 'MK6120 supports **Interpol.** (CNC profile interpolation), **Form Roll** (plunge forming roller), and **Diamond** (single-point/face) dressing in two modes: **Diameter** (peripheral/profile wheels for rake, back, through, back-off, helical; deducts 2×dY) and **Thickness** (tilted dish/cup wheels dressed on the end face for relief grinding; deducts 1×dY).'
   - table:
-    - - Dressing Method
-      - Typical Application
+    - - Dressing Type
+      - Application
       - Parameter Screen
       - Operation Guide
-    - - Roller Interpolation
-      - Complex or standard rake, tooth-back, and custom gullet profiles
-      - '[Roller Interpolation](section_21.html)'
+    - - Interpol.
+      - Rake, tooth back & custom CNC profiles
+      - '[Roller Interp Params](section_21.html)'
       - '[Roller Dressing Guide](section_31.html)'
-    - - Roller Forming
-      - High-volume fixed arc grooves or uniform form slots
-      - '[Roller Plunge Forming](section_22.html)'
+    - - Form Roll
+      - High-volume fixed arc or form grooves
+      - '[Roller Plunge Params](section_22.html)'
       - '[Roller Dressing Guide](section_31.html)'
-    - - Diamond Point
-      - Flat relief, angular flanks, and OD/thickness truing
-      - '[Diamond Point Dressing](section_23.html)'
+    - - Diamond
+      - Flat/angled periphery & side face truing
+      - '[Diamond Pen Params](section_23.html)'
       - '[Diamond Dressing Guide](section_32.html)'
-- h3: Standalone Dressing Procedure
+- h3: Standalone Dressing Workflow
   body:
   - steps:
-    - t: Verify the workpiece and probe are retracted clear of wheel interference zones.
-    - t: Open [Wheel Dressing Main Screen](section_20.html), confirm **Process Choice**, **Dress Mode** (Diameter or Thickness),
-        and **Dresser Type** (Interpolation / Forming / Diamond).
-    - t: 'Verify **Wheel State**: select **New Wheel** after mounting a new or uncalibrated wheel and enter measured **New
-        Wheel Dia**, **New Wheel Width**, **New Wheel Lift**, **Datum Wheel Dia**, and **Curr.Wheel Dia**. Keep **Old Wheel**
-        for subsequent dressings.'
-    - t: Configure standalone **Rough Passes / Infeed / Feed**, **Finish Passes / Infeed / Feed**, and **Wheel Speed** (spindle
-        RPM updates automatically from current diameter).
-    - t: Confirm **Wheel Choice**, **Roller Choice**, and dressing datum/angle coordinates on the active dresser sub-screen.
-    - t: Engage the panel Dress trigger switch, switch to AUTO mode, and press Cycle Start. After completion, the controller
-        updates contact datums and automatically resets Wheel State to Old Wheel.
-  - note: 'Note: In-cycle automatic dressing triggered during grinding uses only the finish parameters configured in the active
-      process screen (rough passes are skipped).'
-- h3: Dressing Alarms & Troubleshooting
+    - t: Retract the workpiece and probe clear of the wheel interference zone.
+    - t: On [Wheel Dressing Main Screen](section_20.html), select **Process** (wear compensation target), **Dress Mode** (Diameter / Thickness), and **Dresser Type** (Interpol. / Form Roll / Diamond).
+    - t: 'Verify **Wheel State**: select **New Whl** when mounting a fresh wheel and enter measured **New Wheel Dia** (or **New Wheel Thk**, **Ref Wheel Dia**, **Wheel Taper** in Thickness mode) and **New Wheel Lift** allowance (**Curr Wheel Dia** and **Curr Wheel Thk** are read-only auto updates). Keep **Used Whl** otherwise.'
+    - t: Configure **Rough Times / Depth / Speed**, **Fine Times / Depth / Speed**, and **Wheel Line Spd** (or **Wheel RPM** in constant-RPM mode).
+    - t: In the active sub-screen, verify **Wheel Select**, **Roller Select**, the Diameter/Thickness datum columns, and A/B angles.
+    - t: Trigger dressing and press Cycle Start in AUTO mode; NC performs rough/fine passes, updates wear coordinates, and resets **Wheel State** to **Used Whl**.
+  - note: Mid-cycle automatic dressing always executes Fine dressing parameters (no rough passes).
+- h3: Common Alarms & Recovery
   body:
-  - alarm: Common Wheel Size & Position Alarms
+  - alarm: Wheel Size Alarms
     items:
-    - t: '**Wheel too small, replace wheel!** — Active wheel diameter dropped below **Wheel Min Dia** (or width below minimum
-        thickness). Mount a new wheel, enter dimensions, and recalibrate contact datum.'
-    - t: '**Wheel too large, dress below max dia!** — Active wheel OD exceeds the allowed maximum grinding diameter. Perform
-        standalone dressing until within range.'
-    - t: When restoring an older profile from [Dressing History Log](section_24.html), verify the target record line, arbor
-        length, spacer width, and tooth height before starting.
+    - t: '**Wheel too small, replace new wheel!** — **Curr Wheel Dia** dropped below **Min Wheel Dia** (or thickness below **Min Wheel Thk**). Mount a new wheel and re-establish datums.'
+    - t: When reusing archived profiles in [Dressing History](section_24.html), distinguish **Restore Dress Data** vs **Restore Workpiece** and recalibrate roller datums before grinding.

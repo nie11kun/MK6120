@@ -11,17 +11,24 @@
             <div class="head2">Руководство по шлифованию винтовых канавок
                 <hr>
                 <p>
-                    <a href="section_12.html" class="highlight">Винтовые канавки</a> · <a href="section_19.html" class="highlight">Техпроцесс винтовых канавок</a> · <a href="section_26.html" class="highlight">Таблицы данных</a><br>
+                    <a href="section_12.html" class="highlight">Параметры шлифования винтовых канавок</a> · <a href="section_19.html" class="highlight">Техпроцесс шлифования винтовых канавок</a> · <a href="section_26.html" class="highlight">Таблицы данных шлифования и измерений</a><br>
                 </p>
                 <hr>
                 <img src="resources/img/grind_helical.png" height="280"><br>
-                <div class="head3">Шлифование и затылование винтовых канавок
+                <div class="head3">Описание режимов обработки винтовых канавок
+                    <hr>
+                    <p>
+                        Режим <a href="section_12.html" class="highlight">Винтовые канавки</a> выполняет синхронную винтовую интерполяцию Z–C для многозаходных винтовых протяжек (а также опциональное метчиковое <b class="highlight">Винтовое затылование</b>) с возможностью компенсации по измеренному ходу и делению из <a href="section_26.html" class="highlight">Таблицы пазов</a>.<br>
+                    </p>
+                </div>
+                <div class="head3">Стандартный порядок работы
                     <hr>
                     <ol class="list">
-                        <li>На экране <a href="section_12.html" class="highlight">Винтовые канавки</a> задайте <b class="highlight">Напр. резьбы</b> (Правая / Левая), <b class="highlight">Число заходов</b>, <b class="highlight">Стандартный ход</b>, <b class="highlight">Нач./Кон. канавку</b> и <b class="highlight">Центр бабки X</b>.</li>
-                        <li>Режимы <b class="highlight">Ход спирали</b> и <b class="highlight">Режим деления</b> переводите в «Измер.» только после выполнения автоизмерения винтовых канавок в <a href="section_25.html" class="highlight">Автопривязке</a>.</li>
-                        <li>Проверьте <b class="highlight">Позицию A / B</b>, <b class="highlight">Корр. угла спирали A / B</b>, <b class="highlight">Разн. углов правки-шлиф.</b>, а при затыловании включите <b class="highlight">Винт. затылование</b> и задайте параметры канавки, <b class="highlight">Коэф. затылования</b> и <b class="highlight">Величину затылования</b>.</li>
-                        <li>После ручной привязки 1-го захода (<b class="highlight">Нач. угол C</b>, <b class="highlight">Старт Z</b>, <b class="highlight">Нач. контакт Y</b>) и проверки флага <b class="highlight">Первая деталь серии</b> настройте <a href="section_19.html" class="highlight">Техпроцесс</a> и запустите цикл.</li>
+                        <li>Задайте <b class="highlight">Направление</b>, <b class="highlight">Заходы</b>, <b class="highlight">Станд. шаг</b> (вводите <b class="highlight">шаг на 1 заход = Ход ÷ Заходы</b>, НЕ полный ход винта!), диапазон пазов в <a href="section_3.html" class="highlight">Заготовке</a> и <b class="highlight">Центр бабки X</b>.</li>
+                        <li>При выполненном замере в <a href="section_25.html" class="highlight">Автопривязке</a> переключите режимы хода и деления на «Измер.»; при Всего зубьев = 1 проверьте <b class="highlight">Комп. конца Z</b> (полная длина прохода) и <b class="highlight">Осевой конус Y</b>.</li>
+                        <li>Проверьте <b class="highlight">Позиции A / B</b>, <b class="highlight">Подъем A / B</b>, опцию наклонной подачи и <b class="highlight">Боковую подачу</b> (по Z или X с соответствующим смещением старта).</li>
+                        <li>При включении <b class="highlight">Винтового затылования</b> убедитесь, что <b class="highlight">Угол канавки &gt; 0°</b> (не 0); для обычных винтовых протяжек держите опцию выключенной.</li>
+                        <li>Подведите круг маховичком к 1-му пазу и запишите <b class="highlight">Нач. угол C</b>, <b class="highlight">Старт заготовки Z</b> и <b class="highlight">Нач. касание Y</b> кнопками записи координат <b class="highlight">↩</b> (не используя старую кнопку ручной привязки), затем настройте <a href="section_19.html" class="highlight">Техпроцесс</a> и запустите цикл.</li>
                     </ol>
                 </div>
             </div>

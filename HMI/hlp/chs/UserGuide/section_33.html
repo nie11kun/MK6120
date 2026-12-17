@@ -18,7 +18,7 @@
                 <div class="head3">何时需要执行基准校准
                     <hr>
                     <p>
-                        系统通过基准校准建立<b class="highlight">头架回转中心</b>、<b class="highlight">砂轮一 / 砂轮二基准</b>以及<b class="highlight">测头一 / 测头二球心中心</b>三者之间的精确空间关系。以下情况必须重新校准并计算：<br>
+                        系统通过基准校准建立<b class="highlight">头架基准</b>、<b class="highlight">砂轮一 / 砂轮二主轴基准</b>以及<b class="highlight">测头球心中心</b>三者之间的精确空间关系。以下情况必须重新校准并计算：<br>
                     </p>
                     <ol class="list">
                         <li>新机首次调试或大修重新拆装头架、砂轮主轴、测量机构。</li>
@@ -26,29 +26,29 @@
                         <li>自动对刀后发现理论计算起点与砂轮实际试切位置出现系统性固定偏差。</li>
                     </ol>
                 </div>
-                <div class="head3">基准校准（磨杆与测头相对位置标定）
+                <div class="head3">基准校准（砂轮主轴磨杆与测头相对固定量块标定）
                     <hr>
                     <ol class="list">
-                        <li>打开<a href="section_27.html" class="highlight">磨削基准与基准校准界面</a>的校准页面，在头架装夹已知精密直径的<b class="highlight">校准标准磨杆</b>，输入砂轮1/砂轮2对应的<b class="highlight">磨杆长度</b>与<b class="highlight">磨杆直径</b>。</li>
-                        <li>在手动方式下分别将 B 轴置于 0°（及 B=180°/A=0°、90° 等规定角度），用精密量块/千分表找正磨杆向前接触.X、向左接触.Z、向下接触.Y 并记录到对应校准输入框。</li>
-                        <li>将测头对准同一标准磨杆，输入<b class="highlight">角度1</b>、<b class="highlight">角度2</b>（需大于 0 且角度 2 大于角度 1）、<b class="highlight">测头总长</b>与<b class="highlight">测头半径</b>，录入两个角度下的向前.X / 向右.Z / 向下.Y 接触坐标。</li>
-                        <li>将底部的<b class="highlight">基准校准</b>开关置为“是”，系统自动结算并更新“基准数据”页中的砂轮一/二-基准 X/Y/Z 及测头-砂轮基准距；计算完成后记得复位开关，避免重复改写基准。</li>
+                        <li>打开<a href="section_27.html" class="highlight">磨削基准与基准校准界面</a>的校准页，将已知精密尺寸的<b class="highlight">校准标准磨杆</b>安装到<b class="highlight">砂轮主轴</b>（砂轮一 / 砂轮二对应端），并输入<b class="highlight">磨杆长度</b>与<b class="highlight">磨杆直径</b>。</li>
+                        <li>在手动方式下将砂轮头架分别置于 B=0°/A=0°、B=0°/A=90°（以及砂轮二 B=180°/A=0°、B=180°/A=90°）姿态，使磨杆触碰机床上固定的<b class="highlight">精密量块</b>基准面，分别记录向前.X、向左.Z、向下.Y 坐标。</li>
+                        <li>使用同一套<b class="highlight">固定量块</b>对测头进行两根不同长度测量杆与双角度标定：输入<b class="highlight">角度1</b>、<b class="highlight">角度2</b>（需满足 角度2 &gt; 角度1 &gt; 0）、两组<b class="highlight">测头总长</b>（含球头半径）与<b class="highlight">测头半径</b>，录入对应向右.Z / 向下.Y / 向前.X 触碰坐标。</li>
+                        <li>将页面<b class="highlight">右上角</b>的<b class="highlight">基准校准</b>开关置为“是”，切换自动模式运行主程序（按提示按<b class="highlight">两次循环启动</b>执行结算），随后切回本页查看更新后的<b class="highlight">测头-砂轮基准距</b>并将开关手动复位为“否”。</li>
                     </ol>
                 </div>
-                <div class="head3">测头实际位置校准（标准棒动态校准）
+                <div class="head3">测头实际位置校准（标准球动态校准）
                     <hr>
                     <p>
-                        当更换测针或仅需校正当前装夹工件附近的测头零点时，可在<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>开启<b class="highlight">测头校准</b>（需先配置标准棒测量起始位、<b class="highlight">测头校准直径/标准棒直径</b>、<b class="highlight">基准测头半径</b>与<b class="highlight">基准测量杆总长</b>）。<br>
+                        日常仅需校准当前测头零点时，可在<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>的<b class="highlight">测头校准</b>页面设置固定<b class="highlight">标准球</b>（或第二基准测头）的<b class="highlight">测量起始.X/Y/Z</b>、<b class="highlight">基准测头半径</b>、<b class="highlight">基准测量杆总长</b>及手动标定的<b class="highlight">回转中心基准.X/Y/Z</b>（注意：此处不使用「标准棒直径」，且若配置启用了「第二基准测头」，校准 X/Y 时会使用第二测头，Z 向仍用主测头）。<br>
                     </p>
                     <ol class="list">
-                        <li>确认床身或工装上的校准标准棒清洁无毛刺，测头在安全位不会发生碰撞。</li>
-                        <li>设定<b class="highlight">测头校准</b> = 是，在自动方式下启动测量循环，测头将自动移动至基准位置、沿 Y 轴下探并沿 X/Z/Y 方向触碰标准棒，自动刷新回转中心基准 X/Y/Z。</li>
-                        <li>程序执行期间系统会提示正在校准测头；若测头触发异常或超程，立即停止并核对起始安全坐标。</li>
+                        <li>确认固定标准球/基准球面清洁无毛刺，测头在测量起始位及安全高度不会发生碰撞。</li>
+                        <li>设定<b class="highlight">测头校准</b> = 是，在自动模式启动自动测量循环，测头将自动下探探测标准球并计算更新<b class="highlight">测头-砂轮基准距</b>与虚拟半径/夹角（不会修改您输入的回转中心基准.X/Y/Z）。</li>
+                        <li>注意：<b class="highlight">测头校准</b>完成后<b class="highlight">不会自动清零回“否”</b>，程序会继续进入后续工件测齿流程；若仅做校准或出现触发异常，请立即暂停并将<b class="highlight">测头校准</b>改回“否”。</li>
                     </ol>
                     <div class="alarm1">校准与测头报警处理
                         <ol class="list">
-                            <li><b class="highlight">测头Y轴方向无法进入测量位置</b> —— Y 向进入行程中提前碰触到障碍物或安全高度过低。检查工件/标准棒装夹位置，适当增大测量起始 Y 坐标或安全抬高距离。</li>
-                            <li><b class="highlight">测头X轴方向检测不到测头</b> —— 测头沿 X 向探测超出预设寻找范围仍未触发开关信号。检查测头供电/信号模式设置、标准棒坐标及搜索行程设定。</li>
+                            <li><b class="highlight">测头Y轴方向无法进入测量位置</b> —— Y 向进入行程中提前碰触到障碍物，检查测量起始.Y 高度。</li>
+                            <li><b class="highlight">测头X / Z / Y 轴方向检测不到测头</b> —— 沿对应轴探测超出寻找行程仍未触发开关信号。检查测头供电/信号模式、基准坐标及行程范围。</li>
                         </ol>
                     </div>
                 </div>

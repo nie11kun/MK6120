@@ -15,10 +15,10 @@
                 </p>
                 <hr>
                 <img src="resources/img/dress_main.png" height="280"><br><span class="parameterExplain">红框：单独修整模式下的粗修与精修参数区及砂轮直径/厚度设置区</span><br>
-                <div class="head3">功能概述与修整器类型
+                <div class="head3">功能概述、修整器与模式选型
                     <hr>
                     <p>
-                        MK6120 数控拉刀磨床支持三大类砂轮修整方式：<b class="highlight">插补</b>（金刚石滚轮按齿形程序轨迹插补修整）、<b class="highlight">滚压</b>（成形金刚石滚轮直接切入滚压成形）与<b class="highlight">金刚笔</b>（单点/双侧金刚笔修整）。系统支持<b class="highlight">单独修整</b>（手动启动修整流程）与<b class="highlight">磨削中自动修整</b>（按工序周期或工件计数自动触发）。<br>
+                        MK6120 支持三类砂轮修整方式：<b class="highlight">插补</b>（滚轮按齿形程序轨迹插补修整）、<b class="highlight">滚压</b>（成型滚轮直接切入成形）与<b class="highlight">金刚笔</b>（单点/端面修平）；同时提供<b class="highlight">直径方向</b>（外圆/成型砂轮用于前角、齿背、通磨、铲背、螺旋槽，每次修整按 2×dY 减直径）与<b class="highlight">厚度方向</b>（碗形/斜边碟形砂轮端面修整，用于平刃后角及锥角补偿，每次按 1×dY 减厚度）双模式。<br>
                     </p>
                     <table class="tableStyle" border="1" cellspacing="0" cellpadding="2" width="100%">
                         <tr><th>修整方式</th><th>适用场景</th><th>对应参数界面</th><th>详细操作</th></tr>
@@ -30,24 +30,23 @@
                 <div class="head3">单独修整标准操作步骤
                     <hr>
                     <ol class="list">
-                        <li>确认当前处于安全的手动或单步状态，并确保工件与测头已退离砂轮干涉区。</li>
-                        <li>打开<a href="section_20.html" class="highlight">砂轮修整主界面</a>，核对<b class="highlight">加工选择</b>与<b class="highlight">修整模式</b>（直径方向或厚度方向），并选择正确的<b class="highlight">修整器类型</b>（插补 / 滚压 / 金刚笔）。</li>
-                        <li>确认<b class="highlight">砂轮状态</b>：新装砂轮或未曾标定基准时设为“新砂轮”，按实物游标/千分尺测定并输入<b class="highlight">新砂轮直径</b>、<b class="highlight">新砂轮厚度</b>、<b class="highlight">新砂轮抬刀</b>、<b class="highlight">基准砂轮直径</b>与<b class="highlight">当前砂轮直径</b>；已修整过的旧砂轮保持“旧砂轮”并核对当前直径与厚度。</li>
-                        <li>设定单独修整用的<b class="highlight">粗修次数</b>、<b class="highlight">粗修整量</b>、<b class="highlight">粗修速度</b>、<b class="highlight">精修次数</b>、<b class="highlight">精修整量</b>、<b class="highlight">精修速度</b>与<b class="highlight">砂轮线速度</b>（主轴转速会按当前砂轮直径自动换算）。</li>
-                        <li>在对应子界面（插补 / 滚压 / 金刚笔）确认选用的<b class="highlight">砂轮选择</b>、<b class="highlight">滚轮选择</b>及各轴修整基准位、A/B 轴角度无误。</li>
-                        <li>按下机床面板上的修整触发开关，切换至自动运行模式后按循环启动，系统自动完成粗修、精修及接触位更新，并将砂轮状态自动置回“旧砂轮”。</li>
+                        <li>确认工件与测头已退离砂轮干涉区，机床处于安全的静止准备状态。</li>
+                        <li>打开<a href="section_20.html" class="highlight">砂轮修整主界面</a>，核对<b class="highlight">加工选择</b>（目标磨损补偿工序）与<b class="highlight">修整模式</b>（直径方向 / 厚度方向），选定<b class="highlight">修整器类型</b>（插补 / 滚压 / 金刚笔）。</li>
+                        <li>确认<b class="highlight">砂轮状态</b>：新装或未标定砂轮选“新砂轮”，实测并输入<b class="highlight">新砂轮直径</b>（及厚度方向下的<b class="highlight">新砂轮厚度</b>、<b class="highlight">基准砂轮直径</b>、<b class="highlight">砂轮锥度角</b>）和插补/金刚笔的<b class="highlight">新砂轮抬刀</b>余量（<b class="highlight">当前砂轮直径</b>与<b class="highlight">当前砂轮厚度</b>均为只读自动更新）；旧砂轮保持“旧砂轮”。</li>
+                        <li>设定单独修整用的<b class="highlight">粗修次数</b>、<b class="highlight">粗修整量</b>、<b class="highlight">粗修速度</b>、<b class="highlight">精修次数</b>、<b class="highlight">精修整量</b>、<b class="highlight">精修速度</b>与<b class="highlight">砂轮线速度</b>（或恒转速模式下的<b class="highlight">砂轮转速</b>）。</li>
+                        <li>在对应子界面（插补 / 滚压 / 金刚笔）确认选用的<b class="highlight">砂轮选择</b>、<b class="highlight">滚轮选择</b>、直径/厚度两列基准位及 A/B 轴角度无误。</li>
+                        <li>触发修整功能并在自动模式按循环启动，系统自动完成粗修、精修与接触位更新，并将<b class="highlight">砂轮状态</b>自动置回“旧砂轮”。</li>
                     </ol>
                     <p class="parameterExplain">
-                        重要提示：在加工循环中自动触发砂轮修整时，系统固定采用对应工序中设定的精修参数（磨削中精修次数、修整进给、修整速度与线速度），不会执行粗修。<br>
+                        重要提示：磨削循环中途自动触发砂轮修整时，固定使用当前画面设定的精修次数、精修整量、精修速度与线速度，不执行粗修。<br>
                     </p>
                 </div>
                 <div class="head3">常见修整报警与排查
                     <hr>
-                    <div class="alarm1">砂轮尺寸与位置常见异常提示
+                    <div class="alarm1">砂轮尺寸与记录异常处理
                         <ol class="list">
-                            <li><b class="highlight">砂轮过小,请更换新砂轮!</b> —— 当前砂轮直径已小于设定的<b class="highlight">砂轮最小直径</b>（或厚度小于最小厚度）。请更换新砂轮，重新输入新砂轮尺寸并标定接触基准后继续。</li>
-                            <li><b class="highlight">砂轮过大,请将砂轮修整到小于最大磨削直径!</b> —— 当前砂轮外径仍大于设定的最大允许直径，无法直接进入磨削。请先执行单独修整直至直径落入安全范围。</li>
-                            <li>若在历史记录恢复旧齿形参数，请在<a href="section_24.html" class="highlight">修整历史记录界面</a>核对目标行号后确认恢复，以免新旧砂轮尺寸、垫圈厚度或齿高不匹配。</li>
+                            <li><b class="highlight">砂轮过小,请更换新砂轮!</b> —— <b class="highlight">当前砂轮直径</b>已小于<b class="highlight">砂轮最小直径</b>（或当前厚度小于<b class="highlight">最小砂轮厚度</b>）。请更换新砂轮并重新录入新尺寸与标定接触基准。</li>
+                            <li>若需从历史档案复产旧成型轮廓，请在<a href="section_24.html" class="highlight">修整历史记录界面</a>核对目标行号后分别使用<b class="highlight">恢复修整数据</b>或<b class="highlight">恢复工件数据</b>，恢复后须重校修整基准。</li>
                         </ol>
                     </div>
                 </div>

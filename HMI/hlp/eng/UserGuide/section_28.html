@@ -61,7 +61,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Backup folder name on the selected storage medium (created if absent).<br>
+                            Must be an <b class="highlight">existing</b> folder name (NC will NOT auto-create missing directories). In Internal SPF mode keep Dir + File Name &lt;= 23 ASCII characters (50-byte path buffer).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -77,7 +77,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Name of the backup file (created automatically inside the backup folder if absent).<br>
+                            ASCII backup file name without extension.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -93,7 +93,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Backup All Variables or a Custom Variable list file (requires List Dir, List Name, and List Lines).<br>
+                            <b class="highlight">All Vars</b> archives core GUD configuration and R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are NOT included); <b class="highlight">Custom Vars</b> reads the explicit variable list below.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -137,11 +137,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 790</td>
+                                <td>0 ~ 790 (exact total lines)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Number of variable entries in the custom backup list file (0–790).<br>
+                            <b class="highlight">Exact total line count</b> of the list file <b class="highlight">including `;` comments and blank lines</b> (max 790). Entering even 1 line too high triggers an EOF read error.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>

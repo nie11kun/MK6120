@@ -16,7 +16,7 @@
                 <hr>
                 <img src="resources/img/proc_helical_root.png" height="300"><br>
                 <p class="parameterExplain">
-                    本界面按底面磨削、侧面磨削（部分工序含靠磨后背）分标签页切换显示，所有加工阶段均支持粗磨、半精磨、精磨、终磨独立配置。<br>
+                    本界面分为螺旋槽底面（槽底）与侧面两套独立工艺标签页，支持分别设定粗磨、半精磨、精磨、终磨参数。<br>
                 </p>
                 <div class="head3">界面参数说明
                     <hr>
@@ -24,7 +24,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D1">底面进刀方向</a></td>
-                                <td>推荐设置：根据需求</td>
+                                <td>推荐设置：按工艺与机床模式设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -32,7 +32,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽底面磨削的进刀方式(单向/双向)。<br>
+                            设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -44,7 +44,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -92,11 +92,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削过程中自动触发砂轮修整的频率。<br>
+                            螺旋槽底面加工每完成 N 条螺旋槽（按头数计数）后自动触发一次精修整。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -112,23 +112,23 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削时砂轮的运行线速度设定(m/s)。<br>
-                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                            砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D7">底面头架转速</a></td>
-                                <td>推荐设置：无</td>
+                                <td>推荐设置：按圆拉刀工艺手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>&gt;= 0（手动输入）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削时工件头架的运行转速。<br>
+                            圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -144,8 +144,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削时砂轮每分钟运行转速(RPM)。<br>
-                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -192,14 +192,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。<br>
+                            设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D12">侧面进刀方向</a></td>
-                                <td>推荐设置：根据需求</td>
+                                <td>推荐设置：按工艺与机床模式设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -207,7 +207,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽侧面磨削的进刀方式(单向/双向)。<br>
+                            设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -219,7 +219,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -267,11 +267,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面磨削过程中自动触发砂轮修整的频率。<br>
+                            螺旋槽侧面加工每完成 N 条螺旋槽（按头数计数）后自动触发一次精修整。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -287,23 +287,23 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面磨削时砂轮的运行线速度设定。<br>
-                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                            砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D18">侧面头架转速</a></td>
-                                <td>推荐设置：无</td>
+                                <td>推荐设置：按圆拉刀工艺手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>&gt;= 0（手动输入）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面磨削时工件头架的运行转速。<br>
+                            圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -319,8 +319,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面磨削时砂轮每分钟运行转速。<br>
-                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -351,7 +351,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽侧面磨削粗磨、半精磨、精磨、终磨各阶段设定进给总量之和（界面上方显示为头架转速列的汇总行）。<br>
+                            自动汇总螺旋槽侧面工艺设定的总余量（只读显示）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -367,7 +367,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            自动显示当前工序沿垂直或水平方向已累积或设定的相对磨削加工量。<br>
+                            仅当开启“斜线进刀”时显示在侧面页，只读显示底面磨削设定的总量参考。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>

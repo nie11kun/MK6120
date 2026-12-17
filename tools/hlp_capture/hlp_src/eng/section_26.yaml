@@ -1,42 +1,38 @@
 title: Grinding & Measurement Data Tables
 head1: HMI Parameter Definitions
-refs: '[Auto Tool-Setting & Probe Calibration](section_25.html) · [Grinding Datum & Reference Calibration](section_27.html)
-  · [Auto & Manual Tool-Setting Guide](section_34.html)'
+refs: '[Auto Tool-Setting & Probe Calibration](section_25.html) · [Grinding Datum & Reference Calibration](section_27.html) · [Auto & Manual Tool-Setting Guide](section_34.html)'
 blocks:
 - img:
     src: grind_data.png
     h: 260
 - h3: Grinding Data Tables (Contact Positions & Pitch)
   body:
-  - p: The Grinding Data view displays 3 pages of per-tooth theoretical and active grinding contact coordinates and tooth
-      pitch values across rake, tooth-back, and relief grinding operations.
+  - p: 'Grinding Data is paginated by tooth range across 3 tabs (0-50, 51-100, 101-150; max 149 teeth), showing the same 8 read-only columns: Tooth, Rake Root.Y, Rake Curr.Z, Back Root.Y, Back Curr.Z, Relief Curr.Y, Backoff.Y, and Through Curr.Y.'
   - params:
     - id: S26D1
-      name: Rake & Tooth-Back Grinding Data (Page 1)
+      name: Teeth 0-50 Grind Data (Page 1)
       rec: Updated automatically during machining
       range: Table display
       unit: mm
       readonly: true
       nofield: true
-      text: Lists active root contact Y, rake face contact Z, and tooth-back contact Z coordinates per tooth, updating live
-        during the grinding cycle.
+      text: Read-only 8-column live grinding coordinates for teeth 1–50.
     - id: S26D2
-      name: Relief & Auxiliary Grinding Data (Page 2)
+      name: Teeth 51-100 Grind Data (Page 2)
       rec: Check relief and end-face reference positions
       range: Table display
       unit: mm
       readonly: true
       nofield: true
-      text: Displays flat-blade relief grinding root/side contact positions and auxiliary reference data per tooth.
+      text: Read-only 8-column live grinding coordinates for teeth 51–100.
     - id: S26D3
-      name: Full-Length Grouped Pitch Data (Page 3)
+      name: Teeth 101-150 Grind Data (Page 3)
       rec: Verify auto pitch indexing and compensation
       range: Table display
       unit: mm
       readonly: true
       nofield: true
-      text: Displays measured tooth pitches, nominal theoretical pitches, and cumulative distances relative to tooth 1 for
-        Measured Pitch mode grinding.
+      text: Read-only 8-column live grinding coordinates for teeth 101–149 (max 149 teeth).
 - img:
     src: meas_data.png
     h: 260
@@ -45,21 +41,20 @@ blocks:
     h: 260
 - h3: Measurement Data Tables (Probe & Helical Flute Deviations)
   body:
-  - p: The Measurement Data view spans 4 pages displaying measured coordinates and error distributions captured during automatic
-      probing, synchronized with probe calibration and auto tool-setting.
+  - p: Measure Data tabs 1–3 display probed tooth data for teeth 0-50, 51-100, and 101-150; tab 4 (Flute Measure) is shown in Round Broach mode.
   - params:
     - id: S26D4
-      name: Straight / Ring-Tooth Measurement Data (Pages 1–3)
+      name: Tooth Measure Table (0-50 / 51-100 / 101-150)
       rec: Written automatically after auto probing; review if authorized
       range: Table display
       unit: mm
       nofield: true
-      text: Records measured rake Z, tooth-back Z, root Y, crest Y coordinates and measured pitch/rise distributions per tooth.
+      text: Only **Rake Up.Z** and **Rake Low.Z** are editable (unrestricted); edits write directly to NC without recomputing Pitch/Thickness columns, and are used directly in Measured pitch mode. Verify values carefully to prevent Z crashes; all other columns are read-only.
     - id: S26D5
-      name: Helical Flute Indexing & Lead Data (Page 4)
+      name: Flute Measure Table (Page 4)
       rec: Updated automatically after helical probing
       range: Table display
       unit: mm / °
       nofield: true
-      text: Displays measured lead, indexing angle, and rake/root deviations per flute start for Measured Lead / Indexing
-        helical grinding.
+      text: 'Read-only 5 columns: Flute, Lead (mm), Helix Ang (°), Index Ang (°), Index Err (°).'
+      readonly: true

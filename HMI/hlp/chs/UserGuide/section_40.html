@@ -24,11 +24,11 @@
                 <div class="head3">标准操作步骤
                     <hr>
                     <ol class="list">
-                        <li>进入<a href="section_12.html" class="highlight">螺旋槽磨削参数</a>，设定<b class="highlight">螺纹旋向</b>（左旋 / 右旋）、<b class="highlight">工件头数</b>、<b class="highlight">标准螺旋距</b>、<b class="highlight">起止磨削槽</b>与<b class="highlight">头架中心.X</b>。</li>
-                        <li>若已在<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>开启<b class="highlight">测量导程</b>并执行了螺旋槽自动测量，可将<b class="highlight">导程模式</b>与<b class="highlight">分度模式</b>均设为“测量”，否则保持“标准”。</li>
-                        <li>核对<b class="highlight">磨削位.A / B</b> 与<b class="highlight">修-磨.角度差</b>、<b class="highlight">升角补偿.A / B</b>，确保砂轮安装升角与螺旋导程吻合；如需斜向进刀，设定<b class="highlight">斜线进刀</b> = 是 及<b class="highlight">斜进刀角度</b>，并在<b class="highlight">侧面进刀</b>选择 Z 向或 X 向。</li>
-                        <li>如工件需要螺旋铲磨后背，开启<b class="highlight">螺旋铲磨</b>开关并按工艺设定槽数、槽类型、螺旋槽旋向、升角（度）、<b class="highlight">铲磨比例系数</b>与<b class="highlight">铲背量</b>。</li>
-                        <li>通过手动对刀确定首槽<b class="highlight">起始角.C</b>、<b class="highlight">工件起始.Z</b> 与<b class="highlight">初始磨削接触.Y</b>；批量生产中首件对刀时请留意<b class="highlight">是否是批量中的首件工件</b>标记（首件工件为 0，批量后续件为 1），在<a href="section_19.html" class="highlight">螺旋槽工艺参数</a>分别配置底面与侧面工序后启动加工。</li>
+                        <li>进入<a href="section_12.html" class="highlight">螺旋槽磨削参数</a>，设定<b class="highlight">螺纹旋向</b>（左旋 / 右旋）、<b class="highlight">工件头数</b>、<b class="highlight">标准螺旋距</b>（务必输入<b class="highlight">单槽轴向螺距 = 导程 ÷ 工件头数</b>，切勿直接填入总导程）、<a href="section_3.html" class="highlight">工件参数</a>中的<b class="highlight">起止磨削槽</b>以及<b class="highlight">头架中心.X</b>。</li>
+                        <li>若已在<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>开启<b class="highlight">测量导程</b>并完成螺旋槽测量，可将<b class="highlight">导程模式</b>与<b class="highlight">分度模式</b>设为“测量”，否则保持“标准”。总齿数设为 1（连续长螺旋槽）时请重点核对<b class="highlight">终点补偿.Z</b>（直接决定整槽行程）及<b class="highlight">轴向锥度角.Y</b>。</li>
+                        <li>核对<b class="highlight">磨削位.A / B</b> 与<b class="highlight">升角补偿.A / B</b>；如需斜向进刀，开启<b class="highlight">斜线进刀</b>并设置<b class="highlight">斜进刀角度</b>，并在<b class="highlight">侧面进刀</b>中选择 Z 向或 X 向（对应<b class="highlight">起始偏置.Z / X</b> 与<b class="highlight">当前磨削接触.Z / X</b>）。</li>
+                        <li>若对类丝锥工件启用<b class="highlight">螺旋铲磨</b>，必须确保<b class="highlight">螺旋槽升角 &gt; 0</b> 且导程处于合理范围，再设置槽数、槽类型、旋向、<b class="highlight">铲磨比例系数</b>与<b class="highlight">铲背量</b>（一般螺旋拉刀请保持关）。</li>
+                        <li>切至手轮缓慢对准首槽后，直接在界面用<b class="highlight">坐标写入键（↩）</b>录入<b class="highlight">起始角.C</b>、<b class="highlight">工件起始.Z</b> 与<b class="highlight">初始磨削接触.Y</b>（勿按旧式手动对刀触发开关），在<a href="section_19.html" class="highlight">螺旋槽工艺参数</a>配置底面与侧面工艺后启动。</li>
                     </ol>
                 </div>
             </div>

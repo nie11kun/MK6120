@@ -14,19 +14,27 @@
                     <a href="section_10.html" class="highlight">Magnetic Chuck Surface Grinding Parameters</a> · <a href="section_11.html" class="highlight">Internal Grinding Parameters</a> · <a href="section_18.html" class="highlight">End-Face / Chuck / ID Process Parameters</a><br>
                 </p>
                 <hr>
-                <div class="head3">Magnetic Chuck Surface Resurfacing
+                <div class="head3">Magnetic Chuck Self-Truing Workflow
                     <hr>
+                    <p>
+                        Periodically surface-grind the electromagnetic chuck on <a href="section_10.html" class="highlight">Magnetic Chuck Surface Grinding</a> to restore flatness.<br>
+                    </p>
                     <ol class="list">
-                        <li>Clean the chuck top plate thoroughly, energize magnetic clamping, and verify all fixtures and probes are removed.</li>
-                        <li>Touch off lightly on the chuck surface and set <b class="highlight">Start/End Z</b>, <b class="highlight">Grind Start Y</b>, <b class="highlight">Start/End X</b>, <b class="highlight">Step-Over X</b> (1/3–1/2 wheel width), and optional <b class="highlight">Taper Y</b> on <a href="section_10.html" class="highlight">Magnetic Chuck Surface Grinding Parameters</a>.</li>
-                        <li>Enter light pass infeeds (0.005–0.015 mm) on <a href="section_18.html" class="highlight">Common Process</a> with ample coolant flow.</li>
+                        <li>Clean the chuck thoroughly, energize the magnet, and clear all clamps and probes.</li>
+                        <li>Touch off and enter <b class="highlight">Grind Start/End.Z</b>, <b class="highlight">Grind Start.Y</b>, and <b class="highlight">Grind Start/End.X</b> covering the chuck with safe overtravel.</li>
+                        <li>Set <b class="highlight">Shift Step.X</b> (1/3–1/2 of wheel width) and <b class="highlight">Taper.Y</b> (linear Y height delta in mm, NOT degrees).</li>
+                        <li>Set light cuts (0.005–0.015 mm) and adequate coolant in <a href="section_18.html" class="highlight">Common Process</a> before starting.</li>
                     </ol>
                 </div>
-                <div class="head3">Internal Bore (ID) Grinding
+                <div class="head3">Internal Grinding Workflow (Vertical Y-Axis Planetary Helical)
                     <hr>
+                    <p>
+                        <a href="section_11.html" class="highlight">Internal Grinding</a> executes <b class="highlight">vertical Y-axis planetary helical bore grinding</b>: the bore axis is <b class="highlight">vertical along Y</b>, while the wheel orbits horizontally in the <b class="highlight">X–Z plane</b> feeding downward in <b class="highlight">-Y</b> across <b class="highlight">Grind Turns</b> (workhead C stays stationary).<br>
+                    </p>
                     <ol class="list">
-                        <li>Indicate the bore concentric with the workhead spindle and teach <b class="highlight">Center X / Y / Z</b> on <a href="section_11.html" class="highlight">Internal Grinding Parameters</a>.</li>
-                        <li>Set <b class="highlight">Right Contact Z</b>, <b class="highlight">Grind Depth Y</b>, <b class="highlight">Grind Revs</b>, and <b class="highlight">Grind Pos A / B</b> (parallel alignment), then dry-run retract clearances before grinding.</li>
+                        <li>Indicate the vertical bore center X/Z and top surface height Y, and enter <b class="highlight">Arc Center.X / Y / Z</b> manually.</li>
+                        <li>Touch the <b class="highlight">+Z side</b> bore wall to enter <b class="highlight">Right Touch.Z</b> (orbit radius = |Touch.Z - Center.Z|, incremented outward after each pass), then set vertical downward bore depth <b class="highlight">Grind Depth.Y</b> (mm along -Y) and <b class="highlight">Grind Turns</b>.</li>
+                        <li>Enter <b class="highlight">Grind Pos.A / B</b> manually for vertical bore clearance (never align horizontally into the bore), dry-run center approach/retract, and start.</li>
                     </ol>
                 </div>
             </div>

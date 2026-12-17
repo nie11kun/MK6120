@@ -15,14 +15,20 @@
                 </p>
                 <hr>
                 <img src="resources/img/grind_helical.png" height="280"><br>
-                <div class="head3">Helical Flute &amp; Helical Relief Workflow
+                <div class="head3">Helical Flute Process Overview
+                    <hr>
+                    <p>
+                        <a href="section_12.html" class="highlight">Helical Flute Grinding</a> supports Z–C synchronized helical interpolation for multi-start helical broaches (plus optional tap-style <b class="highlight">Helical Back-off</b>), with selectable <b class="highlight">Measured</b> lead and indexing compensation from <a href="section_26.html" class="highlight">Flute Measure</a>.<br>
+                    </p>
+                </div>
+                <div class="head3">Standard Operating Steps
                     <hr>
                     <ol class="list">
-                        <li>On <a href="section_12.html" class="highlight">Helical Flute Grinding Parameters</a>, set <b class="highlight">Thread Dir</b> (Right-Hand / Left-Hand), <b class="highlight">Work Starts</b>, <b class="highlight">Std Lead</b>, <b class="highlight">Start/End Flute</b>, and <b class="highlight">Workhead Center X</b>.</li>
-                        <li>Set <b class="highlight">Lead Mode</b> and <b class="highlight">Index Mode</b> to <b class="highlight">Measured</b> only after completing helical probing on <a href="section_25.html" class="highlight">Auto Tool-Setting</a>; otherwise keep <b class="highlight">Standard</b>.</li>
-                        <li>Confirm <b class="highlight">Grind Pos A / B</b>, <b class="highlight">Helix Comp A / B</b>, <b class="highlight">Dress-Grind Diff Angle</b>, and optional <b class="highlight">Inclined Feed / Side Feed</b>.</li>
-                        <li>For tap-style relief backing, turn <b class="highlight">Helical Relief</b> On and set flute count, straight/helical flute type, helix angle, <b class="highlight">Relief Ratio</b>, and <b class="highlight">Relief Amt</b>.</li>
-                        <li>Perform manual touch-off for tooth 1 <b class="highlight">Start Angle C</b>, <b class="highlight">Work Start Z</b>, and <b class="highlight">Init Contact Y</b>, verify <b class="highlight">First Batch Part</b>, configure bottom/side tabs in <a href="section_19.html" class="highlight">Helical Process</a>, and run.</li>
+                        <li>Enter <b class="highlight">Helix Hand</b>, <b class="highlight">Starts</b>, <b class="highlight">Std Helix Lead</b> (enter <b class="highlight">single-start axial pitch = Lead / Starts</b>, NOT total lead!), Start/End Flute in <a href="section_3.html" class="highlight">Workpiece</a>, and <b class="highlight">Head Center.X</b>.</li>
+                        <li>Select <b class="highlight">Measured</b> in <b class="highlight">Lead Mode</b> / <b class="highlight">Index Mode</b> if probed via <b class="highlight">Meas Lead</b> in <a href="section_25.html" class="highlight">Auto Tool-Setting</a>; when Total Teeth = 1, verify <b class="highlight">End Comp.Z</b> (full Z stroke) and <b class="highlight">Axial Taper.Y</b>.</li>
+                        <li>Verify <b class="highlight">Grind Pos.A / B</b>, <b class="highlight">Helix Comp.A / B</b>, optional <b class="highlight">Inclined Feed / Angle</b>, and <b class="highlight">Side Feed</b> (Z Dir or X Dir, with corresponding <b class="highlight">Start Offset</b>).</li>
+                        <li>If enabling tap-style <b class="highlight">Helical Back-off</b>, keep <b class="highlight">Flute Helix Ang &gt; 0°</b> (must be nonzero) and enter <b class="highlight">Flutes</b>, <b class="highlight">Flute Type</b>, <b class="highlight">Flute Hand</b>, <b class="highlight">Back-off Ratio</b>, and <b class="highlight">Back-off Amt</b>; keep OFF for standard helical broaches.</li>
+                        <li>Teach <b class="highlight">Start Angle.C</b>, <b class="highlight">Work Start.Z</b>, and <b class="highlight">Init Touch.Y</b> in handwheel JOG using the <b class="highlight">↩</b> coordinate-write buttons (do NOT trigger legacy PLC Manual Tool-Set), then configure <a href="section_19.html" class="highlight">Helical Process</a> before starting.</li>
                     </ol>
                 </div>
             </div>

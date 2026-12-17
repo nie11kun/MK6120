@@ -27,8 +27,7 @@ blocks:
       range: 0 = Standard, 1 = Measured
       var: LADAO[509]
       ac: 4
-      text: 'Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute
-        positions.'
+      text: 'Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute positions.'
     - id: S12D4
       name: Side Feed
       rec: Z Dir (standard for helical flute)
@@ -37,13 +36,20 @@ blocks:
       ac: 4
       text: Selects side infeed axis for helical flute grinding (Z Dir or X Dir).
     - id: S12D5
-      name: Axial Taper.Y / Head Center.X
+      name: Head Center.X
       rec: Per probe measurement
       range: X-axis travel range (mm)
-      var: LADAO[517], LADAO[258]
-      text: 'Machine X-axis coordinate of the workhead rotation centerline.
-
-        Teachable from current position.'
+      var: LADAO[258]
+      text: |-
+        Machine X-axis coordinate of the workhead rotation centerline.
+        Teachable from current position.
+    - id: S12D32
+      name: Axial Taper.Y
+      rec: '''0'''
+      range: Angle (°)
+      unit: °
+      var: LADAO[517]
+      text: Y-axis taper angle along Z travel when Total Teeth = 1.
     - id: S12D6
       name: Helix Hand
       rec: Set per drawing
@@ -61,55 +67,55 @@ blocks:
     - id: S12D8
       name: Std Helix Lead
       rec: Set per drawing
-      range: '>= 0 (mm)'
+      range: '> 0 (mm, axial pitch)'
       var: INI[5]
       ac: 4
-      text: Nominal theoretical helical lead/pitch value.
+      text: Enter single-start axial **pitch** (Lead / Starts). NC multiplies Starts * Pitch internally to obtain total lead — do NOT enter total lead directly on multi-start broaches.
     - id: S12D9
       name: Work Start.Z
       rec: Per actual setup
       range: Z-axis travel range (mm)
       var: TECHNOLOGY[242]
       ac: 4
-      text: 'Z-axis start position for helical flute grinding.
-
-        Teachable from current Z position.'
+      text: |-
+        Z-axis start position for helical flute grinding.
+        Teachable from current Z position.
     - id: S12D10
       name: Init Touch.Y
       rec: Determined by touch-off
       range: Y-axis travel range (mm)
       var: TECHNOLOGY[247]
       ac: 4
-      text: 'Initial Y-axis workpiece contact coordinate determined by tool-setting.
-
-        Teachable from current position.'
+      text: |-
+        Initial Y-axis workpiece contact coordinate determined by tool-setting.
+        Teachable from current position.
     - id: S12D11
       name: Start Angle.C
       rec: '0'
       range: 0 ~ 360 (°)
       var: TOOL_SET[5]
       ac: 4
-      text: 'Initial C-axis indexing angle at machining start.
-
-        Teachable from current C coordinate.'
+      text: |-
+        Initial C-axis indexing angle at machining start.
+        Teachable from current C coordinate.
     - id: S12D12
       name: Grind Pos.A
       rec: Determined by process
       range: Angle value (°)
       unit: °
       var: TECHNOLOGY[244]
-      text: 'A-axis angle during helical flute grinding.
-
-        Teachable from current position.'
+      text: |-
+        A-axis angle during helical flute grinding.
+        Teachable from current position.
     - id: S12D13
       name: Grind Pos.B
       rec: Determined by process
       range: Angle value (°)
       unit: °
       var: TECHNOLOGY[245]
-      text: 'B-axis angle during helical flute grinding.
-
-        Teachable from current position.'
+      text: |-
+        B-axis angle during helical flute grinding.
+        Teachable from current position.
     - id: S12D14
       name: Safe Lift.Y
       rec: 5 ~ 10
@@ -132,19 +138,33 @@ blocks:
       var: TECHNOLOGY[285]
       text: Manual fine Z-axis offset adjustment for relief/backing.
     - id: S12D17
-      name: Start Offset.Y / Start Offset.X
+      name: Start Offset.Y
       rec: '0'
       range: mm
       unit: mm
-      var: TECHNOLOGY[246], LADAO[516]
+      var: TECHNOLOGY[246]
       text: Manual fine Y-axis offset adjustment for relief/backing.
+    - id: S12D33
+      name: Start Offset.X
+      rec: '''0'''
+      range: mm
+      unit: mm
+      var: LADAO[516]
+      text: Fine X-axis start offset used when Side Feed = X Dir.
     - id: S12D18
-      name: Start Comp.Z / End Comp.Z
+      name: End Comp.Z
       rec: '0'
       range: mm
       unit: mm
-      var: LADAO[507], TECHNOLOGY[243]
-      text: Z-axis end stroke extension compensation.
+      var: TECHNOLOGY[243]
+      text: End Z extension past the last tooth in multi-tooth mode; when Total Teeth = 1 (continuous flute), directly sets total Z stroke length.
+    - id: S12D34
+      name: Start Comp.Z
+      rec: '''0'''
+      range: mm
+      unit: mm
+      var: LADAO[507]
+      text: Z-axis entry compensation at the start of the helical flute.
     - id: S12D19
       name: Helix Comp.A
       rec: '0'
@@ -172,8 +192,7 @@ blocks:
       range: 0 = OFF, 1 = ON
       var: SCREW_TAP[1]
       ac: 4
-      text: 'Enables or disables helical relief-backing grinding. Off: continuous helical flute grinding; On: synchronized
-        radial relief stroke.'
+      text: 'Enables or disables helical relief-backing grinding. Off: continuous helical flute grinding; On: synchronized radial relief stroke.'
     - id: S12D23
       name: Flutes
       rec: Set per drawing
@@ -198,11 +217,11 @@ blocks:
     - id: S12D26
       name: Flute Helix Ang
       rec: Determined by calculation
-      range: 0 ~ 90 (°)
+      range: '> 0 ~ 90 (°)'
       unit: °
       var: SCREW_TAP[5]
       ac: 4
-      text: Helix angle of the helical flutes.
+      text: Helix angle in degrees (must be > 0 to avoid divide-by-zero).
     - id: S12D27
       name: Back-off Ratio
       rec: Set per tap / helical relief ratio
@@ -227,17 +246,25 @@ blocks:
       readonly: true
       text: Live active Y-axis grinding position.
     - id: S12D30
-      name: Curr Touch.Z / Curr Touch.X
+      name: Curr Touch.Z
       rec: Updated in real time
       range: mm (read-only)
-      var: TECHNOLOGY[311], LADAO[512]
+      var: TECHNOLOGY[311]
       ac: 4
       readonly: true
-      text: Live active Z/X-axis grinding position.
+      text: Live Z grinding contact coordinate when Side Feed = Z Dir (read-only).
+    - id: S12D35
+      ac: 4
+      name: Curr Touch.X
+      rec: Live update
+      range: mm (read-only)
+      var: LADAO[512]
+      readonly: true
+      text: Live X grinding contact coordinate when Side Feed = X Dir (read-only).
     - id: S12D31
-      name: <-
+      name: 1st Workpiece (Reserved)
       rec: Per grinding stage
       range: 0 = 1st Work, 1 = Not 1st
       var: TOOL_SET[58]
       ac: 4
-      text: Indicates whether the current workpiece is the first part of a production batch.
+      text: Hidden/reserved batch first-piece flag on the Helical screen (no active NC logic).

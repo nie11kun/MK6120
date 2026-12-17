@@ -29,7 +29,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 1 X-axis coordinate during interpolation dressing.<br>
+                            <b class="highlight">Diameter Dir column</b>: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -45,7 +45,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 1 Y-axis datum coordinate for interpolation dressing.<br>
+                            <b class="highlight">Diameter Dir column</b>: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -61,7 +61,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 1 Z-axis datum coordinate for interpolation dressing.<br>
+                            <b class="highlight">Diameter Dir column</b>: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -77,7 +77,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 1 A-axis dressing tilt angle during interpolation dressing.<br>
+                            <b class="highlight">Diameter Dir column</b>: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -92,7 +92,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 1 B-axis dressing tilt angle during interpolation dressing.<br>
+                            <b class="highlight">Diameter Dir column</b>: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -107,7 +107,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 2 X-axis reference coordinate during interpolation dressing.<br>
+                            <b class="highlight">Thickness Dir column</b>: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -123,7 +123,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 2 Y-axis datum coordinate for interpolation dressing.<br>
+                            <b class="highlight">Thickness Dir column</b>: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -139,7 +139,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 2 Z-axis datum coordinate for interpolation dressing.<br>
+                            <b class="highlight">Thickness Dir column</b>: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -155,7 +155,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 2 A-axis dressing angle during interpolation dressing.<br>
+                            <b class="highlight">Thickness Dir column</b>: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -170,7 +170,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel 2 B-axis dressing angle during interpolation dressing.<br>
+                            <b class="highlight">Thickness Dir column</b>: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -196,11 +196,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 = Left-Front, 2 = Right-Front, 3 = Right-Rear</td>
+                                <td>0 = L-Front, 1 = L-Rear, 2 = R-Front, 3 = R-Rear</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Selects the active physical interpolation dressing roller station.<br>
+                            Selects the active dressing roller station (L-Rear appears when Left-Rear Dresser is enabled in Machine Config).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -245,7 +245,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Machine Z coordinate where the roller face aligns with the spindle datum face.<br>
+                            Z machine coordinate when the roller face touches the <b class="highlight">wheel spindle nose face</b> (used to compute Diameter/Thickness Z datums).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -260,7 +260,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Secondary/Wheel-2 X-axis interpolation dressing datum coordinate.<br>
+                            Diameter-mode X dressing datum for <b class="highlight">Wheel 2</b> at the active roller station.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -275,7 +275,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Secondary/Wheel-2 Y-axis interpolation dressing datum coordinate.<br>
+                            Diameter-mode Y dressing datum for <b class="highlight">Wheel 2</b> at the active roller station.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -290,7 +290,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Secondary/Wheel-2 Z-axis face datum coordinate for interpolation dressing.<br>
+                            Diameter-mode Z spindle-face datum for <b class="highlight">Wheel 2</b> at the active roller station.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -547,7 +547,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel tip corner radius parameter used by the dressing contour.<br>
+                            Active <b class="highlight">dressing roller tip arc radius</b>: loaded directly into cutter compensation (G41) during interpolation dressing.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -571,7 +571,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S21D37">Curr Touch.Y</a></td>
-                                <td>Recommended setting: None (read-only)</td>
+                                <td>Recommended setting: Auto-updated &amp; editable</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -579,7 +579,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Live Y-axis contact position updated continuously during interpolation dressing.<br>
+                            Current Y-axis contact position during dressing (auto-updated and editable).<br>
                         </p>
                     </div>
                     <div class="parameterCell">

@@ -1,41 +1,38 @@
 title: Welcome, Navigation & Machine Info
 head1: HMI Parameter Definitions
-refs: '[Wheel Dressing Overview & General Workflow](section_30.html) · [Broach Grinding Overview & Safety Workflow](section_35.html)
-  · [Machine Configuration Management](section_42.html)'
+refs: '[Wheel Dressing Overview & General Workflow](section_30.html) · [Broach Grinding Overview & Safety Workflow](section_35.html) · [Machine Configuration Management](section_42.html)'
 blocks:
 - img:
     src: welcome_main.png
     h: 300
 - h3: Welcome Screen & Main Navigation Softkeys
   body:
-  - p: The Welcome screen identifies the machine model (MK6120 CNC Broach Grinder) and provides direct entry to all functional
-      modules. Use the bottom softkeys to open the main grinding menu, or the right-hand vertical softkeys for auxiliary screens.
+  - p: The Welcome screen identifies the machine model (MK6120 CNC Broach Grinder) and provides direct entry to all functional modules. Use the bottom softkeys to open the main grinding menu, or the right-hand vertical softkeys for auxiliary screens.
   - params:
     - id: S1D1
       name: User Interface Softkey
       rec: Press after setup to enter the main grinding menu
       range: Softkey
       nofield: true
-      text: Opens the main grinding parameter area to switch among Setup, Workpiece, and individual grinding process screens.
+      text: Enters the main User Menu area (Grind Setup, Workpiece, Process, Dress, Auto Meas, Data Tables, and Datum screens are accessed from its bottom softkey bar).
     - id: S1D2
-      name: Auto Measurement Softkey
-      rec: Use after mounting a new part or before probing
+      name: Mach. Info Softkey
+      rec: Open to verify model and serial no.
       range: Softkey
       nofield: true
-      text: Opens the Auto Tool-Setting & Probe Calibration screen (see [Auto Tool-Setting & Probe Calibration](section_25.html)).
+      text: Opens the Machine Info screen showing the MK6120 machine model and serial number.
     - id: S1D3
-      name: Grinding Datum Softkey
-      rec: Use when replacing wheels, probes, or recalibrating
+      name: Backup Restore Softkey
+      rec: Use before changeover or service
       range: Softkey
       nofield: true
-      text: Opens the Grinding Datum & Reference Calibration screen (see [Grinding Datum & Reference Calibration](section_27.html)).
+      text: Opens [Parameter Backup & Restore](section_28.html). Auto Measure and Grinding Datum are inside the User Menu; Dressing History is inside Dressing Parameters.
     - id: S1D4
-      name: Dressing History / Backup-Restore / Machine Info Softkeys
-      rec: Select per maintenance operation
+      name: Extend Menu >> / Machine Config Softkey
+      rec: Switch only for hardware configuration
       range: Softkey
       nofield: true
-      text: Right-hand vertical softkeys and bottom extension pages open Dressing History, Backup & Restore, Machine Configuration,
-        and Machine Information.
+      text: Press >> at the bottom-right of the Welcome screen to show the extended menu, then open [Machine Configuration](section_29.html) after password entry.
 - img:
     src: machine_info.png
     h: 260
@@ -43,8 +40,8 @@ blocks:
   body:
   - params:
     - id: S1D5
-      name: 'Serial No.: '
+      name: Serial No.
       rec: Enter and verify against the machine nameplate
-      range: Text string (manufacturer / service)
+      range: Integer (Manufacturer / Service)
       var: INI[131]
-      text: Displays and edits the factory serial number of this MK6120 grinder for service traceability.
+      text: Displays or sets the integer machine serial number for service support and traceability.

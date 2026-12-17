@@ -1,7 +1,6 @@
 title: End-Face / Chuck / ID Process Parameters
 head1: HMI Parameter Definitions
-refs: '[Tooth-End Face Grinding Parameters](section_9.html) · [Magnetic Chuck Surface Grinding Parameters](section_10.html)
-  · [Internal Grinding Parameters](section_11.html)'
+refs: '[Tooth-End Face Grinding Parameters](section_9.html) · [Magnetic Chuck Surface Grinding Parameters](section_10.html) · [Internal Grinding Parameters](section_11.html)'
 blocks:
 - img:
     src: proc_common.png
@@ -10,59 +9,56 @@ blocks:
   body:
   - params:
     - id: S18D1
-      name: Rough
-      rec: As required
+      name: 1-Way / 2-Way Mode
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECH_ADDED[201], TECH_ADDED[211], TECH_ADDED[221], TECH_ADDED[231]
-      readonly: true
-      text: Sets One-Way or Two-Way grinding pass direction.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S18D2
-      name: Rough / Semi-Rough / Semi-Fin / Finish Passes
+      name: Rough / Semi-Fin / Fine / Finish Passes
       rec: Allocate across stages by stock allowance (total >= 1)
-      range: Integer >= 0
+      range: Positive integer (cycles)
       var: TECH_ADDED[202], TECH_ADDED[212], TECH_ADDED[222], TECH_ADDED[232]
       text: Number of passes per stage for tooth-end, chuck, or ID grinding (0 skips the stage).
     - id: S18D3
-      name: Rough / Semi-Rough / Semi-Fin / Finish Infeed
+      name: Rough / Semi-Fin / Fine / Finish Infeed
       rec: Larger in roughing, finer in finishing (typically 0.002 ~ 0.02 mm)
       range: Real >= 0
       var: TECH_ADDED[203], TECH_ADDED[213], TECH_ADDED[223], TECH_ADDED[233]
       text: Infeed depth per pass for each grinding stage.
     - id: S18D4
-      name: Rough / Semi-Rough / Semi-Fin / Finish Feedrate
+      name: Rough / Semi-Fin / Fine / Finish Feedrate
       rec: Faster in roughing, slower in finishing for surface finish
       range: Real > 0
       var: TECH_ADDED[204], TECH_ADDED[214], TECH_ADDED[224], TECH_ADDED[234]
       text: Work feedrate per grinding stage.
     - id: S18D5
-      name: Rough / Semi-Rough / Semi-Fin / Finish Dress Interval
+      name: Rough / Semi-Fin / Fine / Finish Dress Interval
       rec: Set per wheel life (0 disables auto-dress in this stage)
-      range: Integer >= 0
+      range: Positive integer (cycles)
       var: TECH_ADDED[205], TECH_ADDED[215], TECH_ADDED[225], TECH_ADDED[235]
       text: Automatic wheel dressing pass interval per stage.
     - id: S18D6
-      name: Rough / Semi-Rough / Semi-Fin / Finish Wheel Speed
+      name: Rough / Semi-Fin / Fine / Finish Wheel Speed
       rec: Read-only display
       range: '>= 0'
       var: TECH_ADDED[206], TECH_ADDED[216], TECH_ADDED[226], TECH_ADDED[236]
-      readonly: true
-      text: Read-only display of configured wheel surface speed per stage.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S18D7
-      name: Rough / Semi-Rough / Semi-Fin / Finish Workhead Speed
-      rec: Set per bore / OD speed rating
+      name: Rough / Semi-Fin / Fine / Finish Head RPM
+      rec: Manual RPM (Tooth End + Round only)
       range: Real >= 0
       var: TECHNOLOGY[266], TECHNOLOGY[267], TECHNOLOGY[268], TECHNOLOGY[269]
       ac: 4
-      text: Workhead spindle RPM per stage for tooth-end, chuck, or ID grinding.
+      text: Visible and manually editable only for Tooth End + Round Broach mode; hidden and 0 RPM in Mag Chuck and ID Grind.
     - id: S18D8
-      name: Rough / Semi-Rough / Semi-Fin / Finish Wheel RPM
+      name: Rough / Semi-Fin / Fine / Finish Wheel RPM
       rec: Read-only display
       range: '>= 0'
       var: TECH_ADDED[207], TECH_ADDED[217], TECH_ADDED[227], TECH_ADDED[237]
-      readonly: true
-      text: Wheel spindle RPM automatically computed from surface speed and current wheel diameter.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S18D9
-      name: Total Ground Amt
+      name: Total Ground
       rec: Read-only display
       range: Read-only display
       var: TECH_ADDED[208]
@@ -79,32 +75,32 @@ blocks:
     - id: S18D11
       name: Ground
       rec: Monitoring counter; resettable to restart dress interval
-      range: Integer >= 0
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[209]
-      text: Processed workpiece/tooth counter (increments by 1 upon completion).
+      text: Hidden/zeroed internal counter on this common process mask.
     - id: S18D12
       name: Dress Set
       rec: Set per batch cycle and wheel wear (0 = disabled)
-      range: Integer >= 0
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[210]
-      text: Triggers automatic finish dressing before the next cycle once processed count reaches this interval.
+      text: Hidden/zeroed field on this common process mask; use stage Dress Set.
     - id: S18D13
       name: Diff 1st Tooth.Y
       rec: Read-only display
       range: Calculated automatically by program
       unit: mm
-      text: Live Y-axis difference relative to tooth-1 or last-tooth face datum.
+      text: Y height difference from the **1st tooth** root reference (Tooth End only, read-only).
     - id: S18D14
       name: Diff Last Tooth.Y
       rec: Read-only display
       range: Calculated automatically by program
       unit: mm
-      text: Live Y-axis difference relative to tooth-1 or last-tooth face datum.
+      text: Y height difference from the **last tooth** root reference (Tooth End only, read-only).
     - id: S18D15
       name: Spark-out after Dress
       rec: 'Recommended: Yes after finish dressing'
       range: 0 = No, 1 = Yes
       var: LADAO[161]
-      text: Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.
+      text: When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).

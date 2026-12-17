@@ -1,23 +1,18 @@
 title: Diamond Dressing & Custom Profile Guide
 head1: Machine Function Guide
-refs: '[Diamond Point Dressing Parameters](section_23.html) · [Wheel Dressing Main Screen](section_20.html) · [Dressing History
-  Log](section_24.html)'
+refs: '[Diamond Point Dressing Parameters](section_23.html) · [Wheel Dressing Main Screen](section_20.html) · [Dressing History Log](section_24.html)'
 blocks:
-- h3: Diamond Dresser Datum Calculation
+- h3: Diamond Point Datum Calibration
   body:
-  - p: '[Diamond Point Dressing Parameters](section_23.html) supports both Diameter and Thickness dressing with direct datum
-      back-calculation from measured wheel size.'
+  - p: '[Diamond Pen Params](section_23.html) configures **Diameter Dir** (left column) and **Thickness Dir** (right column) datums (there is no Wheel 1/2 switch or manual Calculate button on this screen; Dress Datum.Y updates automatically when inputs change).'
   - steps:
-    - t: Select Wheel 1 or Wheel 2 coordinates and confirm **Dress Pos X / A / B** and **Dress Datum Z**.
-    - t: '**Diameter Datum Back-Calculation**: Jog Y to lightly touch the wheel OD against the diamond tip and measure current
-        wheel diameter; enter **Wheel-Roller Y (Diameter Datum)** and **Actual Wheel Dia**, then trigger calculation to update
-        the diameter dressing Y datum.'
-    - t: '**Thickness Datum Back-Calculation**: Touch the diamond against the side face, measure actual wheel width, enter
-        **Wheel-Roller Y (Thickness Datum)** and **Actual Wheel Width**, and trigger calculation.'
-- h3: Custom Profile Programs & History Restore
+    - t: Enter **Dress Pos.X / A / B** and **Dress Datum.Z** in the Diameter Dir or Thickness Dir column.
+    - t: '**Diameter Datum Back-Calc**: touch the wheel OD to the **diamond pen tip**, measure the actual diameter, and enter the contact Y coordinate and **Actual Wheel Dia**; Diameter **Dress Datum.Y** updates automatically.'
+    - t: '**Thickness Datum Back-Calc**: touch the wheel face to the **diamond pen tip**, measure actual thickness, and enter the contact Y coordinate and **Actual Wheel Thk**; Thickness **Dress Datum.Y** updates automatically.'
+- h3: Custom Profile Rules & History Scope
   body:
   - steps:
-    - t: Store custom profile geometry files under Internal storage, USB, or CF card.
-    - t: Select **Prog Path**, **Prog Dir**, **Prog Name**, and **Tooth Height** in [Wheel Dressing Main Screen](section_20.html).
-    - t: Open [Dressing History Log](section_24.html) to browse the last 50 dressing profiles; enter **Restore Line Set**
-        and confirm to recall archived profile and arbor dimensions.
+    - t: 'Place ISO profile subprograms in the profile directory (e.g. `SHAPE`): select the YZ plane (G19 on XYZ machines / G17 on YZX), start at local `Z0 Y0`, traverse in `-Z` for active G41 radius compensation, and end with `RET`.'
+    - t: On [Wheel Dressing Main Screen](section_20.html), enter **Program Dir**, **Prog Name** (without `.SPF`), and **Tooth Height** (note **Program Path** defaults to Internal and is read-only on the main screen).
+    - t: 'Note: **Diamond** dressing cycles, Thickness-mode dimensions, and ID/Helical workpiece data are **NOT archived** in [Dressing History](section_24.html); history logs rows 1–50 only for Interp and Form Roll profiles.'
+    - t: To reuse an archived Interp/Form Roll profile, set row `1~50` and use **Restore Dress Data** (or run NC Cycle Start with the dialog open for **Restore Workpiece**).

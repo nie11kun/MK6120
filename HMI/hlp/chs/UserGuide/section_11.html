@@ -17,6 +17,9 @@
                 <img src="resources/img/grind_id.png" height="300"><br>
                 <div class="head3">界面参数说明
                     <hr>
+                    <p>
+                        内圆加工为<b class="highlight">竖直轴线行星螺旋内插磨削</b>：内孔中心轴沿 <b class="highlight">Y 轴（竖直方向）</b>，砂轮在水平 <b class="highlight">X–Z 平面</b>做圆弧行星运动并沿 <b class="highlight">-Y 轴</b>向下螺旋进给；头架 C 轴不参与旋转。<br>
+                    </p>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
@@ -29,8 +32,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆加工路径在 X 轴方向的圆心坐标值。<br>
-                            可通过坐标写入键将当前坐标写入。<br>
+                            内孔垂直中心轴在水平 X 轴方向的机械圆心坐标（本画面无快捷写入键，需手动测量输入）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -45,8 +47,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆加工路径在 Y 轴方向的圆心坐标值。<br>
-                            可通过坐标写入键将当前坐标写入。<br>
+                            内孔顶面起始基准高度（Y 轴坐标，磨削从该高度沿 -Y 向下螺旋切深；手动输入）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -61,8 +62,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆加工路径在 Z 轴方向的圆心坐标值。<br>
-                            可通过坐标写入键将当前坐标写入。<br>
+                            内孔垂直中心轴在水平 Z 轴方向的机械圆心坐标（手动输入）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -77,7 +77,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆磨削起点的 Z 轴偏移或实际接触坐标位置。<br>
+                            位于圆心 +Z 一侧的当前内孔侧壁磨削接触位置；系统按该值与圆心.Z 之差计算行星轨迹半径，并在每次工艺进给后自动向外扩孔叠加更新。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -92,7 +92,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆磨削相对于圆心的切入进刀深度量。<br>
+                            内孔沿竖直 <b class="highlight">-Y 轴</b>向下加工的孔深总行程（单位 mm），而非径向切深。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -107,7 +107,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆加工过程中执行的完整旋转加工圈数。<br>
+                            每轮行星螺旋插补从上至下向下螺旋走刀的完整圈数。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -122,8 +122,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆加工时 A 轴的角度位置坐标坐标。<br>
-                            可通过坐标写入键将当前坐标写入。<br>
+                            内圆加工时砂轮头架 A 轴的角度位置（手动输入）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -138,8 +137,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            内圆加工时 B 轴的角度位置坐标坐标。<br>
-                            可通过坐标写入键将当前坐标写入。<br>
+                            内圆加工时砂轮头架 B 轴的角度位置（手动输入）。<br>
                         </p>
                     </div>
                 </div>

@@ -7,62 +7,53 @@ blocks:
     h: 300
 - h3: Screen Parameter Definitions
   body:
+  - p: 'ID Grinding performs **vertical planetary helical bore grinding**: the bore axis is **vertical along Y**, while the wheel interpolates a horizontal **X–Z** planetary circle feeding downward in **-Y** (workhead C remains stationary).'
   - params:
     - id: S11D1
       name: Arc Center.X
       rec: Per actual setup
       range: X-axis travel range (mm)
       var: LADAO[241]
-      text: 'X-axis center coordinate of the bore for ID grinding.
-
-        Can be taught from the current position.'
+      text: Horizontal X coordinate of the vertical bore center (entered manually; no coordinate-write key on this screen).
     - id: S11D2
       name: Arc Center.Y
       rec: Per actual setup
       range: Y-axis travel range (mm)
       var: LADAO[242]
-      text: 'Y-axis center coordinate of the bore for ID grinding.
-
-        Can be taught from the current position.'
+      text: Top Y reference height where the vertical helical pass begins feeding downward in -Y (entered manually).
     - id: S11D3
       name: Arc Center.Z
       rec: Per actual setup
       range: Z-axis travel range (mm)
       var: LADAO[240]
-      text: 'Z-axis start/center reference coordinate for ID grinding.
-
-        Can be taught from the current position.'
+      text: Horizontal Z coordinate of the vertical bore center (entered manually).
     - id: S11D4
       name: Right Touch.Z
       rec: Per actual setup
       range: mm
       var: LADAO[243]
-      text: Right-side Z contact coordinate for ID grinding stroke.
+      text: Current contact Z coordinate on the +Z side of bore center; defines planetary orbit radius (|Contact.Z - Center.Z|) and increments outward after each pass.
     - id: S11D5
       name: Grind Depth.Y
       rec: Determined by process
       range: mm
       var: LADAO[244]
-      text: Radial grinding depth along the Y axis relative to the bore center.
+      text: Total axial bore depth downward along the vertical **-Y axis** in mm (NOT radial cut depth).
     - id: S11D6
-      name: Grind Passes
+      name: Grind Turns
       rec: Determined by process
       range: Positive integer (cycles)
       var: LADAO[245]
-      text: Total number of full bore revolutions executed during the ID grinding cycle.
+      text: Number of full planetary helical revolutions performed down the Y bore depth per pass.
     - id: S11D7
       name: Grind Pos.A
       rec: Determined by process
       range: Angle value (°)
       var: LADAO[255]
-      text: 'A-axis angular coordinate for ID grinding.
-
-        Can be taught from the current position.'
+      text: Manual A-axis wheelhead angle for ID grinding (entered manually).
     - id: S11D8
       name: Grind Pos.B
       rec: Determined by process
       range: Angle value (°)
       var: LADAO[256]
-      text: 'B-axis angular coordinate for ID grinding.
-
-        Can be taught from the current position.'
+      text: Manual B-axis wheelhead angle for ID grinding (entered manually).

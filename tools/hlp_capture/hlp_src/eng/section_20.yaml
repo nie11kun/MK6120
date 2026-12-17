@@ -1,13 +1,11 @@
 title: Wheel Dressing Main Screen
 head1: HMI Parameter Definitions
-refs: '[Roller Interpolation Dressing Parameters](section_21.html) · [Roller Plunge Forming Dressing Parameters](section_22.html)
-  · [Diamond Point Dressing Parameters](section_23.html) · [Wheel Dressing Overview & General Workflow](section_30.html)'
+refs: '[Roller Interpolation Dressing Parameters](section_21.html) · [Roller Plunge Forming Dressing Parameters](section_22.html) · [Diamond Point Dressing Parameters](section_23.html) · [Wheel Dressing Overview & General Workflow](section_30.html)'
 blocks:
 - img:
     src: dress_main.png
     h: 300
-- note: The Diameter-Direction area controls infeed and tip arc radius along the wheel OD profile; the Thickness-Direction
-    area sets the dressing safety clearance and axial calculation diameter.
+- note: The Diameter-Direction area controls infeed and tip arc radius along the wheel OD profile; the Thickness-Direction area sets the dressing safety clearance and axial calculation diameter.
 - h3: Screen Parameter Definitions
   body:
   - params:
@@ -20,17 +18,17 @@ blocks:
     - id: S20D2
       name: Rough Depth
       rec: 0.01 ~ 0.03
-      range: 0 ~ 0.5 mm
+      range: 0 ~ 0.5
       unit: mm
       var: DRESSER[28]
       text: Radial/axial infeed per pass during rough dressing.
     - id: S20D3
       name: Rough Speed
       rec: 300 ~ 600
-      range: 0 ~ 1000 mm/min
+      range: 0 ~ 1000
       unit: mm/min
       var: DRESSER[30]
-      text: Traverse feedrate during rough dressing passes.
+      text: Contour feedrate in Interp/Diamond mode, or radial Y-axis plunge feedrate in Form-Roll mode.
     - id: S20D4
       name: Fine Times
       rec: 2 ~ 5
@@ -40,108 +38,104 @@ blocks:
     - id: S20D5
       name: Fine Depth
       rec: 0.005 ~ 0.01
-      range: 0 ~ 0.5 mm
+      range: 0 ~ 0.5
       unit: mm
       var: DRESSER[29]
       text: Fine infeed per pass during finish dressing.
     - id: S20D6
       name: Fine Speed
       rec: 100 ~ 300
-      range: 0 ~ 1000 mm/min
+      range: 0 ~ 1000
       unit: mm/min
       var: DRESSER[31]
-      text: Traverse feedrate during finish dressing passes.
+      text: Fine profile feedrate (or Y plunge feedrate in Form-Roll mode).
     - id: S20D7
       name: Wheel Line Spd
       rec: 25 ~ 35
-      range: 0 ~ 80 m/s
+      range: 0 ~ 80
       unit: m/s
       var: WHEEL_LINESPEED_DRESS[2]
-      readonly: true
-      text: Wheel peripheral surface speed during dressing; the controller continuously updates spindle RPM from this value
-        and current wheel diameter.
+      text: Wheel surface speed for dressing only; editable in constant-line-speed mode and read-only in constant-RPM mode (grinding speed is set per process screen).
     - id: S20D8
       name: Wheel RPM
       rec: Auto / Manual
       range: '>= 0 (per machine config)'
       unit: rpm
       var: DRESSER[37]
-      readonly: true
-      text: Grinding wheel spindle RPM during dressing.
+      text: Dressing spindle RPM; read-only auto-computed in constant-line-speed mode, manually editable in constant-RPM mode.
     - id: S20D9
       name: Program Path
       rec: Internal
       range: 0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card
       var: LADAO[157]
-      text: Storage device containing the wheel-profile dressing subprogram.
+      text: Storage medium for dressing profile programs (defaults to 0 = Internal and is read-only on this panel).
     - id: S20D10
       name: Program Dir
       rec: Per file directory structure
-      range: Real number
+      range: String (folder name, e.g. SHAPE)
       var: SHAPE_DIR
-      text: Folder path containing the profile dressing subprogram (for external storage).
+      text: Folder name containing the dressing profile subprogram (required for both Internal SPF and external storage).
     - id: S20D11
       name: Prog Name
       rec: None
-      range: Real number
+      range: String (without .SPF extension)
       var: SHAPE_EXTERNAL
-      text: Filename of the wheel-profile dressing subprogram.
+      text: Profile program name without .SPF suffix (NC wraps internal names automatically).
     - id: S20D12
       name: Tooth Height
       rec: Per tooth profile drawing
-      range: mm
+      range: '> 0'
       unit: mm
       var: LADAO[93]
-      text: Total dressed tooth profile depth formed by the roller.
+      text: Profile tooth height; per-pass approach/retract clearance uses Tooth Height + 1 mm — setting this smaller than the actual profile risks Z-axis collision!
     - id: S20D13
       name: New Wheel Lift
       rec: Greater than tooth height
-      range: mm
+      range: '>= 0'
       unit: mm
       var: LADAO[17]
-      text: Safe Y-axis retract clearance between helical passes.
+      text: Pre-forming stock allowance used ONLY when Wheel State = New Whl (multi-pass incremental rough shaping before switching to Used Whl); NOT per-pass retract height.
     - id: S20D14
       name: Tooth Height
       rec: Set per drawing
-      range: mm
+      range: '>= 0'
       unit: mm
       var: DRESSER[2]
       text: Profile tooth depth formed on the grinding wheel when dressing with the plunge forming roller.
     - id: S20D15
       name: Dress Safe.Z
       rec: 2 ~ 10
-      range: Real > 0
+      range: '> 0'
       unit: mm
       var: LADAO[185]
-      text: Z-axis safety clearance distance kept from the wheel edge during thickness-direction dressing moves.
+      text: Reserved Z dressing clearance (hidden on main dressing screen).
     - id: S20D16
       name: Process Select
       rec: Select per current operation
-      range: 0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind
+      range: 0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind, 8 = Helical
       var: LADAO[38]
-      text: Links dressing to the target grinding operation (rake, tooth back, etc.) so the matching wheel/dressing dataset
-        is loaded.
+      text: Selects which grinding operation receives wheel wear compensation after dressing (8 = Helical shown with round-broach option).
     - id: S20D17
       name: Dress Mode
       rec: Diameter Direction
-      range: 0 = Diameter Dir, 1 = Thickness Dir
+      range: 0 = Diameter, 1 = Thickness
       var: LADAO[39]
-      text: 'Dressing compensation direction: Diameter compensates radial wear; Thickness compensates axial width wear.'
+      text: 0 = Diameter mode (peripheral/profile wheels for rake, back, through, back-off, helical; deducts 2*dY); 1 = Thickness mode (dish/cup wheels for relief; deducts 1*dY).
     - id: S20D18
       name: New Wheel Dia
       rec: Measured value
-      range: 0 ~ 1000 mm
+      range: 0 ~ 1000
       unit: mm
       var: DRESSER[24]
       text: Nominal initial outside diameter of a newly mounted grinding wheel.
     - id: S20D19
       name: Curr.Wheel Dia (Diameter)
-      rec: Keep synchronized with actual measured wheel diameter
+      rec: Read-only auto update
       range: 0 ~ 1000
       unit: mm
       var: DRESSER[25]
-      text: Current wheel outside diameter in diameter direction. Automatically decremented during dressing; verify after
-        wheel change.
+      text: Live wheel OD in Diameter mode; decremented automatically only by dressing cycles (read-only).
+      readonly: true
     - id: S20D20
       name: Min Wheel Dia
       rec: Per safe process minimum
@@ -155,7 +149,7 @@ blocks:
       range: '>= 0'
       unit: mm
       var: LADAO[277]
-      text: Tip corner arc radius used in round broach rake grinding and diameter dressing geometry.
+      text: Reserved crest radius field (hidden on main screen).
     - id: S20D22
       name: New Wheel Thk
       rec: Measured value
@@ -165,11 +159,12 @@ blocks:
       text: Nominal initial axial thickness of a newly mounted grinding wheel.
     - id: S20D23
       name: Curr Wheel Thk
-      rec: Updated automatically
+      rec: Read-only auto update
       range: Real number
       unit: mm
       var: LADAO[113]
-      text: Current effective wheel axial thickness updated after dressing.
+      text: Live wheel thickness in Thickness mode; decremented automatically by dressing cycles (read-only).
+      readonly: true
     - id: S20D24
       name: Min Wheel Thk
       rec: Per wheel flange/spindle width
@@ -183,7 +178,7 @@ blocks:
       range: Real number
       unit: mm
       var: LADAO[115]
-      text: Reference wheel OD surface during thickness dressing, used to compute face position.
+      text: Reference base diameter for Thickness mode used in taper diameter calculation, interpolation Z datum offset, and dressing RPM calculation.
     - id: S20D26
       name: Wheel Taper
       rec: Per wheel geometry
@@ -193,15 +188,16 @@ blocks:
       text: Side taper angle of a tapered grinding wheel used for thickness compensation.
     - id: S20D27
       name: Curr.Wheel Dia (Thickness)
-      rec: Keep synchronized with actual measured wheel diameter
+      rec: Read-only auto calc
       range: '> 0'
       unit: mm
       var: PROCESS[22]
-      text: Current wheel diameter reference used for thickness-direction dressing and compensation calculations.
+      text: Read-only effective OD in Thickness mode, refreshed on HMI as Ref Dia + 2 * Curr Thk * tan(Taper).
+      readonly: true
     - id: S20D28
       name: Dresser Type
       rec: Hardware dependent
-      range: 1 = Interpol., 4 = Form Roll, 6 = Diamond Pen
+      range: 1 = Interpol., 4 = Form Roll, 6 = Diamond
       var: DRESSER[1]
       text: Selects the active dresser mechanism (Interpolation roller, Forming roller, or Diamond point).
     - id: S20D29
@@ -209,5 +205,4 @@ blocks:
       rec: Use Old Wheel for normal operation
       range: 0 = New Whl, 1 = Used Whl
       var: DRESSER[6]
-      text: Select New Wheel after mounting an uncalibrated/fresh wheel so the controller performs full initial dressing;
-        otherwise keep Old Wheel.
+      text: Select New Wheel after mounting an uncalibrated/fresh wheel so the controller performs full initial dressing; otherwise keep Old Wheel.

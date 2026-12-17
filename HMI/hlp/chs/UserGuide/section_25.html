@@ -82,7 +82,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D5">首齿测量.A</a></td>
-                                <td>推荐设置：根据分度确定</td>
+                                <td>推荐设置：一般保持 0°</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -90,7 +90,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            测量触发时A轴的初始分度相位，确保测针轴线与齿槽对称线对正。<br>
+                            测量时砂轮/测头头架 A 轴的俯仰倾角；计算前角尖基准时要求 A 处于 0°。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -105,7 +105,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            测量触发时轴头的倾斜角度B。应与工件设计的前角或侧向角度相匹配。<br>
+                            测量时头架在 X–Z 平面的 B 轴偏转角度（通常 0°/±90°/180° 或螺旋升角）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -150,7 +150,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            从连接座端面到球头中心的测量系统总长度。它是测头中心与坐标系映射的关键常数。<br>
+                            从测量杆物理连接端面到测针球头<b class="highlight">最外顶端</b>的全长（<b class="highlight">包含测针球头半径</b>，因 NC 计算中会自动减除测头半径，若按球心测量会导致 1 倍球半径系统偏差）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -187,15 +187,15 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D12">测量前角偏置.Z</a></td>
-                                <td>推荐设置：0</td>
+                                <td>推荐设置：3.0 ~ 5.0</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（± 50.0 mm）（单位：mm）</td>
+                                <td>&gt;= 0 (mm)（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            在执行前刃自动探测时，相对于预设Z基准的额外调整偏移量。<br>
+                            测量第 2 齿起前刃时的 Z 向安全让位偏置（<b class="highlight">严禁填 0</b>，至少大于测头半径+齿距误差且小于槽宽，填 0 会导致测头直接压在前刃面上竖直下扎撞断）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -206,7 +206,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（± 100.0 mm）（单位：mm）</td>
+                                <td>&gt;= 0 (mm)（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -225,7 +225,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            定义欲探测齿顶刃口相对于当前前刃探测点的Z向距离。用于获取顶面分度或直线度偏差。<br>
+                            设定欲探测齿顶高基准点相对当前前刃探测点的 Z 向距离，用于获取各齿顶面高度及齿升曲线（配合计算齿尖交点与齿高）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -236,11 +236,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（± 50.0 mm）（单位：mm）</td>
+                                <td>&gt;= 0 (mm)（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            专门针对整流齿或最后一个切削齿的背面探测设置的补偿值。<br>
+                            对最后一个齿（第 N 齿）后面的第 N+1 虚拟尾齿背面底面探测时，相对「前齿前刃.Z + 齿距」的后退 Z 向偏置距离。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -255,7 +255,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            决定在执行自动对刀循环前，是否需要对测头的当前物理安装位置进行重标定。通常在更换测针、重新装配测量系统或怀疑测头由于撞击发生位移后选用。<br>
+                            开启后在自动测量前先用固定标准球（或第二基准测头）校准测头当前 X/Y/Z 偏移，随后<b class="highlight">不会自动复位为“否”</b>且立即继续测齿；若只校准测头请待校准提示后及时关注或单独复核。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -270,13 +270,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            定义自动循环中探测针的接触目标面：<br>
-                            <br>
-                                                - 全测：完整覆盖所有可测量齿形特征面。<br>
-                            <br>
-                                                - 前角：仅探测前刃面，用于基准对正。<br>
-                            <br>
-                                                - 前角+底面/后角/顶面：根据工艺不同组合探测目标，以获取复合偏差数据。<br>
+                            定义自动探测覆盖目标面：<b class="highlight">全测</b>（前角/圆弧/底面/顶面/齿背及齿高完整探测，最全最准）；<b class="highlight">前角</b> / <b class="highlight">前角+底面</b> / <b class="highlight">前角+后角</b> / <b class="highlight">前+底+后</b>（仅探测对应面；注意纯前角或前角+底面不测齿顶面）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -297,7 +291,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S25D19">测量第一齿基准 / 测量导程</a></td>
+                                <td><a class="var_mark" name="S25D19">测量第一齿基准</a></td>
                                 <td>推荐设置：否</td>
                             </tr>
                             <tr>
@@ -306,22 +300,52 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            是否探测第一齿的侧向基准。该数据是通磨（侧磨）工艺计算起始位偏移量的核心依据。仅在需要高精度侧向定位时开启。<br>
+                            是否探测第一齿X向及前刃基准（主要用于通磨起始偏移参考）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S25D20">测量安全位.Y / 偏置距离.Z</a></td>
+                                <td><a class="var_mark" name="S25D52">测量导程</a></td>
+                                <td>推荐设置：螺旋槽测量导程时设为 是</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 是</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            仅在圆拉刀螺旋槽模式下显示：设为“是”后，自动测量循环沿各螺旋槽按 Z 向偏置距离测量实际导程、螺旋角及分度误差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D20">测量安全位.Y</a></td>
                                 <td>推荐设置：实测写入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（机床Y轴行程上限）</td>
+                                <td>&gt;= 0（Y轴行程内）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            在测量侧向/轴向硬基准坐标（XY平面）时，系统处于待机或过渡状态的全局安全高度。<br>
+                            测量基准 X / Y 或探测标准棒时测头在 Y 向的安全抬高停靠位置（当测量角度 ≠ 0° 探测标准棒时，标准棒Y下探行程限制为 1 倍标准棒直径，请确保该安全位距离棒顶不超过 1 个棒径）。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D53">偏置距离.Z</a></td>
+                                <td>推荐设置：按槽长设定（如 20~50 mm）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            仅在圆拉刀螺旋槽模式下显示：执行「测量导程」时测头沿 Z 轴采样两点间距，用于反算实测螺旋导程与螺旋角。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -490,11 +514,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            该参数针对特定高精度零件（如齿轮轮廓）开启附加检测任务：<br>
-                            <br>
-                                                - 分度误差：测量圆周分度累积偏差和齿向偏差。<br>
-                            <br>
-                                                - 直线度：仅在通磨过程中探测外圆或平面的直线几何偏差。<br>
+                            仅在「圆拉刀 + 通磨 + 测量第一齿基准 = 否」时可见；用于圆拉刀通磨直槽分度误差（°）或外圆直线度误差测量。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -520,11 +540,12 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>显示测量结果</td>
+                                <td>只读（°）（单位：°）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            系统执行分度测量后实时反馈的最大误差值（μm级）。<br>
+                            分度测量结果的最大角度偏差（单位：<b class="highlight">度 °</b>，只读显示）。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -535,11 +556,12 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>显示测量结果</td>
+                                <td>只读（°）（单位：°）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            系统执行齿向线扫掠后实时反馈的齿向偏差值。<br>
+                            齿向直线度/槽向扫描的最大角度偏差（单位：<b class="highlight">度 °</b>，只读显示）。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -550,11 +572,12 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>显示测量结果</td>
+                                <td>只读（mm）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            反映工件在直线磨削扫描路径下的几何平整度误差。<br>
+                            通磨外圆直线度扫描的最大几何直线误差（只读显示）。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -614,7 +637,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当前用于校准的硬质合金探测球标称半径。系统将以此为基准消除探测过程中的接触厚度偏差。<br>
+                            用于动态测头校准的固定标准球（或第二基准测头）标称半径（注：动态校准不使用「标准棒直径」）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -629,52 +652,52 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            探测系统从物理接口端面至球头的标称长度。它是计算Z轴回转中心基准的物理常数。<br>
+                            固定标准球/第二基准测头支杆的物理总长。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D41">回转中心基准.X</a></td>
-                                <td>推荐设置：系统自动计算</td>
+                                <td>推荐设置：按标准球实测位置手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>显示计算结果 (mm)</td>
+                                <td>坐标值 (mm)（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            由校准程序自动修正后的测头球心相对于机床砂轮回转中心在X轴方向的几何偏差。数值越小表示物理安装对中性越好。<br>
+                            <b class="highlight">手动输入项</b>：固定标准球或第二基准测头回转中心在 X 轴的固定坐标参考值（测头校准程序仅读取本值来推算「测头-砂轮基准距」，不会自动覆盖改写本参数）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D42">回转中心基准.Y</a></td>
-                                <td>推荐设置：系统自动计算</td>
+                                <td>推荐设置：按标准球实测位置手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>显示计算结果 (mm)</td>
+                                <td>坐标值 (mm)（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            由校准程序自动修正后的测头球心相对于机床砂轮回转中心在Y轴方向的几何偏差。<br>
+                            <b class="highlight">手动输入项</b>：固定标准球或第二基准测头回转中心在 Y 轴的固定坐标参考值（仅被读取，不自动写入）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D43">回转中心基准.Z</a></td>
-                                <td>推荐设置：系统自动计算</td>
+                                <td>推荐设置：按标准球实测位置手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>显示计算结果 (mm)</td>
+                                <td>坐标值 (mm)（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当测量杆长度定义为0时，探测触发平面相对于砂轮回转中心在Z轴方向的物理映射位。用于不同长度测杆的统一动态补偿。<br>
+                            <b class="highlight">手动输入项</b>：固定标准球或第二基准测头端面在 Z 轴的固定坐标参考值（仅被读取，不自动写入）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -705,7 +728,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            反映物理测量杆中心线与系统虚拟径向矢量之间的相位偏差。该角度用于在旋转工作台（A轴）旋转时，实时校准测点坐标的投影精度。<br>
+                            反映物理测量杆中心线与系统虚拟径向矢量之间的相位偏差，用于在砂轮/测头 A 轴摆角时实时修正测点投影误差（只读）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>

@@ -13,93 +13,91 @@ blocks:
       rec: Measured
       range: Real number
       var: LADAO[221]
-      text: Wheel 1 X-axis reference position during diamond point dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S23D2
       name: Dress Datum.Y
       rec: Measured
       range: Read-only display
       var: LADAO[222]
       readonly: true
-      text: Wheel 1 Y-axis datum coordinate for diamond point dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S23D3
       name: Dress Datum.Z
       rec: Measured
       range: Real number
       var: LADAO[223]
-      text: Wheel 1 Z-axis datum coordinate for diamond point dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S23D4
       name: Dress Pos.A
       rec: Teach current coordinate
       range: Real number
       var: LADAO[224]
-      text: Wheel 1 A-axis angle during diamond point dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S23D5
       name: Dress Pos.B
       rec: Teach current coordinate
       range: Real number
       var: LADAO[225]
-      text: Wheel 1 B-axis angle during diamond point dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S23D6
       name: Dress Pos.X
       rec: Measured
       range: Real number
       var: LADAO[226]
-      text: Wheel 2 X-axis reference position during diamond point dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S23D7
       name: Dress Datum.Y
       rec: Measured
       range: Read-only display
       var: LADAO[227]
       readonly: true
-      text: Wheel 2 Y-axis datum coordinate for diamond point dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S23D8
       name: Dress Datum.Z
       rec: Measured
       range: Real number
       var: LADAO[228]
-      text: Wheel 2 Z-axis datum coordinate for diamond point dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S23D9
       name: Dress Pos.A
       rec: Teach current coordinate
       range: Real number
       var: LADAO[229]
-      text: Wheel 2 A-axis angle during diamond point dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S23D10
       name: Dress Pos.B
       rec: Teach current coordinate
       range: Real number
       var: LADAO[230]
-      text: Wheel 2 B-axis angle during diamond point dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S23D11
-      name: Wheel Touch Roller.Y
+      name: Wheel Touch Roller.Y (Thickness Datum Calc)
       rec: Enter or teach after manual touch-off
       range: Within Y-axis travel
       unit: mm
       var: LADAO[233]
-      text: Actual trial touch Y coordinate entered before calculating the thickness-direction Y datum.
+      text: Y coordinate where the wheel touches the **diamond pen tip** during Thickness-mode calibration; auto-updates Thickness Dress Datum.Y.
     - id: S23D12
       name: Actual Wheel Thk
       rec: Measure current wheel thickness and enter
       range: '> 0'
       unit: mm
       var: LADAO[234]
-      text: Measured current wheel thickness entered with the touch-off Y position to calibrate the thickness-direction dressing
-        datum.
+      text: Measured current wheel thickness entered with the touch-off Y position to calibrate the thickness-direction dressing datum.
     - id: S23D13
-      name: Wheel Touch Roller.Y
+      name: Wheel Touch Roller.Y (Diameter Datum Calc)
       rec: Enter or teach after manual touch-off
       range: Within Y-axis travel
       unit: mm
       var: LADAO[231]
-      text: Actual trial touch Y coordinate entered before calculating the diameter-direction Y datum.
+      text: Y coordinate where the wheel touches the **diamond pen tip** during Diameter-mode calibration; auto-updates Diameter Dress Datum.Y.
     - id: S23D14
       name: Actual Wheel Dia
       rec: Measure current wheel OD and enter
       range: '> 0'
       unit: mm
       var: LADAO[232]
-      text: Measured current wheel OD entered together with the diameter touch-off Y position to back-calculate the diameter
-        Y dressing datum.
+      text: Measured current wheel OD entered together with the diameter touch-off Y position to back-calculate the diameter Y dressing datum.
     - id: S23D15
       name: Init Touch.Y
       rec: Auto-calculated

@@ -16,15 +16,15 @@
                 <hr>
                 <img src="resources/img/proc_back_root.png" height="300"><br>
                 <p class="parameterExplain">
-                    This screen is organized into tabs for Bottom Grinding and Side Grinding (plus Back-Side Relief where applicable). Every process supports independent Rough, Semi-Rough, Semi-Finish, and Finish stage settings.<br>
+                    Organized into Bottom and Side tabs for independent tooth-back process stages.<br>
                 </p>
                 <div class="head3">Screen Parameter Definitions
                     <hr>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D1">Rough</a></td>
-                                <td>Recommended setting: Two-Way</td>
+                                <td><a class="var_mark" name="S14D1">1-Way / 2-Way Mode (Bottom)</a></td>
+                                <td>Recommended setting: Per process/broach mode</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -32,14 +32,13 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Sets One-Way or Two-Way pass mode for tooth-back bottom grinding stages.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D2">Rough</a></td>
+                                <td><a class="var_mark" name="S14D2">Cycles (Bottom)</a></td>
                                 <td>Recommended setting: Determined by stock allowance</td>
                             </tr>
                             <tr>
@@ -54,7 +53,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D3">Rough</a></td>
+                                <td><a class="var_mark" name="S14D3">Feed Depth (Bottom)</a></td>
                                 <td>Recommended setting: 0.01 ~ 0.05</td>
                             </tr>
                             <tr>
@@ -69,7 +68,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D4">Rough</a></td>
+                                <td><a class="var_mark" name="S14D4">Grind Speed (Bottom)</a></td>
                                 <td>Recommended setting: Per precision target</td>
                             </tr>
                             <tr>
@@ -84,7 +83,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D5">Rough</a></td>
+                                <td><a class="var_mark" name="S14D5">Dress Set (Bottom)</a></td>
                                 <td>Recommended setting: Per wheel wear rate</td>
                             </tr>
                             <tr>
@@ -99,7 +98,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D6">Rough</a></td>
+                                <td><a class="var_mark" name="S14D6">Wheel Line Spd (Bottom)</a></td>
                                 <td>Recommended setting: Per wheel specification</td>
                             </tr>
                             <tr>
@@ -108,30 +107,29 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Configured constant wheel surface speed for bottom grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D7">Rough</a></td>
-                                <td>Recommended setting: Updated in real time</td>
+                                <td><a class="var_mark" name="S14D7">Head RPM (Bottom)</a></td>
+                                <td>Recommended setting: Manual RPM for round broach</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>rpm (read-only)</td>
+                                <td>&gt;= 0 (manual input) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workhead rotation speed during round broach bottom grinding.<br>
+                            Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D8">Rough</a></td>
+                                <td><a class="var_mark" name="S14D8">Wheel RPM (Bottom)</a></td>
                                 <td>Recommended setting: Per wheel specification</td>
                             </tr>
                             <tr>
@@ -140,8 +138,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Grinding wheel spindle RPM during bottom grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -184,11 +181,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number (unit: teeth)</td>
+                                <td>Non-negative integer (teeth) (unit: teeth)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Accumulated processed tooth/workpiece count for bottom grinding.<br>
+                            Teeth (or flutes) already completed in the active cycle; resets to 0 on cycle start.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -199,7 +196,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number (unit: teeth)</td>
+                                <td>Non-negative integer (teeth) (unit: teeth)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -234,14 +231,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                            When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D15">Rough</a></td>
-                                <td>Recommended setting: Two-Way</td>
+                                <td><a class="var_mark" name="S14D15">1-Way / 2-Way Mode (Side)</a></td>
+                                <td>Recommended setting: Per process/broach mode</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -249,19 +246,18 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Sets One-Way or Two-Way infeed per stage for tooth-back side grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D16">Rough</a></td>
+                                <td><a class="var_mark" name="S14D16">Cycles (Side)</a></td>
                                 <td>Recommended setting: As required</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number</td>
+                                <td>Positive integer (cycles)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -271,7 +267,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D17">Rough</a></td>
+                                <td><a class="var_mark" name="S14D17">Feed Depth (Side)</a></td>
                                 <td>Recommended setting: 0.005 ~ 0.02</td>
                             </tr>
                             <tr>
@@ -286,7 +282,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D18">Rough</a></td>
+                                <td><a class="var_mark" name="S14D18">Grind Speed (Side)</a></td>
                                 <td>Recommended setting: Determined by process</td>
                             </tr>
                             <tr>
@@ -301,12 +297,12 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D19">Rough</a></td>
+                                <td><a class="var_mark" name="S14D19">Dress Set (Side)</a></td>
                                 <td>Recommended setting: Set per wheel wear</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number</td>
+                                <td>Positive integer (cycles)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -316,7 +312,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D20">Rough</a></td>
+                                <td><a class="var_mark" name="S14D20">Wheel Line Spd (Side)</a></td>
                                 <td>Recommended setting: Per wheel specification</td>
                             </tr>
                             <tr>
@@ -325,30 +321,29 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Configured constant wheel surface speed for side grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D21">Rough</a></td>
-                                <td>Recommended setting: Updated in real time</td>
+                                <td><a class="var_mark" name="S14D21">Head RPM (Side)</a></td>
+                                <td>Recommended setting: Manual RPM for round broach</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>rpm (read-only)</td>
+                                <td>&gt;= 0 (manual input) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workhead rotation speed for round broach side grinding.<br>
+                            Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D22">Rough</a></td>
+                                <td><a class="var_mark" name="S14D22">Wheel RPM (Side)</a></td>
                                 <td>Recommended setting: Per wheel specification</td>
                             </tr>
                             <tr>
@@ -357,8 +352,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Active wheel spindle RPM during side grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">

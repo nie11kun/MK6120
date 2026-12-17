@@ -137,11 +137,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                                <td>&gt;= Tooth Depth (mm) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis clearance above tooth tips when indexing between teeth.<br>
+                            Safe Y retract clearance per tooth; NC enforces &gt;= Tooth Depth.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -156,13 +156,13 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workpiece mounting C-axis angle adjustment.<br>
+                            Active only in Flat Broach mode when the round-broach option is installed; hidden in Round Broach mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S8D10">Even Tooth Comp.C</a></td>
+                                <td><a class="var_mark" name="S8D10">Even Comp.C</a></td>
                                 <td>Recommended setting: 0</td>
                             </tr>
                             <tr>
@@ -238,7 +238,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S8D15">Front Comp.Z</a></td>
+                                <td><a class="var_mark" name="S8D15">Front Comp.Z / Front Comp.C</a></td>
                                 <td>Recommended setting: 0</td>
                             </tr>
                             <tr>
@@ -247,13 +247,13 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis compensation offset at the tooth front edge.<br>
+                            Front clearance in mm (Z mode / flat broach); switches to Front Comp.C in degrees when Round Broach Back-off Dir = C Dir.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S8D16">Back Comp.Z</a></td>
+                                <td><a class="var_mark" name="S8D16">Back Comp.Z / Back Comp.C</a></td>
                                 <td>Recommended setting: 0</td>
                             </tr>
                             <tr>
@@ -262,7 +262,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis compensation offset at the tooth rear edge.<br>
+                            Rear clearance in mm (Z mode / flat broach); switches to Back Comp.C in degrees when Round Broach Back-off Dir = C Dir.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -382,7 +382,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Selects relief-backing feed axis direction (Z Dir or C Dir).<br>
+                            Round broach mode only: selects Z-axis or C-axis back-off motion (flat broach always uses Z).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -414,7 +414,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Number of starts/flutes (up to 50) for helical or indexed broach grinding.<br>
+                            Workpiece flute/start count shown on screen; ensure it matches Flutes in <a href="section_3.html" class="highlight">Workpiece Parameters</a>, which controls angular indexing step.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -430,7 +430,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Enables automatic grinding position update after dressing a new grinding wheel.<br>
+                            One-shot new-wheel changeover switch; auto-resets OFF after cycle start.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -445,7 +445,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked actual tooth-1 start Z coordinate after calibration.<br>
+                            Read-only Z start snapshot from the last completed back-off cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -461,7 +461,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked actual tooth-1 start Y coordinate after calibration.<br>
+                            Read-only Y start snapshot from the last completed back-off cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -477,7 +477,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Calculated active wheel diameter reference.<br>
+                            Read-only wheel diameter snapshot from the last completed cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -515,7 +515,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S8D33">Wheel Offs.X</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -530,7 +530,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S8D34">Wheel Offs.X</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -560,7 +560,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S8D36">Wheel Offs.Y</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>

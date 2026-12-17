@@ -28,21 +28,21 @@ blocks:
       range: Backup folder name
       var: BACKUP_DIR
       ac: 4
-      text: Backup folder name on the selected storage medium (created if absent).
+      text: Must be an **existing** folder name (NC will NOT auto-create missing directories). In Internal SPF mode keep Dir + File Name <= 23 ASCII characters (50-byte path buffer).
     - id: S28D4
       name: File Name
       rec: None
       range: Backup filename
       var: BACKUP_NAME
       ac: 4
-      text: Name of the backup file (created automatically inside the backup folder if absent).
+      text: ASCII backup file name without extension.
     - id: S28D5
       name: Backup Mode
       rec: None
       range: 0 = All Vars, 1 = Custom Vars
       var: BACKUP_TYPE
       ac: 4
-      text: Backup All Variables or a Custom Variable list file (requires List Dir, List Name, and List Lines).
+      text: '**All Vars** archives core GUD configuration and R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are NOT included); **Custom Vars** reads the explicit variable list below.'
     - id: S28D6
       name: List Dir
       rec: None
@@ -60,10 +60,10 @@ blocks:
     - id: S28D8
       name: List Lines
       rec: None
-      range: 0 ~ 790
+      range: 0 ~ 790 (exact total lines)
       var: FILE_LINE_COUNT
       ac: 4
-      text: Number of variable entries in the custom backup list file (0–790).
+      text: '**Exact total line count** of the list file **including `;` comments and blank lines** (max 790). Entering even 1 line too high triggers an EOF read error.'
     - id: S28D9
       name: Restore Path
       rec: None

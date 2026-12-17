@@ -93,8 +93,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            A-axis angle during tooth-back grinding (auto-calculated in round broach mode).<br>
-                            Teachable.<br>
+                            A-axis wheelhead tilt angle; must be taught/entered manually according to wheel geometry (not auto-calculated in Flat or Round mode).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -136,11 +135,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Angle value</td>
+                                <td>Rake Angle ~ (90 deg - Back Angle) from vertical (unit: °)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Inclined feed angle used when grinding flanks under synchronized Y-Z inclined feed mode.<br>
+                            Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -155,8 +154,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workhead C-axis mounting/start angle.<br>
-                            Active in round broach mode or on machines equipped with a rotary cradle.<br>
+                            Active only in Flat Broach mode when the round-broach option is installed (orients cradle/chuck); hidden and inactive in Round Broach mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -201,7 +199,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y &gt; X start Y.<br>
+                            Compensates Y height taper across X travel: ΔY = -(X_end - X_start) * tan(angle), independent of traverse direction (positive makes the -X front higher than +X rear).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -231,7 +229,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-X skewness compensation angle across the tooth face width (positive if wheel shifts toward -Z from start X to end X).<br>
+                            Compensates Z skew across X travel: ΔZ = +(X_end - X_start) * tan(angle) (shifts toward -Z when X_start &gt; X_end for positive angle).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -327,7 +325,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.<br>
+                            One-shot new-wheel changeover switch: when ON at cycle start, applies the diameter/thickness difference from the marked snapshot to shift start coordinates, then auto-resets OFF. Leave OFF for routine dressing.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -342,7 +340,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked tooth-1 start contact Z coordinate, updated from dressing and datum data.<br>
+                            Read-only snapshot of the 1st-tooth Z start coordinate from the previous finished grind cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -358,7 +356,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Marked tooth-1 start contact Y coordinate, updated from dressing and datum data.<br>
+                            Read-only snapshot of the 1st-tooth Y start coordinate from the previous finished grind cycle.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -374,7 +372,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Current actual diameter of the grinding wheel.<br>
+                            Read-only snapshot of the wheel size at the last finished grind cycle (not the live diameter).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -397,7 +395,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D25">Start-Tip.Z</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual geometric setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -405,14 +403,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Horizontal Z distance from tooth-back wheel tip to dressing origin for auto start calculation.<br>
+                            Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D26">Start-Tip.Y</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual geometric setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -420,14 +418,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Vertical Y distance from tooth-back wheel tip to dressing origin for auto start calculation.<br>
+                            Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D27">Depth Offset.Y</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual geometric setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -435,7 +433,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Actual tooth height/depth used to offset auto start position calculation.<br>
+                            Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -457,7 +455,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D29">Wheel Offs.X</a></td>
-                                <td>Recommended setting: Auto-calculated</td>
+                                <td>Recommended setting: Manual geometric setup value</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -465,7 +463,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            X-axis wheel datum offset for tooth-back grinding start calculation.<br>
+                            Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).<br>
                         </p>
                     </div>
                 </div>

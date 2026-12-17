@@ -142,7 +142,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀加工时 C 轴的机械安装参考角度<br>
+                            仅在有圆拉刀选配且加工平面拉刀时有效，用于设定夹具/摇篮定位角；圆拉刀模式下隐藏。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -214,7 +214,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D13">起点补偿.Z</a></td>
-                                <td>推荐设置：20</td>
+                                <td>推荐设置：从左到右填负值（如 -20），从右到左填正值（如 +20）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -222,14 +222,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            用于在磨削起点外侧一定距离开始加工，设置值和Z轴方向一致。<br>
+                            从首齿外侧切入的 Z 向起始延伸补偿（与终点补偿.Z 符号相反）：从左到右加工时须填负值，从右到左时须填正值；填错方向会从齿内反向切入。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D14">终点补偿.Z</a></td>
-                                <td>推荐设置：20</td>
+                                <td>推荐设置：从左到右填 +20，从右到左填 -20</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -237,7 +237,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            用于在磨削终点外侧一定距离结束加工，设置值和Z轴方向一致。<br>
+                            末齿外侧切出的 Z 向终点延伸补偿（与起点补偿.Z 符号相反），确保砂轮完整走出末齿。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -259,15 +259,15 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D16">轴向补偿系数.X</a></td>
-                                <td>推荐设置：0</td>
+                                <td>推荐设置：根据试磨修正按有符号实数设定（如 0 或微量小数）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>系数(0-1)</td>
+                                <td>有符号实数</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当砂轮齿槽在x方向有一定偏移时需要设置，系数为1，则x移动轨迹和齿深量设置 1:1。<br>
+                            通磨按实测每齿齿升量增量（单位 mm）同比乘以该系数来动态补偿 X 轴位置。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -437,8 +437,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            新砂轮修整后是否自动校准磨削位<br>
-                            开启后系统将在下次启动磨削程序自动计算并更新磨削起始位置<br>
+                            单次新砂轮换装同步开关，启用后在下次启动按标记砂轮直径同步起点坐标并自动复位为“关”；日常循环修整保持“关”。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -453,7 +452,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            自动记录的通磨起始 Z 坐标<br>
+                            只读记录上次通磨完成时使用的通磨起点.Z 快照。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -469,7 +468,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            自动记录的通磨起始 Y 坐标<br>
+                            只读记录上次通磨完成时使用的磨削起点.Y 快照。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -485,7 +484,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            系统中当前记录的砂轮实际直径<br>
+                            只读记录上次通磨完成时对应的砂轮直径快照，仅供换装新砂轮比对。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -523,7 +522,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D33">砂轮基准偏移.X</a></td>
-                                <td>推荐设置：按需输入</td>
+                                <td>推荐设置：手动几何基准设置</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -531,14 +530,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通磨自动计算起点 X 时，砂轮偏移自动计算的起点<br>
+                            用于通磨起点自动计算时砂轮中心相对基准在 X 方向的固定偏置（与通磨起/终点基准一致）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D34">砂轮基准偏移.X</a></td>
-                                <td>推荐设置：按需输入</td>
+                                <td>推荐设置：手动几何基准设置</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -546,7 +545,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮几何中心相对于头架中心在 X 轴方向的偏移量<br>
+                            备用基准偏置显示/预留参数。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -568,7 +567,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D36">砂轮基准偏移.Y</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：手动几何基准设置</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -576,7 +575,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通磨自动计算起点 Y 时，砂轮偏移自动计算的起点<br>
+                            用于自动计算磨削起始.Y 时的砂轮垂直基准偏移。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -614,7 +613,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D39">起点到砂轮尖.Z</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：手动几何基准设置</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -622,17 +621,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通磨砂轮尖到修整起点的水平距离(Z方向)<br>
-                            用于自动计算磨削位<br>
-                            <br>
-                                                如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。<br>
+                            从工件首齿/基准点到砂轮参考尖点之间的 Z 向偏置距离。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S7D40">起点到砂轮尖.Y</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：手动几何基准设置</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -640,10 +636,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通磨砂轮尖到修整起点的垂直距离(Y方向)<br>
-                            用于自动计算磨削位<br>
-                            <br>
-                                                如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。<br>
+                            从工件基准到砂轮参考尖点之间的 Y 向偏置距离。<br>
                         </p>
                     </div>
                 </div>

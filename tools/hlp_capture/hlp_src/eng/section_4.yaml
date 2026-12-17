@@ -13,53 +13,49 @@ blocks:
       rec: Per actual workpiece
       range: Z-axis travel range
       var: INI[3]
-      text: 'Z-axis start position where the wheel contacts the first tooth rake face.
-
-        Teachable from current position.'
+      text: |-
+        Z-axis start position where the wheel contacts the first tooth rake face.
+        Teachable from current position.
     - id: S4D2
       name: 1st Tooth Start.Y
       rec: Per actual workpiece
       range: Y-axis travel range
       var: TECHNOLOGY[232]
-      text: 'Initial Y-axis contact coordinate at tooth 1 rake root.
-
-        Teachable from current position.'
+      text: |-
+        Initial Y-axis contact coordinate at tooth 1 rake root.
+        Teachable from current position.
     - id: S4D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[1]
-      text: 'X-axis stroke start coordinate for rake grinding; place fully clear behind the workpiece (+X side).
-
-        Teachable from current position.'
+      text: |-
+        X-axis stroke start coordinate for rake grinding; place fully clear behind the workpiece (+X side).
+        Teachable from current position.
     - id: S4D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[2]
-      text: 'X-axis stroke end coordinate for rake grinding; place fully clear of the workpiece front (-X side) to prevent
-        interference.
-
-        Teachable from current position; hidden in round broach mode.'
+      text: |-
+        X-axis stroke end coordinate for rake grinding; place fully clear of the workpiece front (-X side) to prevent interference.
+        Teachable from current position; hidden in round broach mode.
     - id: S4D5
       name: Grind Pos.A
       rec: Set per rake angle and dressed wheel profile
       range: Angle value (°)
       unit: °
       var: LADAO[43]
-      text: 'A-axis angle during rake grinding (auto-calculated in round broach mode; typically using a cup/dish wheel).
-
-        Can be taught from current position.'
+      text: A-axis wheelhead tilt angle; must be taught/entered manually according to wheel geometry (not auto-calculated in Flat or Round mode).
     - id: S4D6
       name: Grind Pos.B
       rec: Per actual setup
       range: Angle value (°)
       unit: °
       var: LADAO[44]
-      text: 'B-axis angle during rake grinding (typically 0° for flat broaches; set per helix angle and dressed shape for
-        round broaches).
-
-        Can be taught from current position.'
+      text: |-
+        B-axis angle during rake grinding (typically 0° for flat broaches; set per helix angle and dressed shape for round broaches).
+        Can be taught from current position.
     - id: S4D7
       name: Safe Lift.Y
       rec: Greater than tooth height
@@ -70,18 +66,17 @@ blocks:
     - id: S4D8
       name: Inclined Angle
       rec: Between rake angle and back-face angle
-      range: Angle value
+      range: Rake Angle ~ (90 deg - Back Angle) from vertical
       var: LADAO[100]
-      text: Inclined feed angle used when grinding flanks under synchronized Y-Z inclined feed mode.
+      text: Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal).
+      unit: °
     - id: S4D9
       name: Work Setup Ang.C
       rec: '0'
       range: 0 ~ 360°
       unit: °
       var: TECHNOLOGY[294]
-      text: 'Workhead C-axis mounting/start angle.
-
-        Active in round broach mode or on machines equipped with a rotary cradle.'
+      text: Active only in Flat Broach mode when the round-broach option is installed (orients cradle/chuck); hidden and inactive in Round Broach mode.
     - id: S4D10
       name: Start Offset.Z
       rec: '0'
@@ -102,23 +97,21 @@ blocks:
       range: Angle value (°)
       unit: °
       var: LADAO[12]
-      text: Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y > X start Y.
+      text: 'Compensates Y height taper across X travel: ΔY = -(X_end - X_start) * tan(angle), independent of traverse direction (positive makes the -X front higher than +X rear).'
     - id: S4D13
       name: Comp Angle.X
       rec: '0'
       range: Angle value (°)
       unit: °
       var: LADAO[175]
-      text: Axial X-axis compensation angle across teeth (positive shifts toward +X along tooth progression, negative toward
-        -X).
+      text: Axial X-axis compensation angle across teeth (positive shifts toward +X along tooth progression, negative toward -X).
     - id: S4D14
       name: Comp Angle.Z
       rec: '0'
       range: Angle value (°)
       unit: °
       var: TECH_ADDED[148]
-      text: Z-X skewness compensation angle across the tooth face width (positive if wheel shifts toward -Z from start X to
-        end X).
+      text: 'Compensates Z skew across X travel: ΔZ = +(X_end - X_start) * tan(angle) (shifts toward -Z when X_start > X_end for positive angle).'
     - id: S4D15
       name: Angle Comp.A
       rec: '0'
@@ -126,12 +119,11 @@ blocks:
       var: LADAO[278]
       text: Additional A-axis compensation angle for round broach rake grinding (round broach mode only).
     - id: S4D16
-      name: Tooth Width Comp
+      name: Width Comp
       rec: Wheel thickness across tooth height
       range: mm
       var: LADAO[183]
-      text: Tooth profile width compensation used when Back-Side Relief is enabled during rake grinding (e.g., enter 10 mm
-        if the effective wheel thickness at tooth height is 10 mm).
+      text: Tooth profile width compensation used when Back-Side Relief is enabled during rake grinding (e.g., enter 10 mm if the effective wheel thickness at tooth height is 10 mm).
     - id: S4D17
       name: Stack Comp
       rec: Per actual machining conditions
@@ -149,82 +141,77 @@ blocks:
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[253]
-      text: 'Enables inclined synchronized infeed for rake face grinding.
-
-        Cannot be used simultaneously with Back-Side Relief grinding.'
+      text: |-
+        Enables inclined synchronized infeed for rake face grinding.
+        Cannot be used simultaneously with Back-Side Relief grinding.
     - id: S4D20
       name: Pitch Mode
       rec: Standard
       range: 0 = Measured, 1 = Standard
       var: LADAO[97]
-      text: 'Pitch mode:
-
+      text: |-
+        Pitch mode:
         Standard: uniform nominal tooth pitch.
-
-        Measured: actual per-tooth pitch from auto probing.'
+        Measured: actual per-tooth pitch from auto probing.
     - id: S4D21
       name: Rise/Tooth Mode
       rec: Sync Rise
       range: 0 = Sync Rise, 1 = Root Only, -1 = Top Only
       var: LADAO[348]
-      text: 'Top/Root rise mode:
-
+      text: |-
+        Top/Root rise mode:
         Sync Rise: applies tooth rise to both crest and root.
-
         BtmOnly: rise on bottom root only.
-
-        TopOnly: rise on crest only.'
+        TopOnly: rise on crest only.
     - id: S4D22
-      name: Side Relief
+      name: Back Touch
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: TECHNOLOGY[348]
-      text: 'Grinds the adjacent tooth back directly during rake side grinding.
-
-        Cannot be combined with Inclined Infeed; requires setting Tooth Width Compensation.'
+      text: When Yes, performs adjacent tooth-back finish touch during rake side grinding.
     - id: S4D23
       name: New Wheel Calib
       rec: 'Off'
       range: 0 = OFF, 1 = ON
       var: TOOL_SET[44]
-      text: Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.
+      text: 'One-shot new-wheel changeover switch: when ON at cycle start, applies the diameter/thickness difference from the marked snapshot to shift start coordinates, then auto-resets OFF. Leave OFF for routine dressing.'
     - id: S4D24
       name: Mark 1st Init.Z
       rec: None
       range: Read-only (auto-calculated)
       var: TOOL_SET[45]
       readonly: true
-      text: Marked tooth-1 start contact Z coordinate, updated from dressing and datum data.
+      text: Read-only snapshot of the 1st-tooth Z start coordinate from the previous finished grind cycle.
     - id: S4D25
       name: Mark 1st Init.Y
       rec: None
       range: Read-only (auto-calculated)
       var: TOOL_SET[46]
       readonly: true
-      text: Marked tooth-1 start contact Y coordinate, updated from dressing and datum data.
+      text: Read-only snapshot of the 1st-tooth Y start coordinate from the previous finished grind cycle.
     - id: S4D26
       name: Marked Wheel Dia
       rec: None
       range: Read-only
       var: TOOL_SET[47]
       readonly: true
-      text: Current actual diameter of the grinding wheel.
+      text: Read-only snapshot of the wheel size at the last finished grind cycle (not the live diameter).
     - id: S4D27
       name: CNC Interpol.
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[201]
-      text: 'Enables CNC contour interpolation for rake face grinding.
-
-        Requires profile program path and radius settings; unavailable in round broach mode.'
+      text: |-
+        Enables CNC contour interpolation for rake face grinding.
+        Requires profile program path and radius settings; unavailable in round broach mode.
     - id: S4D28
       name: Profile Path
       rec: Internal
       range: 0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card
       var: LADAO[204]
-      text: 'Storage device where the CNC interpolation profile program resides.
-
-        Active only when CNC interpolation grinding is enabled.'
+      text: |-
+        Storage device where the CNC interpolation profile program resides.
+        Active only when CNC interpolation grinding is enabled.
     - id: S4D29
       name: Profile Dir
       rec: None
@@ -243,9 +230,9 @@ blocks:
       range: mm
       unit: mm
       var: LADAO[214]
-      text: 'Dressed profile tooth height.
-
-        Used for CNC interpolation tooth profile calculations.'
+      text: |-
+        Dressed profile tooth height.
+        Used for CNC interpolation tooth profile calculations.
     - id: S4D32
       name: Grind Mode
       rec: Per process requirements
@@ -272,8 +259,7 @@ blocks:
       range: 0 ~ 1000 (between min and new wheel diameter)
       unit: mm
       var: DRESSER[25]
-      text: Current wheel outside diameter in diameter direction. Automatically decremented during dressing; verify after
-        wheel change.
+      text: Current wheel outside diameter in diameter direction. Automatically decremented during dressing; verify after wheel change.
     - id: S4D36
       name: Radius Comp
       rec: '0'
@@ -288,26 +274,22 @@ blocks:
       text: Automatically calculates start Z/Y coordinates from measurement and wheel data and writes them to tooth-1 start.
     - id: S4D38
       name: Start-Tip.Z
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[365]
-      text: 'Horizontal distance (Z) from wheel tip to dressing origin for auto start calculation.
-
-        If the wheel tip has a radius R, use the virtual sharp intersection of the flanks as datum.'
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).
     - id: S4D39
       name: Start-Tip.Y
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[479]
-      text: 'Vertical distance (Y) from wheel tip to dressing origin for auto start calculation.
-
-        If the wheel tip has a radius R, use the virtual sharp intersection of the flanks as datum.'
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).
     - id: S4D40
       name: Depth Offset.Y
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[386]
-      text: Actual tooth height/depth used to offset auto start position calculation.
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).
     - id: S4D41
       name: Start.X
       rec: None
@@ -315,7 +297,7 @@ blocks:
       text: Automatically calculates and writes the X-axis grinding start position from measurement data.
     - id: S4D42
       name: Wheel Offs.X
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[339]
-      text: X-axis wheel datum offset for rake grinding start calculation.
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).

@@ -17,6 +17,9 @@
                 <img src="resources/img/grind_id.png" height="300"><br>
                 <div class="head3">Screen Parameter Definitions
                     <hr>
+                    <p>
+                        ID Grinding performs <b class="highlight">vertical planetary helical bore grinding</b>: the bore axis is <b class="highlight">vertical along Y</b>, while the wheel interpolates a horizontal <b class="highlight">X–Z</b> planetary circle feeding downward in <b class="highlight">-Y</b> (workhead C remains stationary).<br>
+                    </p>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
@@ -29,8 +32,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            X-axis center coordinate of the bore for ID grinding.<br>
-                            Can be taught from the current position.<br>
+                            Horizontal X coordinate of the vertical bore center (entered manually; no coordinate-write key on this screen).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -45,8 +47,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Y-axis center coordinate of the bore for ID grinding.<br>
-                            Can be taught from the current position.<br>
+                            Top Y reference height where the vertical helical pass begins feeding downward in -Y (entered manually).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -61,8 +62,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis start/center reference coordinate for ID grinding.<br>
-                            Can be taught from the current position.<br>
+                            Horizontal Z coordinate of the vertical bore center (entered manually).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -77,7 +77,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Right-side Z contact coordinate for ID grinding stroke.<br>
+                            Current contact Z coordinate on the +Z side of bore center; defines planetary orbit radius (|Contact.Z - Center.Z|) and increments outward after each pass.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -92,13 +92,13 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Radial grinding depth along the Y axis relative to the bore center.<br>
+                            Total axial bore depth downward along the vertical <b class="highlight">-Y axis</b> in mm (NOT radial cut depth).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S11D6">Grind Passes</a></td>
+                                <td><a class="var_mark" name="S11D6">Grind Turns</a></td>
                                 <td>Recommended setting: Determined by process</td>
                             </tr>
                             <tr>
@@ -107,7 +107,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total number of full bore revolutions executed during the ID grinding cycle.<br>
+                            Number of full planetary helical revolutions performed down the Y bore depth per pass.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -122,8 +122,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            A-axis angular coordinate for ID grinding.<br>
-                            Can be taught from the current position.<br>
+                            Manual A-axis wheelhead angle for ID grinding (entered manually).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -138,8 +137,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            B-axis angular coordinate for ID grinding.<br>
-                            Can be taught from the current position.<br>
+                            Manual B-axis wheelhead angle for ID grinding (entered manually).<br>
                         </p>
                     </div>
                 </div>

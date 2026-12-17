@@ -1,21 +1,18 @@
 title: Helical Flute Grinding Guide
 head1: Machine Function Guide
-refs: '[Helical Flute Grinding Parameters](section_12.html) · [Helical Flute Process Parameters](section_19.html) · [Grinding
-  & Measurement Data Tables](section_26.html)'
+refs: '[Helical Flute Grinding Parameters](section_12.html) · [Helical Flute Process Parameters](section_19.html) · [Grinding & Measurement Data Tables](section_26.html)'
 blocks:
 - img:
     src: grind_helical.png
     h: 280
-- h3: Helical Flute & Helical Relief Workflow
+- h3: Helical Flute Process Overview
+  body:
+  - p: '[Helical Flute Grinding](section_12.html) supports Z–C synchronized helical interpolation for multi-start helical broaches (plus optional tap-style **Helical Back-off**), with selectable **Measured** lead and indexing compensation from [Flute Measure](section_26.html).'
+- h3: Standard Operating Steps
   body:
   - steps:
-    - t: On [Helical Flute Grinding Parameters](section_12.html), set **Thread Dir** (Right-Hand / Left-Hand), **Work Starts**,
-        **Std Lead**, **Start/End Flute**, and **Workhead Center X**.
-    - t: Set **Lead Mode** and **Index Mode** to **Measured** only after completing helical probing on [Auto Tool-Setting](section_25.html);
-        otherwise keep **Standard**.
-    - t: Confirm **Grind Pos A / B**, **Helix Comp A / B**, **Dress-Grind Diff Angle**, and optional **Inclined Feed / Side
-        Feed**.
-    - t: For tap-style relief backing, turn **Helical Relief** On and set flute count, straight/helical flute type, helix
-        angle, **Relief Ratio**, and **Relief Amt**.
-    - t: Perform manual touch-off for tooth 1 **Start Angle C**, **Work Start Z**, and **Init Contact Y**, verify **First
-        Batch Part**, configure bottom/side tabs in [Helical Process](section_19.html), and run.
+    - t: Enter **Helix Hand**, **Starts**, **Std Helix Lead** (enter **single-start axial pitch = Lead / Starts**, NOT total lead!), Start/End Flute in [Workpiece](section_3.html), and **Head Center.X**.
+    - t: Select **Measured** in **Lead Mode** / **Index Mode** if probed via **Meas Lead** in [Auto Tool-Setting](section_25.html); when Total Teeth = 1, verify **End Comp.Z** (full Z stroke) and **Axial Taper.Y**.
+    - t: Verify **Grind Pos.A / B**, **Helix Comp.A / B**, optional **Inclined Feed / Angle**, and **Side Feed** (Z Dir or X Dir, with corresponding **Start Offset**).
+    - t: If enabling tap-style **Helical Back-off**, keep **Flute Helix Ang > 0°** (must be nonzero) and enter **Flutes**, **Flute Type**, **Flute Hand**, **Back-off Ratio**, and **Back-off Amt**; keep OFF for standard helical broaches.
+    - t: Teach **Start Angle.C**, **Work Start.Z**, and **Init Touch.Y** in handwheel JOG using the **↩** coordinate-write buttons (do NOT trigger legacy PLC Manual Tool-Set), then configure [Helical Process](section_19.html) before starting.

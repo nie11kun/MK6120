@@ -15,20 +15,27 @@
                 </p>
                 <hr>
                 <img src="resources/img/backup_restore.png" height="280"><br>
+                <div class="head3">When to Back Up &amp; Restore
+                    <hr>
+                    <p>
+                        Always run a <b class="highlight">Parameter Backup</b> after qualifying a new broach type, tuning process stages, or completing datum calibration so settings can be reloaded rapidly during batch changeovers.<br>
+                    </p>
+                </div>
                 <div class="head3">Backup Procedure
                     <hr>
                     <ol class="list">
-                        <li>Open <a href="section_28.html" class="highlight">Parameter Backup &amp; Restore Screen</a> and set <b class="highlight">Mode Choice</b> to <b class="highlight">Backup</b>.</li>
-                        <li>Select <b class="highlight">Backup Path</b> (Internal SPF / Front USB / CF Card), verify <b class="highlight">Backup Dir</b> exists, and enter a clear <b class="highlight">File Name</b>.</li>
-                        <li>Choose <b class="highlight">Backup Mode</b> (<b class="highlight">All Variables</b> recommended for full part/datum archiving, or <b class="highlight">Custom Variables</b> with List Dir/Name/Lines).</li>
-                        <li>Run in AUTO mode until completion messages finish, then immediately switch <b class="highlight">Mode Choice</b> back to <b class="highlight">Machining</b>.</li>
+                        <li>Open <a href="section_28.html" class="highlight">Parameter Backup &amp; Restore</a> and set <b class="highlight">Mode Select</b> to <b class="highlight">Backup</b>.</li>
+                        <li>Choose <b class="highlight">Backup Path</b> (Internal SPF / Front USB / CF Card), enter an <b class="highlight">existing Backup Dir</b> (NC will NOT auto-create missing folders), and an ASCII <b class="highlight">File Name</b> without extension (keep Dir + File Name &lt;= 23 chars in Internal mode).</li>
+                        <li>Choose <b class="highlight">Backup Mode</b>: <b class="highlight">All Vars</b> saves core settings &amp; R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are excluded); <b class="highlight">Custom Vars</b> reads <b class="highlight">List Dir / List File / List Lines</b> (must be the EXACT total line count including <b>;</b> comments and blank lines).</li>
+                        <li>Run the main program in AUTO until <b class="highlight">Data saved</b> appears, then switch <b class="highlight">Mode Select</b> back to <b class="highlight">Grind</b>.</li>
                     </ol>
                 </div>
-                <div class="head3">Restore Procedure
+                <div class="head3">Restore Procedure &amp; Cautions
                     <hr>
                     <ol class="list">
-                        <li>Set <b class="highlight">Mode Choice</b> to <b class="highlight">Restore</b>, choose <b class="highlight">Restore Path</b>, and enter <b class="highlight">Restore Dir</b> and <b class="highlight">File Name</b>.</li>
-                        <li>Execute the cycle until completion, then switch <b class="highlight">Mode Choice</b> back to <b class="highlight">Machining</b> and carefully verify workpiece and datum values before running.</li>
+                        <li>Set <b class="highlight">Mode Select</b> to <b class="highlight">Restore</b>, choose <b class="highlight">Restore Path</b> (Internal SPF / Rear USB / Front USB / CF Card), and enter <b class="highlight">Restore Dir</b> and <b class="highlight">File Name</b>.</li>
+                        <li>Run the main program in AUTO until <b class="highlight">Restore completed!</b> appears; verify whether global datums were overwritten based on the backup set scope.</li>
+                        <li>Switch <b class="highlight">Mode Select</b> back to <b class="highlight">Grind</b> and inspect all workpiece and datum parameters before starting any grinding cycle!</li>
                     </ol>
                 </div>
             </div>

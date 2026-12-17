@@ -9,54 +9,51 @@ blocks:
   body:
   - params:
     - id: S17D1
-      name: Rough
-      rec: As required
+      name: 1-Way / 2-Way Mode
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECH_ADDED[81], TECH_ADDED[91], TECH_ADDED[101], TECH_ADDED[111]
-      readonly: true
-      text: Sets One-Way or Two-Way infeed mode for relief-backing grinding.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S17D2
-      name: Rough / Semi-Rough / Semi-Fin / Finish Passes
+      name: Rough / Semi-Fin / Fine / Finish Passes
       rec: Allocate across stages by stock allowance (total >= 1)
-      range: Integer >= 0
+      range: Positive integer (cycles)
       var: TECH_ADDED[82], TECH_ADDED[92], TECH_ADDED[102], TECH_ADDED[112]
       text: Number of passes per stage in relief-backing grinding (0 skips the stage).
     - id: S17D3
-      name: Rough / Semi-Rough / Semi-Fin / Finish Infeed
+      name: Rough / Semi-Fin / Fine / Finish Infeed
       rec: Larger in roughing, smaller in finishing
       range: Real >= 0
       unit: mm
       var: TECH_ADDED[83], TECH_ADDED[93], TECH_ADDED[103], TECH_ADDED[113]
       text: Infeed depth per pass per stage in relief-backing grinding.
     - id: S17D4
-      name: Rough / Semi-Rough / Semi-Fin / Finish Feedrate
+      name: Rough / Semi-Fin / Fine / Finish Feedrate
       rec: Faster in roughing, slower in finishing
       range: '> 0'
       unit: mm/min
       var: TECH_ADDED[84], TECH_ADDED[94], TECH_ADDED[104], TECH_ADDED[114]
       text: Work feedrate per stage in relief-backing grinding.
     - id: S17D5
-      name: Rough / Semi-Rough / Semi-Fin / Finish Dress Interval
+      name: Rough / Semi-Fin / Fine / Finish Dress Interval
       rec: Set per wheel life (0 disables auto-dress in this stage)
-      range: Integer >= 0
+      range: Positive integer (cycles)
       var: TECH_ADDED[85], TECH_ADDED[95], TECH_ADDED[105], TECH_ADDED[115]
-      text: Pass interval triggering automatic wheel dressing during relief-backing stages.
+      text: Grinding passes between dressings (flat broach) or flutes between dressings (round broach).
     - id: S17D6
-      name: Rough / Semi-Rough / Semi-Fin / Finish Wheel Speed
+      name: Rough / Semi-Fin / Fine / Finish Wheel Speed
       rec: Per wheel specification (typically 25 ~ 45 m/s)
       range: '>= 0'
       unit: m/s
       var: TECH_ADDED[86], TECH_ADDED[96], TECH_ADDED[106], TECH_ADDED[116]
-      readonly: true
-      text: Wheel peripheral surface speed per stage in relief-backing grinding.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S17D7
-      name: Rough / Semi-Rough / Semi-Fin / Finish Wheel RPM
+      name: Rough / Semi-Fin / Fine / Finish Wheel RPM
       rec: Auto-calculated from surface speed or set manually
       range: '>= 0'
       unit: rpm
       var: TECH_ADDED[87], TECH_ADDED[97], TECH_ADDED[107], TECH_ADDED[117]
-      readonly: true
-      text: Grinding wheel spindle RPM per stage in relief-backing grinding.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S17D8
       name: 1st Tooth Cumul.
       rec: Read-only display (reset per piece or accumulate in batch)
@@ -76,14 +73,14 @@ blocks:
     - id: S17D10
       name: Ground
       rec: Monitoring counter; resettable to zero
-      range: Integer >= 0
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[89]
-      text: Processed tooth counter for relief-backing grinding.
+      text: Teeth (or flutes) already completed in the active cycle; resets to 0 on cycle start.
     - id: S17D11
       name: Dress Set
       rec: Set per batch cycle and wheel wear (0 = disabled)
-      range: Integer >= 0
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[90]
       text: Batch interval (in teeth/parts) between automatic wheel dressings during relief-backing grinding.
@@ -92,4 +89,4 @@ blocks:
       rec: 'Recommended: Yes after finish dressing'
       range: 0 = No, 1 = Yes
       var: LADAO[161]
-      text: Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.
+      text: When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).

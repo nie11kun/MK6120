@@ -20,7 +20,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D1">Наклон. подача</a></td>
+                                <td><a class="var_mark" name="S12D1">Накл. подача</a></td>
                                 <td>Рекомендуемое значение: Обычно Нет; Да для наклонного врезания</td>
                             </tr>
                             <tr>
@@ -83,7 +83,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D5">Осев.конус.Y / Центр бабки.X</a></td>
+                                <td><a class="var_mark" name="S12D5">Центр бабки.X</a></td>
                                 <td>Рекомендуемое значение: По показаниям щупа</td>
                             </tr>
                             <tr>
@@ -94,6 +94,21 @@
                         <p class="parameterExplain">
                             Координата X оси вращения передней бабки.<br>
                             Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D32">Осев.конус.Y</a></td>
+                                <td>Рекомендуемое значение: '0'</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Угол (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол конусности по Y вдоль хода Z при Всего зубьев = 1.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -136,11 +151,11 @@
                             </tr>
                             <tr>
                                 <td>Диапазон значений</td>
-                                <td>&gt;= 0 (mm)</td>
+                                <td>&gt; 0 (mm, осевой шаг)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Номинальный ход винтовой канавки.<br>
+                            Задаётся осевой <b class="highlight">шаг</b> на 1 заход (Ход винта ÷ Число заходов). ЧПУ само умножает Заходы × Шаг; не вводите полный ход для многозаходных протяжек.<br>
                             <i>Уровень доступа: положение 3 ключа и выше</i><br>
                         </p>
                     </div>
@@ -276,7 +291,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D17">Смещ. нач.Y / Смещ. нач.X</a></td>
+                                <td><a class="var_mark" name="S12D17">Смещ. нач.Y</a></td>
                                 <td>Рекомендуемое значение: 0</td>
                             </tr>
                             <tr>
@@ -291,7 +306,22 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D18">Комп. нач.Z / Комп. кон.Z</a></td>
+                                <td><a class="var_mark" name="S12D33">Смещ. нач.X</a></td>
+                                <td>Рекомендуемое значение: '0'</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Смещение старта по X при боковой подаче по оси X.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D18">Комп. кон.Z</a></td>
                                 <td>Рекомендуемое значение: 0</td>
                             </tr>
                             <tr>
@@ -300,13 +330,28 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Коррекция конца хода по оси Z.<br>
+                            Выбег по Z за последний зуб; при Всего зубьев = 1 напрямую задаёт всю длину хода Z по канавке.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D19">Комп.угла.A</a></td>
+                                <td><a class="var_mark" name="S12D34">Комп. нач.Z</a></td>
+                                <td>Рекомендуемое значение: '0'</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Компенсация подхода по Z в начале винтовой канавки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D19">Подъем.A</a></td>
                                 <td>Рекомендуемое значение: 0</td>
                             </tr>
                             <tr>
@@ -420,11 +465,11 @@
                             </tr>
                             <tr>
                                 <td>Диапазон значений</td>
-                                <td>0 ~ 90 (°) (ед.: °)</td>
+                                <td>&gt; 0 ~ 90 (°) (ед.: °)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Угол подъёма винтовой канавки.<br>
+                            Угол подъёма винтовой канавки (&gt; 0 во избежание деления на ноль).<br>
                             <i>Уровень доступа: положение 3 ключа и выше</i><br>
                         </p>
                     </div>
@@ -479,7 +524,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D30">Тек. контакт.Z / Тек. контакт.X</a></td>
+                                <td><a class="var_mark" name="S12D30">Тек. контакт.Z</a></td>
                                 <td>Рекомендуемое значение: Обновляется в реальном времени</td>
                             </tr>
                             <tr>
@@ -488,14 +533,30 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Текущие координаты Z и X в процессе шлифования.<br>
+                            Текущая координата касания по Z при боковой подаче по Z (только чтение).<br>
                             <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D31">&lt;-</a></td>
+                                <td><a class="var_mark" name="S12D35">Тек. контакт.X</a></td>
+                                <td>Рекомендуемое значение: Обновляется онлайн</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Текущая координата касания по X при боковой подаче по X (только чтение).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D31">Первая деталь (резерв)</a></td>
                                 <td>Рекомендуемое значение: По этапу шлифования</td>
                             </tr>
                             <tr>
@@ -504,7 +565,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Признак первой детали серии для применения стартовой коррекции.<br>
+                            Скрытый/резервный флаг первой детали на экране винтовых канавок.<br>
                             <i>Уровень доступа: положение 3 ключа и выше</i><br>
                         </p>
                     </div>

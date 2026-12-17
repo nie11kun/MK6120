@@ -15,35 +15,40 @@
                 </p>
                 <hr>
                 <img src="resources/img/datum_calib.png" height="280"><br>
-                <div class="head3">When Reference Calibration Is Required
+                <div class="head3">When Datum Calibration Is Required
                     <hr>
                     <p>
-                        Datum calibration establishes the exact geometric offsets between the <b class="highlight">workhead centerline</b>, <b class="highlight">Wheel 1 / Wheel 2</b>, and <b class="highlight">Probe 1 / Probe 2</b> ball centers. Recalibrate whenever:<br>
+                        Datum calibration establishes the exact spatial relationship between <b class="highlight">Wheel 1 / Wheel 2 spindle centers</b> and the <b class="highlight">probe ball center</b>. Recalibrate whenever:<br>
                     </p>
                     <ol class="list">
-                        <li>Commissioning a new machine or after servicing the workhead, wheelhead, or probe head.</li>
-                        <li>Changing stylus length or mounting a different calibration datum arbor.</li>
-                        <li>Auto-calculated grinding positions show a consistent fixed offset across parts.</li>
+                        <li>Initial commissioning or mechanical rebuild of the wheelhead, headstock, or probe arm.</li>
+                        <li>Replacing the probe stylus length or wheel calibration arbor.</li>
+                        <li>A systematic fixed offset appears between auto-measured start positions and actual wheel grind marks.</li>
                     </ol>
                 </div>
-                <div class="head3">Master Arbor &amp; Probe Datum Calibration
+                <div class="head3">Reference Datum Calibration (Spindle Arbor vs Fixed Gauge Block)
                     <hr>
                     <ol class="list">
-                        <li>Mount a precision <b class="highlight">calibration arbor</b> in the workhead, open <a href="section_27.html" class="highlight">Grinding Datum &amp; Reference Calibration</a>, and enter <b class="highlight">Arbor Length</b> and <b class="highlight">Arbor Dia</b> for Wheel 1 / Wheel 2.</li>
-                        <li>Indicate and touch the arbor with each wheel at B=0° (and B=180°, A=0°/90°) and record forward X, leftward Z, and downward Y coordinates.</li>
-                        <li>Probe the same arbor with Probe 1 (and Probe 2 if equipped) at two A-axis angles (<b class="highlight">Angle 1</b> and <b class="highlight">Angle 2</b>, both &gt; 0° with Angle 2 &gt; Angle 1), recording contact X/Z/Y plus <b class="highlight">Probe Length</b> and <b class="highlight">Probe Rad</b>.</li>
-                        <li>Set <b class="highlight">Datum Calibrate</b> to Yes to compute updated Wheel-to-Workhead and Probe-to-Wheel datums, then return the switch to No.</li>
+                        <li>Open Datum Calib in <a href="section_27.html" class="highlight">Grinding Datum</a>, mount the precision <b class="highlight">calibration arbor on the wheel spindle</b> (NOT headstock), and enter <b class="highlight">Arbor Length</b> and <b class="highlight">Arbor Dia</b>.</li>
+                        <li>Manually position the wheelhead at B=0/A=0 and B=0/A=90 (and B=180/A=0, B=180/A=90 for Wheel 2) to touch a fixed <b class="highlight">gauge block</b> and record the X, Z, and Y coordinates.</li>
+                        <li>Touch the same fixed <b class="highlight">gauge block</b> with two different probe stylus lengths at <b class="highlight">Angle 1</b> and <b class="highlight">Angle 2</b> (Angle 2 &gt; Angle 1 &gt; 0); enter total stylus lengths (including ball radius) and probe radii.</li>
+                        <li>Set <b class="highlight">Datum Calib</b> (top-right) to Yes, run the main program in AUTO mode (<b class="highlight">press Cycle Start twice</b>), verify the updated Probe-Wheel distances, and manually reset <b class="highlight">Datum Calib</b> back to No.</li>
                     </ol>
                 </div>
-                <div class="head3">Dynamic Probe Position Calibration
+                <div class="head3">Dynamic Probe Calibration (Fixed Reference Sphere)
                     <hr>
                     <p>
-                        When replacing a stylus tip, enable <b class="highlight">Probe Calib</b> on <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a> after setting <b class="highlight">Calib Start X/Y/Z</b>, <b class="highlight">Datum Probe Rad</b>, <b class="highlight">Datum Stylus Len</b>, and <b class="highlight">Calib Pin Dia</b>.<br>
+                        On the <b class="highlight">Probe Calib</b> tab of <a href="section_25.html" class="highlight">Auto Tool-Setting</a>, configure the fixed reference sphere's <b class="highlight">Meas Start X/Y/Z</b>, <b class="highlight">Ref Probe Radius</b>, <b class="highlight">Ref Probe Length</b>, and <b class="highlight">manual Pivot Center Ref X/Y/Z</b> (Pin Dia is NOT used here; if 2nd Ref Probe is enabled in Machine Config, X/Y calibration uses probe channel 2 while Z calibration uses probe channel 1).<br>
                     </p>
-                    <div class="alarm1">Calibration &amp; Probe Alarms
+                    <ol class="list">
+                        <li>Verify the fixed reference sphere is clean and burr-free, and the probe start position has safe clearance.</li>
+                        <li>Set <b class="highlight">Probe Calib</b> = Yes and start an Auto Measure cycle; NC probes the sphere and updates <b class="highlight">Probe-Wheel distances</b> and virtual radius/angles (without overwriting Pivot Center Ref X/Y/Z).</li>
+                        <li><b class="highlight">Important</b>: <b class="highlight">Probe Calib</b> does <b class="highlight">NOT auto-reset to No</b> after probing and continues into workpiece measurement; stop the cycle and manually reset <b class="highlight">Probe Calib</b> to No if you only intended calibration or if an overtravel occurs.</li>
+                    </ol>
+                    <div class="alarm1">Calibration Alarms
                         <ol class="list">
-                            <li><b class="highlight">Probe cannot reach meas pos (Y)</b> — Stylus hit an obstacle before reaching Y target height. Increase clearance height and check setup.</li>
-                            <li><b class="highlight">Probe signal not detected (X)</b> — No probe trigger detected within X search range. Verify probe power/I/O channel and pin coordinates.</li>
+                            <li><b class="highlight">Probe Y-axis collision entering position</b> — Obstruction encountered during Y descent; raise Meas Start Y.</li>
+                            <li><b class="highlight">Probe signal not detected (X/Z/Y)</b> — Search stroke ended without probe trigger; check probe power, I/O mode, and start coordinates.</li>
                         </ol>
                     </div>
                 </div>

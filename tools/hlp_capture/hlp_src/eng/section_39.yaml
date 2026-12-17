@@ -1,18 +1,19 @@
 title: Magnetic Chuck & ID Grinding Guide
 head1: Machine Function Guide
-refs: '[Magnetic Chuck Surface Grinding Parameters](section_10.html) · [Internal Grinding Parameters](section_11.html) · [End-Face
-  / Chuck / ID Process Parameters](section_18.html)'
+refs: '[Magnetic Chuck Surface Grinding Parameters](section_10.html) · [Internal Grinding Parameters](section_11.html) · [End-Face / Chuck / ID Process Parameters](section_18.html)'
 blocks:
-- h3: Magnetic Chuck Surface Resurfacing
+- h3: Magnetic Chuck Self-Truing Workflow
   body:
+  - p: Periodically surface-grind the electromagnetic chuck on [Magnetic Chuck Surface Grinding](section_10.html) to restore flatness.
   - steps:
-    - t: Clean the chuck top plate thoroughly, energize magnetic clamping, and verify all fixtures and probes are removed.
-    - t: Touch off lightly on the chuck surface and set **Start/End Z**, **Grind Start Y**, **Start/End X**, **Step-Over X**
-        (1/3–1/2 wheel width), and optional **Taper Y** on [Magnetic Chuck Surface Grinding Parameters](section_10.html).
-    - t: Enter light pass infeeds (0.005–0.015 mm) on [Common Process](section_18.html) with ample coolant flow.
-- h3: Internal Bore (ID) Grinding
+    - t: Clean the chuck thoroughly, energize the magnet, and clear all clamps and probes.
+    - t: Touch off and enter **Grind Start/End.Z**, **Grind Start.Y**, and **Grind Start/End.X** covering the chuck with safe overtravel.
+    - t: Set **Shift Step.X** (1/3–1/2 of wheel width) and **Taper.Y** (linear Y height delta in mm, NOT degrees).
+    - t: Set light cuts (0.005–0.015 mm) and adequate coolant in [Common Process](section_18.html) before starting.
+- h3: Internal Grinding Workflow (Vertical Y-Axis Planetary Helical)
   body:
+  - p: '[Internal Grinding](section_11.html) executes **vertical Y-axis planetary helical bore grinding**: the bore axis is **vertical along Y**, while the wheel orbits horizontally in the **X–Z plane** feeding downward in **-Y** across **Grind Turns** (workhead C stays stationary).'
   - steps:
-    - t: Indicate the bore concentric with the workhead spindle and teach **Center X / Y / Z** on [Internal Grinding Parameters](section_11.html).
-    - t: Set **Right Contact Z**, **Grind Depth Y**, **Grind Revs**, and **Grind Pos A / B** (parallel alignment), then dry-run
-        retract clearances before grinding.
+    - t: Indicate the vertical bore center X/Z and top surface height Y, and enter **Arc Center.X / Y / Z** manually.
+    - t: Touch the **+Z side** bore wall to enter **Right Touch.Z** (orbit radius = |Touch.Z - Center.Z|, incremented outward after each pass), then set vertical downward bore depth **Grind Depth.Y** (mm along -Y) and **Grind Turns**.
+    - t: Enter **Grind Pos.A / B** manually for vertical bore clearance (never align horizontally into the bore), dry-run center approach/retract, and start.

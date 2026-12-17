@@ -14,66 +14,66 @@ blocks:
       range: Read-only display
       var: LADAO[98]
       readonly: true
-      text: Wheel 1 X-axis reference position for plunge roller dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S22D2
       name: Dress Datum.Y
       rec: Measured
       range: Read-only display
       var: LADAO[129]
       readonly: true
-      text: Wheel 1 Y-axis datum coordinate for plunge roller dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S22D3
       name: Dress Datum.Z
       rec: Measured
       range: Read-only display
       var: LADAO[125]
       readonly: true
-      text: Wheel 1 Z-axis datum coordinate for plunge roller dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S22D4
       name: Dress Pos.A
       rec: Confirm via position teach
       range: Real number
       var: LADAO[118]
-      text: Wheel 1 A-axis angle during plunge roller dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S22D5
       name: Dress Pos.B
       rec: Confirm via position teach
       range: Real number
       var: LADAO[119]
-      text: Wheel 1 B-axis angle during plunge roller dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S22D6
       name: Dress Pos.X
       rec: Measured
       range: Read-only display
       var: LADAO[123]
       readonly: true
-      text: Wheel 2 X-axis reference position for plunge roller dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S22D7
       name: Dress Datum.Y
       rec: Measured
       range: Read-only display
       var: LADAO[130]
       readonly: true
-      text: Wheel 2 Y-axis datum coordinate for plunge roller dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S22D8
       name: Dress Datum.Z
       rec: Measured
       range: Read-only display
       var: LADAO[126]
       readonly: true
-      text: Wheel 2 Z-axis datum coordinate for plunge roller dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S22D9
       name: Dress Pos.A
       rec: Teach current coordinate
       range: Real number
       var: LADAO[120]
-      text: Wheel 2 A-axis angle during plunge roller dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S22D10
       name: Dress Pos.B
       rec: Teach current coordinate
       range: Real number
       var: LADAO[121]
-      text: Wheel 2 B-axis angle during plunge roller dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S22D11
       name: Wheel Select
       rec: Select per active dressing wheel
@@ -83,16 +83,15 @@ blocks:
     - id: S22D12
       name: Roller Select
       rec: Select per physical roller mounting
-      range: 0 = Left-Front, 2 = Right-Front, 3 = Right-Rear
+      range: 0 = L-Front, 1 = L-Rear, 2 = R-Front, 3 = R-Rear
       var: LADAO[154]
-      text: Selects the active physical plunge forming roller station.
+      text: Selects the plunge roller station (L-Rear shown when enabled in Machine Config).
     - id: S22D13
       name: Dress Datum.X
       rec: Teach after touch-off or trial dressing calibration
       range: Real number
       var: LADAO[155], LADAO[156], LADAO[267], LADAO[272]
-      text: X-axis centering datum per plunge roller station (Left-Front/Left-Rear/Right-Front/Right-Rear) for Wheel 1 diameter
-        dressing; selected automatically via Roller Choice.
+      text: X-axis centering datum per plunge roller station (Left-Front/Left-Rear/Right-Front/Right-Rear) for Wheel 1 diameter dressing; selected automatically via Roller Choice.
     - id: S22D14
       name: Dress Datum.Y
       rec: Teach after touch-off or trial dressing calibration
@@ -104,7 +103,7 @@ blocks:
       rec: Teach after touch-off or trial dressing calibration
       range: Real number
       var: LADAO[198], LADAO[199], LADAO[269], LADAO[274]
-      text: Z-axis contact coordinate when each plunge roller face touches the spindle datum face (Wheel 1 diameter direction).
+      text: Z machine coordinate when the roller face touches the **wheel spindle nose face**.
     - id: S22D16
       name: Dress Datum.X
       rec: Teach after touch-off or trial dressing calibration
@@ -222,7 +221,7 @@ blocks:
       text: Selects plunge forming roller rotation direction.
     - id: S22D34
       name: Dwell Time
-      rec: 3 ~ 5 s
+      rec: 0.5 ~ 3 s
       range: 0 ~ 80
       unit: s
       var: WHEEL[19]

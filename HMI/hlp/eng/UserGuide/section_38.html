@@ -14,19 +14,27 @@
                     <a href="section_7.html" class="highlight">Through-Grinding Parameters</a> · <a href="section_9.html" class="highlight">Tooth-End Face Grinding Parameters</a> · <a href="section_16.html" class="highlight">Through-Grinding Process Parameters</a><br>
                 </p>
                 <hr>
-                <div class="head3">Through-Grinding (Slots, Round OD &amp; Contoured Arcs)
+                <div class="head3">Through-Grinding Workflow (Groove, OD &amp; Arc)
                     <hr>
+                    <p>
+                        <a href="section_7.html" class="highlight">Through-Grinding</a> supports flat/indexed <b class="highlight">Thru Groove</b> grinding, rotating <b class="highlight">OD Grind</b>, and optional <b class="highlight">Arc Grind</b> profiles.<br>
+                    </p>
                     <ol class="list">
-                        <li>Select <b class="highlight">Grind Type</b> (Through Flute or Through OD) on <a href="section_7.html" class="highlight">Through-Grinding Parameters</a> and <b class="highlight">Thru Slot Mode</b> (By Flute or By Rev) on <a href="section_16.html" class="highlight">Through-Grinding Process Parameters</a>.</li>
-                        <li>Set <b class="highlight">Thru Start Z</b>, <b class="highlight">Grind Start Y</b>, <b class="highlight">Start/End X</b>, and <b class="highlight">Step-Over X</b> (&lt; effective wheel width).</li>
-                        <li>To crown or dish along length, enable <b class="highlight">Grind Arc</b>, choose <b class="highlight">Convex/Concave Arc</b>, and set <b class="highlight">Arc Center Offset Z</b>, <b class="highlight">Grind Len Z</b>, <b class="highlight">Arc Radius</b>, and <b class="highlight">Rad Comp</b>.</li>
+                        <li>Select <b class="highlight">Thru Groove</b> or <b class="highlight">OD Grind</b>; for round-broach grooves select <b class="highlight">By Groove</b> (finish each flute before indexing) vs <b class="highlight">By Turn</b> (1 pass per flute per layer) in <a href="section_16.html" class="highlight">Through Process</a> and set <b class="highlight">Start/End Flute</b> in <a href="section_3.html" class="highlight">Workpiece</a>.</li>
+                        <li>Set <b class="highlight">Through Start.Z</b>, <b class="highlight">Grind Start.Y</b>, X range, and <b class="highlight">Shift Step.X</b> (&lt; effective wheel width).</li>
+                        <li>For curved profiles, enable <b class="highlight">Arc Grind</b>, select <b class="highlight">Convex / Concave</b>, and enter <b class="highlight">Center Offs.Z</b>, <b class="highlight">Grind Len.Z</b>, <b class="highlight">Arc Radius</b>, and <b class="highlight">Radius Comp</b>.</li>
+                        <li>Keep <b class="highlight">Start Comp.Z</b> and <b class="highlight">End Comp.Z</b> OPPOSITE signs (e.g. negative <b>-20</b> Start / positive <b>+20</b> End for Left-&gt;Right), and tune <b class="highlight">Axial Comp Coef.X</b> proportional to tooth rise.</li>
                     </ol>
                 </div>
-                <div class="head3">Tooth-End Face Grinding
+                <div class="head3">Tooth-End Land Grinding Workflow
                     <hr>
+                    <p>
+                        <a href="section_9.html" class="highlight">Tooth-End Face Grinding</a> levels the 1st-tooth or last-tooth horizontal/cylindrical root land to the root Y datum.<br>
+                    </p>
                     <ol class="list">
-                        <li>Choose <b class="highlight">Grind Pos</b> (First Tooth or Last Tooth) on <a href="section_9.html" class="highlight">Tooth-End Face Grinding Parameters</a>; review auto-computed <b class="highlight">Last Tooth Std/Meas Comp Z</b>.</li>
-                        <li>Set <b class="highlight">Root Start Z</b>, <b class="highlight">Grind Len Z</b>, and <b class="highlight">Step-Over Z</b>, verify <b class="highlight">Diff to First/Last Y</b> on <a href="section_18.html" class="highlight">End-Face Process</a>, and run.</li>
+                        <li>Select <b class="highlight">1st Face</b> or <b class="highlight">Last Face</b> in <b class="highlight">Grind Position</b>; bottom-left <b class="highlight">Last Std/Meas Comp.Z</b> are read-only reference values (NOT auto-added by NC).</li>
+                        <li>Set <b class="highlight">Root Start.Z</b>, <b class="highlight">Grind Len.Z</b>, and <b class="highlight">Shift Step.Z &gt; 0</b> (never leave 0).</li>
+                        <li>Verify <b class="highlight">Diff 1st / Last Tooth.Y</b> (and Head RPM in Round mode) in <a href="section_18.html" class="highlight">Common Process</a> before starting.</li>
                     </ol>
                 </div>
             </div>

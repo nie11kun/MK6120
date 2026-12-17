@@ -5,18 +5,19 @@ blocks:
 - img:
     src: backup_restore.png
     h: 280
+- h3: When to Back Up & Restore
+  body:
+  - p: Always run a **Parameter Backup** after qualifying a new broach type, tuning process stages, or completing datum calibration so settings can be reloaded rapidly during batch changeovers.
 - h3: Backup Procedure
   body:
   - steps:
-    - t: Open [Parameter Backup & Restore Screen](section_28.html) and set **Mode Choice** to **Backup**.
-    - t: Select **Backup Path** (Internal SPF / Front USB / CF Card), verify **Backup Dir** exists, and enter a clear **File
-        Name**.
-    - t: Choose **Backup Mode** (**All Variables** recommended for full part/datum archiving, or **Custom Variables** with
-        List Dir/Name/Lines).
-    - t: Run in AUTO mode until completion messages finish, then immediately switch **Mode Choice** back to **Machining**.
-- h3: Restore Procedure
+    - t: Open [Parameter Backup & Restore](section_28.html) and set **Mode Select** to **Backup**.
+    - t: Choose **Backup Path** (Internal SPF / Front USB / CF Card), enter an **existing Backup Dir** (NC will NOT auto-create missing folders), and an ASCII **File Name** without extension (keep Dir + File Name <= 23 chars in Internal mode).
+    - t: 'Choose **Backup Mode**: **All Vars** saves core settings & R0–R299 (note: Measure/Grind data tables, Dressing History, and CNC profile names are excluded); **Custom Vars** reads **List Dir / List File / List Lines** (must be the EXACT total line count including `;` comments and blank lines).'
+    - t: Run the main program in AUTO until **Data saved** appears, then switch **Mode Select** back to **Grind**.
+- h3: Restore Procedure & Cautions
   body:
   - steps:
-    - t: Set **Mode Choice** to **Restore**, choose **Restore Path**, and enter **Restore Dir** and **File Name**.
-    - t: Execute the cycle until completion, then switch **Mode Choice** back to **Machining** and carefully verify workpiece
-        and datum values before running.
+    - t: Set **Mode Select** to **Restore**, choose **Restore Path** (Internal SPF / Rear USB / Front USB / CF Card), and enter **Restore Dir** and **File Name**.
+    - t: Run the main program in AUTO until **Restore completed!** appears; verify whether global datums were overwritten based on the backup set scope.
+    - t: Switch **Mode Select** back to **Grind** and inspect all workpiece and datum parameters before starting any grinding cycle!

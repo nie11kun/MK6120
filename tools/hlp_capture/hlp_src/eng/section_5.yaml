@@ -13,51 +13,49 @@ blocks:
       rec: Per actual workpiece
       range: Z-axis travel range
       var: LADAO[58]
-      text: 'Z-axis start position where the wheel contacts the first tooth back face.
-
-        Teachable from current position.'
+      text: |-
+        Z-axis start position where the wheel contacts the first tooth back face.
+        Teachable from current position.
     - id: S5D2
       name: 1st Tooth Start.Y
       rec: Per actual workpiece
       range: Y-axis travel range
       var: TECHNOLOGY[233]
-      text: 'Initial Y-axis contact coordinate at tooth 1 back root.
-
-        Teachable from current position.'
+      text: |-
+        Initial Y-axis contact coordinate at tooth 1 back root.
+        Teachable from current position.
     - id: S5D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[59]
-      text: 'X-axis stroke start coordinate for tooth-back grinding (+X side, clear of workpiece).
-
-        Teachable.'
+      text: |-
+        X-axis stroke start coordinate for tooth-back grinding (+X side, clear of workpiece).
+        Teachable.
     - id: S5D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[60]
-      text: 'X-axis stroke end coordinate for tooth-back grinding (-X side, clear of workpiece).
-
-        Teachable; hidden for round broaches.'
+      text: |-
+        X-axis stroke end coordinate for tooth-back grinding (-X side, clear of workpiece).
+        Teachable; hidden for round broaches.
     - id: S5D5
       name: Grind Pos.A
       rec: Per tooth back angle
       range: Angle value (°)
       unit: °
       var: LADAO[55]
-      text: 'A-axis angle during tooth-back grinding (auto-calculated in round broach mode).
-
-        Teachable.'
+      text: A-axis wheelhead tilt angle; must be taught/entered manually according to wheel geometry (not auto-calculated in Flat or Round mode).
     - id: S5D6
       name: Grind Pos.B
       rec: Per actual setup
       range: Angle value (°)
       unit: °
       var: LADAO[56]
-      text: 'B-axis angle during tooth-back grinding (typically 0° for flat broaches).
-
-        Teachable.'
+      text: |-
+        B-axis angle during tooth-back grinding (typically 0° for flat broaches).
+        Teachable.
     - id: S5D7
       name: Safe Lift.Y
       rec: Greater than tooth height
@@ -68,18 +66,17 @@ blocks:
     - id: S5D8
       name: Inclined Angle
       rec: Between rake angle and back-face angle
-      range: Angle value
+      range: Rake Angle ~ (90 deg - Back Angle) from vertical
       var: LADAO[42]
-      text: Inclined feed angle used when grinding flanks under synchronized Y-Z inclined feed mode.
+      text: Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal).
+      unit: °
     - id: S5D9
       name: Work Setup Ang.C
       rec: '0'
       range: 0 ~ 360°
       unit: °
       var: TECHNOLOGY[298]
-      text: 'Workhead C-axis mounting/start angle.
-
-        Active in round broach mode or on machines equipped with a rotary cradle.'
+      text: Active only in Flat Broach mode when the round-broach option is installed (orients cradle/chuck); hidden and inactive in Round Broach mode.
     - id: S5D10
       name: Start Offset.Z
       rec: '0'
@@ -100,23 +97,21 @@ blocks:
       range: Angle value (°)
       unit: °
       var: LADAO[133]
-      text: Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y > X start Y.
+      text: 'Compensates Y height taper across X travel: ΔY = -(X_end - X_start) * tan(angle), independent of traverse direction (positive makes the -X front higher than +X rear).'
     - id: S5D13
       name: Comp Angle.X
       rec: '0'
       range: Angle value (°)
       unit: °
       var: LADAO[176]
-      text: Axial X-axis compensation angle across teeth (positive shifts toward +X along tooth progression, negative toward
-        -X).
+      text: Axial X-axis compensation angle across teeth (positive shifts toward +X along tooth progression, negative toward -X).
     - id: S5D14
       name: Comp Angle.Z
       rec: '0'
       range: Angle value (°)
       unit: °
       var: TECH_ADDED[149]
-      text: Z-X skewness compensation angle across the tooth face width (positive if wheel shifts toward -Z from start X to
-        end X).
+      text: 'Compensates Z skew across X travel: ΔZ = +(X_end - X_start) * tan(angle) (shifts toward -Z when X_start > X_end for positive angle).'
     - id: S5D15
       name: Angle Comp.A
       rec: '0'
@@ -134,58 +129,55 @@ blocks:
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[254]
-      text: 'Enables inclined Y-Z entry during tooth-back grinding.
-
-        Incompatible with Back-Side Relief.'
+      text: |-
+        Enables inclined Y-Z entry during tooth-back grinding.
+        Incompatible with Back-Side Relief.
     - id: S5D18
       name: Pitch Mode
       rec: Standard
       range: 0 = Measured, 1 = Standard
       var: LADAO[97]
-      text: 'Pitch mode:
-
+      text: |-
+        Pitch mode:
         Standard: uniform nominal tooth pitch.
-
-        Measured: actual per-tooth pitch from auto probing.'
+        Measured: actual per-tooth pitch from auto probing.
     - id: S5D19
       name: Rise/Tooth Mode
       rec: Sync Rise
       range: 0 = Sync Rise, 1 = Root Only, -1 = Top Only
       var: LADAO[348]
-      text: 'Top/Root rise mode:
-
+      text: |-
+        Top/Root rise mode:
         Sync Rise: applies tooth rise to both crest and root.
-
         BtmOnly: rise on bottom root only.
-
-        TopOnly: rise on crest only.'
+        TopOnly: rise on crest only.
     - id: S5D20
       name: New Wheel Calib
       rec: 'Off'
       range: 0 = OFF, 1 = ON
       var: TECH_ADDED[138]
-      text: Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.
+      text: 'One-shot new-wheel changeover switch: when ON at cycle start, applies the diameter/thickness difference from the marked snapshot to shift start coordinates, then auto-resets OFF. Leave OFF for routine dressing.'
     - id: S5D21
       name: Mark 1st Init.Z
       rec: None
       range: Read-only (auto-calculated)
       var: TECH_ADDED[139]
       readonly: true
-      text: Marked tooth-1 start contact Z coordinate, updated from dressing and datum data.
+      text: Read-only snapshot of the 1st-tooth Z start coordinate from the previous finished grind cycle.
     - id: S5D22
       name: Mark 1st Init.Y
       rec: None
       range: Read-only (auto-calculated)
       var: TECH_ADDED[140]
       readonly: true
-      text: Marked tooth-1 start contact Y coordinate, updated from dressing and datum data.
+      text: Read-only snapshot of the 1st-tooth Y start coordinate from the previous finished grind cycle.
     - id: S5D23
       name: Marked Wheel Dia
       rec: None
       range: Read-only
       var: TECH_ADDED[158]
       readonly: true
-      text: Current actual diameter of the grinding wheel.
+      text: Read-only snapshot of the wheel size at the last finished grind cycle (not the live diameter).
     - id: S5D24
       name: Start.Z/Y
       rec: None
@@ -193,22 +185,22 @@ blocks:
       text: Automatically calculates start Z/Y coordinates from measurement and wheel data and writes them to tooth-1 start.
     - id: S5D25
       name: Start-Tip.Z
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[349]
-      text: Horizontal Z distance from tooth-back wheel tip to dressing origin for auto start calculation.
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).
     - id: S5D26
       name: Start-Tip.Y
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[350]
-      text: Vertical Y distance from tooth-back wheel tip to dressing origin for auto start calculation.
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).
     - id: S5D27
       name: Depth Offset.Y
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[351]
-      text: Actual tooth height/depth used to offset auto start position calculation.
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).
     - id: S5D28
       name: Start.X
       rec: None
@@ -216,7 +208,7 @@ blocks:
       text: Automatically calculates and writes the X-axis grinding start position from measurement data.
     - id: S5D29
       name: Wheel Offs.X
-      rec: Auto-calculated
+      rec: Manual geometric setup value
       range: mm
       var: LADAO[480]
-      text: X-axis wheel datum offset for tooth-back grinding start calculation.
+      text: Manual datum offset input used by the auto-start calculation button to compute initial start positions (not auto-generated).

@@ -5,34 +5,33 @@ blocks:
 - img:
     src: proc_helical_root.png
     h: 300
-- note: This screen is organized into tabs for Bottom Grinding and Side Grinding (plus Back-Side Relief where applicable).
-    Every process supports independent Rough, Semi-Rough, Semi-Finish, and Finish stage settings.
+- note: Separated into Flute Root and Flute Side tabs with independent Rough, Semi-Fin, Fine, and Finish stages.
 - h3: Screen Parameter Definitions
   body:
   - params:
     - id: S19D1
-      name: Rough
-      rec: As required
+      name: 1-Way / 2-Way Mode (Root)
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECHNOLOGY[79], TECHNOLOGY[80], TECHNOLOGY[81], TECHNOLOGY[82]
       ac: 4
-      text: One-Way or Two-Way infeed mode for helical flute bottom grinding.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S19D2
-      name: Rough
+      name: Cycles (Root)
       rec: Per stock allowance
-      range: Real number
+      range: Positive integer (cycles)
       var: TECHNOLOGY[83], TECHNOLOGY[84], TECHNOLOGY[85], TECHNOLOGY[86]
       ac: 4
       text: Pass count per stage for helical flute bottom grinding.
     - id: S19D3
-      name: Rough
+      name: Feed Depth (Root)
       rec: 0.01 ~ 0.05
       range: Real number
       var: TECHNOLOGY[87], TECHNOLOGY[88], TECHNOLOGY[89], TECHNOLOGY[90]
       ac: 4
       text: Infeed per pass (mm) for helical flute bottom grinding.
     - id: S19D4
-      name: Rough
+      name: Grind Speed (Root)
       rec: Per process plan
       range: Read-only display
       var: TECHNOLOGY[91], TECHNOLOGY[92], TECHNOLOGY[93], TECHNOLOGY[94]
@@ -40,37 +39,36 @@ blocks:
       readonly: true
       text: Feedrate (mm/min) for helical flute bottom grinding.
     - id: S19D5
-      name: Rough
+      name: Dress Set (Root)
       rec: Per wear
-      range: Real number
+      range: Positive integer (cycles)
       var: TECHNOLOGY[95], TECHNOLOGY[96], TECHNOLOGY[97], TECHNOLOGY[98]
       ac: 4
-      text: Automatic dressing interval (passes) during bottom grinding.
+      text: Flutes ground between automatic fine dressings during Flute Root passes.
     - id: S19D6
-      name: Rough
+      name: Wheel Line Spd (Root)
       rec: 25 ~ 35
       range: '>= 0'
       var: TECHNOLOGY[99], TECHNOLOGY[100], TECHNOLOGY[101], TECHNOLOGY[102]
       ac: 4
-      readonly: true
-      text: Wheel surface speed setpoint (m/s) during bottom grinding.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S19D7
-      name: Rough
-      rec: None
-      range: Real number
+      name: Head RPM (Root)
+      rec: Manual RPM for round broach
+      range: '>= 0 (manual input)'
       var: TECHNOLOGY[103], TECHNOLOGY[104], TECHNOLOGY[105], TECHNOLOGY[106]
       ac: 4
-      text: Workhead rotation speed during bottom grinding.
+      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      unit: rpm
     - id: S19D8
-      name: Rough
+      name: Wheel RPM (Root)
       rec: Per wheel
       range: '>= 0'
       var: TECHNOLOGY[107], TECHNOLOGY[108], TECHNOLOGY[109], TECHNOLOGY[110]
       ac: 4
-      readonly: true
-      text: Wheel spindle speed (RPM) during bottom grinding.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S19D9
-      name: Total Ground Amt
+      name: Total Ground
       rec: Read-only display
       range: Read-only display
       var: TECHNOLOGY[240]
@@ -90,30 +88,30 @@ blocks:
       rec: 'Recommended: Yes after finish dressing'
       range: 0 = No, 1 = Yes
       var: LADAO[161]
-      text: Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.
+      text: When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).
     - id: S19D12
-      name: Rough
-      rec: As required
+      name: 1-Way / 2-Way Mode (Side)
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECHNOLOGY[316], TECHNOLOGY[317], TECHNOLOGY[318], TECHNOLOGY[319]
       ac: 4
-      text: One-Way or Two-Way infeed mode for helical flute side grinding.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S19D13
-      name: Rough
+      name: Cycles (Side)
       rec: Per stock allowance
-      range: Real number
+      range: Positive integer (cycles)
       var: TECHNOLOGY[320], TECHNOLOGY[321], TECHNOLOGY[322], TECHNOLOGY[323]
       ac: 4
       text: Pass count per stage for helical flute side grinding.
     - id: S19D14
-      name: Rough
+      name: Feed Depth (Side)
       rec: 0.005 ~ 0.02
       range: Real number
       var: TECHNOLOGY[324], TECHNOLOGY[325], TECHNOLOGY[326], TECHNOLOGY[327]
       ac: 4
       text: Infeed per pass for helical flute side grinding.
     - id: S19D15
-      name: Rough
+      name: Grind Speed (Side)
       rec: Per process plan
       range: Read-only display
       var: TECHNOLOGY[328], TECHNOLOGY[329], TECHNOLOGY[330], TECHNOLOGY[331]
@@ -121,37 +119,36 @@ blocks:
       readonly: true
       text: Feedrate per stage for helical flute side grinding.
     - id: S19D16
-      name: Rough
+      name: Dress Set (Side)
       rec: Per wear
-      range: Real number
+      range: Positive integer (cycles)
       var: TECHNOLOGY[332], TECHNOLOGY[333], TECHNOLOGY[334], TECHNOLOGY[335]
       ac: 4
-      text: Pass interval at which wheel dressing is automatically triggered during side grinding.
+      text: Flutes ground between automatic fine dressings during Flute Side passes.
     - id: S19D17
-      name: Rough
+      name: Wheel Line Spd (Side)
       rec: 25 ~ 35
       range: '>= 0'
       var: TECHNOLOGY[336], TECHNOLOGY[337], TECHNOLOGY[338], TECHNOLOGY[339]
       ac: 4
-      readonly: true
-      text: Wheel surface speed setpoint for side grinding.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S19D18
-      name: Rough
-      rec: None
-      range: Real number
+      name: Head RPM (Side)
+      rec: Manual RPM for round broach
+      range: '>= 0 (manual input)'
       var: TECHNOLOGY[340], TECHNOLOGY[341], TECHNOLOGY[342], TECHNOLOGY[343]
       ac: 4
-      text: Workhead rotation speed during side grinding.
+      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      unit: rpm
     - id: S19D19
-      name: Rough
+      name: Wheel RPM (Side)
       rec: Per wheel
       range: '>= 0'
       var: TECHNOLOGY[344], TECHNOLOGY[345], TECHNOLOGY[346], TECHNOLOGY[347]
       ac: 4
-      readonly: true
-      text: Wheel spindle RPM per minute during side grinding.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S19D20
-      name: Total Ground Amt
+      name: Total Ground
       rec: Read-only display
       range: Read-only display
       var: TECHNOLOGY[314]
@@ -165,11 +162,11 @@ blocks:
       unit: mm
       var: TECHNOLOGY[315]
       readonly: true
-      text: Total programmed side grinding stock summed across stages.
+      text: Read-only sum of total programmed Flute Side grinding stock.
     - id: S19D22
       name: Root Stock
       rec: Read-only display
       range: Accumulated automatically by program
       unit: mm
       readonly: true
-      text: Read-only display of accumulated/programmed vertical or horizontal grinding stock.
+      text: Displayed on Flute Side tab when Inclined Feed is active; read-only reference of programmed Root stock.

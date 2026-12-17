@@ -14,66 +14,66 @@ blocks:
       range: Read-only display
       var: LADAO[5]
       readonly: true
-      text: Wheel 1 X-axis coordinate during interpolation dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S21D2
       name: Dress Datum.Y
       rec: Measured
       range: Read-only display
       var: DRESSER[3]
       readonly: true
-      text: Wheel 1 Y-axis datum coordinate for interpolation dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S21D3
       name: Dress Datum.Z
       rec: Measured
       range: Read-only display
       var: DRESSER[22]
       readonly: true
-      text: Wheel 1 Z-axis datum coordinate for interpolation dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S21D4
       name: Dress Pos.A
       rec: Confirm via position teach
       range: Real number
       var: INI[154]
-      text: Wheel 1 A-axis dressing tilt angle during interpolation dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S21D5
       name: Dress Pos.B
       rec: Confirm via position teach
       range: Real number
       var: LADAO[7]
-      text: Wheel 1 B-axis dressing tilt angle during interpolation dressing.
+      text: '**Diameter Dir column**: Reference datum or A/B angle used when Dress Mode = Diameter (for the currently active wheel/roller).'
     - id: S21D6
       name: Dress Pos.X
       rec: Measured
       range: Read-only display
       var: LADAO[122]
       readonly: true
-      text: Wheel 2 X-axis reference coordinate during interpolation dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S21D7
       name: Dress Datum.Y
       rec: Measured
       range: Read-only display
       var: LADAO[128]
       readonly: true
-      text: Wheel 2 Y-axis datum coordinate for interpolation dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S21D8
       name: Dress Datum.Z
       rec: Measured
       range: Read-only display
       var: LADAO[124]
       readonly: true
-      text: Wheel 2 Z-axis datum coordinate for interpolation dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S21D9
       name: Dress Pos.A
       rec: Teach current coordinate
       range: Real number
       var: LADAO[116]
-      text: Wheel 2 A-axis dressing angle during interpolation dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S21D10
       name: Dress Pos.B
       rec: Teach current coordinate
       range: Real number
       var: LADAO[117]
-      text: Wheel 2 B-axis dressing angle during interpolation dressing.
+      text: '**Thickness Dir column**: Reference datum or A/B angle used when Dress Mode = Thickness (for the currently active wheel/roller).'
     - id: S21D11
       name: Wheel Select
       rec: Select per active dressing wheel
@@ -83,9 +83,9 @@ blocks:
     - id: S21D12
       name: Roller Select
       rec: Select per physical roller mounting
-      range: 0 = Left-Front, 2 = Right-Front, 3 = Right-Rear
+      range: 0 = L-Front, 1 = L-Rear, 2 = R-Front, 3 = R-Rear
       var: LADAO[153]
-      text: Selects the active physical interpolation dressing roller station.
+      text: Selects the active dressing roller station (L-Rear appears when Left-Rear Dresser is enabled in Machine Config).
     - id: S21D13
       name: Dress Datum.X
       rec: Measured on selected roller
@@ -103,25 +103,25 @@ blocks:
       rec: Determined by end-face touch-off
       range: Real number
       var: LADAO[198], LADAO[199], LADAO[269], LADAO[274]
-      text: Machine Z coordinate where the roller face aligns with the spindle datum face.
+      text: Z machine coordinate when the roller face touches the **wheel spindle nose face** (used to compute Diameter/Thickness Z datums).
     - id: S21D16
       name: Dress Datum.X
       rec: None
       range: Real number
       var: LADAO[286], LADAO[289], LADAO[292], LADAO[295]
-      text: Secondary/Wheel-2 X-axis interpolation dressing datum coordinate.
+      text: Diameter-mode X dressing datum for **Wheel 2** at the active roller station.
     - id: S21D17
       name: Dress Datum.Y
       rec: None
       range: Real number
       var: LADAO[287], LADAO[290], LADAO[293], LADAO[296]
-      text: Secondary/Wheel-2 Y-axis interpolation dressing datum coordinate.
+      text: Diameter-mode Y dressing datum for **Wheel 2** at the active roller station.
     - id: S21D18
       name: Face Datum.Z
       rec: None
       range: Real number
       var: LADAO[288], LADAO[291], LADAO[294], LADAO[297]
-      text: Secondary/Wheel-2 Z-axis face datum coordinate for interpolation dressing.
+      text: Diameter-mode Z spindle-face datum for **Wheel 2** at the active roller station.
     - id: S21D19
       name: Dress Datum.X
       rec: Teach after touch-off or trial dressing calibration
@@ -232,7 +232,7 @@ blocks:
       unit: mm
       var: WHEEL[5]
       readonly: true
-      text: Wheel tip corner radius parameter used by the dressing contour.
+      text: 'Active **dressing roller tip arc radius**: loaded directly into cutter compensation (G41) during interpolation dressing.'
     - id: S21D36
       name: Init Touch.Y
       rec: Auto-calculated
@@ -243,11 +243,11 @@ blocks:
       text: Estimated initial Y contact coordinate between wheel and roller.
     - id: S21D37
       name: Curr Touch.Y
-      rec: None (read-only)
+      rec: Auto-updated & editable
       range: Real number
       unit: mm
       var: WHEEL[11]
-      text: Live Y-axis contact position updated continuously during interpolation dressing.
+      text: Current Y-axis contact position during dressing (auto-updated and editable).
     - id: S21D38
       name: Roller Dia
       rec: Measured value

@@ -16,7 +16,7 @@
                 <hr>
                 <img src="resources/img/proc_back_root.png" height="300"><br>
                 <p class="parameterExplain">
-                    本界面按底面磨削、侧面磨削（部分工序含靠磨后背）分标签页切换显示，所有加工阶段均支持粗磨、半精磨、精磨、终磨独立配置。<br>
+                    本界面分为底面与侧面两个工艺标签页，分别控制齿背底面与侧面的磨削阶段。<br>
                 </p>
                 <div class="head3">界面参数说明
                     <hr>
@@ -24,7 +24,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S14D1">底面单/双向磨削</a></td>
-                                <td>推荐设置：双向</td>
+                                <td>推荐设置：按工艺与机床模式设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -32,8 +32,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设置齿背底面磨削各工艺段（粗/半粗/半精/精）的进刀方向模式。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -44,7 +43,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>正整数 (次)</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -84,16 +83,16 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D5">底面磨削几件后修整</a></td>
+                                <td><a class="var_mark" name="S14D5">底面磨削几次修整</a></td>
                                 <td>推荐设置：根据损耗确定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>正整数 (次)</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面加工循环中，中途修整砂轮的间隔次数设置。<br>
+                            底面磨削每完成 N 次循环后触发自动精修整（无需重复设置）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -108,23 +107,22 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削时设定的砂轮恒定线速度。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S14D7">底面头架转速</a></td>
-                                <td>推荐设置：实时更新</td>
+                                <td>推荐设置：按圆拉刀工艺手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>rpm (只读)</td>
+                                <td>&gt;= 0（手动输入）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀底面加工时，由系统自动核算出的头架转动速度。<br>
+                            圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -140,8 +138,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削时砂轮实际的旋转轴转速。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -184,11 +181,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数（单位：齿）</td>
+                                <td>非负整数（齿 / 槽）（单位：齿）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            底面磨削完成后的工件累计加工数量统计。<br>
+                            当前循环中已磨削完成的齿数/槽数计数，每次启动程序时自动清零。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -199,7 +196,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数（单位：齿）</td>
+                                <td>非负整数（齿）（单位：齿）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -234,14 +231,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。<br>
+                            设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S14D15">侧面单/双向磨削</a></td>
-                                <td>推荐设置：双向</td>
+                                <td>推荐设置：按工艺与机床模式设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -249,8 +246,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            同底面参数，设置齿背侧向进刀各阶段的运行模式。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -261,7 +257,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -301,16 +297,16 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S14D19">侧面磨削几件后修整</a></td>
+                                <td><a class="var_mark" name="S14D19">侧面磨削几次修整</a></td>
                                 <td>推荐设置：根据损耗设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数</td>
+                                <td>正整数（次）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面加工中途执行砂轮修整的间隔频率频率。<br>
+                            侧面磨削每完成 N 次循环后触发自动精修整（与滚轮修整精修联动）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -325,23 +321,22 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面磨削时设定的砂轮恒定线速度值。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S14D21">侧面头架转速</a></td>
-                                <td>推荐设置：实时更新</td>
+                                <td>推荐设置：按圆拉刀工艺手动输入</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>rpm (只读)</td>
+                                <td>&gt;= 0（手动输入）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀侧面加工时，由系统自动换算出的头架对应转速。<br>
+                            圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -357,8 +352,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            侧面磨削时的砂轮旋转轴实际转速。<br>
-                            <i>界面只读显示，由程序自动写入</i><br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

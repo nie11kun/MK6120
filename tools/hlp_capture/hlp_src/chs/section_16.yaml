@@ -10,15 +10,14 @@ blocks:
   - params:
     - id: S16D1
       name: 单/双向磨削
-      rec: 双向
+      rec: 按工艺与机床模式设定
       range: 0 = 单  向，1 = 双  向
       var: TECH_ADDED[1], TECH_ADDED[11], TECH_ADDED[21], TECH_ADDED[31]
-      readonly: true
-      text: 设置通磨磨削各工艺段的进刀模式。单向：仅在一个行程进刀；双向：往返行程均有磨削进刀动作。
+      text: 设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。
     - id: S16D2
       name: 循环次数
       rec: 根据余量确定
-      range: 正整数 (次)
+      range: 正整数（次）
       var: TECH_ADDED[2], TECH_ADDED[12], TECH_ADDED[22], TECH_ADDED[32]
       text: 通磨各加工工艺段的往复往返循环次数。
     - id: S16D3
@@ -36,30 +35,29 @@ blocks:
     - id: S16D5
       name: 磨削几次修整
       rec: 根据砂轮损耗确定
-      range: 正整数 (次)
+      range: 正整数（次）
       var: TECH_ADDED[5], TECH_ADDED[15], TECH_ADDED[25], TECH_ADDED[35]
-      text: 设置在通磨加工循环中，每执行多少次磨削行程后自动触发砂轮修整动作。
+      text: 在按槽计数下表示同一槽每磨削 N 次循环后修整；在**按圈计数**下表示每磨完 N 槽后自动精修一次砂轮。
     - id: S16D6
       name: 砂轮线速度
       rec: 根据砂轮规格
       range: '>= 0（m/s）'
       var: TECH_ADDED[6], TECH_ADDED[16], TECH_ADDED[26], TECH_ADDED[36]
-      readonly: true
-      text: 通磨加工时设定的砂轮恒定切削线速度值。
+      text: 砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。
     - id: S16D7
       name: 头架转速
-      rec: 实时更新
-      range: rpm (只读)
+      rec: 按圆拉刀工艺手动输入
+      range: '>= 0（手动输入）'
       var: TECHNOLOGY[290], TECHNOLOGY[291], TECHNOLOGY[292], TECHNOLOGY[293]
       ac: 4
-      text: 对于圆拉刀通磨加工，由系统根据工艺设置自动核算出的工件头架旋转速度。
+      text: 圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。
+      unit: rpm
     - id: S16D8
       name: 砂轮转速
       rec: 根据砂轮规格
       range: '>= 0（rpm）'
       var: TECH_ADDED[7], TECH_ADDED[17], TECH_ADDED[27], TECH_ADDED[37]
-      readonly: true
-      text: 通磨加工时砂轮旋转轴的实际运行转速。
+      text: 砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。
     - id: S16D9
       name: 累计磨削总量
       rec: 实时更新
@@ -78,14 +76,14 @@ blocks:
     - id: S16D11
       name: 已加工
       rec: 实际加工数
-      range: 实数
+      range: 非负整数（齿 / 槽）
       unit: 齿
       var: TECH_ADDED[9]
-      text: 通磨周期完成后的已加工工件累计数量统计统计值。
+      text: 当前循环中已磨削完成的齿数/槽数计数，每次启动程序时自动清零。
     - id: S16D12
       name: 修整设定
       rec: 根据经验确定
-      range: 实数
+      range: 非负整数（齿）
       unit: 齿
       var: TECH_ADDED[10]
       text: 设定磨削完成指定枚数的工件后，自动触发一次砂轮修整动作逻辑。
@@ -94,10 +92,10 @@ blocks:
       rec: '0'
       range: 0 = 按槽计数，1 = 按圈计数
       var: LADAO[159]
-      text: "设置圆拉刀通磨时的进给与计数逻辑：\n\n                0. 按槽计数：系统依次遍历每个待加工的齿槽位置进行磨削。\n\n                1. 按圈计数：系统在工件旋转一周的过程中保持连续或分次进刀模式。"
+      text: 仅圆拉刀通磨槽模式下有效：**0 = 按槽计数**（先在同一槽位做完粗/半精/精/终所有循环再分度下一槽）；**1 = 按圈计数**（每层切深转完一圈全部槽后，再整体进深下一刀）。
     - id: S16D14
       name: 修整后空刀加工一次
       rec: 精修后建议选 是
       range: 0 = 否，1 = 是
       var: LADAO[161]
-      text: 砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。
+      text: 设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。

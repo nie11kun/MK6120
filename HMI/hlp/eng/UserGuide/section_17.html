@@ -20,8 +20,8 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D1">Rough</a></td>
-                                <td>Recommended setting: As required</td>
+                                <td><a class="var_mark" name="S17D1">1-Way / 2-Way Mode</a></td>
+                                <td>Recommended setting: Per process/broach mode</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -29,19 +29,18 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Sets One-Way or Two-Way infeed mode for relief-backing grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D2">Rough / Semi-Rough / Semi-Fin / Finish Passes</a></td>
+                                <td><a class="var_mark" name="S17D2">Rough / Semi-Fin / Fine / Finish Passes</a></td>
                                 <td>Recommended setting: Allocate across stages by stock allowance (total &gt;= 1)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Integer &gt;= 0</td>
+                                <td>Positive integer (cycles)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -51,7 +50,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D3">Rough / Semi-Rough / Semi-Fin / Finish Infeed</a></td>
+                                <td><a class="var_mark" name="S17D3">Rough / Semi-Fin / Fine / Finish Infeed</a></td>
                                 <td>Recommended setting: Larger in roughing, smaller in finishing</td>
                             </tr>
                             <tr>
@@ -66,7 +65,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D4">Rough / Semi-Rough / Semi-Fin / Finish Feedrate</a></td>
+                                <td><a class="var_mark" name="S17D4">Rough / Semi-Fin / Fine / Finish Feedrate</a></td>
                                 <td>Recommended setting: Faster in roughing, slower in finishing</td>
                             </tr>
                             <tr>
@@ -81,22 +80,22 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D5">Rough / Semi-Rough / Semi-Fin / Finish Dress Interval</a></td>
+                                <td><a class="var_mark" name="S17D5">Rough / Semi-Fin / Fine / Finish Dress Interval</a></td>
                                 <td>Recommended setting: Set per wheel life (0 disables auto-dress in this stage)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Integer &gt;= 0</td>
+                                <td>Positive integer (cycles)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Pass interval triggering automatic wheel dressing during relief-backing stages.<br>
+                            Grinding passes between dressings (flat broach) or flutes between dressings (round broach).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D6">Rough / Semi-Rough / Semi-Fin / Finish Wheel Speed</a></td>
+                                <td><a class="var_mark" name="S17D6">Rough / Semi-Fin / Fine / Finish Wheel Speed</a></td>
                                 <td>Recommended setting: Per wheel specification (typically 25 ~ 45 m/s)</td>
                             </tr>
                             <tr>
@@ -105,14 +104,13 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel peripheral surface speed per stage in relief-backing grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S17D7">Rough / Semi-Rough / Semi-Fin / Finish Wheel RPM</a></td>
+                                <td><a class="var_mark" name="S17D7">Rough / Semi-Fin / Fine / Finish Wheel RPM</a></td>
                                 <td>Recommended setting: Auto-calculated from surface speed or set manually</td>
                             </tr>
                             <tr>
@@ -121,8 +119,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Grinding wheel spindle RPM per stage in relief-backing grinding.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -165,11 +162,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Integer &gt;= 0 (unit: teeth)</td>
+                                <td>Non-negative integer (teeth) (unit: teeth)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Processed tooth counter for relief-backing grinding.<br>
+                            Teeth (or flutes) already completed in the active cycle; resets to 0 on cycle start.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -180,7 +177,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Integer &gt;= 0 (unit: teeth)</td>
+                                <td>Non-negative integer (teeth) (unit: teeth)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -199,7 +196,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                            When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).<br>
                         </p>
                     </div>
                 </div>

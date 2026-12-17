@@ -5,21 +5,21 @@ blocks:
 - img:
     src: proc_helical_root.png
     h: 300
-- note: 本界面按底面磨削、侧面磨削（部分工序含靠磨后背）分标签页切换显示，所有加工阶段均支持粗磨、半精磨、精磨、终磨独立配置。
+- note: 本界面分为螺旋槽底面（槽底）与侧面两套独立工艺标签页，支持分别设定粗磨、半精磨、精磨、终磨参数。
 - h3: 界面参数说明
   body:
   - params:
     - id: S19D1
       name: 底面进刀方向
-      rec: 根据需求
+      rec: 按工艺与机床模式设定
       range: 0 = 单  向，1 = 双  向
       var: TECHNOLOGY[79], TECHNOLOGY[80], TECHNOLOGY[81], TECHNOLOGY[82]
       ac: 4
-      text: 螺旋槽底面磨削的进刀方式(单向/双向)。
+      text: 设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。
     - id: S19D2
       name: 底面循环次数
       rec: 根据余量
-      range: 实数
+      range: 正整数（次）
       var: TECHNOLOGY[83], TECHNOLOGY[84], TECHNOLOGY[85], TECHNOLOGY[86]
       ac: 4
       text: 螺旋槽底面磨削各阶段的往复循环次数。
@@ -41,33 +41,32 @@ blocks:
     - id: S19D5
       name: 底面几次修整
       rec: 根据磨损
-      range: 实数
+      range: 正整数（次）
       var: TECHNOLOGY[95], TECHNOLOGY[96], TECHNOLOGY[97], TECHNOLOGY[98]
       ac: 4
-      text: 底面磨削过程中自动触发砂轮修整的频率。
+      text: 螺旋槽底面加工每完成 N 条螺旋槽（按头数计数）后自动触发一次精修整。
     - id: S19D6
       name: 底面砂轮线速度
       rec: 25~35
       range: '>= 0'
       var: TECHNOLOGY[99], TECHNOLOGY[100], TECHNOLOGY[101], TECHNOLOGY[102]
       ac: 4
-      readonly: true
-      text: 底面磨削时砂轮的运行线速度设定(m/s)。
+      text: 砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。
     - id: S19D7
       name: 底面头架转速
-      rec: 无
-      range: 实数
+      rec: 按圆拉刀工艺手动输入
+      range: '>= 0（手动输入）'
       var: TECHNOLOGY[103], TECHNOLOGY[104], TECHNOLOGY[105], TECHNOLOGY[106]
       ac: 4
-      text: 底面磨削时工件头架的运行转速。
+      text: 圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。
+      unit: rpm
     - id: S19D8
       name: 底面砂轮转速
       rec: 根据砂轮
       range: '>= 0'
       var: TECHNOLOGY[107], TECHNOLOGY[108], TECHNOLOGY[109], TECHNOLOGY[110]
       ac: 4
-      readonly: true
-      text: 底面磨削时砂轮每分钟运行转速(RPM)。
+      text: 砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。
     - id: S19D9
       name: 累计磨削总量
       rec: 只读
@@ -89,18 +88,18 @@ blocks:
       rec: 精修后建议选 是
       range: 0 = 否，1 = 是
       var: LADAO[161]
-      text: 砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。
+      text: 设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。
     - id: S19D12
       name: 侧面进刀方向
-      rec: 根据需求
+      rec: 按工艺与机床模式设定
       range: 0 = 单  向，1 = 双  向
       var: TECHNOLOGY[316], TECHNOLOGY[317], TECHNOLOGY[318], TECHNOLOGY[319]
       ac: 4
-      text: 螺旋槽侧面磨削的进刀方式(单向/双向)。
+      text: 设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。
     - id: S19D13
       name: 侧面循环次数
       rec: 根据余量
-      range: 实数
+      range: 正整数（次）
       var: TECHNOLOGY[320], TECHNOLOGY[321], TECHNOLOGY[322], TECHNOLOGY[323]
       ac: 4
       text: 螺旋槽侧面磨削各阶段的循环次数。
@@ -122,33 +121,32 @@ blocks:
     - id: S19D16
       name: 侧面几次修整
       rec: 根据磨损
-      range: 实数
+      range: 正整数（次）
       var: TECHNOLOGY[332], TECHNOLOGY[333], TECHNOLOGY[334], TECHNOLOGY[335]
       ac: 4
-      text: 侧面磨削过程中自动触发砂轮修整的频率。
+      text: 螺旋槽侧面加工每完成 N 条螺旋槽（按头数计数）后自动触发一次精修整。
     - id: S19D17
       name: 侧面砂轮线速度
       rec: 25~35
       range: '>= 0'
       var: TECHNOLOGY[336], TECHNOLOGY[337], TECHNOLOGY[338], TECHNOLOGY[339]
       ac: 4
-      readonly: true
-      text: 侧面磨削时砂轮的运行线速度设定。
+      text: 砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。
     - id: S19D18
       name: 侧面头架转速
-      rec: 无
-      range: 实数
+      rec: 按圆拉刀工艺手动输入
+      range: '>= 0（手动输入）'
       var: TECHNOLOGY[340], TECHNOLOGY[341], TECHNOLOGY[342], TECHNOLOGY[343]
       ac: 4
-      text: 侧面磨削时工件头架的运行转速。
+      text: 圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。
+      unit: rpm
     - id: S19D19
       name: 侧面砂轮转速
       rec: 根据砂轮
       range: '>= 0'
       var: TECHNOLOGY[344], TECHNOLOGY[345], TECHNOLOGY[346], TECHNOLOGY[347]
       ac: 4
-      readonly: true
-      text: 侧面磨削时砂轮每分钟运行转速。
+      text: 砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。
     - id: S19D20
       name: 累计磨削总量
       rec: 只读
@@ -164,11 +162,11 @@ blocks:
       unit: mm
       var: TECHNOLOGY[315]
       readonly: true
-      text: 螺旋槽侧面磨削粗磨、半精磨、精磨、终磨各阶段设定进给总量之和（界面上方显示为头架转速列的汇总行）。
+      text: 自动汇总螺旋槽侧面工艺设定的总余量（只读显示）。
     - id: S19D22
       name: 底面磨削量
       rec: 只读显示
       range: 由程序自动计算累计
       unit: mm
       readonly: true
-      text: 自动显示当前工序沿垂直或水平方向已累积或设定的相对磨削加工量。
+      text: 仅当开启“斜线进刀”时显示在侧面页，只读显示底面磨削设定的总量参考。

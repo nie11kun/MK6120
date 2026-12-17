@@ -9,57 +9,55 @@ blocks:
   body:
   - params:
     - id: S15D1
-      name: Rough
-      rec: Two-Way
+      name: 1-Way / 2-Way Mode
+      rec: Per process/broach mode
       range: 0 = 1-Way, 1 = 2-Way
       var: TECH_ADDED[41], TECH_ADDED[51], TECH_ADDED[61], TECH_ADDED[71]
-      readonly: true
-      text: Sets One-Way or Two-Way pass mode for relief grinding stages.
+      text: Sets 1-Way or 2-Way infeed when idle; becomes read-only during execution and is forced to 1-Way in Round Broach mode (Rake/Back/Relief/End Face).
     - id: S15D2
-      name: Rough
+      name: Cycles
       rec: Determined by stock allowance
       range: Positive integer (cycles)
       var: TECH_ADDED[42], TECH_ADDED[52], TECH_ADDED[62], TECH_ADDED[72]
       text: Number of passes in each stage of relief face grinding.
     - id: S15D3
-      name: Rough
+      name: Feed Depth
       rec: 0.01 ~ 0.05
       range: mm / pass
       var: TECH_ADDED[43], TECH_ADDED[53], TECH_ADDED[63], TECH_ADDED[73]
       text: Infeed depth per pass across each stage of relief face grinding.
     - id: S15D4
-      name: Rough
+      name: Grind Speed
       rec: Per process control
       range: mm/min
       var: TECH_ADDED[44], TECH_ADDED[54], TECH_ADDED[64], TECH_ADDED[74]
       text: Work feedrate in each stage of relief face grinding.
     - id: S15D5
-      name: Rough
+      name: Dress Set
       rec: Per wheel wear
       range: Positive integer (cycles)
       var: TECH_ADDED[45], TECH_ADDED[55], TECH_ADDED[65], TECH_ADDED[75]
       text: Pass interval triggering automatic wheel dressing in relief grinding.
     - id: S15D6
-      name: Rough
+      name: Wheel Line Spd
       rec: Per wheel specification
       range: '>= 0 (m/s)'
       var: TECH_ADDED[46], TECH_ADDED[56], TECH_ADDED[66], TECH_ADDED[76]
-      readonly: true
-      text: Constant wheel surface speed during relief grinding; spindle RPM updates automatically with wheel diameter.
+      text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S15D7
-      name: Rough
-      rec: Updated in real time
-      range: rpm (read-only)
+      name: Head RPM
+      rec: Manual RPM for round broach
+      range: '>= 0 (manual input)'
       var: TECHNOLOGY[286], TECHNOLOGY[287], TECHNOLOGY[288], TECHNOLOGY[289]
       ac: 4
-      text: Workhead spindle speed per stage for round broach grinding.
+      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      unit: rpm
     - id: S15D8
-      name: Rough
+      name: Wheel RPM
       rec: Per wheel specification
       range: '>= 0 (rpm)'
       var: TECH_ADDED[47], TECH_ADDED[57], TECH_ADDED[67], TECH_ADDED[77]
-      readonly: true
-      text: Grinding wheel spindle RPM during relief face grinding.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
     - id: S15D9
       name: 1st Tooth Cumul.
       rec: Updated in real time
@@ -78,14 +76,14 @@ blocks:
     - id: S15D11
       name: Ground
       rec: Actual processed count
-      range: Real number
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[49]
-      text: Completed tooth/part counter for relief face grinding.
+      text: Teeth (or flutes) already completed in the active cycle; resets to 0 on cycle start.
     - id: S15D12
       name: Dress Set
       rec: Per process requirement
-      range: Real number
+      range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[50]
       text: Automatic dressing interval based on completed workpiece/tooth count.
@@ -94,4 +92,4 @@ blocks:
       rec: 'Recommended: Yes after finish dressing'
       range: 0 = No, 1 = Yes
       var: LADAO[161]
-      text: Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.
+      text: When Yes, executes one zero-infeed spark-out pass after automatic mid-cycle dressing triggered by Dress Set (applies only to cycle Dress Set, not tooth/flute Dress Set).

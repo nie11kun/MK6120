@@ -1,32 +1,23 @@
 title: Roller Interpolation & Plunge Dressing Guide
 head1: Machine Function Guide
-refs: '[Roller Interpolation Dressing Parameters](section_21.html) · [Roller Plunge Forming Dressing Parameters](section_22.html)
-  · [Wheel Dressing Overview](section_30.html)'
+refs: '[Roller Interpolation Dressing Parameters](section_21.html) · [Roller Plunge Forming Dressing Parameters](section_22.html) · [Wheel Dressing Overview & General Workflow](section_30.html)'
 blocks:
 - h3: Wheel & Roller Station Selection
   body:
-  - p: Both interpolation and plunge forming screens support **Wheel Choice** (Wheel 1 / Wheel 2) and multi-station **Roller
-      Choice** (Left-Front, Left-Rear, Right-Front, Right-Rear; enable Left-Rear in [Machine Configuration Screen](section_29.html)
-      if equipped). Each station stores dedicated X/Y/Z datums, corner arc radius, roller diameter, and spacer dimensions.
-  - note: Whenever changing the wheel arbor or spacer stack, update Arbor Length, Arbor Spacer, and Wheel Thickness so Z-axis
-      centerline datums recalculate accurately.
+  - p: Both roller screens support **Wheel Select** (Wheel 1 / Wheel 2) and multi-station **Roller Select** (L-Front, L-Rear, R-Front, R-Rear; L-Rear is enabled in [Machine Configuration](section_29.html)). The two datum columns correspond to **Diameter Dir** and **Thickness Dir** modes.
+  - note: Editing Arbor Length, Arbor Spacer Thk, or Wheel Thickness automatically triggers Z datum recalculation and updates the read-only datum table.
 - h3: Roller Interpolation Dressing Workflow
   body:
   - steps:
-    - t: Open [Roller Interpolation Dressing Parameters](section_21.html) and select the active **Wheel Choice** and **Roller
-        Choice**.
-    - t: Enter measured **Arc Radius**, **Roller Dia**, **Roller Spacer**, and **Face-to-Arc Thk** for the selected station.
-    - t: Touch off wheel-to-roller contact manually and use the Teach keys / Z-datum calculation fields to record **Dress
-        Datum X / Y** and **Face Datum Z**.
-    - t: Return to [Wheel Dressing Main Screen](section_20.html), specify **Prog Path**, **Prog Dir**, **Prog Name**, **Tooth
-        Height**, and dressing **Roller Speed / Direction**.
-    - t: Run the cycle in AUTO mode to execute rough and finish contour interpolation passes.
-- h3: Roller Plunge Forming Dressing Workflow
+    - t: Open [Roller Interpolation Params](section_21.html) and select **Wheel Select**, **Roller Select**, and **A/B angles**.
+    - t: Enter the roller's **Arc Radius**, **Roller Dia**, **Roller Spacer Thk**, **Roller Face to Arc**, plus **Arbor Length / Spacer Thk / Wheel Thickness**.
+    - t: After touch-off, enter **Dress Datum.X / Y** and **Face Datum.Z** (roller face against the wheel spindle nose); Diameter/Thickness read-only datums update automatically on value change.
+    - t: Return to [Wheel Dressing Main Screen](section_20.html) and verify **Program Path** (Internal), **Program Dir** (e.g. SHAPE), **Prog Name** (without .SPF), and **Tooth Height**.
+    - t: Verify roller rotation direction and **Roller Line Spd**, then run in AUTO mode.
+- h3: Roller Plunge Forming Workflow
   body:
   - steps:
-    - t: Open [Roller Plunge Forming Dressing Parameters](section_22.html) and verify **Wheel Choice**, **Roller Choice**,
-        and A/B **Dress Pos** angles.
-    - t: Confirm **Roller Spacer**, **Face-to-Groove Thk**, and arbor stack dimensions, then verify **Curr.Contact Y** and
-        **Dress Datum Z**.
-    - t: Set **Dwell Time** (0.5–5 s spark-out dwell at full plunge depth) and **Roller Speed**.
-    - t: Start the plunge forming cycle; the wheel plunges to target contact depth, dwells, and retracts automatically.
+    - t: Open [Roller Plunge Params](section_22.html) and select **Wheel Select**, **Roller Select**, and **A/B angles**.
+    - t: Verify **Roller Spacer Thk**, **Roller Face to Root**, arbor dimensions, **Dress Datum.X / Y**, **Face Datum.Z**, and **Curr Touch.Y**.
+    - t: Set **Dwell Time** (recommended 0.5 ~ 3 s) and **Roller Line Spd**.
+    - t: Start plunge dressing in AUTO mode; NC plunges in Y, dwells, and retracts automatically.

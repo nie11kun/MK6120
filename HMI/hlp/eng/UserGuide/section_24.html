@@ -25,11 +25,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 50</td>
+                                <td>1 ~ 50</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Active dressing history record index (1–50). Automatically stores parameters upon completion of a new profile.<br>
+                            Active history slot index (1~50). Advances only when profile name (Interp) or tooth height (Form Roll) changes. Diamond Pen, Thickness mode, ID Grind, and Helical workpiece data are not archived here.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -40,27 +40,28 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 50</td>
+                                <td>1 ~ 50 (valid row)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Target dressing history index (1–50) to restore geometry and arbor parameters. Important: wheel state is reset to New Wheel upon restore; verify datum before running.<br>
+                            Target row index (1~50; do NOT enter 0) to restore. Restore Dress Data writes profile, diameter (into New Wheel Dia), arbor/spacer params, and saved Process Select, forces New Whl, and jumps to the roller screen to recompute XYZ datums.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S24D3">History Table &amp; Restore Confirmation</a></td>
-                                <td>Recommended setting: Verify profile name, height, lift, and wheel dimensions before restoring</td>
+                                <td>Recommended setting: Use Restore Dress Data or Restore Workpiece per target</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Read-only table / confirmation dialog</td>
+                                <td>Editable table / softkeys</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Displays up to 50 recent wheel-profile dressing records. Enter the target line number to restore and press the Restore softkey; confirm the prompt to load the archived profile and wheel parameters back into the active dressing screen.<br>
-                            <i>Access level: key switch position 3 or higher</i><br>
+                            Displays rows 1–50 (table cells are editable). The two restore softkeys behave differently:<br>
+                            - <b class="highlight">Restore Dress Data</b>: clicking OK writes archived dressing/arbor params immediately via HMI (not supported for Diamond Pen).<br>
+                            - <b class="highlight">Restore Workpiece</b>: keep the dialog open and press <b class="highlight">NC Cycle Start</b> to execute the restore program (press Cycle Start again past M0 if prompted); pressing OK/Cancel without running NC only clears the flag without restoring.<br>
                         </p>
                     </div>
                 </div>

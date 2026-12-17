@@ -1,20 +1,19 @@
 title: Through-Grinding & Tooth-End Face Guide
 head1: Machine Function Guide
-refs: '[Through-Grinding Parameters](section_7.html) · [Tooth-End Face Grinding Parameters](section_9.html) · [Through-Grinding
-  Process Parameters](section_16.html)'
+refs: '[Through-Grinding Parameters](section_7.html) · [Tooth-End Face Grinding Parameters](section_9.html) · [Through-Grinding Process Parameters](section_16.html)'
 blocks:
-- h3: Through-Grinding (Slots, Round OD & Contoured Arcs)
+- h3: Through-Grinding Workflow (Groove, OD & Arc)
   body:
+  - p: '[Through-Grinding](section_7.html) supports flat/indexed **Thru Groove** grinding, rotating **OD Grind**, and optional **Arc Grind** profiles.'
   - steps:
-    - t: Select **Grind Type** (Through Flute or Through OD) on [Through-Grinding Parameters](section_7.html) and **Thru Slot
-        Mode** (By Flute or By Rev) on [Through-Grinding Process Parameters](section_16.html).
-    - t: Set **Thru Start Z**, **Grind Start Y**, **Start/End X**, and **Step-Over X** (< effective wheel width).
-    - t: To crown or dish along length, enable **Grind Arc**, choose **Convex/Concave Arc**, and set **Arc Center Offset Z**,
-        **Grind Len Z**, **Arc Radius**, and **Rad Comp**.
-- h3: Tooth-End Face Grinding
+    - t: Select **Thru Groove** or **OD Grind**; for round-broach grooves select **By Groove** (finish each flute before indexing) vs **By Turn** (1 pass per flute per layer) in [Through Process](section_16.html) and set **Start/End Flute** in [Workpiece](section_3.html).
+    - t: Set **Through Start.Z**, **Grind Start.Y**, X range, and **Shift Step.X** (< effective wheel width).
+    - t: For curved profiles, enable **Arc Grind**, select **Convex / Concave**, and enter **Center Offs.Z**, **Grind Len.Z**, **Arc Radius**, and **Radius Comp**.
+    - t: Keep **Start Comp.Z** and **End Comp.Z** OPPOSITE signs (e.g. negative `-20` Start / positive `+20` End for Left->Right), and tune **Axial Comp Coef.X** proportional to tooth rise.
+- h3: Tooth-End Land Grinding Workflow
   body:
+  - p: '[Tooth-End Face Grinding](section_9.html) levels the 1st-tooth or last-tooth horizontal/cylindrical root land to the root Y datum.'
   - steps:
-    - t: Choose **Grind Pos** (First Tooth or Last Tooth) on [Tooth-End Face Grinding Parameters](section_9.html); review
-        auto-computed **Last Tooth Std/Meas Comp Z**.
-    - t: Set **Root Start Z**, **Grind Len Z**, and **Step-Over Z**, verify **Diff to First/Last Y** on [End-Face Process](section_18.html),
-        and run.
+    - t: Select **1st Face** or **Last Face** in **Grind Position**; bottom-left **Last Std/Meas Comp.Z** are read-only reference values (NOT auto-added by NC).
+    - t: Set **Root Start.Z**, **Grind Len.Z**, and **Shift Step.Z > 0** (never leave 0).
+    - t: Verify **Diff 1st / Last Tooth.Y** (and Head RPM in Round mode) in [Common Process](section_18.html) before starting.

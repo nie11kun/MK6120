@@ -18,12 +18,12 @@
                 <div class="head3">Grinding Data Tables (Contact Positions &amp; Pitch)
                     <hr>
                     <p>
-                        The Grinding Data view displays 3 pages of per-tooth theoretical and active grinding contact coordinates and tooth pitch values across rake, tooth-back, and relief grinding operations.<br>
+                        Grinding Data is paginated by tooth range across 3 tabs (0-50, 51-100, 101-150; max 149 teeth), showing the same 8 read-only columns: Tooth, Rake Root.Y, Rake Curr.Z, Back Root.Y, Back Curr.Z, Relief Curr.Y, Backoff.Y, and Through Curr.Y.<br>
                     </p>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S26D1">Rake &amp; Tooth-Back Grinding Data (Page 1)</a></td>
+                                <td><a class="var_mark" name="S26D1">Teeth 0-50 Grind Data (Page 1)</a></td>
                                 <td>Recommended setting: Updated automatically during machining</td>
                             </tr>
                             <tr>
@@ -32,14 +32,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Lists active root contact Y, rake face contact Z, and tooth-back contact Z coordinates per tooth, updating live during the grinding cycle.<br>
+                            Read-only 8-column live grinding coordinates for teeth 1–50.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S26D2">Relief &amp; Auxiliary Grinding Data (Page 2)</a></td>
+                                <td><a class="var_mark" name="S26D2">Teeth 51-100 Grind Data (Page 2)</a></td>
                                 <td>Recommended setting: Check relief and end-face reference positions</td>
                             </tr>
                             <tr>
@@ -48,14 +48,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Displays flat-blade relief grinding root/side contact positions and auxiliary reference data per tooth.<br>
+                            Read-only 8-column live grinding coordinates for teeth 51–100.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S26D3">Full-Length Grouped Pitch Data (Page 3)</a></td>
+                                <td><a class="var_mark" name="S26D3">Teeth 101-150 Grind Data (Page 3)</a></td>
                                 <td>Recommended setting: Verify auto pitch indexing and compensation</td>
                             </tr>
                             <tr>
@@ -64,7 +64,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Displays measured tooth pitches, nominal theoretical pitches, and cumulative distances relative to tooth 1 for Measured Pitch mode grinding.<br>
+                            Read-only 8-column live grinding coordinates for teeth 101–149 (max 149 teeth).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -74,12 +74,12 @@
                 <div class="head3">Measurement Data Tables (Probe &amp; Helical Flute Deviations)
                     <hr>
                     <p>
-                        The Measurement Data view spans 4 pages displaying measured coordinates and error distributions captured during automatic probing, synchronized with probe calibration and auto tool-setting.<br>
+                        Measure Data tabs 1–3 display probed tooth data for teeth 0-50, 51-100, and 101-150; tab 4 (Flute Measure) is shown in Round Broach mode.<br>
                     </p>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S26D4">Straight / Ring-Tooth Measurement Data (Pages 1–3)</a></td>
+                                <td><a class="var_mark" name="S26D4">Tooth Measure Table (0-50 / 51-100 / 101-150)</a></td>
                                 <td>Recommended setting: Written automatically after auto probing; review if authorized</td>
                             </tr>
                             <tr>
@@ -88,13 +88,13 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Records measured rake Z, tooth-back Z, root Y, crest Y coordinates and measured pitch/rise distributions per tooth.<br>
+                            Only <b class="highlight">Rake Up.Z</b> and <b class="highlight">Rake Low.Z</b> are editable (unrestricted); edits write directly to NC without recomputing Pitch/Thickness columns, and are used directly in Measured pitch mode. Verify values carefully to prevent Z crashes; all other columns are read-only.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S26D5">Helical Flute Indexing &amp; Lead Data (Page 4)</a></td>
+                                <td><a class="var_mark" name="S26D5">Flute Measure Table (Page 4)</a></td>
                                 <td>Recommended setting: Updated automatically after helical probing</td>
                             </tr>
                             <tr>
@@ -103,7 +103,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Displays measured lead, indexing angle, and rake/root deviations per flute start for Measured Lead / Indexing helical grinding.<br>
+                            Read-only 5 columns: Flute, Lead (mm), Helix Ang (°), Index Ang (°), Index Err (°).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                 </div>

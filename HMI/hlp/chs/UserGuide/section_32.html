@@ -17,21 +17,21 @@
                 <div class="head3">金刚笔修整基准标定方法
                     <hr>
                     <p>
-                        <a href="section_23.html" class="highlight">金刚笔修整参数</a>专用于直径方向与厚度方向的金刚笔修整，提供基于实测砂轮外径/厚度的快速基准反算功能。<br>
+                        <a href="section_23.html" class="highlight">金刚笔修整参数</a>分别提供<b class="highlight">直径方向</b>（左列）与<b class="highlight">厚度方向</b>（右列）金刚笔基准设定，并在数值变化时自动反算对应的<b class="highlight">修整基准.Y</b>（本页无砂轮一/二切换，也无独立计算按钮）。<br>
                     </p>
                     <ol class="list">
-                        <li>选择砂轮一或砂轮二工位，确认<b class="highlight">修整位.X / A / B</b> 与<b class="highlight">修整基准.Z</b>（对应金刚笔尖对准砂轮平分线或端面的基准 Z 坐标）。</li>
-                        <li><b class="highlight">直径方向基准反算</b>：手动摇动 Y 轴使砂轮外圆与金刚笔尖轻微接触并实测此时砂轮实际直径；在“计算直径方向基准.Y”区域填入<b class="highlight">砂轮实际接触滚轮.Y</b> 与<b class="highlight">砂轮实际直径</b>，点击写入/计算按钮自动推算直径方向修整基准.Y。</li>
-                        <li><b class="highlight">厚度方向基准反算</b>：若修整厚度的端面与侧面需要标定，填入试切接触的<b class="highlight">砂轮实际接触滚轮.Y</b> 与实测<b class="highlight">砂轮实际厚度</b>，点击写入/计算按钮更新厚度方向修整基准。</li>
+                        <li>在直径方向列或厚度方向列设定<b class="highlight">修整位.X / A / B</b> 与<b class="highlight">修整基准.Z</b>（对应金刚笔尖对准砂轮参考线的 Z 坐标）。</li>
+                        <li><b class="highlight">直径方向基准反算</b>：手动点动使砂轮外圆轻触<b class="highlight">金刚笔尖</b>并测量当前砂轮外径；在左下方输入该接触点的 Y 坐标与<b class="highlight">砂轮实际直径</b>，系统立即自动更新左侧直径方向<b class="highlight">修整基准.Y</b>。</li>
+                        <li><b class="highlight">厚度方向基准反算</b>：手动使砂轮待修端面轻触<b class="highlight">金刚笔尖</b>并测量实际厚度；在左上方输入接触点 Y 坐标与<b class="highlight">砂轮实际厚度</b>，系统立即自动更新右侧厚度方向<b class="highlight">修整基准.Y</b>。</li>
                     </ol>
                 </div>
-                <div class="head3">自定义齿形程序与历史档案管理
+                <div class="head3">自定义齿形程序编制规范与历史记录范围
                     <hr>
                     <ol class="list">
-                        <li>准备标准 ISO 轮廓文件或曲线代码并存入内部目录、U 盘或 CF 卡指定文件夹。</li>
-                        <li>在<a href="section_20.html" class="highlight">砂轮修整主界面</a>设定<b class="highlight">程序路径</b>、<b class="highlight">程序目录</b>、<b class="highlight">程序名称</b>及<b class="highlight">齿高</b>。</li>
-                        <li>系统每完成一次新廓形修整或保存记录后，可通过<a href="section_24.html" class="highlight">修整历史记录界面</a>查看最近 50 组历史齿形档案（含齿高、抬刀高度、磨杆长度、垫圈厚度及砂轮尺寸）。</li>
-                        <li>再次切换同型号拉刀加工时，只需输入目标<b class="highlight">恢复行号设置</b>并确认恢复，即可一键复用既往修整轮廓及对应磨杆参数。</li>
+                        <li>编写标准 ISO 轮廓子程序并放入指定文件夹（如内部子程序下的 <b>SHAPE</b> 目录）：XYZ 机床在直径模式下应使用 <b class="highlight">G19</b> 平面（YZX 使用 G17），程序以砂轮尖部 <b class="highlight">Z0 Y0</b> 为局部原点、开启左刀补从 +Z 向 <b class="highlight">-Z</b> 轮廓扫描，末尾以 <b>RET</b> 返回。</li>
+                        <li>在<a href="section_20.html" class="highlight">砂轮修整主界面</a>填写<b class="highlight">程序目录</b>与<b class="highlight">程序名称</b>（内部模式勿带 <b>.SPF</b> 扩展名）并确认<b class="highlight">齿高</b>。若使用外置存储程序并含刀具半径补偿，须确认机床允许外部调用刀补程序。</li>
+                        <li>如需复用既往<b class="highlight">滚轮插补</b>或<b class="highlight">滚轮滚压</b>廓形，可通过<a href="section_24.html" class="highlight">修整历史记录界面</a>查看第 1~50 行档案；注意：<b class="highlight">金刚笔修整、厚度方向尺寸及内圆/螺旋槽工件参数不会自动存入修整历史记录</b>。</li>
+                        <li>在历史记录界面输入 1~50 的<b class="highlight">恢复行号设置</b>后，通过<b class="highlight">恢复修整数据</b>写回修整参数，或按提示保持弹窗并按循环启动执行<b class="highlight">恢复工件数据</b>。</li>
                     </ol>
                 </div>
             </div>

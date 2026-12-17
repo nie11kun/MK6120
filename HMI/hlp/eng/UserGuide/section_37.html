@@ -1,32 +1,40 @@
 ﻿<html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-        <title>Relief Face &amp; Relief-Backing Grinding Guide</title>
+        <title>Relief Face &amp; Back-off Grinding Guide</title>
         <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
     </head>
     
     <body>
         <div class="head1"><a href="index.html">Machine Function Guide</a>
             <hr>
-            <div class="head2">Relief Face &amp; Relief-Backing Grinding Guide
+            <div class="head2">Relief Face &amp; Back-off Grinding Guide
                 <hr>
                 <p>
-                    <a href="section_6.html" class="highlight">Flat-Blade Relief Grinding Parameters</a> · <a href="section_8.html" class="highlight">Relief-Backing Grinding Parameters</a> · <a href="section_15.html" class="highlight">Relief Face Process Parameters</a><br>
+                    <a href="section_6.html" class="highlight">Flat-Blade Relief Grinding Parameters</a> · <a href="section_8.html" class="highlight">Back-off Grinding Parameters</a> · <a href="section_15.html" class="highlight">Relief Face Process Parameters</a> · <a href="section_17.html" class="highlight">Back-off Process Parameters</a><br>
                 </p>
                 <hr>
-                <div class="head3">Flat-Blade Relief Grinding
+                <div class="head3">Flat-Blade Relief Workflow
                     <hr>
+                    <p>
+                        <a href="section_6.html" class="highlight">Flat-Blade Relief</a> grinds tooth-top relief lands (typically with a cup/dish wheel dressed in Thickness mode), following measured or theoretical tooth rise.<br>
+                    </p>
                     <ol class="list">
-                        <li>Confirm <b class="highlight">Grind Pos A / B</b>, <b class="highlight">Safe Retract Y</b>, <b class="highlight">Pitch Mode</b>, and <b class="highlight">Rise Mode</b> (Relief Meas / Rake Meas / Standard) on <a href="section_6.html" class="highlight">Flat-Blade Relief Grinding Parameters</a>.</li>
-                        <li>Verify <b class="highlight">Wheel Width Comp</b>, <b class="highlight">Marked Wheel Dia</b>, and <b class="highlight">Curr.Wheel Dia</b> before computing start coordinates.</li>
-                        <li>Trim any slight height taper across length via <b class="highlight">Axial Shift Y</b> and <b class="highlight">Axial Comp Angle X / Z</b>.</li>
+                        <li>Enter <b class="highlight">Grind Pos.A / B</b>, <b class="highlight">Safe Lift.Y</b>, 1st-tooth Z/Y start, and X range manually (set Head RPM manually in Round mode).</li>
+                        <li>Select <b class="highlight">Pitch Mode</b> and <b class="highlight">Rise Mode</b> (Relief Meas / Rake Meas / Standard).</li>
+                        <li>Check <b class="highlight">Marked Wheel Dia/Thk</b>, <b class="highlight">Curr Wheel Dia (Thickness Dir)</b>, and <b class="highlight">Wheel Width Comp</b>.</li>
+                        <li>Test the first teeth and adjust <b class="highlight">Start Offset.Z / Y</b>, <b class="highlight">Axial Offs Ang.Y</b>, and <b class="highlight">Comp Angle.X / Z</b>.</li>
                     </ol>
                 </div>
-                <div class="head3">Relief-Backing Grinding
+                <div class="head3">Back-off Grinding Workflow
                     <hr>
+                    <p>
+                        <a href="section_8.html" class="highlight">Back-off Grinding</a> relieves tooth backs periodically across straight or indexed flutes.<br>
+                    </p>
                     <ol class="list">
-                        <li>Configure <b class="highlight">Back-off Dir</b> (Z or C), <b class="highlight">Work Starts</b>, <b class="highlight">Index Mode</b>, and <b class="highlight">Feed Dir</b> (Y- / X+ / X-) on <a href="section_8.html" class="highlight">Relief-Backing Grinding Parameters</a>.</li>
-                        <li>Set <b class="highlight">Even Tooth Comp C</b> if even-indexed teeth require subtle angular compensation, and verify <b class="highlight">Front/Rear Tooth Comp Z</b> to protect rake cutting edges.</li>
+                        <li>Check <b class="highlight">Broach Type</b>: <b class="highlight">Feed Dir</b> (when enabled in <a href="section_29.html" class="highlight">Machine Configuration</a>) selects Y-/X+/X-; <b class="highlight">Back-off Dir</b> (Z vs C) applies to Round Broach only (keep Starts aligned with Flutes in <a href="section_3.html" class="highlight">Workpiece</a>).</li>
+                        <li>Set <b class="highlight">Even Comp.C</b> if even-indexed flutes require angular compensation.</li>
+                        <li>Set <b class="highlight">Front Comp</b> and <b class="highlight">Back Comp</b> (mm in Z mode, deg in Round C mode) to clear the cutting tip and ensure <b class="highlight">Safe Lift.Y</b> &gt;= Tooth Depth.</li>
                     </ol>
                 </div>
             </div>

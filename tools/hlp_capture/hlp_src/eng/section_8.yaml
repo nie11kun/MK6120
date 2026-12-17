@@ -13,76 +13,76 @@ blocks:
       rec: Per actual workpiece
       range: Z-axis travel range (mm)
       var: LADAO[71]
-      text: 'Z-axis start contact coordinate on the first tooth back face.
-
-        Teachable from current position.'
+      text: |-
+        Z-axis start contact coordinate on the first tooth back face.
+        Teachable from current position.
     - id: S8D2
       name: 1st Tooth Start.Y
       rec: Per actual workpiece
       range: Y-axis travel range (mm)
       var: TECHNOLOGY[236]
-      text: 'Initial Y-axis contact coordinate at tooth 1 relief-backing root.
-
-        Teachable from current position.'
+      text: |-
+        Initial Y-axis contact coordinate at tooth 1 relief-backing root.
+        Teachable from current position.
     - id: S8D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range (mm)
       var: LADAO[72]
-      text: 'X-axis start coordinate for relief-backing; align with tooth center if form-ground.
-
-        Teachable.'
+      text: |-
+        X-axis start coordinate for relief-backing; align with tooth center if form-ground.
+        Teachable.
     - id: S8D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range (mm)
       var: LADAO[218]
-      text: 'X-axis end coordinate for relief-backing; align with tooth center if form-ground.
-
-        Teachable.'
+      text: |-
+        X-axis end coordinate for relief-backing; align with tooth center if form-ground.
+        Teachable.
     - id: S8D5
       name: Grind Pos.A
       rec: Determined by process
       range: Angle value (°)
       unit: °
       var: LADAO[68]
-      text: 'A-axis angle during relief-backing (typically 0°).
-
-        Teachable from current position.'
+      text: |-
+        A-axis angle during relief-backing (typically 0°).
+        Teachable from current position.
     - id: S8D6
       name: Grind Pos.B
       rec: Per helix angle
       range: Angle value (°)
       unit: °
       var: LADAO[69]
-      text: 'B-axis angle during relief-backing (typically 90° for flat broaches).
-
-        Teachable from current position.'
+      text: |-
+        B-axis angle during relief-backing (typically 90° for flat broaches).
+        Teachable from current position.
     - id: S8D7
       name: Start Angle.C
       rec: Determined by touch-off
       range: 0 ~ 360 (°)
       unit: °
       var: TECHNOLOGY[282]
-      text: 'C-axis start indexing angle for relief-backing grinding.
-
-        Teachable from current position.'
+      text: |-
+        C-axis start indexing angle for relief-backing grinding.
+        Teachable from current position.
     - id: S8D8
       name: Safe Lift.Y
       rec: 5 ~ 10
-      range: '>= 0 (mm)'
+      range: '>= Tooth Depth (mm)'
       unit: mm
       var: LADAO[70]
-      text: Safe Y-axis clearance above tooth tips when indexing between teeth.
+      text: Safe Y retract clearance per tooth; NC enforces >= Tooth Depth.
     - id: S8D9
       name: Work Setup Ang.C
       rec: '0'
       range: 0 ~ 360 (°)
       unit: °
       var: TECHNOLOGY[297]
-      text: Workpiece mounting C-axis angle adjustment.
+      text: Active only in Flat Broach mode when the round-broach option is installed; hidden in Round Broach mode.
     - id: S8D10
-      name: Even Tooth Comp.C
+      name: Even Comp.C
       rec: '0'
       range: Angle value (°)
       unit: °
@@ -117,17 +117,17 @@ blocks:
       var: LADAO[206]
       text: Fine Y-axis start offset added before grinding.
     - id: S8D15
-      name: Front Comp.Z
+      name: Front Comp.Z / Front Comp.C
       rec: '0'
       range: mm
       var: LADAO[138]
-      text: Z-axis compensation offset at the tooth front edge.
+      text: Front clearance in mm (Z mode / flat broach); switches to Front Comp.C in degrees when Round Broach Back-off Dir = C Dir.
     - id: S8D16
-      name: Back Comp.Z
+      name: Back Comp.Z / Back Comp.C
       rec: '0'
       range: mm
       var: LADAO[139]
-      text: Z-axis compensation offset at the tooth rear edge.
+      text: Rear clearance in mm (Z mode / flat broach); switches to Back Comp.C in degrees when Round Broach Back-off Dir = C Dir.
     - id: S8D17
       name: Axial Comp.X
       rec: '0'
@@ -177,49 +177,48 @@ blocks:
       range: 0 = Z Dir, 1 = C Dir
       var: LADAO[513]
       ac: 4
-      text: Selects relief-backing feed axis direction (Z Dir or C Dir).
+      text: 'Round broach mode only: selects Z-axis or C-axis back-off motion (flat broach always uses Z).'
     - id: S8D25
       name: Index Mode
       rec: Select per actual measurement setup
       range: 0 = Standard, 1 = Measured
       var: LADAO[509]
       ac: 4
-      text: 'Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute
-        positions.'
+      text: 'Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute positions.'
     - id: S8D26
       name: Starts
       rec: Set to actual number of flutes / starts
       range: 0 ~ 50
       var: WORK[1]
       ac: 4
-      text: Number of starts/flutes (up to 50) for helical or indexed broach grinding.
+      text: Workpiece flute/start count shown on screen; ensure it matches Flutes in [Workpiece Parameters](section_3.html), which controls angular indexing step.
     - id: S8D27
       name: New Wheel Calib
       rec: 'Off'
       range: 0 = OFF, 1 = ON
       var: TECH_ADDED[98]
-      text: Enables automatic grinding position update after dressing a new grinding wheel.
+      text: One-shot new-wheel changeover switch; auto-resets OFF after cycle start.
     - id: S8D28
       name: Mark 1st Init.Z
       rec: None
       range: Read-only (mm)
       var: TECH_ADDED[99]
       readonly: true
-      text: Marked actual tooth-1 start Z coordinate after calibration.
+      text: Read-only Z start snapshot from the last completed back-off cycle.
     - id: S8D29
       name: Mark 1st Init.Y
       rec: None
       range: Read-only (mm)
       var: TECH_ADDED[100]
       readonly: true
-      text: Marked actual tooth-1 start Y coordinate after calibration.
+      text: Read-only Y start snapshot from the last completed back-off cycle.
     - id: S8D30
       name: Marked Wheel Dia
       rec: None
       range: Read-only (mm)
       var: TECH_ADDED[118]
       readonly: true
-      text: Calculated active wheel diameter reference.
+      text: Read-only wheel diameter snapshot from the last completed cycle.
     - id: S8D31
       name: Start.Z
       rec: None
@@ -232,13 +231,13 @@ blocks:
       text: Auto-calculates and writes the X-axis grinding start coordinate from measurement datum and wheel offset.
     - id: S8D33
       name: Wheel Offs.X
-      rec: Auto-calculated
+      rec: Manual setup value
       range: mm
       var: LADAO[474]
       text: X-axis probe-to-wheel center offset for relief start calculation.
     - id: S8D34
       name: Wheel Offs.X
-      rec: Auto-calculated
+      rec: Manual setup value
       range: mm
       var: LADAO[475]
       text: X-axis offset between wheel center and workhead centerline.
@@ -249,7 +248,7 @@ blocks:
       text: Auto-calculates and writes the Y-axis grinding start coordinate from measurement datum and wheel offset.
     - id: S8D36
       name: Wheel Offs.Y
-      rec: Auto-calculated
+      rec: Manual setup value
       range: mm
       var: LADAO[284]
       text: Y-axis wheel datum offset for start calculation.

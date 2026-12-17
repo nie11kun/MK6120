@@ -10,15 +10,14 @@ blocks:
     h: 280
 - h3: Authorization & Basic Configuration Switches
   body:
-  - p: Password verification is required before opening the Machine Configuration screen. Once authorized, you can adjust
-      axis layout, machine hardware options, and I/O signal modes, or reset parameters to factory defaults.
+  - p: Password verification is required before opening the Machine Configuration screen. Once authorized, you can adjust axis layout, machine hardware options, and I/O signal modes, or reset parameters to factory defaults.
   - params:
     - id: S29D1
       name: Password
       rec: Authorized manufacturer / service personnel only
       range: Authorized password input
-      ac: 4
-      text: Enter the authorized password and confirm to unlock Machine Configuration.
+      ac: 3
+      text: Requires **User password access level (level 3+)** plus the manufacturer unlock code to enter configuration.
     - id: S29D2
       name: Geometry Axis Order
       rec: Keep per factory axis definition; do not change casually
@@ -46,7 +45,7 @@ blocks:
       range: 0 = None, 1 = Enable
       var: LADAO[499]
       ac: 4
-      text: Configures whether a second reference probe station is installed.
+      text: Selects probe channel 2 during X/Y dynamic probe calibration (does not show/hide UI controls; workpiece probing and Z calibration still use probe 1).
     - id: S29D6
       name: Left-Rear Dresser Option
       rec: Configure per installed roller dressers
@@ -65,8 +64,7 @@ blocks:
       name: Reset Data to Machine Default Configuration
       rec: Factory initialization or authorized service only; back up parameters first
       range: Confirmation dialog
-      ac: 4
+      ac: 3
       readonly: true
       nofield: true
-      text: Pressing the Restore Defaults softkey prompts for confirmation; confirming resets the machine configuration parameters
-        to factory defaults.
+      text: 'Requires password access level 3+: resets the 6 Machine Config switches on this page to 0 after confirmation (does not clear grinding/datum data).'

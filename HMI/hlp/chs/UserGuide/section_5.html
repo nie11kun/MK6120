@@ -97,9 +97,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿背磨削时A轴的角度位置<br>
-                            圆拉刀模式下由系统自动计算<br>
-                            可通过坐标写入键将当前坐标写入<br>
+                            砂轮头架 A 轴的旋转倾角位置；需根据砂轮成形角度与图纸前/后角人工对刀并手动输入（平/圆拉刀均不自动计算）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -142,12 +140,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>角度值</td>
+                                <td>前角角度 ~ (90° - 齿背角度)（相对竖直方向）（单位：°）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            斜线进刀时的角度设置，用于前角和后背同时加工出来的工艺<br>
-                            仅在斜线进刀模式开启时有效<br>
+                            启用斜线进刀时的斜向切入角（以竖直方向为基准；因前角以竖直面为基准而齿背角以水平面为基准，合理范围介于前角角度与 90°-齿背角度 之间）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -162,8 +159,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            C轴(头架)的安装起始角度<br>
-                            仅在圆拉刀模式下或有摇篮机构下有效<br>
+                            仅在机床配备圆拉刀选配且当前加工平面拉刀时启用并可编辑，用于定位夹具/摇篮转角；圆拉刀模式下自动隐藏且不执行。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -210,9 +206,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            磨削X方向的锥度调整角度，用于加工x方向齿面是倾斜的工件。加工中需要Y轴上下移动。<br>
-                            <br>
-                                                X终点大于X起点，角度值为正。X终点小于X起点，角度值为负。<br>
+                            沿 X 方向调整 Y 高度以修正工件锥度或装夹不平：NC 按 ΔY = -(X终点 - X起点) × tan(角度) 补偿（与走刀方向无关；正值使 -X 前侧抬高、+X 后侧降低，负值相反）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -242,7 +236,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            磨削Z方向的补偿角度每个齿在X方向不是垂直的，则需要补偿。从X磨削起点加工到终点过程中，需要向Z轴负向移动，则角度为正，向Z轴正向移动，则角度为负。<br>
+                            沿 X 方向调整 Z 轴位置以修正歪斜：NC 按 ΔZ = +(X终点 - X起点) × tan(角度) 补偿（当 X起点 &gt; X终点 时，正值向 -Z 移动）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -290,8 +284,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿背加工是否采用斜向进刀方式<br>
-                            开启斜线进刀时不可同时开启靠磨后背<br>
+                            选择齿背磨削是否启用斜向联动进刀；设为“是”后按斜进刀角度沿斜向切入。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -341,8 +334,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            新砂轮修整后是否自动校准磨削位<br>
-                            开启后系统将在下次启动磨削程序自动计算并更新磨削起始位置<br>
+                            单次新砂轮换装同步开关：设为“开”并在下次启动加工时，系统一次性按当前砂轮直径/厚度差自动推算并更新新的首齿接触坐标，随后自动复位为“关”。常规循环修整无需保持开启。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -357,8 +349,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当前首齿起始接触的Z坐标<br>
-                            由系统根据修整状态和基准数据自动计算<br>
+                            系统只读记录上次加工结束时已使用的首齿起始.Z 快照（并非实时测量值），仅供新砂轮换装校准与对比参考。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -374,8 +365,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当前首齿起始接触的Y坐标<br>
-                            由系统根据修整状态和基准数据自动计算<br>
+                            系统只读记录上次加工结束时已使用的首齿起始.Y 快照（并非实时测量值），仅供新砂轮换装校准与对比参考。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -391,7 +381,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当前砂轮的实际直径<br>
+                            系统只读记录上次加工结束时对应的砂轮直径（或厚度模式下记录标记砂轮厚度）快照，用于在更换新砂轮时作为尺寸基准对比，非实时当前直径。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -415,7 +405,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D25">起点到砂轮尖.Z</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：按几何与对刀实测手动设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -423,17 +413,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿背砂轮尖到修整起点的水平距离(Z方向)<br>
-                            用于自动计算磨削位<br>
-                            <br>
-                                                如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。<br>
+                            用于“起点自动计算”按钮换算首齿起始位置的手动基准偏移输入参数（非系统自动生成）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D26">起点到砂轮尖.Y</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：按几何与对刀实测手动设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -441,17 +428,14 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿背砂轮尖到修整起点的垂直距离(Y方向)<br>
-                            用于自动计算磨削位<br>
-                            <br>
-                                                如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。<br>
+                            用于“起点自动计算”按钮换算首齿起始位置的手动基准偏移输入参数（非系统自动生成）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D27">齿深偏移高度</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：按几何与对刀实测手动设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -459,8 +443,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            待加工的工件当前实际齿深<br>
-                            用于自动计算磨削位<br>
+                            用于“起点自动计算”按钮换算首齿起始位置的手动基准偏移输入参数（非系统自动生成）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -482,7 +465,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S5D29">砂轮基准偏移.X</a></td>
-                                <td>推荐设置：自动计算</td>
+                                <td>推荐设置：按几何与对刀实测手动设定</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -490,7 +473,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            自动计算磨削位时齿背砂轮基准的X偏移量<br>
+                            用于“起点自动计算”按钮换算首齿起始位置的手动基准偏移输入参数（非系统自动生成）。<br>
                         </p>
                     </div>
                 </div>

@@ -1,7 +1,6 @@
 title: Auto Tool-Setting & Probe Calibration
 head1: HMI Parameter Definitions
-refs: '[Grinding & Measurement Data Tables](section_26.html) · [Datum & Probe Calibration Guide](section_33.html) · [Auto
-  & Manual Tool-Setting Guide](section_34.html)'
+refs: '[Grinding & Measurement Data Tables](section_26.html) · [Datum & Probe Calibration Guide](section_33.html) · [Auto & Manual Tool-Setting Guide](section_34.html)'
 blocks:
 - img:
     src: auto_meas.png
@@ -10,7 +9,7 @@ blocks:
   body:
   - params:
     - id: S25D1
-      name: Curr Meas Tooth
+      name: Meas. Tooth
       rec: Read-only display
       range: 1 ~ Total Teeth
       var: LADAO[28]
@@ -36,16 +35,16 @@ blocks:
       text: Z-axis start position for probing tooth 1.
     - id: S25D5
       name: 1st Meas.A
-      rec: Determined by indexing pitch
+      rec: Usually 0 deg
       range: -360° ~ +360°
       var: LADAO[24]
-      text: A-axis angle during automatic tooth probing to align the stylus with the flute.
+      text: A-axis wheelhead/probe tilt angle (0 deg required for rake tip datum calculation).
     - id: S25D6
       name: 1st Meas.B
       rec: Per tooth profile angle
       range: -360° ~ +360°
       var: LADAO[25]
-      text: B-axis angle during automatic tooth probing.
+      text: B-axis swivel angle in X-Z plane (e.g. 0 / +-90 / 180 deg or helix angle).
     - id: S25D7
       name: 1st Meas.C
       rec: Measured and taught
@@ -65,8 +64,7 @@ blocks:
       range: '> 0 mm'
       unit: mm
       var: LADAO[239]
-      text: Total stylus assembly length from mounting flange to stylus ball center; key geometric constant for coordinate
-        mapping.
+      text: Total stylus length from mounting base to the **ball outer tip (INCLUDES ball radius)**, since NC subtracts Probe Radius internally.
     - id: S25D10
       name: Safe Lift.Y
       rec: 1.0 ~ 5.0 mm
@@ -83,15 +81,15 @@ blocks:
       text: Reverse retract distance after initial probe trigger before slow precision second touch.
     - id: S25D12
       name: Meas Rake Offs.Z
-      rec: '0'
-      range: '>= 0 (± 50.0 mm)'
+      rec: 3.0 ~ 5.0
+      range: '>= 0 (mm)'
       unit: mm
       var: LADAO[131]
-      text: Z-axis approach offset relative to nominal rake face coordinate during auto probing.
+      text: Safe Z clearance from tooth k-1 rake face to enter tooth k (MUST be > 0; setting 0 causes immediate Y plunge collision on tooth 2+).
     - id: S25D13
       name: Meas Root Offs.Z
       rec: Set per part drawing
-      range: '>= 0 (± 100.0 mm)'
+      range: '>= 0 (mm)'
       unit: mm
       var: LADAO[29]
       text: Z-axis offset from the rake contact point to the tooth root bottom probing target.
@@ -101,33 +99,26 @@ blocks:
       range: ± 100.0 mm
       unit: mm
       var: LADAO[30]
-      text: Z-axis offset from the rake contact point to the tooth crest top probing target.
+      text: Z offset from the rake touch point to probe the tooth top land / tooth rise curve.
     - id: S25D15
       name: Last Back Offs.Z
       rec: '0'
-      range: '>= 0 (± 50.0 mm)'
+      range: '>= 0 (mm)'
       unit: mm
       var: LADAO[184]
-      text: Z-axis offset applied specifically when probing the root/back of the final tooth or finishing teeth.
+      text: Z backoff offset for probing the N+1 back-tooth root behind the last tooth.
     - id: S25D16
       name: Probe Calib
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[481]
-      text: Selects whether to run probe physical position calibration before auto tool-setting. Enable after stylus replacement,
-        reassembly, or suspected probe deflection.
+      text: Calibrates probe XYZ offset against the reference sphere / 2nd probe before tooth probing (does NOT auto-reset to No afterward).
     - id: S25D17
       name: Meas. Mode
       rec: Full Measurement
-      range: 0 = Full, 1 = Rake Only, 2 = Rake+Root, 3 = Rake+Relief, 4 = Rake+Root+Rel
+      range: 0 = Full, 1 = Rake Only, 2 = Rake+Root, 3 = Rake+Relief, 4 = Rake+Rt+Rel
       var: LADAO[94]
-      text: 'Defines which tooth surfaces are measured during auto probing:
-
-        All: full profile features.
-
-        Rake: rake face only.
-
-        Rake+Bottom / Rake+Relief / Rake+Btm+Rel: combined feature sets.'
+      text: Target surfaces to probe (only Mode 0 probes tooth back, fillet R, and true tooth height).
     - id: S25D18
       name: Meas Teeth
       rec: All Teeth
@@ -135,17 +126,30 @@ blocks:
       var: LADAO[337]
       text: Controls whether auto probing measures all teeth along the broach or only tooth 1.
     - id: S25D19
-      name: Meas 1st Datum / Measure Lead
+      name: Meas 1st Datum
       rec: 'No'
       range: 0 = No, 1 = Yes
-      var: LADAO[466], LADAO[514]
-      text: Enables side datum probing on tooth 1 prior to tooth measurements.
+      var: LADAO[466]
+      text: Enables probing the 1st-tooth X/rake datum for through-grind start offset.
+    - id: S25D52
+      name: Measure Lead
+      rec: Yes for helical flute lead check
+      range: 0 = No, 1 = Yes
+      var: LADAO[514]
+      text: 'Round Helical mode only: enables automated two-point helical lead, helix angle, and index error probing.'
     - id: S25D20
-      name: Meas Safe.Y / Offset Dist.Z
+      name: Safe Y
       rec: Measured and taught
-      range: '>= 0 (up to Y-axis limit)'
-      var: TOOL_SET[49], LADAO[515]
-      text: Safety Y height during side/axial hard-datum probing transitions.
+      range: '>= 0 (mm)'
+      var: TOOL_SET[49]
+      text: Safe Y retract height for X/Y datum probing (when Measure Angle != 0 deg, gauge-pin Y search stroke is limited to 1x Pin Dia).
+    - id: S25D53
+      name: Offset Dist.Z
+      rec: Per flute length (e.g. 20~50 mm)
+      range: '>= 0'
+      unit: mm
+      var: LADAO[515]
+      text: 'Round Helical mode only: Z sampling span between two probe touches for lead and helix angle calculation.'
     - id: S25D21
       name: Meas Dir.X
       rec: Forward
@@ -213,7 +217,7 @@ blocks:
       rec: Select as needed
       range: 0 = No, 1 = Index, 2 = Straight
       var: LADAO[324]
-      text: Optional accuracy inspection for round broaches/splines (Indexing error or OD straightness).
+      text: Visible only in Round Broach + Through + Meas 1st Datum = No; measures gear/flute indexing (deg) or OD straightness (mm).
     - id: S25D32
       name: Flute Length
       rec: Set per part drawing
@@ -223,21 +227,27 @@ blocks:
     - id: S25D33
       name: Max Index Err
       rec: Read-only display
-      range: Measured result display
+      range: Read-only (°)
       var: LADAO[322]
-      text: Maximum circumferential indexing error measured across all flutes.
+      text: Maximum indexing error across flutes in degrees (read-only).
+      readonly: true
+      unit: °
     - id: S25D34
       name: Max Lead Err
       rec: Read-only display
-      range: Measured result display
+      range: Read-only (°)
       var: LADAO[323]
-      text: Maximum flute lead/alignment error measured across tooth length.
+      text: Maximum alignment error along the flute in degrees (read-only).
+      readonly: true
+      unit: °
     - id: S25D35
-      name: Max Runout Err
+      name: Max Straight
       rec: Read-only display
-      range: Measured result display
+      range: Read-only (mm)
       var: LADAO[334]
-      text: Measured maximum straightness deviation along the longitudinal scan path.
+      text: Maximum straightness deviation during OD straightness probing (read-only).
+      readonly: true
+      unit: mm
     - id: S25D36
       name: Meas Start.X
       rec: Measured and taught
@@ -262,32 +272,32 @@ blocks:
       range: '> 0 mm'
       unit: mm
       var: LADAO[485]
-      text: Nominal stylus ball radius of the reference calibration probe.
+      text: Nominal ball radius of the fixed reference sphere / 2nd datum probe used for dynamic calibration.
     - id: S25D40
       name: Ref Probe Len
       rec: Nominal value
       range: '> 0 mm'
       unit: mm
       var: LADAO[489]
-      text: Effective length of the reference calibration stylus from flange to ball center.
+      text: Physical length of the fixed reference sphere / 2nd datum probe stem.
     - id: S25D41
       name: Pivot Datum.X
-      rec: Calculated automatically
-      range: Calculated result display (mm)
+      rec: Manual reference sphere X
+      range: Coordinate (mm)
       var: LADAO[482]
-      text: Calibrated X-axis offset of the probe ball center relative to the rotation center.
+      text: '**Manual input**: Fixed X coordinate of the reference sphere / 2nd datum probe center (read only by calibration to update Probe-Wheel distances, not overwritten).'
     - id: S25D42
       name: Pivot Datum.Y
-      rec: Calculated automatically
-      range: Calculated result display (mm)
+      rec: Manual reference sphere Y
+      range: Coordinate (mm)
       var: LADAO[483]
-      text: Calibrated Y-axis offset of the probe ball center relative to the rotation center.
+      text: '**Manual input**: Fixed Y coordinate of the reference sphere center (not overwritten).'
     - id: S25D43
       name: Pivot Datum.Z
-      rec: Calculated automatically
-      range: Calculated result display (mm)
+      rec: Manual reference sphere Z
+      range: Coordinate (mm)
       var: LADAO[484]
-      text: Zero-stylus Z reference length relative to rotation center for dynamic probe length compensation.
+      text: '**Manual input**: Fixed Z face reference of the reference sphere (not overwritten).'
     - id: S25D44
       name: Virtual Radius
       rec: Calculated automatically
@@ -301,7 +311,7 @@ blocks:
       range: Read-only (°)
       var: LADAO[477]
       readonly: true
-      text: Angle between physical probe stylus centerline and virtual radial vector for multi-axis A-rotary compensation.
+      text: Angular offset between stylus axis and virtual radial vector used for A-axis probe tilt projection (read-only).
     - id: S25D46
       name: Vertical Angle
       rec: Calculated automatically

@@ -13,115 +13,115 @@ blocks:
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[371]
-      text: X-axis datum of Wheel 1 relative to workhead rotation center at B=0°, updated by calibration.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D2
       name: Wheel 1 Datum.Y
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[372]
-      text: Y-axis datum of Wheel 1 relative to workhead rotation center at B=0°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D3
       name: Wheel 1 Datum.Z
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[373]
-      text: Z-axis datum of Wheel 1 relative to workhead rotation center at B=0°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D4
       name: Wheel 2 Datum.X
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[374]
-      text: X-axis datum of Wheel 2 relative to workhead rotation center at B=0°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D5
       name: Wheel 2 Datum.Y
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[375]
-      text: Y-axis datum of Wheel 2 relative to workhead rotation center at B=0°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D6
       name: Wheel 2 Datum.Z
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[376]
-      text: Z-axis datum of Wheel 2 relative to workhead rotation center at B=0°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D7
       name: Wheel 1 Datum.X
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[377]
-      text: X-axis datum of Wheel 1 relative to workhead center at B=90°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D8
       name: Wheel 1 Datum.Y
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[378]
-      text: Y-axis datum of Wheel 1 relative to workhead center at B=90°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D9
       name: Wheel 1 Datum.Z
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[379]
-      text: Z-axis datum of Wheel 1 relative to workhead center at B=90°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D10
       name: Wheel 2 Datum.X
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[380]
-      text: X-axis datum of Wheel 2 relative to workhead center at B=-90°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D11
       name: Wheel 2 Datum.Y
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[381]
-      text: Y-axis datum of Wheel 2 relative to workhead center at B=-90°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D12
       name: Wheel 2 Datum.Z
       rec: Calculated by system
       range: Coordinate value (mm)
       var: LADAO[382]
-      text: Z-axis datum of Wheel 2 relative to workhead center at B=-90°.
+      text: Legacy/reserved spindle-datum fields (Z fields hidden; current NC calibration updates Probe-Wheel Dist below rather than these fields).
     - id: S27D13
       name: Radial Dist
       rec: Calculated by system
       range: '> 0 (mm)'
       var: LADAO[383]
-      text: Radial distance between Probe 1 ball center and Wheel 1 working OD datum.
+      text: X radial offset from probe center to **Wheel 1 arbor centerline** (mm).
     - id: S27D14
       name: Axial Dist
       rec: Calculated by system
       range: '> 0 (mm)'
       var: LADAO[384]
-      text: Axial Z distance between probe ball center and Wheel 1 datum face.
+      text: Zero-arbor / zero-stylus axial Z baseline between probe and Wheel 1 (mm).
     - id: S27D15
       name: Vertical Dist
       rec: Calculated by system
       range: '> 0 (mm)'
       var: LADAO[385]
-      text: Vertical height distance between probe ball center and Wheel 1 datum.
+      text: Zero-arbor / zero-stylus vertical Y baseline between probe and Wheel 1 (mm).
     - id: S27D16
       name: Radial Dist
       rec: Calculated by system
       range: '> 0 (mm)'
       var: LADAO[392]
-      text: Radial distance between probe ball center and Wheel 2 datum.
+      text: X radial offset from probe center to **Wheel 2 arbor centerline** (mm).
     - id: S27D17
       name: Axial Dist
       rec: Calculated by system
       range: '> 0 (mm)'
       var: LADAO[393]
-      text: Axial Z distance between probe ball center and Wheel 2 datum face.
+      text: Zero-arbor / zero-stylus axial Z baseline between probe and Wheel 2 (mm).
     - id: S27D18
       name: Vertical Dist
       rec: Calculated by system
       range: '> 0 (mm)'
       var: LADAO[394]
-      text: Vertical height distance between probe ball center and Wheel 2 datum.
+      text: Zero-arbor / zero-stylus vertical Y baseline between probe and Wheel 2 (mm).
     - id: S27D19
       name: Arbor Length
       rec: Measured nominal value
       range: '> 0 (mm)'
       var: LADAO[314]
-      text: Length of the calibration datum arbor for Wheel 1 (must be longer than arbor 2).
+      text: Effective length of the calibration arbor mounted on **Wheel 1 spindle**.
     - id: S27D20
       name: Arbor Dia
       rec: Measured nominal value
@@ -133,7 +133,7 @@ blocks:
       rec: Trial cut / measured
       range: Coordinate value (mm)
       var: LADAO[361]
-      text: Forward X-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.
+      text: X coordinate when the spindle-mounted calibration arbor touches the fixed **gauge block** at B=0, A=0.
     - id: S27D22
       name: B0_A0_LeftTouch.Z
       rec: Trial cut / measured
@@ -332,4 +332,4 @@ blocks:
       rec: 1 (Yes)
       range: 0 = No, 1 = Yes
       var: LADAO[313]
-      text: Triggers global relative datum recalculation between wheels, workhead, and probes when set to Yes.
+      text: 'Toggle at **top-right**: set to Yes, run main program in AUTO (press Cycle Start twice), then reset back to No.'

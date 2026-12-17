@@ -83,7 +83,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D5">Axial Taper.Y / Head Center.X</a></td>
+                                <td><a class="var_mark" name="S12D5">Head Center.X</a></td>
                                 <td>Recommended setting: Per probe measurement</td>
                             </tr>
                             <tr>
@@ -94,6 +94,21 @@
                         <p class="parameterExplain">
                             Machine X-axis coordinate of the workhead rotation centerline.<br>
                             Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D32">Axial Taper.Y</a></td>
+                                <td>Recommended setting: '0'</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis taper angle along Z travel when Total Teeth = 1.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -136,11 +151,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm)</td>
+                                <td>&gt; 0 (mm, axial pitch)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Nominal theoretical helical lead/pitch value.<br>
+                            Enter single-start axial <b class="highlight">pitch</b> (Lead / Starts). NC multiplies Starts * Pitch internally to obtain total lead — do NOT enter total lead directly on multi-start broaches.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -276,7 +291,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D17">Start Offset.Y / Start Offset.X</a></td>
+                                <td><a class="var_mark" name="S12D17">Start Offset.Y</a></td>
                                 <td>Recommended setting: 0</td>
                             </tr>
                             <tr>
@@ -291,7 +306,22 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D18">Start Comp.Z / End Comp.Z</a></td>
+                                <td><a class="var_mark" name="S12D33">Start Offset.X</a></td>
+                                <td>Recommended setting: '0'</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine X-axis start offset used when Side Feed = X Dir.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D18">End Comp.Z</a></td>
                                 <td>Recommended setting: 0</td>
                             </tr>
                             <tr>
@@ -300,7 +330,22 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis end stroke extension compensation.<br>
+                            End Z extension past the last tooth in multi-tooth mode; when Total Teeth = 1 (continuous flute), directly sets total Z stroke length.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D34">Start Comp.Z</a></td>
+                                <td>Recommended setting: '0'</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis entry compensation at the start of the helical flute.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -420,11 +465,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 90 (°) (unit: °)</td>
+                                <td>&gt; 0 ~ 90 (°) (unit: °)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Helix angle of the helical flutes.<br>
+                            Helix angle in degrees (must be &gt; 0 to avoid divide-by-zero).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -479,7 +524,7 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D30">Curr Touch.Z / Curr Touch.X</a></td>
+                                <td><a class="var_mark" name="S12D30">Curr Touch.Z</a></td>
                                 <td>Recommended setting: Updated in real time</td>
                             </tr>
                             <tr>
@@ -488,14 +533,30 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Live active Z/X-axis grinding position.<br>
+                            Live Z grinding contact coordinate when Side Feed = Z Dir (read-only).<br>
                             <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S12D31">&lt;-</a></td>
+                                <td><a class="var_mark" name="S12D35">Curr Touch.X</a></td>
+                                <td>Recommended setting: Live update</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live X grinding contact coordinate when Side Feed = X Dir (read-only).<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D31">1st Workpiece (Reserved)</a></td>
                                 <td>Recommended setting: Per grinding stage</td>
                             </tr>
                             <tr>
@@ -504,7 +565,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Indicates whether the current workpiece is the first part of a production batch.<br>
+                            Hidden/reserved batch first-piece flag on the Helical screen (no active NC logic).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>

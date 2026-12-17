@@ -151,11 +151,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                                <td>&gt; 0 (mm) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis step-over distance per pass during tooth-end face grinding.<br>
+                            Z step size for land grinding; must be strictly &gt; 0 to avoid divide-by-zero.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -170,7 +170,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Initial C-axis mounting orientation angle in the fixture.<br>
+                            Active only in Flat Broach mode with round-broach option installed; hidden in Round Broach mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -215,7 +215,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y &gt; X start Y.<br>
+                            Y height taper across X: ΔY = -(X_end - X_start) * tan(angle).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -252,7 +252,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S9D16">Grind Position</a></td>
-                                <td>Recommended setting: Per actual setup</td>
+                                <td>Recommended setting: 1st Face</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -275,7 +275,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Theoretical Z-axis compensation value for the last tooth end face.<br>
+                            Bottom-left read-only reference distance from 1st to last tooth using theoretical pitch (display only; not auto-added).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -291,7 +291,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Measured Z-axis end-face compensation value for the last tooth.<br>
+                            Bottom-left read-only reference distance using measured pitch (display only; not auto-added).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>

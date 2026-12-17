@@ -43,7 +43,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 0.5 mm (unit: mm)</td>
+                                <td>0 ~ 0.5 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -58,11 +58,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 1000 mm/min (unit: mm/min)</td>
+                                <td>0 ~ 1000 (unit: mm/min)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Traverse feedrate during rough dressing passes.<br>
+                            Contour feedrate in Interp/Diamond mode, or radial Y-axis plunge feedrate in Form-Roll mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -88,7 +88,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 0.5 mm (unit: mm)</td>
+                                <td>0 ~ 0.5 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -103,11 +103,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 1000 mm/min (unit: mm/min)</td>
+                                <td>0 ~ 1000 (unit: mm/min)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Traverse feedrate during finish dressing passes.<br>
+                            Fine profile feedrate (or Y plunge feedrate in Form-Roll mode).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -118,12 +118,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 80 m/s (unit: m/s)</td>
+                                <td>0 ~ 80 (unit: m/s)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel peripheral surface speed during dressing; the controller continuously updates spindle RPM from this value and current wheel diameter.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Wheel surface speed for dressing only; editable in constant-line-speed mode and read-only in constant-RPM mode (grinding speed is set per process screen).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -138,8 +137,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Grinding wheel spindle RPM during dressing.<br>
-                            <i>Read-only on the screen, written automatically by the program</i><br>
+                            Dressing spindle RPM; read-only auto-computed in constant-line-speed mode, manually editable in constant-RPM mode.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -154,7 +152,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Storage device containing the wheel-profile dressing subprogram.<br>
+                            Storage medium for dressing profile programs (defaults to 0 = Internal and is read-only on this panel).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -165,11 +163,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number</td>
+                                <td>String (folder name, e.g. SHAPE)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Folder path containing the profile dressing subprogram (for external storage).<br>
+                            Folder name containing the dressing profile subprogram (required for both Internal SPF and external storage).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -180,11 +178,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number</td>
+                                <td>String (without .SPF extension)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Filename of the wheel-profile dressing subprogram.<br>
+                            Profile program name without .SPF suffix (NC wraps internal names automatically).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -195,11 +193,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>mm (unit: mm)</td>
+                                <td>&gt; 0 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total dressed tooth profile depth formed by the roller.<br>
+                            Profile tooth height; per-pass approach/retract clearance uses Tooth Height + 1 mm — setting this smaller than the actual profile risks Z-axis collision!<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -210,11 +208,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>mm (unit: mm)</td>
+                                <td>&gt;= 0 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis retract clearance between helical passes.<br>
+                            Pre-forming stock allowance used ONLY when Wheel State = New Whl (multi-pass incremental rough shaping before switching to Used Whl); NOT per-pass retract height.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -225,7 +223,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>mm (unit: mm)</td>
+                                <td>&gt;= 0 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -240,11 +238,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real &gt; 0 (unit: mm)</td>
+                                <td>&gt; 0 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z-axis safety clearance distance kept from the wheel edge during thickness-direction dressing moves.<br>
+                            Reserved Z dressing clearance (hidden on main dressing screen).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -255,11 +253,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind</td>
+                                <td>0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind, 8 = Helical</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Links dressing to the target grinding operation (rake, tooth back, etc.) so the matching wheel/dressing dataset is loaded.<br>
+                            Selects which grinding operation receives wheel wear compensation after dressing (8 = Helical shown with round-broach option).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -270,11 +268,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 = Diameter Dir, 1 = Thickness Dir</td>
+                                <td>0 = Diameter, 1 = Thickness</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Dressing compensation direction: Diameter compensates radial wear; Thickness compensates axial width wear.<br>
+                            0 = Diameter mode (peripheral/profile wheels for rake, back, through, back-off, helical; deducts 2*dY); 1 = Thickness mode (dish/cup wheels for relief; deducts 1*dY).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -285,7 +283,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 1000 mm (unit: mm)</td>
+                                <td>0 ~ 1000 (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -296,7 +294,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S20D19">Curr.Wheel Dia (Diameter)</a></td>
-                                <td>Recommended setting: Keep synchronized with actual measured wheel diameter</td>
+                                <td>Recommended setting: Read-only auto update</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -304,7 +302,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Current wheel outside diameter in diameter direction. Automatically decremented during dressing; verify after wheel change.<br>
+                            Live wheel OD in Diameter mode; decremented automatically only by dressing cycles (read-only).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -334,7 +333,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Tip corner arc radius used in round broach rake grinding and diameter dressing geometry.<br>
+                            Reserved crest radius field (hidden on main screen).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -356,7 +355,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S20D23">Curr Wheel Thk</a></td>
-                                <td>Recommended setting: Updated automatically</td>
+                                <td>Recommended setting: Read-only auto update</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -364,7 +363,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Current effective wheel axial thickness updated after dressing.<br>
+                            Live wheel thickness in Thickness mode; decremented automatically by dressing cycles (read-only).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -394,7 +394,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Reference wheel OD surface during thickness dressing, used to compute face position.<br>
+                            Reference base diameter for Thickness mode used in taper diameter calculation, interpolation Z datum offset, and dressing RPM calculation.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -416,7 +416,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S20D27">Curr.Wheel Dia (Thickness)</a></td>
-                                <td>Recommended setting: Keep synchronized with actual measured wheel diameter</td>
+                                <td>Recommended setting: Read-only auto calc</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -424,7 +424,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Current wheel diameter reference used for thickness-direction dressing and compensation calculations.<br>
+                            Read-only effective OD in Thickness mode, refreshed on HMI as Ref Dia + 2 * Curr Thk * tan(Taper).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -435,7 +436,7 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>1 = Interpol., 4 = Form Roll, 6 = Diamond Pen</td>
+                                <td>1 = Interpol., 4 = Form Roll, 6 = Diamond</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">

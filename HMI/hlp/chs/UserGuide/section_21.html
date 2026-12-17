@@ -29,7 +29,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮1在进行插补修整时，X 轴所在的机械坐标位置。<br>
+                            【直径方向列】当前所选砂轮/滚轮在直径方向修整模式下的对应轴基准或姿态坐标（对应表格左侧「直径方向」列，非砂轮一专用列）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -45,7 +45,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮1插补修整的 Y 轴起始参考基准位坐标。<br>
+                            【直径方向列】当前所选砂轮/滚轮在直径方向修整模式下的对应轴基准或姿态坐标（对应表格左侧「直径方向」列，非砂轮一专用列）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -61,7 +61,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮1插补修整的 Z 轴起始参考基准位坐标。<br>
+                            【直径方向列】当前所选砂轮/滚轮在直径方向修整模式下的对应轴基准或姿态坐标（对应表格左侧「直径方向」列，非砂轮一专用列）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -77,7 +77,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮1插补修整时 A 轴的角度姿态，用于补偿螺旋角或倾斜度。<br>
+                            【直径方向列】当前所选砂轮/滚轮在直径方向修整模式下的对应轴基准或姿态坐标（对应表格左侧「直径方向」列，非砂轮一专用列）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -92,7 +92,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮1插补修整时 B 轴的角度姿态。<br>
+                            【直径方向列】当前所选砂轮/滚轮在直径方向修整模式下的对应轴基准或姿态坐标（对应表格左侧「直径方向」列，非砂轮一专用列）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -107,7 +107,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮2（通常为厚度方向砂轮）在插补修整时的 X 轴坐标位。<br>
+                            【厚度方向列】当前所选砂轮/滚轮在厚度方向修整模式下的对应轴基准或姿态坐标（对应表格右侧「厚度方向」列，非砂轮二专用列）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -123,7 +123,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮2插补修整的 Y 轴起始参考基准位坐标。<br>
+                            【厚度方向列】当前所选砂轮/滚轮在厚度方向修整模式下的对应轴基准或姿态坐标（对应表格右侧「厚度方向」列，非砂轮二专用列）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -139,7 +139,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮2插补修整的 Z 轴起始参考基准位坐标。<br>
+                            【厚度方向列】当前所选砂轮/滚轮在厚度方向修整模式下的对应轴基准或姿态坐标（对应表格右侧「厚度方向」列，非砂轮二专用列）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -155,7 +155,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮2插补修整时 A 轴的角度姿态。<br>
+                            【厚度方向列】当前所选砂轮/滚轮在厚度方向修整模式下的对应轴基准或姿态坐标（对应表格右侧「厚度方向」列，非砂轮二专用列）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -170,7 +170,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮2插补修整时 B 轴的角度姿态。<br>
+                            【厚度方向列】当前所选砂轮/滚轮在厚度方向修整模式下的对应轴基准或姿态坐标（对应表格右侧「厚度方向」列，非砂轮二专用列）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -196,11 +196,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 = 左-前，2 = 右-前，3 = 右-后</td>
+                                <td>0 = 左-前，1 = 左-后，2 = 右-前，3 = 右-后</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            选择激活使用的修整滚轮物理位置。<br>
+                            选择修整滚轮安装工位（其中 1 = 左-后 仅在机床配置启用“左-后修整器”后显示）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -245,7 +245,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            滚轮端面与工件主轴端面重合时的 Z 轴机械坐标值，用于计算轴向修整零位。<br>
+                            滚轮端面碰触<b class="highlight">砂轮主轴端面</b>时的 Z 轴机械坐标值，结合磨杆长度、垫圈与砂轮厚度反算直径/厚度方向端面修整基准.Z。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -260,7 +260,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            针对特定工况或第二砂轮设定的 X 轴修整位置。<br>
+                            <b class="highlight">砂轮二</b>（直径方向模式）选中滚轮在 X 轴方向的修整基准坐标。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -275,7 +275,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            针对特定工况或第二砂轮设定的 Y 轴修整位。<br>
+                            <b class="highlight">砂轮二</b>（直径方向模式）选中滚轮在 Y 轴方向的修整基准坐标。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -290,7 +290,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            针对特定工况或第二砂轮设定的 Z 轴端面基准。<br>
+                            <b class="highlight">砂轮二</b>（直径方向模式）选中滚轮碰触砂轮主轴端面的 Z 轴基准坐标。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -547,7 +547,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮齿形顶部的特定圆弧半径参数（非滚轮半径）。<br>
+                            当前选中修整滚轮的<b class="highlight">刀尖圆弧半径</b>：系统直接将其写入刀具半径补偿以执行插补 G41 偏置计算。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -571,7 +571,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S21D37">当前接触.Y</a></td>
-                                <td>推荐设置：无（只读）</td>
+                                <td>推荐设置：试切后实时更新（可手动编辑）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -579,7 +579,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            随修整循环进行，实时更新的当前修整实际 Y 轴接触位置。<br>
+                            当前正在进行的修整实际 Y 轴接触坐标（随修整自动更新，必要时允许在界面直接修改）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

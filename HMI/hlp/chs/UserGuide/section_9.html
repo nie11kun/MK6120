@@ -140,7 +140,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设定从起点 Z 位开始，实际执行磨削加工的总长度。<br>
+                            齿端平面对齐至齿底 Y 高度进行修平的 Z 向加工长度。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -151,11 +151,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（mm）（单位：mm）</td>
+                                <td>&gt; 0（mm）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            在磨削模式下，每次往复进给在 Z 轴方向的平移移动量。<br>
+                            齿端平面 Z 向步进平移距；实际加工时必须大于 0（填 0 会引发除零出错）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -170,7 +170,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工件安装在夹具上的初始旋转角度基准。<br>
+                            仅在有圆拉刀选配且加工平面拉刀时有效，圆拉刀模式下隐藏。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -215,8 +215,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            磨削X方向的锥度调整角度，用于加工X方向齿面倾斜的工件。加工中需要Y轴配合上下移动。<br>
-                            X终点大于X起点，角度值为正；X终点小于X起点，角度值为负。<br>
+                            沿 X 方向修正 Y 向高度斜率：ΔY = -(X终点 - X起点) × tan(角度)，与方向无关（正值表示 -X 侧较高、+X 侧较低）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -276,7 +275,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            尾齿位置在 Z 轴方向的标准理论偏差补偿值。<br>
+                            屏幕左下角只读参考值：按理论齿距估算的首齿至尾齿总距离，供手动核对齿端平面 Z 向位置（不会自动叠加）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -292,7 +291,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通过实际测量得到的尾齿 Z 轴偏差校正值。<br>
+                            屏幕左下角只读参考值：按实测齿距得到的首齿至尾齿总距离，供手动核对齿端平面 Z 向位置（不会自动叠加）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>

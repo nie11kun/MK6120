@@ -5,21 +5,20 @@ blocks:
 - img:
     src: proc_back_root.png
     h: 300
-- note: 本界面按底面磨削、侧面磨削（部分工序含靠磨后背）分标签页切换显示，所有加工阶段均支持粗磨、半精磨、精磨、终磨独立配置。
+- note: 本界面分为底面与侧面两个工艺标签页，分别控制齿背底面与侧面的磨削阶段。
 - h3: 界面参数说明
   body:
   - params:
     - id: S14D1
       name: 底面单/双向磨削
-      rec: 双向
+      rec: 按工艺与机床模式设定
       range: 0 = 单  向，1 = 双  向
       var: TECH_ADDED[121], TECH_ADDED[131], TECH_ADDED[141], TECH_ADDED[151]
-      readonly: true
-      text: 设置齿背底面磨削各工艺段（粗/半粗/半精/精）的进刀方向模式。
+      text: 设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。
     - id: S14D2
       name: 底面循环次数
       rec: 根据余量确定
-      range: 正整数 (次)
+      range: 正整数（次）
       var: TECH_ADDED[122], TECH_ADDED[132], TECH_ADDED[142], TECH_ADDED[152]
       text: 齿背底面每道工艺段的往复加工次数。
     - id: S14D3
@@ -35,32 +34,31 @@ blocks:
       var: TECH_ADDED[124], TECH_ADDED[134], TECH_ADDED[144], TECH_ADDED[154]
       text: 齿背底面磨削各工艺阶段的工作进给速度。
     - id: S14D5
-      name: 底面磨削几件后修整
+      name: 底面磨削几次修整
       rec: 根据损耗确定
-      range: 正整数 (次)
+      range: 正整数（次）
       var: TECH_ADDED[125], TECH_ADDED[135], TECH_ADDED[145], TECH_ADDED[155]
-      text: 底面加工循环中，中途修整砂轮的间隔次数设置。
+      text: 底面磨削每完成 N 次循环后触发自动精修整（无需重复设置）。
     - id: S14D6
       name: 底面砂轮线速度
       rec: 根据砂轮规格
       range: '>= 0（m/s）'
       var: TECH_ADDED[126], TECH_ADDED[136], TECH_ADDED[146], TECH_ADDED[156]
-      readonly: true
-      text: 底面磨削时设定的砂轮恒定线速度。
+      text: 砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。
     - id: S14D7
       name: 底面头架转速
-      rec: 实时更新
-      range: rpm (只读)
+      rec: 按圆拉刀工艺手动输入
+      range: '>= 0（手动输入）'
       var: TECHNOLOGY[258], TECHNOLOGY[259], TECHNOLOGY[260], TECHNOLOGY[261]
       ac: 4
-      text: 圆拉刀底面加工时，由系统自动核算出的头架转动速度。
+      text: 圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。
+      unit: rpm
     - id: S14D8
       name: 底面砂轮转速
       rec: 根据砂轮规格
       range: '>= 0（rpm）'
       var: TECH_ADDED[127], TECH_ADDED[137], TECH_ADDED[147], TECH_ADDED[157]
-      readonly: true
-      text: 底面磨削时砂轮实际的旋转轴转速。
+      text: 砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。
     - id: S14D9
       name: 首齿累计磨削
       rec: 实时更新
@@ -79,14 +77,14 @@ blocks:
     - id: S14D11
       name: 已加工
       rec: 实际加工数
-      range: 实数
+      range: 非负整数（齿 / 槽）
       unit: 齿
       var: TECH_ADDED[129]
-      text: 底面磨削完成后的工件累计加工数量统计。
+      text: 当前循环中已磨削完成的齿数/槽数计数，每次启动程序时自动清零。
     - id: S14D12
       name: 修整设定
       rec: 根据经验确定
-      range: 实数
+      range: 非负整数（齿）
       unit: 齿
       var: TECH_ADDED[130]
       text: 底面连续加工指定件数后自动执行一次砂轮修整动作。
@@ -102,18 +100,17 @@ blocks:
       rec: 精修后建议选 是
       range: 0 = 否，1 = 是
       var: LADAO[161]
-      text: 砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。
+      text: 设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。
     - id: S14D15
       name: 侧面单/双向磨削
-      rec: 双向
+      rec: 按工艺与机床模式设定
       range: 0 = 单  向，1 = 双  向
       var: TECH_ADDED[161], TECH_ADDED[171], TECH_ADDED[181], TECH_ADDED[191]
-      readonly: true
-      text: 同底面参数，设置齿背侧向进刀各阶段的运行模式。
+      text: 设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。
     - id: S14D16
       name: 侧面循环次数
       rec: 根据需求确定
-      range: 实数
+      range: 正整数（次）
       var: TECH_ADDED[162], TECH_ADDED[172], TECH_ADDED[182], TECH_ADDED[192]
       text: 齿背侧面各工艺段的加工循环往复次数。
     - id: S14D17
@@ -129,32 +126,31 @@ blocks:
       var: TECH_ADDED[164], TECH_ADDED[174], TECH_ADDED[184], TECH_ADDED[194]
       text: 齿背侧面加工时各工艺阶段的工作速度。
     - id: S14D19
-      name: 侧面磨削几件后修整
+      name: 侧面磨削几次修整
       rec: 根据损耗设定
-      range: 实数
+      range: 正整数（次）
       var: TECH_ADDED[165], TECH_ADDED[175], TECH_ADDED[185], TECH_ADDED[195]
-      text: 侧面加工中途执行砂轮修整的间隔频率频率。
+      text: 侧面磨削每完成 N 次循环后触发自动精修整（与滚轮修整精修联动）。
     - id: S14D20
       name: 侧面砂轮线速度
       rec: 根据砂轮规格
       range: '>= 0'
       var: TECH_ADDED[166], TECH_ADDED[176], TECH_ADDED[186], TECH_ADDED[196]
-      readonly: true
-      text: 侧面磨削时设定的砂轮恒定线速度值。
+      text: 砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。
     - id: S14D21
       name: 侧面头架转速
-      rec: 实时更新
-      range: rpm (只读)
+      rec: 按圆拉刀工艺手动输入
+      range: '>= 0（手动输入）'
       var: TECHNOLOGY[262], TECHNOLOGY[263], TECHNOLOGY[264], TECHNOLOGY[265]
       ac: 4
-      text: 圆拉刀侧面加工时，由系统自动换算出的头架对应转速。
+      text: 圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。
+      unit: rpm
     - id: S14D22
       name: 侧面砂轮转速
       rec: 根据砂轮规格
       range: '>= 0'
       var: TECH_ADDED[167], TECH_ADDED[177], TECH_ADDED[187], TECH_ADDED[197]
-      readonly: true
-      text: 侧面磨削时的砂轮旋转轴实际转速。
+      text: 砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。
     - id: S14D23
       name: 首齿累计磨削
       rec: 实时更新

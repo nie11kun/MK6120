@@ -36,13 +36,18 @@ blocks:
       ac: 4
       text: 选择螺旋槽侧面粗/精磨削时的进给偏移方向：0 为沿 Z 轴进刀，1 为沿 X 轴进刀。
     - id: S12D5
-      name: 轴向锥度角.Y / 头架中心.X
+      name: 头架中心.X
       rec: 根据对刀仪确定
       range: 机床X轴行程范围 (mm)
-      var: LADAO[517], LADAO[258]
-      text: '工件旋转中心在 X 轴方向的机械参考坐标。
-
-        可通过坐标写入键将当前坐标写入。'
+      var: LADAO[258]
+      text: 工件头架回转中心在 X 轴方向的机械参考坐标（可通过坐标写入键录入）。
+    - id: S12D32
+      name: 轴向锥度角.Y
+      rec: 平槽或锥度修正按图纸设
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[517]
+      text: 单槽连续螺旋槽（总齿数=1）加工时，沿 Z 轴行程方向产生的 Y 轴径向锥度倾角。
     - id: S12D6
       name: 螺纹旋向
       rec: 根据图纸确定
@@ -60,55 +65,55 @@ blocks:
     - id: S12D8
       name: 标准螺旋距
       rec: 根据图纸确定
-      range: '>= 0（mm）'
+      range: '> 0（mm，单槽螺距）'
       var: INI[5]
       ac: 4
-      text: 输入螺旋槽的标准导程或螺距数值。
+      text: 单条槽的轴向**螺距**（螺距 = 螺旋导程 ÷ 工件头数）。系统内部自动用“工件头数 × 本参数”换算实际螺旋导程，切勿直接填入总导程。
     - id: S12D9
       name: 工件起始.Z
       rec: 根据实际确定
       range: 机床Z轴行程范围 (mm)
       var: TECHNOLOGY[242]
       ac: 4
-      text: '螺旋槽加工在 Z 轴方向的起始机械位置坐标。
-
-        可通过坐标写入键将当前坐标写入。'
+      text: |-
+        螺旋槽加工在 Z 轴方向的起始机械位置坐标。
+        可通过坐标写入键将当前坐标写入。
     - id: S12D10
       name: 初始磨削接触.Y
       rec: 根据对刀确定
       range: 机床Y轴行程范围 (mm)
       var: TECHNOLOGY[247]
       ac: 4
-      text: '对刀完成后，砂轮与工件初次接触时的 Y 轴进给坐标。
-
-        可通过坐标写入键将当前坐标写入。'
+      text: |-
+        对刀完成后，砂轮与工件初次接触时的 Y 轴进给坐标。
+        可通过坐标写入键将当前坐标写入。
     - id: S12D11
       name: 起始角.C
       rec: '0'
       range: 0 ~ 360 (°)
       var: TOOL_SET[5]
       ac: 4
-      text: '磨削开始时，头架 C 轴的初始旋转相位角度。
-
-        可通过坐标写入键将当前坐标写入。'
+      text: |-
+        磨削开始时，头架 C 轴的初始旋转相位角度。
+        可通过坐标写入键将当前坐标写入。
     - id: S12D12
       name: 磨削位.A
       rec: 根据工艺确定
       range: 角度值 (°)
       unit: °
       var: TECHNOLOGY[244]
-      text: '螺旋槽磨削时 A 轴的角度位置坐标。
-
-        可通过坐标写入键将当前坐标写入。'
+      text: |-
+        螺旋槽磨削时 A 轴的角度位置坐标。
+        可通过坐标写入键将当前坐标写入。
     - id: S12D13
       name: 磨削位.B
       rec: 根据工艺确定
       range: 角度值 (°)
       unit: °
       var: TECHNOLOGY[245]
-      text: '螺旋槽磨削时 B 轴的角度位置坐标。
-
-        可通过坐标写入键将当前坐标写入。'
+      text: |-
+        螺旋槽磨削时 B 轴的角度位置坐标。
+        可通过坐标写入键将当前坐标写入。
     - id: S12D14
       name: 安全抬高.Y
       rec: 5 ~ 10
@@ -131,19 +136,33 @@ blocks:
       var: TECHNOLOGY[285]
       text: 针对 Z 轴起点的额外人为偏置微调补偿值。
     - id: S12D17
-      name: 起始偏置.Y / 起始偏置.X
+      name: 起始偏置.Y
       rec: '0'
       range: mm
       unit: mm
-      var: TECHNOLOGY[246], LADAO[516]
-      text: 针对 Y 轴磨削接触位的额外人为偏置微调补偿值。
+      var: TECHNOLOGY[246]
+      text: 螺旋槽加工时对磨削初始接触.Y 的微调偏置量。
+    - id: S12D33
+      name: 起始偏置.X
+      rec: '''0'''
+      range: mm
+      unit: mm
+      var: LADAO[516]
+      text: 侧面进刀设为 X 向时，对螺旋槽 X 向起始位置的微调偏置量。
     - id: S12D18
-      name: 起点补偿.Z / 终点补偿.Z
+      name: 终点补偿.Z
       rec: '0'
       range: mm
       unit: mm
-      var: LADAO[507], TECHNOLOGY[243]
-      text: 磨削加工到达终点位置时，在 Z 轴方向执行的补偿调整量。
+      var: TECHNOLOGY[243]
+      text: 按分组齿数正常磨削时为末齿末端的 Z 向走出延伸长度；当工件总齿数设为 1（整长连续螺旋槽）时，本参数直接决定整条槽的 Z 向有效磨削行程长度。
+    - id: S12D34
+      name: 起点补偿.Z
+      rec: '''0'''
+      range: mm
+      unit: mm
+      var: LADAO[507]
+      text: 螺旋槽始端切入处的 Z 向起点预留/延伸补偿距离。
     - id: S12D19
       name: 升角补偿.A
       rec: '0'
@@ -171,7 +190,7 @@ blocks:
       range: 0 = 关，1 = 开
       var: SCREW_TAP[1]
       ac: 4
-      text: 开启或关闭螺旋铲磨功能。关闭时按常规螺旋槽连续磨削；开启时按设定的铲磨比例系数与铲背量执行周期性铲背磨削。
+      text: 面向类丝锥多刃螺旋后背铲磨的开关（与一般平/圆拉刀齿顶铲背不同）：启用后头架 C 轴联动 Y 轴按螺旋槽升角周期性退让铲削。
     - id: S12D23
       name: 槽数
       rec: 根据图纸确定
@@ -196,11 +215,11 @@ blocks:
     - id: S12D26
       name: 螺旋槽升角
       rec: 根据计算确定
-      range: 0 ~ 90（角度值 (°)）
+      range: '> 0 ~ 90 (°)'
       unit: °
       var: SCREW_TAP[5]
       ac: 4
-      text: 螺旋槽位的理论导程角或升角具体数值。
+      text: 螺旋槽理论升角（不得为 0，否则无法计算联动进给）。
     - id: S12D27
       name: 铲磨比例系数
       rec: 按丝锥/螺旋铲背量比例设定
@@ -225,17 +244,25 @@ blocks:
       readonly: true
       text: 系统当前实时计算出的 Y 轴实际磨削进给坐标。
     - id: S12D30
-      name: 当前磨削接触.Z / 当前磨削接触.X
+      name: 当前磨削接触.Z
       rec: 实时更新
       range: mm (只读)
-      var: TECHNOLOGY[311], LADAO[512]
+      var: TECHNOLOGY[311]
       ac: 4
       readonly: true
-      text: 系统当前实时计算出的 Z 轴实际磨削对刀坐标。
+      text: 侧面进刀模式选为 Z 向时，系统实时更新的 Z 轴当前磨削接触坐标（只读）。
+    - id: S12D35
+      ac: 4
+      name: 当前磨削接触.X
+      rec: 实时更新
+      range: mm (只读)
+      var: LADAO[512]
+      readonly: true
+      text: 侧面进刀模式选为 X 向时，系统实时更新的 X 轴当前磨削接触坐标（只读）。
     - id: S12D31
-      name: <-
+      name: 是否首件工件（预留/隐藏）
       rec: 根据阶段确定
       range: 0 = 首件工件，1 = 不是首件
       var: TOOL_SET[58]
       ac: 4
-      text: 标记当前是否正在进行批量加工中的首件试加工，以启用特定的校准逻辑。
+      text: 内部预留标志位（当前螺旋槽画面中隐藏且无联动逻辑），首件批量校准请通过单件/批量模式及手动对刀实现。

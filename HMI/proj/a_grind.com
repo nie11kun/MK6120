@@ -148,7 +148,7 @@
 	DEF LUOXUAN_TOUSHU=(I////WR4,ac4//"/NC/_N_NC_GD2_ACX/WORK[1]"/0,0,0/0,0,0//);工件头数,最大50头
 
 	DEF GRIND_COUNT_MODE=(I/*0=$85684,1=$85685//$85683,$85683,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[471]"/190,30,110/280,30,70/,"#ffc5c5"/"UserGuide/section_3.html","S3D19");加工计数方向(0递增计数 1递减计数)
-	DEF YUAN_FENGDU_MODE=(I/*1=$85655,-1=$85656//$85654,$85654,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[510]"/190,50,110/280,50,70/,"#ffc5c5"/"UserGuide/section_3.html","S3D19");圆拉刀分度模式(1:头架正向/-1:头架负向)
+	DEF YUAN_FENGDU_MODE=(I/*1=$85655,-1=$85656//$85654,$85654,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[510]"/190,50,110/280,50,70/,"#ffc5c5"/"UserGuide/section_3.html","S3D23");圆拉刀分度模式(1:头架正向/-1:头架负向)
 
 	;环形槽组槽数
 	DEF SLOTS_1=(I/0,//$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[12]"/0,0,0/115,191,60//"UserGuide/section_3.html","S3D20");
@@ -2605,7 +2605,7 @@
 	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/200,50,100/280,50,60/,"#ffc5c5"/"UserGuide/section_12.html","S12D3");螺旋槽-分度角模式(0标准1测量)
 	;DEF HELIX_MODE=(I/*0=$85096,1=$85097//$85071,$85071,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[508]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽-螺旋角模式(0标准1测量)
 	DEF JINDAO_MODE=(I/*0=$85114,1=$85115//$85113,$85113,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[511]"/200,70,100/280,70,60/,"#ffc5c5"/"UserGuide/section_12.html","S12D4");螺旋槽侧面进刀模式(0:Z向/1:X向)
-	DEF GRIND_ZUIDU_Y=(R///$85913,$85913,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[517]"/200,90,100/280,90,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D5");螺旋槽-轴向锥度角.Y
+	DEF GRIND_ZUIDU_Y=(R///$85913,$85913,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[517]"/200,90,100/280,90,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D32");螺旋槽-轴向锥度角.Y
 
 	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_12.html","S12D6");螺纹旋向
 	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_12.html","S12D7");工件头数,最大50头
@@ -2635,9 +2635,9 @@
 
 	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[285]"/360,230,202/460,230,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D16");磨削起始Z偏置
 	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[246]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D17");磨削起始Y偏置
-	DEF X_INIT_UP=(R///$85192,$85192,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[516]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D17");螺旋槽-起始偏置X
+	DEF X_INIT_UP=(R///$85192,$85192,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[516]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D33");螺旋槽-起始偏置X
 
-	DEF Z_BUCHANG_START=(R///$85178,$85178,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[507]"/360,290,202/460,290,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D18");起点补偿.z
+	DEF Z_BUCHANG_START=(R///$85178,$85178,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[507]"/360,290,202/460,290,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D34");起点补偿.z
 	DEF Z_BUCHANG_END=(R///$85179,$85179,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[243]"/360,310,202/460,310,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D18");终点补偿.z
 	DEF GRIND_A_ADDON=(R///$85987,$85987,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[284]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D19");升角补偿.A
 	DEF GRIND_B_ADDON=(R///$85994,$85994,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[303]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D20");升角补偿.B
@@ -2654,7 +2654,7 @@
 
 	DEF VAR19=(R///$85158,$85158,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[248]"/10,310,210/120,310,60//"UserGuide/section_12.html","S12D29");当前磨削接触位.Y
 	DEF VAR19_Z=(R///$85173,$85173,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[311]"/10,330,210/120,330,60//"UserGuide/section_12.html","S12D30");当前磨削接触位.Z
-	DEF VAR19_X=(R///$85174,$85174,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/LADAO[512]"/10,350,210/120,350,60//"UserGuide/section_12.html","S12D30");当前磨削接触位.X
+	DEF VAR19_X=(R///$85174,$85174,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/LADAO[512]"/10,350,210/120,350,60//"UserGuide/section_12.html","S12D35");当前磨削接触位.X
 	DEF SHOUJIAN=(I/*0=$85087,1=$85088/0/$85089,$85039,,/WR4,ac4/"panel_1_24_chs.png"/"/NC/_N_NC_GD2_ACX/TOOL_SET[58]"/190,350,20/210,350,70//"UserGuide/section_12.html","S12D31");是否是首件工件
 
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀

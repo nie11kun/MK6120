@@ -25,13 +25,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>正整数(由各组齿数自动累加)</td>
+                                <td>1 ~ 149（由第1~10组齿数自动累加）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工件拉刀的总齿数<br>
-                            <br>
-                                                由各组齿数自动累加计算<br>
+                            系统自动累加各分组齿数得到的拉刀总齿数，NC 程序硬上限为 149 齿（只读）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -81,9 +79,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工件全长的齿升量总和<br>
-                            <br>
-                                                由各组齿数乘以对应齿升量自动累加计算<br>
+                            根据分组参数自动计算全长累计齿升量，公式为：(第1组齿数 - 1) × 第1组齿升量 + 第2~10组（组齿数 × 组齿升量）之和（因 N 齿之间有 N-1 个齿距增量，只读）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -99,9 +95,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工件全长的齿距总和<br>
-                            <br>
-                                                由各组齿数乘以对应齿距自动累加计算<br>
+                            根据分组参数自动计算全长累计齿距，公式为：(第1组齿数 - 1) × 第1组齿距 + 第2~10组（组齿数 × 组齿距）之和（只读）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -113,13 +107,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>1~总齿数</td>
+                                <td>1 ~ 总齿数（非CNC前角模式允许到 总齿数 + 1）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设置从第几个齿开始磨削<br>
-                            <br>
-                                                不能大于终止磨削齿<br>
+                            设定本次循环起始磨削齿号；在非 CNC 插补的前角磨削下允许填至 总齿数+1，用于配合最后齿背磨削。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -130,13 +122,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>起始磨削齿~总齿数</td>
+                                <td>起始磨削齿 ~ 总齿数（非CNC前角模式允许到 总齿数 + 1）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设置磨削到第几个齿结束<br>
-                            <br>
-                                                不能小于起始磨削齿，不能大于总齿数<br>
+                            设定本次循环终止磨削齿号；正常全长加工设至总齿数，前角末齿靠磨后背可延至 总齿数+1。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -260,7 +250,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工件齿背的厚度参数<br>
+                            拉刀单个齿沿 Z 轴方向的齿厚（轴向齿宽）尺寸。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -315,20 +305,31 @@
                     <div class="parameterCell">
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
-                                <td><a class="var_mark" name="S3D19">磨削顺序 / 分度模式</a></td>
+                                <td><a class="var_mark" name="S3D19">磨削顺序</a></td>
                                 <td>推荐设置：从前往后</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 = 从前往后，1 = 从后往前；1 = 头架正向，-1 = 头架负向</td>
+                                <td>0 = 从前往后，1 = 从后往前</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            加工计数方向选择<br>
-                            <br>
-                                                从前往后：递增计数方向加工，从前面的齿往后加工<br>
-                            <br>
-                                                从后往前：递减计数方向加工，从后面的齿往前加工<br>
+                            设置平拉刀/圆拉刀的磨削计数顺序（从首齿向尾齿，或从尾齿向首齿）。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D23">分度模式</a></td>
+                                <td>推荐设置：按头架旋向需求设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>1 = 头架正向，-1 = 头架负向</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            仅圆拉刀模式下适用，设定多槽分度时头架 C 轴的旋转分度方向。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -362,9 +363,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设置每一组的齿升量(Y方向)<br>
-                            <br>
-                                                全长齿升量由各组齿数乘以对应齿升量累加<br>
+                            分别设置第 1~10 组每齿递增的齿升量（第1组仅后续齿升，故第1组实际累加次数为 组齿数 - 1）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -379,9 +378,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设置每一组的齿距(Z方向)<br>
-                            <br>
-                                                全长齿距由各组齿数乘以对应齿距累加<br>
+                            分别设置第 1~10 组相邻两齿沿 Z 轴的理论中心距（第1组包含 组齿数 - 1 个间隔）。<br>
                         </p>
                     </div>
                 </div>

@@ -11,10 +11,10 @@ blocks:
     - id: S3D1
       name: Total Teeth
       rec: Automatically summed from groups
-      range: Positive integer (auto-summed across groups)
+      range: 1 ~ 149 (auto-summed)
       var: RING[2]
       readonly: true
-      text: Total tooth count of the broach, automatically summed from all groups.
+      text: Total tooth count summed across Groups 1–10; hard NC upper limit is 149 teeth (read-only).
     - id: S3D2
       name: Req Teeth
       rec: Auto-calculated
@@ -36,7 +36,7 @@ blocks:
       unit: mm
       var: LADAO[73]
       readonly: true
-      text: Total rise over full broach length, automatically summed from all group tooth counts × rises.
+      text: 'Auto-calculated total tooth rise: (Group 1 Teeth - 1) * Group 1 Rise + sum of (Teeth * Rise) for Groups 2–10 (N teeth have N-1 pitch steps, read-only).'
     - id: S3D5
       name: Total Pitch
       rec: Auto-calculated
@@ -44,19 +44,19 @@ blocks:
       unit: mm
       var: LADAO[370]
       readonly: true
-      text: Total pitch length over full broach, automatically summed from all group tooth counts × pitches.
+      text: 'Auto-calculated total pitch length: (Group 1 Teeth - 1) * Group 1 Pitch + sum of (Teeth * Pitch) for Groups 2–10 (read-only).'
     - id: S3D6
       name: Start Tooth
       rec: 1 for new part; processed teeth + 1 for rework
-      range: 1 ~ Total Teeth
+      range: 1 ~ Total Teeth (Total Teeth + 1 allowed in non-CNC Rake)
       var: RING[3]
-      text: First tooth index to grind (must not exceed End Tooth).
+      text: First tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.
     - id: S3D7
       name: End Tooth
       rec: Total Teeth
-      range: Start Tooth ~ Total Teeth
+      range: Start Tooth ~ Total Teeth (Total Teeth + 1 allowed in non-CNC Rake)
       var: RING[4]
-      text: Last tooth index to grind (between Start Tooth and Total Teeth).
+      text: Last tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.
     - id: S3D8
       name: Start Flute
       rec: 1 for new part; processed flutes + 1 for rework
@@ -108,7 +108,7 @@ blocks:
       range: mm
       unit: mm
       var: LADAO[33]
-      text: Workpiece tooth-back thickness parameter.
+      text: Axial tooth thickness along the Z axis.
     - id: S3D16
       name: Tooth Depth
       rec: Per workpiece drawing
@@ -129,15 +129,17 @@ blocks:
       var: LADAO[259]
       text: Total number of longitudinal flutes on the round broach (round broach mode only).
     - id: S3D19
-      name: Grind Order / Index Mode
-      rec: Front->Back
-      range: 0 = Front->Back, 1 = Back->Front; 1 = Head+, -1 = Head-
-      var: LADAO[471], LADAO[510]
-      text: 'Grinding tooth/flute progression order:
-
-        Front to Back: ascending order from front teeth rearward.
-
-        Back to Front: descending order from rear teeth forward.'
+      name: Grind Order
+      rec: 1st->Last
+      range: 0 = 1st->Last, 1 = Last->1st
+      var: LADAO[471]
+      text: Sets tooth progression order (1st->Last or Last->1st).
+    - id: S3D23
+      name: Index Mode
+      rec: Per headstock direction
+      range: 1 = Head+, -1 = Head-
+      var: LADAO[510]
+      text: 'Round broach mode only: selects headstock C-axis indexing direction (+ or -).'
     - id: S3D20
       name: Teeth per Group (Groups 1~10)
       rec: Per workpiece drawing
@@ -149,10 +151,10 @@ blocks:
       rec: Per workpiece drawing
       range: mm
       var: LADAO[8], LADAO[9], LADAO[10], LADAO[11], LADAO[107], LADAO[108], LADAO[109], LADAO[110], LADAO[111], LADAO[112]
-      text: Tooth rise per tooth (Y) for each group; summed into Total Rise.
+      text: Per-tooth rise increment for Groups 1–10 (Group 1 applies across Group 1 Teeth - 1 intervals).
     - id: S3D22
       name: Pitch per Group (Groups 1~10)
       rec: Per workpiece drawing
       range: mm
       var: LADAO[302], LADAO[303], LADAO[304], LADAO[305], LADAO[306], LADAO[307], LADAO[308], LADAO[309], LADAO[310], LADAO[311]
-      text: Tooth pitch (Z) per group; summed into Total Pitch.
+      text: Theoretical axial Z pitch per tooth for Groups 1–10 (Group 1 spans Group 1 Teeth - 1 intervals).

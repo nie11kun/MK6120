@@ -47,8 +47,8 @@ def cells():
 
 ROWLABEL = re.compile(
     r"(粗磨|半精磨|精磨|终磨|第[一二三四五六七八九十\d]+组|[XZCABY]轴?:?|"
-    r"(?i:rough|semi[- ]?fin|fine|finish|group ?\d+|[XZCABY]:?|"
-    r"черн\w*|получист\w*|чист\w*|финиш\w*|группа ?\d+))"
+    r"(?i:rough|semi[- ]?fin\.?|fine|finish|group ?\d+|[XZCABY]:?|"
+    r"черн\w*\.?|получист\w*\.?|чист\w*\.?|финиш\w*\.?|группа ?\d+))"
 )
 
 GROUP_CELLS = {("section_29", "S29D2")}
@@ -110,6 +110,9 @@ def main():
                 issues["ro"].append(f"{fn}:{k} WR1 but cell {key[0]}#{key[1]} lacks readonly")
 
     for k, cell in sorted(C.items()):
+        cname = (cell.get("name") or "").strip()
+        if ROWLABEL.fullmatch(cname) or cname == "<-":
+            issues["bad_name"].append(f"{k[0]}#{k[1]} 「{cname}」")
         if k not in refs and not cell.get("nofield") and SOFTKEY not in str(cell.get("range", "")).lower():
             issues["unused_cell"].append(f"{k[0]}#{k[1]} 「{cell['name']}」")
 

@@ -10,15 +10,14 @@ blocks:
   - params:
     - id: S17D1
       name: 磨削进刀方向
-      rec: 根据需求
+      rec: 按工艺与机床模式设定
       range: 0 = 单  向，1 = 双  向
       var: TECH_ADDED[81], TECH_ADDED[91], TECH_ADDED[101], TECH_ADDED[111]
-      readonly: true
-      text: 铲背加工时的进刀方向设定(单向/双向)。
+      text: 设置单向或双向磨削方式；空闲时可切换（运行中及圆拉刀前角/齿背/平刃后角/齿端平面模式下只读或强制单向）。
     - id: S17D2
       name: 粗磨 / 半精磨 / 精磨 / 终磨循环次数
       rec: 根据加工余量分段设置（总和不少于1次）
-      range: 整数 >= 0
+      range: 正整数（次）
       var: TECH_ADDED[82], TECH_ADDED[92], TECH_ADDED[102], TECH_ADDED[112]
       text: 设置铲背磨削各加工阶段的往复循环次数。设 为 0 时跳过对应阶段。
     - id: S17D3
@@ -38,25 +37,23 @@ blocks:
     - id: S17D5
       name: 粗磨 / 半精磨 / 精磨 / 终磨磨削几次修整
       rec: 按砂轮耐用度设定（0表示本阶段不自动修整）
-      range: 整数 >= 0
+      range: 正整数（次）
       var: TECH_ADDED[85], TECH_ADDED[95], TECH_ADDED[105], TECH_ADDED[115]
-      text: 铲背磨削各阶段内，每磨削多少次自动触发一次砂轮修整。
+      text: 平拉刀模式下表示每循环几刀后修整；圆拉刀铲背模式下按分度槽计数（每铲削 N 槽后自动精修一次）。
     - id: S17D6
       name: 粗磨 / 半精磨 / 精磨 / 终磨砂轮线速度
       rec: 参照砂轮规格要求设定（通常 25 ~ 45）
       range: '>= 0'
       unit: m/s
       var: TECH_ADDED[86], TECH_ADDED[96], TECH_ADDED[106], TECH_ADDED[116]
-      readonly: true
-      text: 铲背磨削各阶段砂轮运行线速度，系统据此自动换算主轴转速。
+      text: 砂轮线速度设置；当非恒转速模式开启时可编辑，启用恒转速模式后为只读并按砂轮转速反算显示。
     - id: S17D7
       name: 粗磨 / 半精磨 / 精磨 / 终磨砂轮转速
       rec: 按线速度自动联动或手动设定
       range: '>= 0'
       unit: rpm
       var: TECH_ADDED[87], TECH_ADDED[97], TECH_ADDED[107], TECH_ADDED[117]
-      readonly: true
-      text: 铲背磨削各阶段砂轮主轴每分钟转速。
+      text: 砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。
     - id: S17D8
       name: 首齿累计磨削
       rec: 只读显示（单件清零或批量累计）
@@ -76,14 +73,14 @@ blocks:
     - id: S17D10
       name: 已加工
       rec: 监控用，可清零重计
-      range: 整数 >= 0
+      range: 非负整数（齿 / 槽）
       unit: 齿
       var: TECH_ADDED[89]
-      text: 累计已完成铲背磨削的齿数（或件数）计数，用于触发按齿间隔修整。
+      text: 当前循环中已磨削完成的齿数/槽数计数，每次启动程序时自动清零。
     - id: S17D11
       name: 修整设定
       rec: 按批量节拍与砂轮损耗设定（0禁用）
-      range: 整数 >= 0
+      range: 非负整数（齿）
       unit: 齿
       var: TECH_ADDED[90]
       text: 在批量生产中，每累计加工指定数量的齿或工件后触发一次砂轮修整。
@@ -92,4 +89,4 @@ blocks:
       rec: 精修后建议选 是
       range: 0 = 否，1 = 是
       var: LADAO[161]
-      text: 砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。
+      text: 设为“是”时，在加工循环中因达到“磨削几次修整”触发自动修整后，立即按当前进给位置空刀复磨 1 次消除让刀（仅对“磨削几次修整”触发的修整有效，不作用于“修整设定”逐齿/逐槽修整）。
