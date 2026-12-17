@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!DOCTYPE HMI_SL_HELP>
+<HMI_SL_HELP language="rus">
+	<BOOK ref="index.html" title="Руководство пользователя" helpdir="UserGuide">
+		<ENTRY ref ="section_1.html" title="Описание параметров ЧМИ" >
+			<ENTRY ref ="section_1.html" title="Главная страница, навигация и данные станка" >
+				<INDEX_ENTRY ref="section_1.html" title="Главная страница, навигация и данные станка" />
+			</ENTRY>
+			<ENTRY ref ="section_2.html" title="Настройка шлифования" >
+				<INDEX_ENTRY ref="section_2.html" title="Настройка шлифования" />
+			</ENTRY>
+			<ENTRY ref ="section_3.html" title="Параметры заготовки" >
+				<INDEX_ENTRY ref="section_3.html" title="Параметры заготовки" />
+			</ENTRY>
+			<ENTRY ref ="section_4.html" title="Параметры шлифования переднего угла" >
+				<INDEX_ENTRY ref="section_4.html" title="Параметры шлифования переднего угла" />
+			</ENTRY>
+			<ENTRY ref ="section_5.html" title="Параметры шлифования спинки зуба" >
+				<INDEX_ENTRY ref="section_5.html" title="Параметры шлифования спинки зуба" />
+			</ENTRY>
+			<ENTRY ref ="section_6.html" title="Параметры шлифования заднего угла плоского зуба" >
+				<INDEX_ENTRY ref="section_6.html" title="Параметры шлифования заднего угла плоского зуба" />
+			</ENTRY>
+			<ENTRY ref ="section_7.html" title="Параметры сквозного шлифования" >
+				<INDEX_ENTRY ref="section_7.html" title="Параметры сквозного шлифования" />
+			</ENTRY>
+			<ENTRY ref ="section_8.html" title="Параметры затылования" >
+				<INDEX_ENTRY ref="section_8.html" title="Параметры затылования" />
+			</ENTRY>
+			<ENTRY ref ="section_9.html" title="Параметры шлифования торца зубьев" >
+				<INDEX_ENTRY ref="section_9.html" title="Параметры шлифования торца зубьев" />
+			</ENTRY>
+			<ENTRY ref ="section_10.html" title="Параметры шлифования магнитного стола" >
+				<INDEX_ENTRY ref="section_10.html" title="Параметры шлифования магнитного стола" />
+			</ENTRY>
+			<ENTRY ref ="section_11.html" title="Параметры внутреннего шлифования" >
+				<INDEX_ENTRY ref="section_11.html" title="Параметры внутреннего шлифования" />
+			</ENTRY>
+			<ENTRY ref ="section_12.html" title="Параметры шлифования винтовых канавок" >
+				<INDEX_ENTRY ref="section_12.html" title="Параметры шлифования винтовых канавок" />
+			</ENTRY>
+			<ENTRY ref ="section_13.html" title="Техпроцесс шлифования переднего угла" >
+				<INDEX_ENTRY ref="section_13.html" title="Техпроцесс шлифования переднего угла" />
+			</ENTRY>
+			<ENTRY ref ="section_14.html" title="Техпроцесс шлифования спинки зуба" >
+				<INDEX_ENTRY ref="section_14.html" title="Техпроцесс шлифования спинки зуба" />
+			</ENTRY>
+			<ENTRY ref ="section_15.html" title="Техпроцесс шлифования заднего угла" >
+				<INDEX_ENTRY ref="section_15.html" title="Техпроцесс шлифования заднего угла" />
+			</ENTRY>
+			<ENTRY ref ="section_16.html" title="Техпроцесс сквозного шлифования" >
+				<INDEX_ENTRY ref="section_16.html" title="Техпроцесс сквозного шлифования" />
+			</ENTRY>
+			<ENTRY ref ="section_17.html" title="Техпроцесс затылования" >
+				<INDEX_ENTRY ref="section_17.html" title="Техпроцесс затылования" />
+			</ENTRY>
+			<ENTRY ref ="section_18.html" title="Техпроцесс: торец / стол / внутр. шлифование" >
+				<INDEX_ENTRY ref="section_18.html" title="Техпроцесс: торец / стол / внутр. шлифование" />
+			</ENTRY>
+			<ENTRY ref ="section_19.html" title="Техпроцесс шлифования винтовых канавок" >
+				<INDEX_ENTRY ref="section_19.html" title="Техпроцесс шлифования винтовых канавок" />
+			</ENTRY>
+			<ENTRY ref ="section_20.html" title="Главный экран правки круга" >
+				<INDEX_ENTRY ref="section_20.html" title="Главный экран правки круга" />
+			</ENTRY>
+			<ENTRY ref ="section_21.html" title="Параметры интерполяционной правки роликом" >
+				<INDEX_ENTRY ref="section_21.html" title="Параметры интерполяционной правки роликом" />
+			</ENTRY>
+			<ENTRY ref ="section_22.html" title="Параметры врезной правки роликом" >
+				<INDEX_ENTRY ref="section_22.html" title="Параметры врезной правки роликом" />
+			</ENTRY>
+			<ENTRY ref ="section_23.html" title="Параметры правки алмазным карандашом" >
+				<INDEX_ENTRY ref="section_23.html" title="Параметры правки алмазным карандашом" />
+			</ENTRY>
+			<ENTRY ref ="section_24.html" title="Журнал истории правки" >
+				<INDEX_ENTRY ref="section_24.html" title="Журнал истории правки" />
+			</ENTRY>
+			<ENTRY ref ="section_25.html" title="Автопривязка и калибровка щупа" >
+				<INDEX_ENTRY ref="section_25.html" title="Автопривязка и калибровка щупа" />
+			</ENTRY>
+			<ENTRY ref ="section_26.html" title="Таблицы данных шлифования и измерений" >
+				<INDEX_ENTRY ref="section_26.html" title="Таблицы данных шлифования и измерений" />
+			</ENTRY>
+			<ENTRY ref ="section_27.html" title="Базы шлифования и эталонная калибровка" >
+				<INDEX_ENTRY ref="section_27.html" title="Базы шлифования и эталонная калибровка" />
+			</ENTRY>
+			<ENTRY ref ="section_28.html" title="Экран резервного копирования и восстановления" >
+				<INDEX_ENTRY ref="section_28.html" title="Экран резервного копирования и восстановления" />
+			</ENTRY>
+			<ENTRY ref ="section_29.html" title="Экран конфигурации станка" >
+				<INDEX_ENTRY ref="section_29.html" title="Экран конфигурации станка" />
+			</ENTRY>
+		</ENTRY>
+		<ENTRY ref ="section_30.html" title="Описание функций станка" >
+			<ENTRY ref ="section_30.html" title="Обзор правки круга и общий порядок работы" >
+				<INDEX_ENTRY ref="section_30.html" title="Обзор правки круга и общий порядок работы" />
+			</ENTRY>
+			<ENTRY ref ="section_31.html" title="Руководство по интерполяционной и врезной правке роликом" >
+				<INDEX_ENTRY ref="section_31.html" title="Руководство по интерполяционной и врезной правке роликом" />
+			</ENTRY>
+			<ENTRY ref ="section_32.html" title="Руководство по правке алмазным карандашом и профилям" >
+				<INDEX_ENTRY ref="section_32.html" title="Руководство по правке алмазным карандашом и профилям" />
+			</ENTRY>
+			<ENTRY ref ="section_33.html" title="Руководство по калибровке баз и измерительного щупа" >
+				<INDEX_ENTRY ref="section_33.html" title="Руководство по калибровке баз и измерительного щупа" />
+			</ENTRY>
+			<ENTRY ref ="section_34.html" title="Руководство по автоматической и ручной привязке" >
+				<INDEX_ENTRY ref="section_34.html" title="Руководство по автоматической и ручной привязке" />
+			</ENTRY>
+			<ENTRY ref ="section_35.html" title="Обзор шлифования протяжек и требования безопасности" >
+				<INDEX_ENTRY ref="section_35.html" title="Обзор шлифования протяжек и требования безопасности" />
+			</ENTRY>
+			<ENTRY ref ="section_36.html" title="Руководство по шлифованию переднего угла и спинки зуба" >
+				<INDEX_ENTRY ref="section_36.html" title="Руководство по шлифованию переднего угла и спинки зуба" />
+			</ENTRY>
+			<ENTRY ref ="section_37.html" title="Руководство по шлифованию заднего угла и затылованию" >
+				<INDEX_ENTRY ref="section_37.html" title="Руководство по шлифованию заднего угла и затылованию" />
+			</ENTRY>
+			<ENTRY ref ="section_38.html" title="Руководство по сквозному шлифованию и торцам зубьев" >
+				<INDEX_ENTRY ref="section_38.html" title="Руководство по сквозному шлифованию и торцам зубьев" />
+			</ENTRY>
+			<ENTRY ref ="section_39.html" title="Руководство по шлифованию магнитного стола и внутр. отверстий" >
+				<INDEX_ENTRY ref="section_39.html" title="Руководство по шлифованию магнитного стола и внутр. отверстий" />
+			</ENTRY>
+			<ENTRY ref ="section_40.html" title="Руководство по шлифованию винтовых канавок" >
+				<INDEX_ENTRY ref="section_40.html" title="Руководство по шлифованию винтовых канавок" />
+			</ENTRY>
+			<ENTRY ref ="section_41.html" title="Руководство по резервному копированию и восстановлению параметров" >
+				<INDEX_ENTRY ref="section_41.html" title="Руководство по резервному копированию и восстановлению параметров" />
+			</ENTRY>
+			<ENTRY ref ="section_42.html" title="Управление конфигурацией станка" >
+				<INDEX_ENTRY ref="section_42.html" title="Управление конфигурацией станка" />
+			</ENTRY>
+		</ENTRY>
+	</BOOK>
+</HMI_SL_HELP>

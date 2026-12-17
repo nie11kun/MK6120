@@ -1,0 +1,464 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Wheel Dressing Main Screen</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Wheel Dressing Main Screen
+                <hr>
+                <p>
+                    <a href="section_21.html" class="highlight">Roller Interpolation Dressing Parameters</a> · <a href="section_22.html" class="highlight">Roller Plunge Forming Dressing Parameters</a> · <a href="section_23.html" class="highlight">Diamond Point Dressing Parameters</a> · <a href="section_30.html" class="highlight">Wheel Dressing Overview &amp; General Workflow</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/dress_main.png" height="300"><br><span class="parameterExplain">Red box: Standalone rough/finish dressing parameters and wheel diameter/thickness setup fields</span><br>
+                <p class="parameterExplain">
+                    The Diameter-Direction area controls infeed and tip arc radius along the wheel OD profile; the Thickness-Direction area sets the dressing safety clearance and axial calculation diameter.<br>
+                </p>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D1">Rough Times</a></td>
+                                <td>Recommended setting: 5 ~ 20</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 passes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of rough dressing passes during standalone wheel dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D2">Rough Depth</a></td>
+                                <td>Recommended setting: 0.01 ~ 0.03</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 0.5 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Radial/axial infeed per pass during rough dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D3">Rough Speed</a></td>
+                                <td>Recommended setting: 300 ~ 600</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 mm/min (unit: mm/min)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Traverse feedrate during rough dressing passes.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D4">Fine Times</a></td>
+                                <td>Recommended setting: 2 ~ 5</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 passes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of finish dressing passes during standalone wheel dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D5">Fine Depth</a></td>
+                                <td>Recommended setting: 0.005 ~ 0.01</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 0.5 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine infeed per pass during finish dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D6">Fine Speed</a></td>
+                                <td>Recommended setting: 100 ~ 300</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 mm/min (unit: mm/min)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Traverse feedrate during finish dressing passes.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D7">Wheel Line Spd</a></td>
+                                <td>Recommended setting: 25 ~ 35</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 80 m/s (unit: m/s)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel peripheral surface speed during dressing; the controller continuously updates spindle RPM from this value and current wheel diameter.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D8">Wheel RPM</a></td>
+                                <td>Recommended setting: Auto / Manual</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (per machine config) (unit: rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinding wheel spindle RPM during dressing.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D9">Program Path</a></td>
+                                <td>Recommended setting: Internal</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Storage device containing the wheel-profile dressing subprogram.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D10">Program Dir</a></td>
+                                <td>Recommended setting: Per file directory structure</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Folder path containing the profile dressing subprogram (for external storage).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D11">Prog Name</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Filename of the wheel-profile dressing subprogram.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D12">Tooth Height</a></td>
+                                <td>Recommended setting: Per tooth profile drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total dressed tooth profile depth formed by the roller.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D13">New Wheel Lift</a></td>
+                                <td>Recommended setting: Greater than tooth height</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis retract clearance between helical passes.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D14">Tooth Height</a></td>
+                                <td>Recommended setting: Set per drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Profile tooth depth formed on the grinding wheel when dressing with the plunge forming roller.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D15">Dress Safe.Z</a></td>
+                                <td>Recommended setting: 2 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real &gt; 0 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis safety clearance distance kept from the wheel edge during thickness-direction dressing moves.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D16">Process Select</a></td>
+                                <td>Recommended setting: Select per current operation</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Links dressing to the target grinding operation (rake, tooth back, etc.) so the matching wheel/dressing dataset is loaded.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D17">Dress Mode</a></td>
+                                <td>Recommended setting: Diameter Direction</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Diameter Dir, 1 = Thickness Dir</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Dressing compensation direction: Diameter compensates radial wear; Thickness compensates axial width wear.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D18">New Wheel Dia</a></td>
+                                <td>Recommended setting: Measured value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal initial outside diameter of a newly mounted grinding wheel.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D19">Curr.Wheel Dia (Diameter)</a></td>
+                                <td>Recommended setting: Keep synchronized with actual measured wheel diameter</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Current wheel outside diameter in diameter direction. Automatically decremented during dressing; verify after wheel change.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D20">Min Wheel Dia</a></td>
+                                <td>Recommended setting: Per safe process minimum</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Minimum allowable grinding wheel diameter limit; reaching this raises a wheel-replacement alarm.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D21">Tip Arc Radius</a></td>
+                                <td>Recommended setting: Set per part drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Tip corner arc radius used in round broach rake grinding and diameter dressing geometry.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D22">New Wheel Thk</a></td>
+                                <td>Recommended setting: Measured value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 200 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal initial axial thickness of a newly mounted grinding wheel.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D23">Curr Wheel Thk</a></td>
+                                <td>Recommended setting: Updated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Current effective wheel axial thickness updated after dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D24">Min Wheel Thk</a></td>
+                                <td>Recommended setting: Per wheel flange/spindle width</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Minimum allowable grinding wheel thickness limit; triggering below this stops dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D25">Ref Wheel Dia</a></td>
+                                <td>Recommended setting: Datum value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Reference wheel OD surface during thickness dressing, used to compute face position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D26">Wheel Taper</a></td>
+                                <td>Recommended setting: Per wheel geometry</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Side taper angle of a tapered grinding wheel used for thickness compensation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D27">Curr.Wheel Dia (Thickness)</a></td>
+                                <td>Recommended setting: Keep synchronized with actual measured wheel diameter</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Current wheel diameter reference used for thickness-direction dressing and compensation calculations.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D28">Dresser Type</a></td>
+                                <td>Recommended setting: Hardware dependent</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 = Interpol., 4 = Form Roll, 6 = Diamond Pen</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects the active dresser mechanism (Interpolation roller, Forming roller, or Diamond point).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S20D29">Wheel Status</a></td>
+                                <td>Recommended setting: Use Old Wheel for normal operation</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = New Whl, 1 = Used Whl</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Select New Wheel after mounting an uncalibrated/fresh wheel so the controller performs full initial dressing; otherwise keep Old Wheel.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

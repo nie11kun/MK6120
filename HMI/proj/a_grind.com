@@ -9,26 +9,26 @@
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 	DEF C_IM=(R///$85120,$85120,,/WR4//"$AA_IM[C]"/10,110,20/30,110,60/3);C_IM
 
-	DEF X_QUIT=(R///$85128,$85128,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[13]"/360,10,202/460,10,60/,"#d3e8ff"/"UserGuide/section_1.html","S01D01");退刀位置X
+	DEF X_QUIT=(R///$85128,$85128,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[13]"/360,10,202/460,10,60/,"#d3e8ff"/"UserGuide/section_2.html","S2D1");退刀位置X
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,10,15/);坐标写入键
 
-	DEF Y_QUIT=(R///$85106,$85106,,/WR2//"/NC/_N_NC_GD2_ACX/INI[24]"/360,30,202/460,30,60/,"#d3e8ff"/"UserGuide/section_1.html","S01D02");退刀位置Y
+	DEF Y_QUIT=(R///$85106,$85106,,/WR2//"/NC/_N_NC_GD2_ACX/INI[24]"/360,30,202/460,30,60/,"#d3e8ff"/"UserGuide/section_2.html","S2D2");退刀位置Y
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,30,15/);坐标写入键
 
-	DEF Z_QUIT=(R///$85263,$85263,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[472]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_1.html","S01D03");退刀位置Z
+	DEF Z_QUIT=(R///$85263,$85263,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[472]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_2.html","S2D3");退刀位置Z
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,50,15/);坐标写入键
 
-	DEF C_QUIT=(R/0,360//$85290,$85290,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/INI[28]"/360,70,202/460,70,60/,"#d3e8ff"/"UserGuide/section_1.html","S01D04");头架在程序结束调整到合适角度
+	DEF C_QUIT=(R/0,360//$85290,$85290,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/INI[28]"/360,70,202/460,70,60/,"#d3e8ff"/"UserGuide/section_2.html","S2D4");头架在程序结束调整到合适角度
 	DEF POS_INPUT_3=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/530,70,15/);坐标写入键
 
-	DEF LADAO_CHOICE=(I/*0=$85182,1=$85183//$85181,$85181,,/WR4,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/LADAO[220]"/160,120,202/300,120,120//"UserGuide/section_1.html","S01D05");拉刀类型(0平面拉刀/1圆拉刀)
-	DEF GRIND_CHOICE=(I/*0=$85078,1=$85077,2=$85079,3=$85081,4=$85080,5=$85086,6=$85092,7=$85093//$85131,$85131,,/WR2,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/LADAO[38]"/160,160,202/300,160,120//"UserGuide/section_1.html","S01D06");加工选择(0前刃、1齿形平磨，2齿顶后刃，3齿侧后刃)
-	DEF PIECE_VOLUME=(I/*0=$85166,1=$85167//$85170,$85170,,/WR2,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/INI[27]"/160,200,202/300,200,120//"UserGuide/section_1.html","S01D07");单件/批量磨削方式选择
-	DEF GRIND_DIERCTION=(I/*1=$85090,-1=$85091//$85163,$85163,,/WR2,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/LADAO[99]"/160,240,202/300,240,120//"UserGuide/section_1.html","S01D08");加工方向(1从左到右/-1从右到左)
+	DEF LADAO_CHOICE=(I/*0=$85182,1=$85183//$85181,$85181,,/WR4,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/LADAO[220]"/160,120,202/300,120,120//"UserGuide/section_2.html","S2D5");拉刀类型(0平面拉刀/1圆拉刀)
+	DEF GRIND_CHOICE=(I/*0=$85078,1=$85077,2=$85079,3=$85081,4=$85080,5=$85086,6=$85092,7=$85093//$85131,$85131,,/WR2,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/LADAO[38]"/160,160,202/300,160,120//"UserGuide/section_2.html","S2D6");加工选择(0前刃、1齿形平磨，2齿顶后刃，3齿侧后刃)
+	DEF PIECE_VOLUME=(I/*0=$85166,1=$85167//$85170,$85170,,/WR2,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/INI[27]"/160,200,202/300,200,120//"UserGuide/section_2.html","S2D7");单件/批量磨削方式选择
+	DEF GRIND_DIERCTION=(I/*1=$85090,-1=$85091//$85163,$85163,,/WR2,ac7,al0,fs2,li0,cb0//"/NC/_N_NC_GD2_ACX/LADAO[99]"/160,240,202/300,240,120//"UserGuide/section_2.html","S2D8");加工方向(1从左到右/-1从右到左)
 
-	DEF WHEEL_POWER=(R2///$85264,$85264,,$85059/WR4,,,fs2///10,330,200/90,330,130/,,"#0e8e4a"/);主轴功率显示
-	DEF WHEEL_SPEED=(I///$85265,$85265,,/WR1,,,fs2//"$R[299]"/220,330,200/270,330,100/,,"#0e8e4a"/);主轴转速显示
-	DEF DRESSER_SPEED=(I///$85266,$85266,,/WR1,,,fs2//"$R[297]"/390,330,200/450,330,100/,,"#0e8e4a"/);修整轮转速显示
+	DEF WHEEL_POWER=(R2///$85264,$85264,,$85059/WR4,,,fs2///10,330,200/90,330,130/,,"#0e8e4a"/"UserGuide/section_2.html","S2D9");主轴功率显示
+	DEF WHEEL_SPEED=(I///$85265,$85265,,/WR1,,,fs2//"$R[299]"/220,330,200/270,330,100/,,"#0e8e4a"/"UserGuide/section_2.html","S2D10");主轴转速显示
+	DEF DRESSER_SPEED=(I///$85266,$85266,,/WR1,,,fs2//"$R[297]"/390,330,200/450,330,100/,,"#0e8e4a"/"UserGuide/section_2.html","S2D11");修整轮转速显示
 
 	DEF WHEEL_POWER_SOURCE=(R////WR4//"$R[300]"/0,0,0/0,0,0//);主轴功率原始
 	DEF WHEEL_POWER_BILI=(R////WR4//"$R[310]"/0,0,0/0,0,0//);主轴功率比例
@@ -121,70 +121,70 @@
 //M(Mask1/$85075//);工件参数
 	DEF MAINPIC = (V///,$85123////0,0,600,370/0,0,0)
 
-	DEF SLOT_AMOUNT=(I///$85903,$85903,,/WR1//"/NC/_N_NC_GD2_ACX/RING[2]"/190,10,110/280,10,60//"UserGuide/section_2.html","S02D01");总槽数
-	DEF SLOT_NEED=(I///$85906,$85906,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[390]"/10,70,110/90,70,60//"UserGuide/section_2.html","S02D02");需加工槽数
-	DEF SLOT_CURRENT=(I///$85907,$85907,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[391]"/10,90,110/90,90,60//"UserGuide/section_2.html","S02D03");已加工槽数
+	DEF SLOT_AMOUNT=(I///$85903,$85903,,/WR1//"/NC/_N_NC_GD2_ACX/RING[2]"/190,10,110/280,10,60//"UserGuide/section_3.html","S3D1");总槽数
+	DEF SLOT_NEED=(I///$85906,$85906,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[390]"/10,70,110/90,70,60//"UserGuide/section_3.html","S3D2");需加工槽数
+	DEF SLOT_CURRENT=(I///$85907,$85907,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[391]"/10,90,110/90,90,60//"UserGuide/section_3.html","S3D3");已加工槽数
 
-	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[73]"/10,10,110/90,10,110//"UserGuide/section_2.html","S02D04");全长齿升量
-	DEF CIJU_AMOUNT=(R4///$85996,$85996,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[370]"/10,30,110/90,30,110//"UserGuide/section_2.html","S02D05");全长齿距
+	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[73]"/10,10,110/90,10,110//"UserGuide/section_3.html","S3D4");全长齿升量
+	DEF CIJU_AMOUNT=(R4///$85996,$85996,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[370]"/10,30,110/90,30,110//"UserGuide/section_3.html","S3D5");全长齿距
 
-	DEF SLOT_INIT=(I/0,//$85904,$85904,,/WR2//"/NC/_N_NC_GD2_ACX/RING[3]"/190,70,110/280,70,60//"UserGuide/section_2.html","S02D06");起始磨削齿
-	DEF SLOT_END=(I/0,//$85905,$85905,,/WR2//"/NC/_N_NC_GD2_ACX/RING[4]"/190,90,110/280,90,60//"UserGuide/section_2.html","S02D07");终止磨削齿
+	DEF SLOT_INIT=(I/0,//$85904,$85904,,/WR2//"/NC/_N_NC_GD2_ACX/RING[3]"/190,70,110/280,70,60//"UserGuide/section_3.html","S3D6");起始磨削齿
+	DEF SLOT_END=(I/0,//$85905,$85905,,/WR2//"/NC/_N_NC_GD2_ACX/RING[4]"/190,90,110/280,90,60//"UserGuide/section_3.html","S3D7");终止磨削齿
 
 	;DEF INFO_MSG=(I///,$85986,,/WR4///10,150,110/0,0,0//);MSG
-	DEF CAO_INIT=(I/0,//$85185,$85185,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[260]"/190,120,110/280,120,60//"UserGuide/section_2.html","S02D08");起始磨削槽
-	DEF CAO_END=(I/0,//$85186,$85186,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[261]"/190,140,110/280,140,60//"UserGuide/section_2.html","S02D09");终止磨削槽
+	DEF CAO_INIT=(I/0,//$85185,$85185,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[260]"/190,120,110/280,120,60//"UserGuide/section_3.html","S3D8");起始磨削槽
+	DEF CAO_END=(I/0,//$85186,$85186,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[261]"/190,140,110/280,140,60//"UserGuide/section_3.html","S3D9");终止磨削槽
 
-	DEF CAO_NEED=(I///$85759,$85759,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[388]"/10,120,110/90,120,60//"UserGuide/section_2.html","S02D10");需加工槽数
-	DEF CAO_CURRENT=(I///$85760,$85760,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[389]"/10,140,110/90,140,60//"UserGuide/section_2.html","S02D11");已加工槽数
+	DEF CAO_NEED=(I///$85759,$85759,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[388]"/10,120,110/90,120,60//"UserGuide/section_3.html","S3D10");需加工槽数
+	DEF CAO_CURRENT=(I///$85760,$85760,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[389]"/10,140,110/90,140,60//"UserGuide/section_3.html","S3D11");已加工槽数
 
-	DEF QIAN_ANG=(R///$85149,$85149,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[31]"/390,10,110/470,10,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D12");齿形参数：前刃角度
-	DEF HOU_ANG=(R///$85150,$85150,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[32]"/390,30,110/470,30,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D13");齿形参数：后背角度
-	DEF DING_ANG=(R///$85152,$85152,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[34]"/390,50,110/470,50,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D14");齿形参数：顶部后刃角度
-	DEF HOU_LENGTH=(R///$85151,$85151,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[33]"/390,70,110/470,70,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D15");齿形参数：后背厚度
-	DEF HEIGHT=(R///$85154,$85154,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[36]"/390,90,110/470,90,110/,"#d3e8ff"/"UserGuide/section_2.html","S02D16");齿形参数：齿高
-	DEF YUAN_DIA=(R/0,//$85988,$85988,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[262]"/390,120,110/470,120,60/,"#d3e8ff"/"UserGuide/section_2.html","S02D17");圆拉刀-外径
-	DEF CAO_COUNT=(I/0,50//$85184,$85184,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/390,140,110/470,140,60/,"#d3e8ff"/"UserGuide/section_2.html","S02D18");圆拉刀-槽数
+	DEF QIAN_ANG=(R///$85149,$85149,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[31]"/390,10,110/470,10,110/,"#d3e8ff"/"UserGuide/section_3.html","S3D12");齿形参数：前刃角度
+	DEF HOU_ANG=(R///$85150,$85150,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[32]"/390,30,110/470,30,110/,"#d3e8ff"/"UserGuide/section_3.html","S3D13");齿形参数：后背角度
+	DEF DING_ANG=(R///$85152,$85152,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[34]"/390,50,110/470,50,110/,"#d3e8ff"/"UserGuide/section_3.html","S3D14");齿形参数：顶部后刃角度
+	DEF HOU_LENGTH=(R///$85151,$85151,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[33]"/390,70,110/470,70,110/,"#d3e8ff"/"UserGuide/section_3.html","S3D15");齿形参数：后背厚度
+	DEF HEIGHT=(R///$85154,$85154,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[36]"/390,90,110/470,90,110/,"#d3e8ff"/"UserGuide/section_3.html","S3D16");齿形参数：齿高
+	DEF YUAN_DIA=(R/0,//$85988,$85988,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[262]"/390,120,110/470,120,60/,"#d3e8ff"/"UserGuide/section_3.html","S3D17");圆拉刀-外径
+	DEF CAO_COUNT=(I/0,50//$85184,$85184,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/390,140,110/470,140,60/,"#d3e8ff"/"UserGuide/section_3.html","S3D18");圆拉刀-槽数
 	DEF LUOXUAN_TOUSHU=(I////WR4,ac4//"/NC/_N_NC_GD2_ACX/WORK[1]"/0,0,0/0,0,0//);工件头数,最大50头
 
-	DEF GRIND_COUNT_MODE=(I/*0=$85684,1=$85685//$85683,$85683,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[471]"/190,30,110/280,30,70/,"#ffc5c5"/"UserGuide/section_2.html","S02D19");加工计数方向(0递增计数 1递减计数)
-	DEF YUAN_FENGDU_MODE=(I/*1=$85655,-1=$85656//$85654,$85654,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[510]"/190,50,110/280,50,70/,"#ffc5c5"/"UserGuide/section_2.html","S02D19");圆拉刀分度模式(1:头架正向/-1:头架负向)
+	DEF GRIND_COUNT_MODE=(I/*0=$85684,1=$85685//$85683,$85683,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[471]"/190,30,110/280,30,70/,"#ffc5c5"/"UserGuide/section_3.html","S3D19");加工计数方向(0递增计数 1递减计数)
+	DEF YUAN_FENGDU_MODE=(I/*1=$85655,-1=$85656//$85654,$85654,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[510]"/190,50,110/280,50,70/,"#ffc5c5"/"UserGuide/section_3.html","S3D19");圆拉刀分度模式(1:头架正向/-1:头架负向)
 
 	;环形槽组槽数
-	DEF SLOTS_1=(I/0,//$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[12]"/0,0,0/115,191,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_2=(I/0,//$85916,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[22]"/0,0,0/205,191,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_3=(I/0,//$85917,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[32]"/0,0,0/295,191,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_4=(I/0,//$85918,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[42]"/0,0,0/385,191,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_5=(I/0,//$85929,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[101]"/0,0,0/475,191,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_6=(I/0,//$85930,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[102]"/0,0,0/115,293,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_7=(I/0,//$85931,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[103]"/0,0,0/205,293,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_8=(I/0,//$85932,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[104]"/0,0,0/295,293,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_9=(I/0,//$85933,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[105]"/0,0,0/385,293,60//"UserGuide/section_2.html","S02D20");
-	DEF SLOTS_10=(I/0,//$85934,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[106]"/0,0,0/475,293,60//"UserGuide/section_2.html","S02D20");
+	DEF SLOTS_1=(I/0,//$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[12]"/0,0,0/115,191,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_2=(I/0,//$85916,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[22]"/0,0,0/205,191,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_3=(I/0,//$85917,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[32]"/0,0,0/295,191,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_4=(I/0,//$85918,,,/WR2//"/NC/_N_NC_GD2_ACX/RING[42]"/0,0,0/385,191,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_5=(I/0,//$85929,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[101]"/0,0,0/475,191,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_6=(I/0,//$85930,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[102]"/0,0,0/115,293,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_7=(I/0,//$85931,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[103]"/0,0,0/205,293,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_8=(I/0,//$85932,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[104]"/0,0,0/295,293,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_9=(I/0,//$85933,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[105]"/0,0,0/385,293,60//"UserGuide/section_3.html","S3D20");
+	DEF SLOTS_10=(I/0,//$85934,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[106]"/0,0,0/475,293,60//"UserGuide/section_3.html","S3D20");
 
 	;环形槽组齿升量
-	DEF Y_DELTA_1=(R4///$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[8]"/0,0,0/115,216,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_2=(R4///$85916,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[9]"/0,0,0/205,216,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_3=(R4///$85917,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[10]"/0,0,0/295,216,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_4=(R4///$85918,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[11]"/0,0,0/385,216,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_5=(R4///$85929,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[107]"/0,0,0/475,216,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_6=(R4///$85930,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[108]"/0,0,0/115,318,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_7=(R4///$85931,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[109]"/0,0,0/205,318,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_8=(R4///$85932,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[110]"/0,0,0/295,318,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_9=(R4///$85933,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[111]"/0,0,0/385,318,60//"UserGuide/section_2.html","S02D21");
-	DEF Y_DELTA_10=(R4///$85934,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[112]"/0,0,0/475,318,60//"UserGuide/section_2.html","S02D21");
+	DEF Y_DELTA_1=(R4///$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[8]"/0,0,0/115,216,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_2=(R4///$85916,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[9]"/0,0,0/205,216,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_3=(R4///$85917,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[10]"/0,0,0/295,216,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_4=(R4///$85918,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[11]"/0,0,0/385,216,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_5=(R4///$85929,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[107]"/0,0,0/475,216,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_6=(R4///$85930,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[108]"/0,0,0/115,318,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_7=(R4///$85931,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[109]"/0,0,0/205,318,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_8=(R4///$85932,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[110]"/0,0,0/295,318,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_9=(R4///$85933,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[111]"/0,0,0/385,318,60//"UserGuide/section_3.html","S3D21");
+	DEF Y_DELTA_10=(R4///$85934,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[112]"/0,0,0/475,318,60//"UserGuide/section_3.html","S3D21");
 
 	;每一组齿距
-	DEF Z_DELTA_1=(R4///$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[302]"/0,0,0/115,242,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_2=(R4///$85916,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[303]"/0,0,0/205,242,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_3=(R4///$85917,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[304]"/0,0,0/295,242,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_4=(R4///$85918,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[305]"/0,0,0/385,242,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_5=(R4///$85929,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[306]"/0,0,0/475,242,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_6=(R4///$85930,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[307]"/0,0,0/115,344,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_7=(R4///$85931,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[308]"/0,0,0/205,344,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_8=(R4///$85932,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[309]"/0,0,0/295,344,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_9=(R4///$85933,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[310]"/0,0,0/385,344,60//"UserGuide/section_2.html","S02D22");
-	DEF Z_DELTA_10=(R4///$85934,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[311]"/0,0,0/475,344,60//"UserGuide/section_2.html","S02D22");
+	DEF Z_DELTA_1=(R4///$85915,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[302]"/0,0,0/115,242,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_2=(R4///$85916,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[303]"/0,0,0/205,242,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_3=(R4///$85917,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[304]"/0,0,0/295,242,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_4=(R4///$85918,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[305]"/0,0,0/385,242,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_5=(R4///$85929,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[306]"/0,0,0/475,242,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_6=(R4///$85930,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[307]"/0,0,0/115,344,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_7=(R4///$85931,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[308]"/0,0,0/205,344,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_8=(R4///$85932,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[309]"/0,0,0/295,344,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_9=(R4///$85933,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[310]"/0,0,0/385,344,60//"UserGuide/section_3.html","S3D22");
+	DEF Z_DELTA_10=(R4///$85934,,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[311]"/0,0,0/475,344,60//"UserGuide/section_3.html","S3D22");
 
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
@@ -480,70 +480,70 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF Z_POSITION_INIT=(R///$85920,$85920,,/WR2//"/NC/_N_NC_GD2_ACX/INI[3]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_3.html","S03D01");工件右端
+	DEF Z_POSITION_INIT=(R///$85920,$85920,,/WR2//"/NC/_N_NC_GD2_ACX/INI[3]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_4.html","S4D1");工件右端
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,60,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[232]"/360,80,202/460,80,60/,"#d3e8ff"/"UserGuide/section_3.html","S03D02");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[232]"/360,80,202/460,80,60/,"#d3e8ff"/"UserGuide/section_4.html","S4D2");初始磨削接触位
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,80,15/);坐标写入键
 
-	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[1]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_3.html","S03D03");磨削起始.X
+	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[1]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_4.html","S4D3");磨削起始.X
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,100,15/);坐标写入键
 
-	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[2]"/360,120,110/460,120,60/,"#d3e8ff"/"UserGuide/section_3.html","S03D04");磨削终点.
+	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[2]"/360,120,110/460,120,60/,"#d3e8ff"/"UserGuide/section_4.html","S4D4");磨削终点.
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,120,15/);坐标写入键
 
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[43]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_3.html","S03D05");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[43]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_4.html","S4D5");A轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,140,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[44]"/360,160,110/460,160,110/,"#d3e8ff"/"UserGuide/section_3.html","S03D06");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[44]"/360,160,110/460,160,110/,"#d3e8ff"/"UserGuide/section_4.html","S4D6");B轴磨削位
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,160,15/);坐标写入键
 
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[45]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_3.html","S03D07");安全抬高  ifIsExternal
-	DEF XIE_ANG=(R///$85945,$85945,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[100]"/360,210,110/460,210,60/,"#fff4f1"/"UserGuide/section_3.html","S03D08");斜线进刀角度
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[294]"/360,230,110/460,230,110/,"#fff4f1"/"UserGuide/section_3.html","S03D09");c轴安装角
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[45]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_4.html","S4D7");安全抬高
+	DEF XIE_ANG=(R///$85945,$85945,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[100]"/360,210,110/460,210,60/,"#fff4f1"/"UserGuide/section_4.html","S4D8");斜线进刀角度
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[294]"/360,230,110/460,230,110/,"#fff4f1"/"UserGuide/section_4.html","S4D9");c轴安装角
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[246]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_3.html","S03D10");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[207]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_3.html","S03D11");磨削起始Y偏置
-	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[12]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_3.html","S03D12");磨削x向锥度调整
-	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[175]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_3.html","S03D13");磨削x向补偿角度
-	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[148]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_3.html","S03D14");磨削z向补偿角度
-	DEF GRIND_A_ADDON=(R///$85990,$85990,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[278]"/360,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_3.html","S03D15");圆拉刀-前角-A轴补偿角
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[246]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D10");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[207]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D11");磨削起始Y偏置
+	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[12]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D12");磨削x向锥度调整
+	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[175]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D13");磨削x向补偿角度
+	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[148]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D14");磨削z向补偿角度
+	DEF GRIND_A_ADDON=(R///$85990,$85990,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[278]"/360,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_4.html","S4D15");圆拉刀-前角-A轴补偿角
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_MODEL[8]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF MO_CIBEI_BUCHANG=(R///$85999,$85999,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[183]"/180,70,202/250,70,60/,"#e1ffe3"/"UserGuide/section_3.html","S03D16");前角-直接靠磨后背-齿型宽度补偿
-	DEF MO_CIBEI_BUCHANG_ADDON=(R///$85989,$85989,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[18]"/180,90,202/250,90,60/,"#e1ffe3"/"UserGuide/section_3.html","S03D17");前角-直接靠磨后背-齿型宽度补偿-叠加补偿
+	DEF MO_CIBEI_BUCHANG=(R///$85999,$85999,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[183]"/180,70,202/250,70,60/,"#e1ffe3"/"UserGuide/section_4.html","S4D16");前角-直接靠磨后背-齿型宽度补偿
+	DEF MO_CIBEI_BUCHANG_ADDON=(R///$85989,$85989,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[18]"/180,90,202/250,90,60/,"#e1ffe3"/"UserGuide/section_4.html","S4D17");前角-直接靠磨后背-齿型宽度补偿-叠加补偿
 
-	DEF DIMIANCISHENG=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[92]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_3.html","S03D18");底面加工是否有齿升量-0没有/1有
-	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[253]"/360,30,202/460,30,60/,"#ffc5c5"/"UserGuide/section_3.html","S03D19");前刃后背加工是否斜向进刀(0否1是)
-	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/180,10,202/250,10,60/,"#ffc5c5"/"UserGuide/section_3.html","S03D20");磨削齿距模式(0测量齿距/1标准齿距)
-	DEF TONGMO_MODE=(I/*0=$85110,1=$85111,-1=$85112//$85109,$85109,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[348]"/180,30,202/250,30,70/,"#ffc5c5"/"UserGuide/section_3.html","S03D21");前角 后背-齿顶齿底进刀量设置-用于顶面没有进刀量但齿底有进刀量或相反情况加工(0同步齿升 1底有顶无 -1底无顶有)
-	DEF MO_CIBEI=(I/*0=$85190,1=$85191//$85098,$85098,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[348]"/180,50,202/250,50,60/,"#ffc5c5"/"UserGuide/section_3.html","S03D22");前角-直接靠磨后背(0否1是) - 不可是斜线进刀
+	DEF DIMIANCISHENG=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[92]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_4.html","S4D18");底面加工是否有齿升量-0没有/1有
+	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[253]"/360,30,202/460,30,60/,"#ffc5c5"/"UserGuide/section_4.html","S4D19");前刃后背加工是否斜向进刀(0否1是)
+	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/180,10,202/250,10,60/,"#ffc5c5"/"UserGuide/section_4.html","S4D20");磨削齿距模式(0测量齿距/1标准齿距)
+	DEF TONGMO_MODE=(I/*0=$85110,1=$85111,-1=$85112//$85109,$85109,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[348]"/180,30,202/250,30,70/,"#ffc5c5"/"UserGuide/section_4.html","S4D21");前角 后背-齿顶齿底进刀量设置-用于顶面没有进刀量但齿底有进刀量或相反情况加工(0同步齿升 1底有顶无 -1底无顶有)
+	DEF MO_CIBEI=(I/*0=$85190,1=$85191//$85098,$85098,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[348]"/180,50,202/250,50,60/,"#ffc5c5"/"UserGuide/section_4.html","S4D22");前角-直接靠磨后背(0否1是) - 不可是斜线进刀
 
 	;DEF Z_POSITION_CURR=(R///$85937,$85937,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[151]"/10,260,202/130,260,60//"UserGuide/section_3.html","S03D23");首齿当前.Z
 	;DEF Y_POSITION_CURR=(R///$85938,$85938,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[1]"/10,280,202/130,280,60//"UserGuide/section_3.html","S03D24");首齿当前.Y
 
-	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TOOL_SET[44]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_3.html","S03D25");新砂轮修整后校准磨削位
-	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TOOL_SET[45]"/10,310,202/130,310,60//"UserGuide/section_3.html","S03D26");当前首齿起始接触.Z
-	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TOOL_SET[46]"/10,330,202/130,330,60//"UserGuide/section_3.html","S03D27");当前首齿起始接触.Y
-	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TOOL_SET[47]"/10,350,202/130,350,60//"UserGuide/section_3.html","S03D28");当前砂轮直径
+	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TOOL_SET[44]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_4.html","S4D23");新砂轮修整后校准磨削位
+	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TOOL_SET[45]"/10,310,202/130,310,60//"UserGuide/section_4.html","S4D24");当前首齿起始接触.Z
+	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TOOL_SET[46]"/10,330,202/130,330,60//"UserGuide/section_4.html","S4D25");当前首齿起始接触.Y
+	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TOOL_SET[47]"/10,350,202/130,350,60//"UserGuide/section_4.html","S4D26");当前砂轮直径
 	DEF WHEEL_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/0,0,0/0,0,0/);砂轮当前直径
 
-	DEF CNC_CHOICE=(I/*0=$85041,1=$85040//$85974,$85974,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[201]"/10,120,202/130,120,60//"UserGuide/section_3.html","S03D29");前角CNC插补磨削(0否1是)
-	DEF SHAPE_AREA=(I/*0=$85322,1=$85323,2=$85324,3=$85326/0/$85979,$85979,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[204]"/10,140,110/130,140,60//"UserGuide/section_3.html","S03D30");存储位置
-	DEF SHAPE_DIR=(S///$85975,$85975,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_CNC_DIR"/10,160,80/130,160,110//"UserGuide/section_3.html","S03D31");文件夹名称
-	DEF SHAPE_NAME=(S///$85976,$85976,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_CNC_NAME"/10,180,80/130,180,110//"UserGuide/section_3.html","S03D32");程序名
-	DEF CIGAO=(R///$85602,$85602,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[214]"/10,200,110/130,200,110//"UserGuide/section_3.html","S03D33");修整齿形齿高
-	DEF CNC_MODE=(I/*0=$85981,1=$85982//$85980,$85980,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[215]"/10,220,202/130,220,100//"UserGuide/section_3.html","S03D34");前角CNC插补磨削-磨削类型(0砂轮顶圆弧YZ插补/1砂轮半径YX插补)
-	DEF YUANHU_ANG=(R///$85977,$85977,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[202]"/10,240,110/130,240,110//"UserGuide/section_3.html","S03D35");砂轮圆弧半径
-	DEF BUJU_X=(R///$85978,$85978,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[203]"/10,260,110/130,260,110//"UserGuide/section_3.html","S03D36");磨削步距
-	DEF WHEEL_R=(R///$85320,$85320,,$85043/WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/10,240,110/130,240,110//"UserGuide/section_3.html","S03D37");砂轮当前直径
-	DEF BUCHANG_R=(R///$85983,$85983,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[216]"/10,260,110/130,260,110//"UserGuide/section_3.html","S03D38");砂轮半径YX插补-半径补偿
+	DEF CNC_CHOICE=(I/*0=$85041,1=$85040//$85974,$85974,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[201]"/10,120,202/130,120,60//"UserGuide/section_4.html","S4D27");前角CNC插补磨削(0否1是)
+	DEF SHAPE_AREA=(I/*0=$85322,1=$85323,2=$85324,3=$85326/0/$85979,$85979,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[204]"/10,140,110/130,140,60//"UserGuide/section_4.html","S4D28");存储位置
+	DEF SHAPE_DIR=(S///$85975,$85975,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_CNC_DIR"/10,160,80/130,160,110//"UserGuide/section_4.html","S4D29");文件夹名称
+	DEF SHAPE_NAME=(S///$85976,$85976,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_CNC_NAME"/10,180,80/130,180,110//"UserGuide/section_4.html","S4D30");程序名
+	DEF CIGAO=(R///$85602,$85602,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[214]"/10,200,110/130,200,110//"UserGuide/section_4.html","S4D31");修整齿形齿高
+	DEF CNC_MODE=(I/*0=$85981,1=$85982//$85980,$85980,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[215]"/10,220,202/130,220,100//"UserGuide/section_4.html","S4D32");前角CNC插补磨削-磨削类型(0砂轮顶圆弧YZ插补/1砂轮半径YX插补)
+	DEF YUANHU_ANG=(R///$85977,$85977,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[202]"/10,240,110/130,240,110//"UserGuide/section_4.html","S4D33");砂轮圆弧半径
+	DEF BUJU_X=(R///$85978,$85978,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[203]"/10,260,110/130,260,110//"UserGuide/section_4.html","S4D34");磨削步距
+	DEF WHEEL_R=(R///$85320,$85320,,$85043/WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/10,240,110/130,240,110//"UserGuide/section_4.html","S4D35");砂轮当前直径
+	DEF BUCHANG_R=(R///$85983,$85983,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[216]"/10,260,110/130,260,110//"UserGuide/section_4.html","S4D36");砂轮半径YX插补-半径补偿
 
 	DEF POS_INPUT_AUTO_MSG=(I///$85688,$85688,,/WR4///10,150,202/0,0,0/);MSG
-	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR4///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_3.html","S03D39");坐标写入键
-	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[365]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_3.html","S03D40");自动计算磨削位_前角砂轮尖修整起点水平距离Z(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的距离)
-	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[479]"/10,210,202/120,210,60/,"#fff4f1"/"UserGuide/section_3.html","S03D41");自动计算磨削位_前角砂轮尖到修整起点垂直距离Y(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的垂直距离)
-	DEF CISHENG_PIANYI=(R///$86018,$86018,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[386]"/10,230,202/120,230,60/,"#fff4f1"/"UserGuide/section_3.html","S03D42");自动计算磨削位_前角-齿深偏移距离
+	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR4///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_4.html","S4D37");坐标写入键
+	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[365]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_4.html","S4D38");自动计算磨削位_前角砂轮尖修整起点水平距离Z(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的距离)
+	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[479]"/10,210,202/120,210,60/,"#fff4f1"/"UserGuide/section_4.html","S4D39");自动计算磨削位_前角砂轮尖到修整起点垂直距离Y(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的垂直距离)
+	DEF CISHENG_PIANYI=(R///$86018,$86018,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[386]"/10,230,202/120,230,60/,"#fff4f1"/"UserGuide/section_4.html","S4D40");自动计算磨削位_前角-齿深偏移距离
 	DEF MEAS_QIANJIAO_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[363]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Z(测头需要A轴0度时测量)
 	DEF MEAS_QIANJIAO_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[364]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Y(测头需要A轴0度时测量)
 	DEF XIUZHENG_MODE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0//);Y_Z/Y
@@ -562,8 +562,8 @@
 	DEF MEAS_BASE_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[477]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
 	DEF MEAS_BASE_3=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[478]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 
-	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,250,202/70,250,15/,"#0fb766"/"UserGuide/section_3.html","S03D43");坐标写入键
-	DEF SHALUN_JIZUN_PIANYI=(R///$85687,$85687,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[339]"/90,250,202/200,250,60/,"#fff4f1"/"UserGuide/section_3.html","S03D44");自动计算磨削位_前角-砂轮基准偏移.X
+	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,250,202/70,250,15/,"#0fb766"/"UserGuide/section_4.html","S4D41");坐标写入键
+	DEF SHALUN_JIZUN_PIANYI=(R///$85687,$85687,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[339]"/90,250,202/200,250,60/,"#fff4f1"/"UserGuide/section_4.html","S4D42");自动计算磨削位_前角-砂轮基准偏移.X
 	DEF MEAS_1ST_DIRECTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/0,0,0/0,0,0//);自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
 	DEF MEAS_1ST_VALUE_X=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[469]"/0,0,0/0,0,0//);测量第一齿齿侧面测量值.X
 	DEF MEAS_TO_WHEEL_DIA_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[383]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-径向距离
@@ -892,55 +892,55 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF Z_POSITION_INIT=(R///$85920,$85920,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[58]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_4.html","S04D01");工件右端
+	DEF Z_POSITION_INIT=(R///$85920,$85920,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[58]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_5.html","S5D1");工件右端
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,60,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[233]"/360,80,202/460,80,60/,"#d3e8ff"/"UserGuide/section_4.html","S04D02");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[233]"/360,80,202/460,80,60/,"#d3e8ff"/"UserGuide/section_5.html","S5D2");初始磨削接触位
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,80,15/);坐标写入键
 
-	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[59]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_4.html","S04D03");磨削起始.X
+	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[59]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_5.html","S5D3");磨削起始.X
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,100,15/);坐标写入键
 
-	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[60]"/360,120,110/460,120,60/,"#d3e8ff"/"UserGuide/section_4.html","S04D04");磨削终点.
+	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[60]"/360,120,110/460,120,60/,"#d3e8ff"/"UserGuide/section_5.html","S5D4");磨削终点.
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,120,15/);坐标写入键
 	
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[55]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_4.html","S04D05");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[55]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_5.html","S5D5");A轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,140,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[56]"/360,160,110/460,160,110/,"#d3e8ff"/"UserGuide/section_4.html","S04D06");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[56]"/360,160,110/460,160,110/,"#d3e8ff"/"UserGuide/section_5.html","S5D6");B轴磨削位
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,160,15/);坐标写入键
 
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[57]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_4.html","S04D07");安全抬高  ifIsExternal
-	DEF XIE_ANG=(R///$85945,$85945,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[42]"/360,210,110/460,210,60/,"#fff4f1"/"UserGuide/section_4.html","S04D08");斜线进刀角度
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[298]"/360,230,110/460,230,110/,"#fff4f1"/"UserGuide/section_4.html","S04D09");c轴安装角
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[57]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_5.html","S5D7");安全抬高
+	DEF XIE_ANG=(R///$85945,$85945,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[42]"/360,210,110/460,210,60/,"#fff4f1"/"UserGuide/section_5.html","S5D8");斜线进刀角度
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[298]"/360,230,110/460,230,110/,"#fff4f1"/"UserGuide/section_5.html","S5D9");c轴安装角
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[250]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_4.html","S04D10");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[208]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_4.html","S04D11");磨削起始Y偏置
-	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[133]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_4.html","S04D12");磨削x向锥度调整
-	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[176]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_4.html","S04D13");磨削x向补偿角度
-	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[149]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_4.html","S04D14");磨削z向补偿角度
-	DEF GRIND_A_ADDON=(R///$85990,$85990,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[279]"/360,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_4.html","S04D15");圆拉刀-前角-A轴补偿角
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[250]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D10");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[208]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D11");磨削起始Y偏置
+	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[133]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D12");磨削x向锥度调整
+	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[176]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D13");磨削x向补偿角度
+	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[149]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D14");磨削z向补偿角度
+	DEF GRIND_A_ADDON=(R///$85990,$85990,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[279]"/360,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_5.html","S5D15");圆拉刀-前角-A轴补偿角
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[15]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF DIMIANCISHENG=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[92]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_4.html","S04D16");底面加工是否有齿升量-0没有/1有
-	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[254]"/360,30,202/460,30,60/,"#ffc5c5"/"UserGuide/section_4.html","S04D17");前刃后背加工是否斜向进刀(0否1是)
-	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/180,10,202/250,10,60/,"#ffc5c5"/"UserGuide/section_4.html","S04D18");磨削齿距模式(0测量齿距/1标准齿距)
-	DEF TONGMO_MODE=(I/*0=$85110,1=$85111,-1=$85112//$85109,$85109,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[348]"/180,30,202/250,30,70/,"#ffc5c5"/"UserGuide/section_4.html","S04D19");前角 后背-齿顶齿底进刀量设置-用于顶面没有进刀量但齿底有进刀量或相反情况加工(0同步齿升 1底有顶无 -1底无顶有)
+	DEF DIMIANCISHENG=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[92]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_5.html","S5D16");底面加工是否有齿升量-0没有/1有
+	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[254]"/360,30,202/460,30,60/,"#ffc5c5"/"UserGuide/section_5.html","S5D17");前刃后背加工是否斜向进刀(0否1是)
+	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/180,10,202/250,10,60/,"#ffc5c5"/"UserGuide/section_5.html","S5D18");磨削齿距模式(0测量齿距/1标准齿距)
+	DEF TONGMO_MODE=(I/*0=$85110,1=$85111,-1=$85112//$85109,$85109,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[348]"/180,30,202/250,30,70/,"#ffc5c5"/"UserGuide/section_5.html","S5D19");前角 后背-齿顶齿底进刀量设置-用于顶面没有进刀量但齿底有进刀量或相反情况加工(0同步齿升 1底有顶无 -1底无顶有)
 
 	;DEF Z_POSITION_CURR=(R///$85937,$85937,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[301]"/10,260,202/130,260,60//"UserGuide/section_4.html","S04D20");首齿当前.Z
 	;DEF Y_POSITION_CURR=(R///$85938,$85938,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[751]"/10,280,202/130,280,60//"UserGuide/section_4.html","S04D21");首齿当前.Y
 
-	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[138]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_4.html","S04D22");新砂轮修整后校准磨削位
-	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[139]"/10,310,202/130,310,60//"UserGuide/section_4.html","S04D23");当前首齿起始接触.Z
-	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[140]"/10,330,202/130,330,60//"UserGuide/section_4.html","S04D24");当前首齿起始接触.Y
-	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[158]"/10,350,202/130,350,60//"UserGuide/section_4.html","S04D25");当前砂轮直径
+	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[138]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_5.html","S5D20");新砂轮修整后校准磨削位
+	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[139]"/10,310,202/130,310,60//"UserGuide/section_5.html","S5D21");当前首齿起始接触.Z
+	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[140]"/10,330,202/130,330,60//"UserGuide/section_5.html","S5D22");当前首齿起始接触.Y
+	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[158]"/10,350,202/130,350,60//"UserGuide/section_5.html","S5D23");当前砂轮直径
 	DEF WHEEL_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/0,0,0/0,0,0/);砂轮当前直径
 
 	DEF POS_INPUT_AUTO_MSG=(I///$85688,$85688,,/WR1///10,150,202/0,0,0/);MSG
-	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR2///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_4.html","S04D26");坐标写入键
-	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[349]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_4.html","S04D27");自动计算后背磨削位_前角砂轮尖修整起点水平距离Z(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的距离)
-	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[350]"/10,210,202/120,210,60/,"#fff4f1"/"UserGuide/section_4.html","S04D28");自动计算后背磨削位_前角砂轮尖到修整起点垂直距离Y(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的垂直距离)
-	DEF CISHENG_PIANYI=(R///$86018,$86018,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[351]"/10,230,202/120,230,60/,"#fff4f1"/"UserGuide/section_4.html","S04D29");自动计算后背磨削位_前角-齿深偏移距离
+	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR2///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_5.html","S5D24");坐标写入键
+	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[349]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_5.html","S5D25");自动计算后背磨削位_前角砂轮尖修整起点水平距离Z(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的距离)
+	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[350]"/10,210,202/120,210,60/,"#fff4f1"/"UserGuide/section_5.html","S5D26");自动计算后背磨削位_前角砂轮尖到修整起点垂直距离Y(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的垂直距离)
+	DEF CISHENG_PIANYI=(R///$86018,$86018,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[351]"/10,230,202/120,230,60/,"#fff4f1"/"UserGuide/section_5.html","S5D27");自动计算后背磨削位_前角-齿深偏移距离
 	DEF MEAS_QIANJIAO_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[363]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Z(测头需要A轴0度时测量)
 	DEF MEAS_QIANJIAO_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[364]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Y(测头需要A轴0度时测量)
 	DEF XIUZHENG_MODE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0//);Y_Z/Y
@@ -961,8 +961,8 @@
 	DEF CUJU_2=(R////WR4//"/NC/_N_NC_GD2_ACX/MEASURE_RESULT[452]"/0,0,0/0,0,0//);第二齿齿距
 	DEF Y_DELTA_1=(R4////WR4//"/NC/_N_NC_GD2_ACX/LADAO[8]"/0,0,0/0,0,0/);第一组齿升量
 
-	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR2///10,250,202/70,250,15/,"#0fb766"/"UserGuide/section_4.html","S04D30");坐标写入键
-	DEF SHALUN_JIZUN_PIANYI=(R///$85687,$85687,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[480]"/90,250,202/200,250,60/,"#fff4f1"/"UserGuide/section_4.html","S04D31");自动计算磨削位_后背-砂轮基准偏移.X
+	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR2///10,250,202/70,250,15/,"#0fb766"/"UserGuide/section_5.html","S5D28");坐标写入键
+	DEF SHALUN_JIZUN_PIANYI=(R///$85687,$85687,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[480]"/90,250,202/200,250,60/,"#fff4f1"/"UserGuide/section_5.html","S5D29");自动计算磨削位_后背-砂轮基准偏移.X
 	DEF MEAS_1ST_DIRECTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/0,0,0/0,0,0//);自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
 	DEF MEAS_1ST_VALUE_X=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[469]"/0,0,0/0,0,0//);测量第一齿齿侧面测量值.X
 	DEF MEAS_TO_WHEEL_DIA_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[383]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-径向距离
@@ -1213,52 +1213,52 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF Z_POSITION_INIT=(R///$85920,$85920,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[52]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_5.html","S05D01");工件右端
+	DEF Z_POSITION_INIT=(R///$85920,$85920,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[52]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_6.html","S6D1");工件右端
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,60,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[234]"/360,80,202/460,80,60/,"#d3e8ff"/"UserGuide/section_5.html","S05D02");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[234]"/360,80,202/460,80,60/,"#d3e8ff"/"UserGuide/section_6.html","S6D2");初始磨削接触位
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,80,15/);坐标写入键
 
-	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[53]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_5.html","S05D03");磨削起始.X
+	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[53]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_6.html","S6D3");磨削起始.X
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,100,15/);坐标写入键
 
-	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[54]"/360,120,110/460,120,60/,"#d3e8ff"/"UserGuide/section_5.html","S05D04");磨削终点.
+	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[54]"/360,120,110/460,120,60/,"#d3e8ff"/"UserGuide/section_6.html","S6D4");磨削终点.
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,120,15/);坐标写入键
 	
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[49]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_5.html","S05D05");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[49]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_6.html","S6D5");A轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,140,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[50]"/360,160,110/460,160,110/,"#d3e8ff"/"UserGuide/section_5.html","S05D06");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[50]"/360,160,110/460,160,110/,"#d3e8ff"/"UserGuide/section_6.html","S6D6");B轴磨削位
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,160,15/);坐标写入键
 
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[51]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_5.html","S05D07");安全抬高  ifIsExternal
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[296]"/360,210,202/460,210,110/,"#fff4f1"/"UserGuide/section_5.html","S05D08");c轴安装角
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[51]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_6.html","S6D7");安全抬高
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[296]"/360,210,202/460,210,110/,"#fff4f1"/"UserGuide/section_6.html","S6D8");c轴安装角
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[248]"/360,240,202/460,240,110/,"#e1ffe3"/"UserGuide/section_5.html","S05D09");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[209]"/360,260,202/460,260,110/,"#e1ffe3"/"UserGuide/section_5.html","S05D10");磨削起始Y偏置
-	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[134]"/360,280,110/460,280,110/,"#e1ffe3"/"UserGuide/section_5.html","S05D11");磨削x向锥度调整
-	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[135]"/360,300,110/460,300,110/,"#e1ffe3"/"UserGuide/section_5.html","S05D12");磨削x向补偿角度
-	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[68]"/360,320,110/460,320,110/,"#e1ffe3"/"UserGuide/section_5.html","S05D13");磨削z向补偿角度
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[248]"/360,240,202/460,240,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D9");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[209]"/360,260,202/460,260,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D10");磨削起始Y偏置
+	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[134]"/360,280,110/460,280,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D11");磨削x向锥度调整
+	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[135]"/360,300,110/460,300,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D12");磨削x向补偿角度
+	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[68]"/360,320,110/460,320,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D13");磨削z向补偿角度
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[108]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_5.html","S05D14");磨削齿距模式(0测量齿距/1标准齿距)
-	DEF CISHENG_MODE=(I/*0=$85262,1=$85215,2=$85195//$85673,$85673,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[404]"/180,10,202/260,10,70/,"#ffc5c5"/"UserGuide/section_5.html","S05D15");后角-齿升量模式(0后角测量/1前角测量/2标准)
+	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_6.html","S6D14");磨削齿距模式(0测量齿距/1标准齿距)
+	DEF CISHENG_MODE=(I/*0=$85262,1=$85215,2=$85195//$85673,$85673,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[404]"/180,10,202/260,10,70/,"#ffc5c5"/"UserGuide/section_6.html","S6D15");后角-齿升量模式(0后角测量/1前角测量/2标准)
 
 	;DEF Z_POSITION_CURR=(R///$85937,$85937,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[52]"/10,260,202/130,260,60//"UserGuide/section_5.html","S05D16");首齿当前.Z
 	;DEF Y_POSITION_CURR=(R///$85938,$85938,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[451]"/10,280,202/130,280,60//"UserGuide/section_5.html","S05D17");首齿当前.Y
 
-	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[58]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_5.html","S05D18");新砂轮修整后校准磨削位
-	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[59]"/10,310,202/130,310,60//"UserGuide/section_5.html","S05D19");实际首齿初始.Z
-	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[60]"/10,330,202/130,330,60//"UserGuide/section_5.html","S05D20");实际首齿初始.Y
-	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[78]"/10,350,202/130,350,60//"UserGuide/section_5.html","S05D21");当前砂轮直径
+	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[58]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_6.html","S6D16");新砂轮修整后校准磨削位
+	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[59]"/10,310,202/130,310,60//"UserGuide/section_6.html","S6D17");实际首齿初始.Z
+	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[60]"/10,330,202/130,330,60//"UserGuide/section_6.html","S6D18");实际首齿初始.Y
+	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[78]"/10,350,202/130,350,60//"UserGuide/section_6.html","S6D19");当前砂轮直径
 	DEF WHEEL_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/0,0,0/0,0,0/);砂轮当前直径
-	DEF WHEEL_HOU_ACT=(R///$85973,$85973,,/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[78]"/10,350,202/130,350,60//"UserGuide/section_5.html","S05D22");当前砂轮厚度
+	DEF WHEEL_HOU_ACT=(R///$85973,$85973,,/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[78]"/10,350,202/130,350,60//"UserGuide/section_6.html","S6D19");当前砂轮厚度
 	DEF WHEEL_HOU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[113]"/0,0,0/0,0,0/);砂轮当前厚度
 
 	DEF POS_INPUT_AUTO_MSG=(I///$85688,$85688,,/WR1///10,150,202/0,0,0/);MSG
-	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR2///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_5.html","S05D23");坐标写入键
-	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[19]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_5.html","S05D24");后角-起点自动计算-直径方向-起点到砂轮尖.Z
-	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[20]"/10,210,202/120,210,60/,"#fff4f1"/"UserGuide/section_5.html","S05D25");后角-起点自动计算-直径方向-起点到砂轮尖.Y
+	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR2///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_6.html","S6D20");坐标写入键
+	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[19]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_6.html","S6D21");后角-起点自动计算-直径方向-起点到砂轮尖.Z
+	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[20]"/10,210,202/120,210,60/,"#fff4f1"/"UserGuide/section_6.html","S6D22");后角-起点自动计算-直径方向-起点到砂轮尖.Y
 	DEF MEAS_QIANJIAO_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[363]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Z(测头需要A轴0度时测量)
 	DEF MEAS_QIANJIAO_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[364]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Y(测头需要A轴0度时测量)
 	DEF XIUZHENG_MODE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0//);Y_Z/Y
@@ -1277,14 +1277,14 @@
 	DEF MEAS_BASE_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[477]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
 	DEF MEAS_BASE_3=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[478]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 
-	DEF HOUDU_BUCHANG_KUANDU=(R///$86008,$86008,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[23]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_5.html","S05D26");后角-起点自动计算-厚度方向-砂轮宽度补偿
-	DEF HOUDU_CURR_DIA=(R///$86010,$86010,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[22]"/0,0,0/190,190,60/"#de8d77"/"UserGuide/section_5.html","S05D27");后角-起点自动计算-厚度方向-当前砂轮直径
+	DEF HOUDU_BUCHANG_KUANDU=(R///$86008,$86008,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[23]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_6.html","S6D23");后角-起点自动计算-厚度方向-砂轮宽度补偿
+	DEF HOUDU_CURR_DIA=(R///$86010,$86010,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[22]"/0,0,0/190,190,60/"#de8d77"/"UserGuide/section_6.html","S6D24");后角-起点自动计算-厚度方向-当前砂轮直径
 	DEF HOUDU_CURR_HOUDU=(R///$86011,$86011,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[113]"/0,0,0/0,0,0/);当前砂轮厚度
 	DEF HOUDU_BASE_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[115]"/0,0,0/0,0,0//);基准砂轮直径
 	DEF HOUDU_ZUIDU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[178]"/0,0,0/0,0,0//);砂轮锥度角
 
-	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR2///10,230,202/70,230,15/,"#0fb766"/"UserGuide/section_5.html","S05D28");坐标写入键
-	DEF SHALUN_JIZUN_PIANYI=(R///$85687,$85687,,/WR2//"/NC/_N_NC_GD2_ACX/PROCESS[21]"/90,230,202/200,230,60/,"#fff4f1"/"UserGuide/section_5.html","S05D29");后角-起点自动计算-直径方向-砂轮基准偏移.X
+	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR2///10,230,202/70,230,15/,"#0fb766"/"UserGuide/section_6.html","S6D25");坐标写入键
+	DEF SHALUN_JIZUN_PIANYI=(R///$85687,$85687,,/WR2//"/NC/_N_NC_GD2_ACX/PROCESS[21]"/90,230,202/200,230,60/,"#fff4f1"/"UserGuide/section_6.html","S6D26");后角-起点自动计算-直径方向-砂轮基准偏移.X
 	DEF MEAS_1ST_DIRECTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/0,0,0/0,0,0//);自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
 	DEF MEAS_1ST_VALUE_X=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[469]"/0,0,0/0,0,0//);测量第一齿齿侧面测量值.X
 	DEF MEAS_TO_WHEEL_DIA_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[383]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-径向距离
@@ -1540,79 +1540,79 @@
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 	DEF C_IM=(R///$85120,$85120,,/WR4//"$AA_IM[C]"/10,110,20/30,110,60/3);C_IM
 
-	DEF GRIND_START=(R///$85129,$85129,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[41]"/360,30,110/460,30,60/,"#d3e8ff"/"UserGuide/section_6.html","S06D01");平磨起点Z
+	DEF GRIND_START=(R///$85129,$85129,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[41]"/360,30,110/460,30,60/,"#d3e8ff"/"UserGuide/section_7.html","S7D1");平磨起点Z
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,30,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85935,$85935,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[235]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_6.html","S06D02");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85935,$85935,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[235]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_7.html","S7D2");初始磨削接触位
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,50,15/);坐标写入键
 
-	DEF GRIND_X_INIT=(R///$85968,$85968,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[40]"/360,70,110/460,70,60/,"#d3e8ff"/"UserGuide/section_6.html","S06D03");齿形平磨初始位x
+	DEF GRIND_X_INIT=(R///$85968,$85968,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[40]"/360,70,110/460,70,60/,"#d3e8ff"/"UserGuide/section_7.html","S7D3");齿形平磨初始位x
 	DEF POS_INPUT_3=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,70,15/);坐标写入键
 
-	DEF GRIND_X_END=(R///$85969,$85969,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[212]"/360,90,110/460,90,60/,"#d3e8ff"/"UserGuide/section_6.html","S06D04");齿形平磨终点x
+	DEF GRIND_X_END=(R///$85969,$85969,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[212]"/360,90,110/460,90,60/,"#d3e8ff"/"UserGuide/section_7.html","S7D4");齿形平磨终点x
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,90,15/);坐标写入键
 
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[46]"/360,110,110/460,110,110/,"#d3e8ff"/"UserGuide/section_6.html","S06D05");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[46]"/360,110,110/460,110,110/,"#d3e8ff"/"UserGuide/section_7.html","S7D5");A轴磨削位
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,110,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[47]"/360,130,110/460,130,110/,"#d3e8ff"/"UserGuide/section_6.html","S06D06");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[47]"/360,130,110/460,130,110/,"#d3e8ff"/"UserGuide/section_7.html","S7D6");B轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,130,15/);坐标写入键
 
-	DEF GRIND_C=(R/0,360//$85984,$85984,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[280]"/360,150,110/460,150,110/,"#d3e8ff"/"UserGuide/section_6.html","S06D07");C轴起始位
+	DEF GRIND_C=(R/0,360//$85984,$85984,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[280]"/360,150,110/460,150,110/,"#d3e8ff"/"UserGuide/section_7.html","S7D7");C轴起始位
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/530,150,15/);坐标写入键
 
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[295]"/360,170,202/460,170,110/,"#fff4f1"/"UserGuide/section_6.html","S06D08");c轴安装角
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[48]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_6.html","S06D09");安全抬高  ifIsExternal
-	DEF GRIND_STEP=(R/0,//$85966,$85966,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[213]"/360,210,110/460,210,110/,"#fff4f1"/"UserGuide/section_6.html","S06D10");磨削步距.x
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[295]"/360,170,202/460,170,110/,"#fff4f1"/"UserGuide/section_7.html","S7D8");c轴安装角
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[48]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_7.html","S7D9");安全抬高
+	DEF GRIND_STEP=(R/0,//$85966,$85966,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[213]"/360,210,110/460,210,110/,"#fff4f1"/"UserGuide/section_7.html","S7D10");磨削步距.x
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[247]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_6.html","S06D11");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[205]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_6.html","S06D12");磨削起始Y偏置
-	DEF GRIND_BUCHANG_Z_QIAN=(R///$85947,$85947,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[136]"/360,290,110/460,290,60/,"#e1ffe3"/"UserGuide/section_6.html","S06D13");通磨长度补偿——前
-	DEF GRIND_BUCHANG_Z_HOU=(R///$85948,$85948,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[96]"/360,310,110/460,310,60/,"#e1ffe3"/"UserGuide/section_6.html","S06D14");通磨长度补偿——后
-	DEF GRIND_BUCHANG_X=(R///$85949,$85949,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[137]"/360,330,110/460,330,60/,"#e1ffe3"/"UserGuide/section_6.html","S06D15");通磨X向偏移
-	DEF BUCHANG_X_XISHU=(R///$85995,$85995,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[312]"/350,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_6.html","S06D16");X轴向补偿系数
-	DEF GRIND_C_FIX=(R///$85991,$85991,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[299]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_6.html","S06D17");C轴起始位调整
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[247]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_7.html","S7D11");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[205]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_7.html","S7D12");磨削起始Y偏置
+	DEF GRIND_BUCHANG_Z_QIAN=(R///$85947,$85947,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[136]"/360,290,110/460,290,60/,"#e1ffe3"/"UserGuide/section_7.html","S7D13");通磨长度补偿——前
+	DEF GRIND_BUCHANG_Z_HOU=(R///$85948,$85948,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[96]"/360,310,110/460,310,60/,"#e1ffe3"/"UserGuide/section_7.html","S7D14");通磨长度补偿——后
+	DEF GRIND_BUCHANG_X=(R///$85949,$85949,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[137]"/360,330,110/460,330,60/,"#e1ffe3"/"UserGuide/section_7.html","S7D15");通磨X向偏移
+	DEF BUCHANG_X_XISHU=(R///$85995,$85995,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[312]"/350,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_7.html","S7D16");X轴向补偿系数
+	DEF GRIND_C_FIX=(R///$85991,$85991,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[299]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_7.html","S7D17");C轴起始位调整
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[109]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[403]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_6.html","S06D18");磨削齿距模式(0测量齿距/1标准齿距)
-	DEF GRIND_MODE=(I/*0=$85292,1=$85293//$85291,$85291,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[282]"/180,10,202/260,10,80/,"#ffc5c5"/"UserGuide/section_6.html","S06D19");圆拉刀-通磨-加工方式(0通磨槽/1通磨外圆)
+	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[403]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_7.html","S7D18");磨削齿距模式(0测量齿距/1标准齿距)
+	DEF GRIND_MODE=(I/*0=$85292,1=$85293//$85291,$85291,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[282]"/180,10,202/260,10,80/,"#ffc5c5"/"UserGuide/section_7.html","S7D19");圆拉刀-通磨-加工方式(0通磨槽/1通磨外圆)
 
-	DEF MO_ARC=(I/*0=$85274,1=$85275//$85273,$85273,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[458]"/180,30,202/260,30,60/,"#fff4f1"/"UserGuide/section_6.html","S06D20");通磨-通磨槽-磨圆弧(0否/1是)
-	DEF ARC_TYPE=(I/*0=$85277,1=$85278//$85276,$85276,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[459]"/180,50,202/260,50,60/,"#fff4f1"/"UserGuide/section_6.html","S06D21");通磨-通磨槽-磨圆弧-圆弧类型(0凸圆弧 1凹圆弧)
-	DEF ARC_PIANXIN=(R///$85296,$85296,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[460]"/180,70,202/260,70,60/,"#fff4f1"/"UserGuide/section_6.html","S06D22");通磨-通磨槽-磨圆弧-中心相对工件左端偏移(向左为负 向右为正)
-	DEF ARC_LENGTH=(R/0,//$85297,$85297,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[461]"/180,90,202/260,90,60/,"#fff4f1"/"UserGuide/section_6.html","S06D23");通磨-通磨槽-磨圆弧-磨削长度
-	DEF ARC_RAD=(R/0,//$85298,$85298,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[462]"/180,110,202/260,110,60/,"#fff4f1"/"UserGuide/section_6.html","S06D24");通磨-通磨槽-磨圆弧-圆弧半径
-	DEF ARC_RAD_ADDON=(R///$85299,$85299,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[463]"/180,130,202/260,130,60/,"#fff4f1"/"UserGuide/section_6.html","S06D25");通磨-通磨槽-磨圆弧-圆弧半径补偿
+	DEF MO_ARC=(I/*0=$85274,1=$85275//$85273,$85273,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[458]"/180,30,202/260,30,60/,"#fff4f1"/"UserGuide/section_7.html","S7D20");通磨-通磨槽-磨圆弧(0否/1是)
+	DEF ARC_TYPE=(I/*0=$85277,1=$85278//$85276,$85276,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[459]"/180,50,202/260,50,60/,"#fff4f1"/"UserGuide/section_7.html","S7D21");通磨-通磨槽-磨圆弧-圆弧类型(0凸圆弧 1凹圆弧)
+	DEF ARC_PIANXIN=(R///$85296,$85296,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[460]"/180,70,202/260,70,60/,"#fff4f1"/"UserGuide/section_7.html","S7D22");通磨-通磨槽-磨圆弧-中心相对工件左端偏移(向左为负 向右为正)
+	DEF ARC_LENGTH=(R/0,//$85297,$85297,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[461]"/180,90,202/260,90,60/,"#fff4f1"/"UserGuide/section_7.html","S7D23");通磨-通磨槽-磨圆弧-磨削长度
+	DEF ARC_RAD=(R/0,//$85298,$85298,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[462]"/180,110,202/260,110,60/,"#fff4f1"/"UserGuide/section_7.html","S7D24");通磨-通磨槽-磨圆弧-圆弧半径
+	DEF ARC_RAD_ADDON=(R///$85299,$85299,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[463]"/180,130,202/260,130,60/,"#fff4f1"/"UserGuide/section_7.html","S7D25");通磨-通磨槽-磨圆弧-圆弧半径补偿
 
 	;DEF Z_POSITION_CURR=(R///$85942,$85942,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[41]"/10,260,202/130,260,60//"UserGuide/section_6.html","S06D26");首齿当前.Z
-	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[901]"/200,350,202/280,350,60//"UserGuide/section_6.html","S06D27");首齿当前磨削接触位Y
+	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[901]"/200,350,202/280,350,60//"UserGuide/section_7.html","S7D26");首齿当前磨削接触位Y
 
-	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[18]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_6.html","S06D28");新砂轮修整后校准磨削位
-	DEF Z_POSITION_ACT=(R///$85943,$85943,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[19]"/10,310,202/130,310,60//"UserGuide/section_6.html","S06D29");实际首齿初始.Z
-	DEF Y_POSITION_ACT=(R///$85944,$85944,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[20]"/10,330,202/130,330,60//"UserGuide/section_6.html","S06D30");实际首齿初始.Y
-	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[38]"/10,350,202/130,350,60//"UserGuide/section_6.html","S06D31");当前砂轮直径
+	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[18]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_7.html","S7D27");新砂轮修整后校准磨削位
+	DEF Z_POSITION_ACT=(R///$85943,$85943,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[19]"/10,310,202/130,310,60//"UserGuide/section_7.html","S7D28");实际首齿初始.Z
+	DEF Y_POSITION_ACT=(R///$85944,$85944,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[20]"/10,330,202/130,330,60//"UserGuide/section_7.html","S7D29");实际首齿初始.Y
+	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[38]"/10,350,202/130,350,60//"UserGuide/section_7.html","S7D30");当前砂轮直径
 	DEF WHEEL_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/0,0,0/0,0,0/);砂轮当前直径
 
 	DEF POS_INPUT_AUTO_MSG=(I///$85688,$85688,,/WR1///10,140,202/0,0,0/);MSG
-	DEF POS_INPUT_AUTO_Z=(I/*0=$85017,1=$85017/0/$85675,$85675,,/WR2///10,160,202/60,160,15/,"#0fb766"/"UserGuide/section_6.html","S06D32");坐标写入键
+	DEF POS_INPUT_AUTO_Z=(I/*0=$85017,1=$85017/0/$85675,$85675,,/WR2///10,160,202/60,160,15/,"#0fb766"/"UserGuide/section_7.html","S7D31");坐标写入键
 	DEF AUTO_1ST_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[464]"/0,0,0/0,0,0/);自动对刀-第一齿前角实测.Z
 	DEF MEAS_RAD=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[37]"/0,0,0/0,0,0//);测头半径
 	DEF MEAS_TO_WHEEL_DIA_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[383]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-径向距离
 	DEF MEAS_TO_WHEEL_DIA_DIS_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[392]"/0,0,0/0,0,0//);测量基准-测头距离砂轮二-径向距离
 	DEF WHEEL_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[285]"/0,0,0/0,0,0/);砂轮选择(0砂轮一/1砂轮二)
 
-	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,180,202/60,180,15/,"#0fb766"/"UserGuide/section_6.html","S06D33");坐标写入键
-	DEF SHALUN_JIZUN_HOUDU=(R///$85687,$85687,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[473]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_6.html","S06D34");通磨-自动计算起点.X-测头测量点距离砂轮中心磨削位置偏移距离x
-	DEF POS_INPUT_AUTO_X_LABEL=(I///$85662,$85662,,/WR4///10,180,202/0,0,0/);坐标写入  圆拉刀-通磨槽
-	DEF SHALUN_TOP_TO_SIDE=(R///$85758,$85758,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[387]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_6.html","S06D35");砂轮中心在头架中心上的偏移距离x  圆拉刀-通磨槽
+	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,180,202/60,180,15/,"#0fb766"/"UserGuide/section_7.html","S7D32");坐标写入键
+	DEF SHALUN_JIZUN_HOUDU=(R///$85687,$85687,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[473]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_7.html","S7D33");通磨-自动计算起点.X-测头测量点距离砂轮中心磨削位置偏移距离x
+	DEF POS_INPUT_AUTO_X_LABEL=(I///$85662,$85662,,/WR4///10,180,202/0,0,0//"UserGuide/section_7.html","S7D32");坐标写入  圆拉刀-通磨槽
+	DEF SHALUN_TOP_TO_SIDE=(R///$85758,$85758,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[387]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_7.html","S7D34");砂轮中心在头架中心上的偏移距离x  圆拉刀-通磨槽
 	DEF MEAS_1ST_DIRECTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/0,0,0/0,0,0//);自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
 	DEF MEAS_1ST_VALUE_X=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[469]"/0,0,0/0,0,0//);测量第一齿齿侧面测量值.X
 	DEF MEAS_TO_WHEEL_AXIS_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[384]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-轴向距离
 	DEF MEAS_TO_WHEEL_AXIS_DIS_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[393]"/0,0,0/0,0,0//);测量基准-测头距离砂轮二-轴向距离
 
-	DEF POS_INPUT_AUTO_Y=(I/*0=$85017,1=$85017/0/$85690,$85690,,/WR4///10,200,202/60,200,15/,"#0fb766"/"UserGuide/section_6.html","S06D36");坐标写入键
-	DEF SHALUN_DIA_PIANYI=(R///$85689,$85689,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[283]"/80,200,202/190,200,60/,"#fff4f1"/"UserGuide/section_6.html","S06D37");通磨-自动计算起点.Y-砂轮直径补偿-测头测量点所在砂轮位置相对当前砂轮起始修整点的偏移
-	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[73]"/0,0,0/260,200,60/"#de8d77"/"UserGuide/section_6.html","S06D38");全长齿升量
+	DEF POS_INPUT_AUTO_Y=(I/*0=$85017,1=$85017/0/$85690,$85690,,/WR4///10,200,202/60,200,15/,"#0fb766"/"UserGuide/section_7.html","S7D35");坐标写入键
+	DEF SHALUN_DIA_PIANYI=(R///$85689,$85689,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[283]"/80,200,202/190,200,60/,"#fff4f1"/"UserGuide/section_7.html","S7D36");通磨-自动计算起点.Y-砂轮直径补偿-测头测量点所在砂轮位置相对当前砂轮起始修整点的偏移
+	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[73]"/0,0,0/260,200,60/"#de8d77"/"UserGuide/section_7.html","S7D37");全长齿升量
 	DEF AUTO_1ST_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[465]"/0,0,0/0,0,0/);自动对刀-第一齿前角实测.Y
 	DEF MEAS_GAN_LENGTH=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[239]"/0,0,0/0,0,0//);测量杆总长
 	DEF MEAS_GAN_ANG=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[358]"/0,0,0/0,0,0//);A轴0度时测量杆和垂直方向的夹角
@@ -1621,9 +1621,9 @@
 	DEF Y_DELTA_1=(R4////WR4//"/NC/_N_NC_GD2_ACX/LADAO[8]"/0,0,0/0,0,0//);第一组齿升量
 	DEF Z_DELTA_1=(R4////WR4//"/NC/_N_NC_GD2_ACX/LADAO[302]"/0,0,0/0,0,0//);第一组齿距
 
-	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR4///10,160,202/70,160,15/,"#0fb766"/"UserGuide/section_6.html","S06D39");坐标写入键
-	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[320]"/10,180,202/120,180,60/,"#fff4f1"/"UserGuide/section_6.html","S06D40");自动计算磨削位_砂轮尖修整起点水平距离Z(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的距离)
-	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[321]"/10,200,202/120,200,60/,"#fff4f1"/"UserGuide/section_6.html","S06D41");自动计算磨削位_砂轮尖到修整起点垂直距离Y(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的垂直距离)
+	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR4///10,160,202/70,160,15/,"#0fb766"/"UserGuide/section_7.html","S7D38");坐标写入键
+	DEF SHALUN_TOP_HOUDU=(R///$86016,$86016,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[320]"/10,180,202/120,180,60/,"#fff4f1"/"UserGuide/section_7.html","S7D39");自动计算磨削位_砂轮尖修整起点水平距离Z(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的距离)
+	DEF SHALUN_TOP_CIGAO=(R///$86017,$86017,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[321]"/10,200,202/120,200,60/,"#fff4f1"/"UserGuide/section_7.html","S7D40");自动计算磨削位_砂轮尖到修整起点垂直距离Y(将齿型沿齿底前角后背长度线处构造为一个梯形后 前角侧齿尖到修整起点的垂直距离)
 	DEF MEAS_QIANJIAO_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[363]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Z(测头需要A轴0度时测量)
 	DEF MEAS_QIANJIAO_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[364]"/0,0,0/0,0,0//);测头中心在前角顶尖接触点的坐标.Y(测头需要A轴0度时测量)
 	DEF BASE_LENGTH_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[326]"/0,0,0/0,0,0//);砂轮1-基准长度(磨杆长度为0时)
@@ -1975,82 +1975,82 @@
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 	DEF C_IM=(R///$85120,$85120,,/WR4//"$AA_IM[C]"/10,110,20/30,110,60/3);C_IM
 
-	DEF GRIND_START=(R///$85155,$85155,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[71]"/360,30,110/460,30,60/,"#d3e8ff"/"UserGuide/section_7.html","S07D01");首齿起始z
+	DEF GRIND_START=(R///$85155,$85155,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[71]"/360,30,110/460,30,60/,"#d3e8ff"/"UserGuide/section_8.html","S8D1");首齿起始z
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,30,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[236]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_7.html","S07D02");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85921,$85921,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[236]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_8.html","S8D2");初始磨削接触位
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,50,15/);坐标写入键
 
-	DEF GRIND_X_INIT=(R///$85968,$85968,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[72]"/360,70,110/460,70,60/,"#d3e8ff"/"UserGuide/section_7.html","S07D03");磨削起点x
+	DEF GRIND_X_INIT=(R///$85968,$85968,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[72]"/360,70,110/460,70,60/,"#d3e8ff"/"UserGuide/section_8.html","S8D3");磨削起点x
 	DEF POS_INPUT_3=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,70,15/);坐标写入键
 
-	DEF GRIND_X_END=(R///$85969,$85969,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[218]"/360,90,110/460,90,60/,"#d3e8ff"/"UserGuide/section_7.html","S07D04");磨削终点x
+	DEF GRIND_X_END=(R///$85969,$85969,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[218]"/360,90,110/460,90,60/,"#d3e8ff"/"UserGuide/section_8.html","S8D4");磨削终点x
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,90,15/);坐标写入键
 
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[68]"/360,110,110/460,110,110/,"#d3e8ff"/"UserGuide/section_7.html","S07D05");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[68]"/360,110,110/460,110,110/,"#d3e8ff"/"UserGuide/section_8.html","S8D5");A轴磨削位
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,110,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[69]"/360,130,110/460,130,110/,"#d3e8ff"/"UserGuide/section_7.html","S07D06");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[69]"/360,130,110/460,130,110/,"#d3e8ff"/"UserGuide/section_8.html","S8D6");B轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,130,15/);坐标写入键
 
-	DEF GRIND_C=(R/0,360//$85984,$85984,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[282]"/360,150,110/460,150,110/,"#d3e8ff"/"UserGuide/section_7.html","S07D07");C轴起始位
+	DEF GRIND_C=(R/0,360//$85984,$85984,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[282]"/360,150,110/460,150,110/,"#d3e8ff"/"UserGuide/section_8.html","S8D7");C轴起始位
 	DEF POS_INPUT_9=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/530,150,15/);坐标写入键
 
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[70]"/360,170,202/460,170,110/,"#fff4f1"/"UserGuide/section_7.html","S07D08");安全抬高  ifIsExternal
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[297]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_7.html","S07D09");c轴安装角
-	DEF GRIND_C_ANG_FIX=(R///$85992,$85992,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[301]"/360,190,110/460,190,110/,"#fff4f1"/"UserGuide/section_7.html","S07D10");圆拉刀-铲背-偶数齿C轴偏置角
-	DEF GRIND_STEP=(R/0,//$85966,$85966,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[219]"/360,210,110/460,210,110/,"#fff4f1"/"UserGuide/section_7.html","S07D11");磨削步距.x
-	DEF LENGTH_CI=(R///$85133,$85133,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[33]"/360,230,110/460,230,60/"#ffa289"/"UserGuide/section_7.html","S07D12");齿厚
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[70]"/360,170,202/460,170,110/,"#fff4f1"/"UserGuide/section_8.html","S8D8");安全抬高
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[297]"/360,190,202/460,190,110/,"#fff4f1"/"UserGuide/section_8.html","S8D9");c轴安装角
+	DEF GRIND_C_ANG_FIX=(R///$85992,$85992,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[301]"/360,190,110/460,190,110/,"#fff4f1"/"UserGuide/section_8.html","S8D10");圆拉刀-铲背-偶数齿C轴偏置角
+	DEF GRIND_STEP=(R/0,//$85966,$85966,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[219]"/360,210,110/460,210,110/,"#fff4f1"/"UserGuide/section_8.html","S8D11");磨削步距.x
+	DEF LENGTH_CI=(R///$85133,$85133,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[33]"/360,230,110/460,230,60/"#ffa289"/"UserGuide/section_8.html","S8D12");齿厚
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[249]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_7.html","S07D13");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[206]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_7.html","S07D14");磨削起始Y偏置
-	DEF GRIND_BUCHANG_Z_QIAN=(R///$85950,$85950,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[138]"/360,290,110/460,290,60/,"#e1ffe3"/"UserGuide/section_7.html","S07D15");长度补偿——前
-	DEF GRIND_BUCHANG_Z_HOU=(R///$85951,$85951,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[139]"/360,310,110/460,310,60/,"#e1ffe3"/"UserGuide/section_7.html","S07D16");长度补偿——后
-	DEF GRIND_BUCHANG_X=(R///$85949,$85949,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[140]"/360,330,110/460,330,60/,"#e1ffe3"/"UserGuide/section_7.html","S07D17");X向偏移
-	DEF GRIND_X_ANG=(R///$85995,$85995,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[217]"/350,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_7.html","S07D18");铲背-X向补偿系数(当前齿总齿升量成系数就是当前齿x偏移量)
-	DEF GRIND_C_FIX=(R///$85991,$85991,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[300]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_7.html","S07D19");C轴起始位调整
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[249]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_8.html","S8D13");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[206]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_8.html","S8D14");磨削起始Y偏置
+	DEF GRIND_BUCHANG_Z_QIAN=(R///$85950,$85950,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[138]"/360,290,110/460,290,60/,"#e1ffe3"/"UserGuide/section_8.html","S8D15");长度补偿——前
+	DEF GRIND_BUCHANG_Z_HOU=(R///$85951,$85951,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[139]"/360,310,110/460,310,60/,"#e1ffe3"/"UserGuide/section_8.html","S8D16");长度补偿——后
+	DEF GRIND_BUCHANG_X=(R///$85949,$85949,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[140]"/360,330,110/460,330,60/,"#e1ffe3"/"UserGuide/section_8.html","S8D17");X向偏移
+	DEF GRIND_X_ANG=(R///$85995,$85995,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[217]"/350,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_8.html","S8D18");铲背-X向补偿系数(当前齿总齿升量成系数就是当前齿x偏移量)
+	DEF GRIND_C_FIX=(R///$85991,$85991,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[300]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_8.html","S8D19");C轴起始位调整
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[110]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_7.html","S07D20");磨削齿距模式(0测量齿距/1标准齿距)
+	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_8.html","S8D20");磨削齿距模式(0测量齿距/1标准齿距)
 
-	DEF CISHENG_ENABLE=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/PROCESS[26]"/180,10,202/260,10,70/,"#ffc5c5"/"UserGuide/section_7.html","S07D21");铲背加工-是否有齿升量-0没有/1有
-	DEF CISHENG_MODE=(I/*0=$85262,1=$85215,2=$85195//$85673,$85673,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[405]"/180,30,202/260,30,70/,"#ffc5c5"/"UserGuide/section_7.html","S07D22");铲背-齿升量模式(0后角测量/1前角测量/2标准)
-	DEF JINDAO_MODE=(I/*0=$85614,1=$85615,-1=$85616//$85613,$85613,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[503]"/180,50,202/260,50,70/,"#ffc5c5"/"UserGuide/section_7.html","S07D36");平拉刀铲背进刀方向(0_Y向下/1_X向正/-1_X向负)
+	DEF CISHENG_ENABLE=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/PROCESS[26]"/180,10,202/260,10,70/,"#ffc5c5"/"UserGuide/section_8.html","S8D21");铲背加工-是否有齿升量-0没有/1有
+	DEF CISHENG_MODE=(I/*0=$85262,1=$85215,2=$85195//$85673,$85673,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[405]"/180,30,202/260,30,70/,"#ffc5c5"/"UserGuide/section_8.html","S8D22");铲背-齿升量模式(0后角测量/1前角测量/2标准)
+	DEF JINDAO_MODE=(I/*0=$85614,1=$85615,-1=$85616//$85613,$85613,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[503]"/180,50,202/260,50,70/,"#ffc5c5"/"UserGuide/section_8.html","S8D23");平拉刀铲背进刀方向(0_Y向下/1_X向正/-1_X向负)
 	DEF JINDAO_MODE_DISPLAY=(I////WR4,ac4//"/NC/_N_NC_GD2_ACX/LADAO[502]"/0,0,0/0,0,0//);平拉刀铲背进刀方向设置参数显示(0无1有)
 
-	DEF CANBEI_DIRECTION=(I/*0=$85136,1=$85137//$85135,$85135,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/LADAO[513]"/180,70,100/260,70,70/,"#ffc5c5"/);圆拉刀-铲背-铲背方向(0C向/1C轴方向)
-	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/180,90,100/260,90,70/,"#ffc5c5"/);螺旋槽-分度角模式(0标准1测量)
-	DEF TOUSHU=(I/0,50//$85102,$85102/WR4,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/180,110,202/260,110,70/,"#7cacdfff"/);工件头数,最大50头
+	DEF CANBEI_DIRECTION=(I/*0=$85136,1=$85137//$85135,$85135,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/LADAO[513]"/180,70,100/260,70,70/,"#ffc5c5"/"UserGuide/section_8.html","S8D24");圆拉刀-铲背-铲背方向(0C向/1C轴方向)
+	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/180,90,100/260,90,70/,"#ffc5c5"/"UserGuide/section_8.html","S8D25");螺旋槽-分度角模式(0标准1测量)
+	DEF TOUSHU=(I/0,50//$85102,$85102/WR4,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/180,110,202/260,110,70/,"#7cacdfff"/"UserGuide/section_8.html","S8D26");工件头数,最大50头
 
 	;DEF Z_POSITION_CURR=(R///$85937,$85937,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[71]"/10,260,202/130,260,60//"UserGuide/section_7.html","S07D23");首齿当前.Z
 	;DEF Y_POSITION_CURR=(R///$85938,$85938,,/WR1//"/NC/_N_NC_GD2_ACX/GRIND_RESULT[601]"/10,280,202/130,280,60//"UserGuide/section_7.html","S07D24");首齿当前.Y
 
-	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[98]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_7.html","S07D25");新砂轮修整后校准磨削位
-	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[99]"/10,310,202/130,310,60//"UserGuide/section_7.html","S07D26");实际首齿初始.Z
-	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[100]"/10,330,202/130,330,60//"UserGuide/section_7.html","S07D27");实际首齿初始.Y
-	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[118]"/10,350,202/130,350,60//"UserGuide/section_7.html","S07D28");当前砂轮直径
+	DEF AUTO_CALC=(I/*0=$85013,1=$85014//$85939,$85939,,/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[98]"/10,290,120/130,290,30/"#00FF00"/"UserGuide/section_8.html","S8D27");新砂轮修整后校准磨削位
+	DEF Z_POSITION_ACT=(R///$85940,$85940,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[99]"/10,310,202/130,310,60//"UserGuide/section_8.html","S8D28");实际首齿初始.Z
+	DEF Y_POSITION_ACT=(R///$85941,$85941,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[100]"/10,330,202/130,330,60//"UserGuide/section_8.html","S8D29");实际首齿初始.Y
+	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR1//"/NC/_N_NC_GD2_ACX/TECH_ADDED[118]"/10,350,202/130,350,60//"UserGuide/section_8.html","S8D30");当前砂轮直径
 	DEF WHEEL_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/0,0,0/0,0,0/);砂轮当前直径
 
 	DEF POS_INPUT_AUTO_MSG=(I///$85688,$85688,,/WR1///10,140,202/0,0,0/);MSG
-	DEF POS_INPUT_AUTO_Z=(I/*0=$85017,1=$85017/0/$85675,$85675,,/WR2///10,160,202/60,160,15/,"#0fb766"/"UserGuide/section_7.html","S07D29");坐标写入键
+	DEF POS_INPUT_AUTO_Z=(I/*0=$85017,1=$85017/0/$85675,$85675,,/WR2///10,160,202/60,160,15/,"#0fb766"/"UserGuide/section_8.html","S8D31");坐标写入键
 	DEF AUTO_1ST_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[464]"/0,0,0/0,0,0/);自动对刀-第一齿前角实测.Z
 	DEF MEAS_RAD=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[37]"/0,0,0/0,0,0//);测头半径
 	DEF MEAS_TO_WHEEL_DIA_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[383]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-径向距离
 	DEF MEAS_TO_WHEEL_DIA_DIS_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[392]"/0,0,0/0,0,0//);测量基准-测头距离砂轮二-径向距离
 	DEF WHEEL_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[285]"/0,0,0/0,0,0/);砂轮选择(0砂轮一/1砂轮二)
 
-	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,180,202/60,180,15/,"#0fb766"/"UserGuide/section_7.html","S07D30");坐标写入键
-	DEF SHALUN_JIZUN_HOUDU=(R///$85687,$85687,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[474]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_7.html","S07D31");通磨-自动计算起点.X-测头测量点距离砂轮中心磨削位置偏移距离x
-	DEF POS_INPUT_AUTO_X_LABEL=(I///$85662,$85662,,/WR4///10,180,202/0,0,0/);坐标写入 
-	DEF SHALUN_TOP_TO_SIDE=(R///$85758,$85758,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[475]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_7.html","S07D32");砂轮中心在头架中心上的偏移距离x  圆拉刀
+	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,180,202/60,180,15/,"#0fb766"/"UserGuide/section_8.html","S8D32");坐标写入键
+	DEF SHALUN_JIZUN_HOUDU=(R///$85687,$85687,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[474]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_8.html","S8D33");通磨-自动计算起点.X-测头测量点距离砂轮中心磨削位置偏移距离x
+	DEF POS_INPUT_AUTO_X_LABEL=(I///$85662,$85662,,/WR4///10,180,202/0,0,0//"UserGuide/section_8.html","S8D32");坐标写入 
+	DEF SHALUN_TOP_TO_SIDE=(R///$85758,$85758,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[475]"/80,180,202/190,180,60/,"#fff4f1"/"UserGuide/section_8.html","S8D34");砂轮中心在头架中心上的偏移距离x  圆拉刀
 	DEF MEAS_1ST_DIRECTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/0,0,0/0,0,0//);自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
 	DEF MEAS_1ST_VALUE_X=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[469]"/0,0,0/0,0,0//);测量第一齿齿侧面测量值.X
 	DEF MEAS_TO_WHEEL_AXIS_DIS_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[384]"/0,0,0/0,0,0//);测量基准-测头距离砂轮一-轴向距离
 	DEF MEAS_TO_WHEEL_AXIS_DIS_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[393]"/0,0,0/0,0,0//);测量基准-测头距离砂轮二-轴向距离
 
-	DEF POS_INPUT_AUTO_Y=(I/*0=$85017,1=$85017/0/$85690,$85690,,/WR2///10,200,202/60,200,15/,"#0fb766"/"UserGuide/section_7.html","S07D33");坐标写入键
-	DEF SHALUN_DIA_PIANYI=(R///$85689,$85689,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[284]"/80,200,202/190,200,60/,"#fff4f1"/"UserGuide/section_7.html","S07D34");通磨-自动计算起点.Y-砂轮直径补偿-测头测量点所在砂轮位置相对当前砂轮起始修整点的偏移
-	DEF CISHENG_AMOUNT_REAL=(R4///$85971,$85971,,/WR1///0,0,0/260,200,60/"#de8d77"/"UserGuide/section_7.html","S07D35");全长齿升量
+	DEF POS_INPUT_AUTO_Y=(I/*0=$85017,1=$85017/0/$85690,$85690,,/WR2///10,200,202/60,200,15/,"#0fb766"/"UserGuide/section_8.html","S8D35");坐标写入键
+	DEF SHALUN_DIA_PIANYI=(R///$85689,$85689,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[284]"/80,200,202/190,200,60/,"#fff4f1"/"UserGuide/section_8.html","S8D36");通磨-自动计算起点.Y-砂轮直径补偿-测头测量点所在砂轮位置相对当前砂轮起始修整点的偏移
+	DEF CISHENG_AMOUNT_REAL=(R4///$85971,$85971,,/WR1///0,0,0/260,200,60/"#de8d77"/"UserGuide/section_8.html","S8D37");全长齿升量
 	DEF CISHENG_AMOUNT=(R4////WR4//"/NC/_N_NC_GD2_ACX/LADAO[73]"/0,0,0/0,0,0/);全长齿升量
 	DEF AUTO_1ST_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[465]"/0,0,0/0,0,0/);自动对刀-第一齿前角实测.Y
 	DEF MEAS_GAN_LENGTH=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[239]"/0,0,0/0,0,0//);测量杆总长
@@ -2327,37 +2327,37 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF Z_POSITION_INIT=(R///$85177,$85177,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[141]"/360,40,110/460,40,60/,"#d3e8ff"/"UserGuide/section_8.html","S08D01");起点Z
+	DEF Z_POSITION_INIT=(R///$85177,$85177,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[141]"/360,40,110/460,40,60/,"#d3e8ff"/"UserGuide/section_9.html","S9D1");起点Z
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,40,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85935,$85935,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[146]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_8.html","S08D02");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85935,$85935,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[146]"/360,60,202/460,60,60/,"#d3e8ff"/"UserGuide/section_9.html","S9D2");初始磨削接触位
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,60,15/);坐标写入键
 
-	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[143]"/360,80,110/460,80,60/,"#d3e8ff"/"UserGuide/section_8.html","S08D03");齿形初始位x
+	DEF GRIND_START=(R///$85922,$85922,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[143]"/360,80,110/460,80,60/,"#d3e8ff"/"UserGuide/section_9.html","S9D3");齿形初始位x
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,80,15/);坐标写入键
 
-	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[144]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_8.html","S08D04");齿形磨削终点.X
+	DEF GRIND_END=(R///$85923,$85923,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[144]"/360,100,110/460,100,60/,"#d3e8ff"/"UserGuide/section_9.html","S9D4");齿形磨削终点.X
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,100,15/);坐标写入键
 
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[147]"/360,120,110/460,120,110/,"#d3e8ff"/"UserGuide/section_8.html","S08D05");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[147]"/360,120,110/460,120,110/,"#d3e8ff"/"UserGuide/section_9.html","S9D5");A轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,120,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[148]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_8.html","S08D06");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[148]"/360,140,110/460,140,110/,"#d3e8ff"/"UserGuide/section_9.html","S9D6");B轴磨削位
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,140,15/);坐标写入键
 
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[145]"/360,170,202/460,170,110/,"#fff4f1"/"UserGuide/section_8.html","S08D07");安全抬高  ifIsExternal
-	DEF GRIND_LENGTH=(R/0,//$85196,$85196,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[142]"/360,190,110/460,190,110/,"#fff4f1"/"UserGuide/section_8.html","S08D08");磨削长度.Z
-	DEF GRIND_STEP=(R/0,//$85197,$85197,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[149]"/360,210,110/460,210,110/,"#fff4f1"/"UserGuide/section_8.html","S08D09");磨削步距.Z
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[299]"/360,230,202/460,230,110/,"#fff4f1"/"UserGuide/section_8.html","S08D10");c轴安装角
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[145]"/360,170,202/460,170,110/,"#fff4f1"/"UserGuide/section_9.html","S9D7");安全抬高
+	DEF GRIND_LENGTH=(R/0,//$85196,$85196,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[142]"/360,190,110/460,190,110/,"#fff4f1"/"UserGuide/section_9.html","S9D8");磨削长度.Z
+	DEF GRIND_STEP=(R/0,//$85197,$85197,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[149]"/360,210,110/460,210,110/,"#fff4f1"/"UserGuide/section_9.html","S9D9");磨削步距.Z
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[299]"/360,230,202/460,230,110/,"#fff4f1"/"UserGuide/section_9.html","S9D10");c轴安装角
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[251]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_8.html","S08D11");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[210]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_8.html","S08D12");磨削起始Y偏置
-	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[151]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_8.html","S08D13");磨削x向锥度调整
-	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[177]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_8.html","S08D14");磨削x向补偿角度
-	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[218]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_8.html","S08D15");磨削z向补偿角度
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[251]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D11");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[210]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D12");磨削起始Y偏置
+	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[151]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D13");磨削x向锥度调整
+	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[177]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D14");磨削x向补偿角度
+	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[218]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D15");磨削z向补偿角度
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[150]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF GRIND_POS=(I/*1=$85953,-1=$85954//$85952,$85952,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[152]"/360,10,202/460,10,70/,"#ffc5c5"/"UserGuide/section_8.html","S08D16");齿平面磨-平面位置(1首齿/-1尾齿)
+	DEF GRIND_POS=(I/*1=$85953,-1=$85954//$85952,$85952,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[152]"/360,10,202/460,10,70/,"#ffc5c5"/"UserGuide/section_9.html","S9D16");齿平面磨-平面位置(1首齿/-1尾齿)
 
 	DEF GRIND_DIERCTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[99]"/0,0,0/0,0,0/);加工方向(1从左到右/-1从右到左)
 	DEF SLOT_AMOUNT=(I////WR4//"/NC/_N_NC_GD2_ACX/RING[2]"/0,0,0/0,0,0/);总槽数
@@ -2365,11 +2365,11 @@
 	DEF LAST_CIJU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[368]"/0,0,0/0,0,0/);最后一组数据-齿距
 	DEF MEASURE_POS_FRIST=(R////WR4//"/NC/_N_NC_GD2_ACX/MEASURE_RESULT[1351]"/0,0,0/0,0,0/);第一齿前角测量位置.Z
 	DEF MEASURE_POS_LAST=(R////WR4///0,0,0/0,0,0/);最后齿前角测量位置.Z
-	DEF WEICI_Z_BUCHANG_BIAOZUN=(R///$85997,$85997,,/WR1///10,310,202/130,310,60//"UserGuide/section_8.html","S08D17");尾齿标准补偿.Z
-	DEF WEICI_Z_BUCHANG_CELIANG=(R///$85998,$85998,,/WR1///10,330,202/130,330,60//"UserGuide/section_8.html","S08D18");尾齿测量补偿.z
-	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[73]"/10,350,110/130,350,60//"UserGuide/section_8.html","S08D19");全长齿升量
+	DEF WEICI_Z_BUCHANG_BIAOZUN=(R///$85997,$85997,,/WR1///10,310,202/130,310,60//"UserGuide/section_9.html","S9D17");尾齿标准补偿.Z
+	DEF WEICI_Z_BUCHANG_CELIANG=(R///$85998,$85998,,/WR1///10,330,202/130,330,60//"UserGuide/section_9.html","S9D18");尾齿测量补偿.z
+	DEF CISHENG_AMOUNT=(R4///$85971,$85971,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[73]"/10,350,110/130,350,60//"UserGuide/section_9.html","S9D19");全长齿升量
 
-	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[238]"/200,350,202/280,350,60//"UserGuide/section_8.html","S08D20");当前磨削接触位Y
+	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[238]"/200,350,202/280,350,60//"UserGuide/section_9.html","S9D20");当前磨削接触位Y
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
@@ -2455,37 +2455,37 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF Z_POSITION_INIT=(R///$85964,$85964,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[164]"/360,10,110/460,10,60/,"#d3e8ff"/"UserGuide/section_9.html","S09D01");起点Z
+	DEF Z_POSITION_INIT=(R///$85964,$85964,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[164]"/360,10,110/460,10,60/,"#d3e8ff"/"UserGuide/section_10.html","S10D1");起点Z
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,10,15/);坐标写入键
 
-	DEF Z_POSITION_END=(R///$85965,$85965,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[165]"/360,30,110/460,30,60/,"#d3e8ff"/"UserGuide/section_9.html","S09D02");终点Z
+	DEF Z_POSITION_END=(R///$85965,$85965,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[165]"/360,30,110/460,30,60/,"#d3e8ff"/"UserGuide/section_10.html","S10D2");终点Z
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,30,15/);坐标写入键
 
-	DEF Y_POSITION_INIT=(R///$85935,$85935,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[168]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_9.html","S09D03");初始磨削接触位
+	DEF Y_POSITION_INIT=(R///$85935,$85935,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[168]"/360,50,202/460,50,60/,"#d3e8ff"/"UserGuide/section_10.html","S10D3");初始磨削接触位
 	DEF POS_INPUT_3=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,50,15/);坐标写入键
 
-	DEF GRIND_START=(R///$85968,$85968,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[166]"/360,70,110/460,70,60/,"#d3e8ff"/"UserGuide/section_9.html","S09D04");齿形初始位x
+	DEF GRIND_START=(R///$85968,$85968,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[166]"/360,70,110/460,70,60/,"#d3e8ff"/"UserGuide/section_10.html","S10D4");齿形初始位x
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,70,15/);坐标写入键
 
-	DEF GRIND_END=(R///$85969,$85969,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[174]"/360,90,110/460,90,60/,"#d3e8ff"/"UserGuide/section_9.html","S09D05");齿形磨削终点.X
+	DEF GRIND_END=(R///$85969,$85969,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[174]"/360,90,110/460,90,60/,"#d3e8ff"/"UserGuide/section_10.html","S10D5");齿形磨削终点.X
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,90,15/);坐标写入键
 
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[169]"/360,110,110/460,110,110/,"#d3e8ff"/"UserGuide/section_9.html","S09D06");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[169]"/360,110,110/460,110,110/,"#d3e8ff"/"UserGuide/section_10.html","S10D6");A轴磨削位
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,110,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[170]"/360,130,110/460,130,110/,"#d3e8ff"/"UserGuide/section_9.html","S09D07");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[170]"/360,130,110/460,130,110/,"#d3e8ff"/"UserGuide/section_10.html","S10D7");B轴磨削位
 	DEF POS_INPUT_8=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,130,15/);坐标写入键
 
-	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[300]"/360,160,202/460,160,110/,"#fff4f1"/"UserGuide/section_9.html","S09D08");c轴安装角
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[167]"/360,180,202/460,180,110/,"#fff4f1"/"UserGuide/section_9.html","S09D09");安全抬高  ifIsExternal
-	DEF GRIND_STEP=(R/0,//$85966,$85966,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[171]"/360,200,110/460,200,110/,"#fff4f1"/"UserGuide/section_9.html","S09D10");磨削步距.x
+	DEF GRIND_C_INIT=(R/0,360//$85993,$85993,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[300]"/360,160,202/460,160,110/,"#fff4f1"/"UserGuide/section_10.html","S10D8");c轴安装角
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[167]"/360,180,202/460,180,110/,"#fff4f1"/"UserGuide/section_10.html","S10D9");安全抬高
+	DEF GRIND_STEP=(R/0,//$85966,$85966,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[171]"/360,200,110/460,200,110/,"#fff4f1"/"UserGuide/section_10.html","S10D10");磨削步距.x
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[252]"/360,230,202/460,230,110/,"#e1ffe3"/"UserGuide/section_9.html","S09D11");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[211]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_9.html","S09D12");磨削起始Y偏置
-	DEF GRIND_ZUIDU=(R///$85967,$85967,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[173]"/360,270,110/460,270,110/,"#e1ffe3"/"UserGuide/section_9.html","S09D13");磨削Y向锥度调整
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[252]"/360,230,202/460,230,110/,"#e1ffe3"/"UserGuide/section_10.html","S10D11");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[211]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_10.html","S10D12");磨削起始Y偏置
+	DEF GRIND_ZUIDU=(R///$85967,$85967,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[173]"/360,270,110/460,270,110/,"#e1ffe3"/"UserGuide/section_10.html","S10D13");磨削Y向锥度调整
 	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[172]"/0,0,0/0,0,0/);修整齿形偏转角度
 
-	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[239]"/200,350,202/280,350,60//"UserGuide/section_9.html","S09D14");当前磨削接触位Y
+	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[239]"/200,350,202/280,350,60//"UserGuide/section_10.html","S10D14");当前磨削接触位Y
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
@@ -2566,14 +2566,14 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF CYCLE_2=(R///$85282,$85282,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[241]"/360,10,110/460,10,60//"UserGuide/section_10.html","S10D01");圆心-x
-	DEF CYCLE_3=(R///$85283,$85283,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[242]"/360,30,110/460,30,60//"UserGuide/section_10.html","S10D02");圆心-Y
-	DEF CYCLE_1=(R///$85281,$85281,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[240]"/360,50,110/460,50,60//"UserGuide/section_10.html","S10D03");圆心-z
-	DEF CYCLE_4=(R///$85284,$85284,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[243]"/350,80,120/460,80,60//"UserGuide/section_10.html","S10D04");磨削起点-z
-	DEF CYCLE_5=(R///$85285,$85285,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[244]"/360,110,110/460,110,60//"UserGuide/section_10.html","S10D05");磨削深度-y
-	DEF CYCLE_6=(R///$85286,$85286,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[245]"/360,130,110/460,130,60//"UserGuide/section_10.html","S10D06");磨削圈数
-	DEF CYCLE_7=(R///$85924,$85924,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[255]"/360,160,110/460,160,60//"UserGuide/section_10.html","S10D07");A轴磨削位
-	DEF CYCLE_8=(R///$85925,$85925,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[256]"/360,180,110/460,180,60//"UserGuide/section_10.html","S10D08");B轴磨削位
+	DEF CYCLE_2=(R///$85282,$85282,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[241]"/360,10,110/460,10,60//"UserGuide/section_11.html","S11D1");圆心-x
+	DEF CYCLE_3=(R///$85283,$85283,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[242]"/360,30,110/460,30,60//"UserGuide/section_11.html","S11D2");圆心-Y
+	DEF CYCLE_1=(R///$85281,$85281,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[240]"/360,50,110/460,50,60//"UserGuide/section_11.html","S11D3");圆心-z
+	DEF CYCLE_4=(R///$85284,$85284,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[243]"/350,80,120/460,80,60//"UserGuide/section_11.html","S11D4");磨削起点-z
+	DEF CYCLE_5=(R///$85285,$85285,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[244]"/360,110,110/460,110,60//"UserGuide/section_11.html","S11D5");磨削深度-y
+	DEF CYCLE_6=(R///$85286,$85286,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[245]"/360,130,110/460,130,60//"UserGuide/section_11.html","S11D6");磨削圈数
+	DEF CYCLE_7=(R///$85924,$85924,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[255]"/360,160,110/460,160,60//"UserGuide/section_11.html","S11D7");A轴磨削位
+	DEF CYCLE_8=(R///$85925,$85925,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[256]"/360,180,110/460,180,60//"UserGuide/section_11.html","S11D8");B轴磨削位
 
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
@@ -2600,62 +2600,62 @@
 	DEF B_IM=(R///$85121,$85121,,/WR1,ac4//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 	DEF C_IM=(R///$85120,$85120,,/WR1,ac4//"$AA_IM[C]"/10,110,20/30,110,60/3);C_IM
 
-	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[312]"/200,10,100/280,10,60/,"#ffc5c5"/);加工是否斜向进刀(0否1是)
-	DEF PITCH_MODE=(I/*0=$85096,1=$85097//$85095,$85095,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[302]"/200,30,100/280,30,60/,"#ffc5c5"/);螺旋槽-导程模式(0标准导程、1测量导程)
-	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/200,50,100/280,50,60/,"#ffc5c5"/);螺旋槽-分度角模式(0标准1测量)
+	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[312]"/200,10,100/280,10,60/,"#ffc5c5"/"UserGuide/section_12.html","S12D1");加工是否斜向进刀(0否1是)
+	DEF PITCH_MODE=(I/*0=$85096,1=$85097//$85095,$85095,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[302]"/200,30,100/280,30,60/,"#ffc5c5"/"UserGuide/section_12.html","S12D2");螺旋槽-导程模式(0标准导程、1测量导程)
+	DEF DIVIDE_MODE=(I/*0=$85096,1=$85097//$85072,$85072,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[509]"/200,50,100/280,50,60/,"#ffc5c5"/"UserGuide/section_12.html","S12D3");螺旋槽-分度角模式(0标准1测量)
 	;DEF HELIX_MODE=(I/*0=$85096,1=$85097//$85071,$85071,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[508]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽-螺旋角模式(0标准1测量)
-	DEF JINDAO_MODE=(I/*0=$85114,1=$85115//$85113,$85113,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[511]"/200,70,100/280,70,60/,"#ffc5c5"/);螺旋槽侧面进刀模式(0:Z向/1:X向)
-	DEF GRIND_ZUIDU_Y=(R///$85913,$85913,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[517]"/200,90,100/280,90,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D06");螺旋槽-轴向锥度角.Y
+	DEF JINDAO_MODE=(I/*0=$85114,1=$85115//$85113,$85113,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/LADAO[511]"/200,70,100/280,70,60/,"#ffc5c5"/"UserGuide/section_12.html","S12D4");螺旋槽侧面进刀模式(0:Z向/1:X向)
+	DEF GRIND_ZUIDU_Y=(R///$85913,$85913,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[517]"/200,90,100/280,90,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D5");螺旋槽-轴向锥度角.Y
 
-	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D01");螺纹旋向
-	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D02");工件头数,最大50头
-	DEF VAR7=(R3/0,//$85104,$85104,$85043,/WR2,ac4/"panel_1_6_chs.png"/"/NC/_N_NC_GD2_ACX/INI[5]"/360,50,202/460,50,60/,"#7cacdfff"/"UserGuide/section_11.html","S11D03");工件螺距输入
+	DEF SCREW_R=(I/*0=$85124,1=$85125//$85103,$85103,,/WR2,ac4/"panel_1_4_chs.png"/"/NC/_N_NC_GD2_ACX/INI[1]"/360,10,100/460,10,60/,"#7cacdfff"/"UserGuide/section_12.html","S12D6");螺纹旋向
+	DEF VAR6=(I/0,50//$85102,$85102,$85051,/WR2,ac4/"panel_1_5_chs.png"/"/NC/_N_NC_GD2_ACX/WORK[1]"/360,30,202/460,30,60/,"#7cacdfff"/"UserGuide/section_12.html","S12D7");工件头数,最大50头
+	DEF VAR7=(R3/0,//$85104,$85104,$85043,/WR2,ac4/"panel_1_6_chs.png"/"/NC/_N_NC_GD2_ACX/INI[5]"/360,50,202/460,50,60/,"#7cacdfff"/"UserGuide/section_12.html","S12D8");工件螺距输入
 	DEF CAO_COUNT=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[259]"/0,0,0/0,0,0//);圆拉刀-槽数
 
-	DEF VAR8=(R3///$85108,$85108,,/WR2,ac4/"panel_1_7_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[242]"/360,70,202/460,70,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D04");工件起点
+	DEF VAR8=(R3///$85108,$85108,,/WR2,ac4/"panel_1_7_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[242]"/360,70,202/460,70,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D9");工件起点
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,70,15/);坐标写入键
 
-	DEF X_CENTER=(R///$85180,$85180,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[258]"/360,90,202/460,90,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D06");工件中心位置X
+	DEF X_CENTER=(R///$85180,$85180,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[258]"/360,90,202/460,90,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D5");工件中心位置X
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,90,15/);坐标写入键
 
-	DEF WHELL_POS_INI=(R///$85169,$85169,,/WR2,ac4/"panel_1_24_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[247]"/350,110,202/460,110,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D08");初始磨削接触位(对刀完成后磨削接触位)
+	DEF WHELL_POS_INI=(R///$85169,$85169,,/WR2,ac4/"panel_1_24_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[247]"/350,110,202/460,110,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D10");初始磨削接触位(对刀完成后磨削接触位)
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,110,15/);坐标写入键
 
-	DEF INITANG=(R/0,360//$85176,$85176,$85042,/WR2,ac4//"/NC/_N_NC_GD2_ACX/TOOL_SET[5]"/360,130,202/460,130,60/,"#d3e8ff"/"UserGuide/section_11.html","S11D07");头架初始角
+	DEF INITANG=(R/0,360//$85176,$85176,$85042,/WR2,ac4//"/NC/_N_NC_GD2_ACX/TOOL_SET[5]"/360,130,202/460,130,60/,"#d3e8ff"/"UserGuide/section_12.html","S12D11");头架初始角
 	DEF POS_INPUT_3=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,130,15/);坐标写入键
 
-	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[244]"/360,150,110/460,150,110/,"#d3e8ff"/"UserGuide/section_11.html","S11D12");A轴磨削位
+	DEF GRIND_A=(R///$85924,$85924,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[244]"/360,150,110/460,150,110/,"#d3e8ff"/"UserGuide/section_12.html","S12D12");A轴磨削位
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,150,15/);坐标写入键
 
-	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[245]"/360,170,110/460,170,110/,"#d3e8ff"/"UserGuide/section_11.html","S11D14");B轴磨削位
+	DEF GRIND_B=(R///$85925,$85925,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[245]"/360,170,110/460,170,110/,"#d3e8ff"/"UserGuide/section_12.html","S12D13");B轴磨削位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,170,15/);坐标写入键
 
-	DEF GRIND_SAFE=(R/0,//$85172,$85172,,/WR2,ac4/"panel_1_23_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[249]"/360,190,202/460,190,60/,"#fff4f1"/"UserGuide/section_11.html","S11D05");磨削安全位置
-	DEF XIE_ANG=(R///$85945,$85945,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[313]"/360,210,202/460,210,60/,"#fff4f1"/);斜线进刀角度
+	DEF GRIND_SAFE=(R/0,//$85172,$85172,,/WR2,ac4/"panel_1_23_chs.png"/"/NC/_N_NC_GD2_ACX/TECHNOLOGY[249]"/360,190,202/460,190,60/,"#fff4f1"/"UserGuide/section_12.html","S12D14");磨削安全位置
+	DEF XIE_ANG=(R///$85945,$85945,,/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[313]"/360,210,202/460,210,60/,"#fff4f1"/"UserGuide/section_12.html","S12D15");斜线进刀角度
 
-	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[285]"/360,230,202/460,230,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D09");磨削起始Z偏置
-	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[246]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D10");磨削起始Y偏置
-	DEF X_INIT_UP=(R///$85192,$85192,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[516]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D10");螺旋槽-起始偏置X
+	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[285]"/360,230,202/460,230,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D16");磨削起始Z偏置
+	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[246]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D17");磨削起始Y偏置
+	DEF X_INIT_UP=(R///$85192,$85192,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[516]"/360,270,202/460,270,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D17");螺旋槽-起始偏置X
 
-	DEF Z_BUCHANG_START=(R///$85178,$85178,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[507]"/360,290,202/460,290,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D11");起点补偿.z
-	DEF Z_BUCHANG_END=(R///$85179,$85179,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[243]"/360,310,202/460,310,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D11");终点补偿.z
-	DEF GRIND_A_ADDON=(R///$85987,$85987,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[284]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D13");升角补偿.A
-	DEF GRIND_B_ADDON=(R///$85994,$85994,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[303]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_11.html","S11D15");升角补偿.B
+	DEF Z_BUCHANG_START=(R///$85178,$85178,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[507]"/360,290,202/460,290,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D18");起点补偿.z
+	DEF Z_BUCHANG_END=(R///$85179,$85179,,$85043/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[243]"/360,310,202/460,310,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D18");终点补偿.z
+	DEF GRIND_A_ADDON=(R///$85987,$85987,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[284]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D19");升角补偿.A
+	DEF GRIND_B_ADDON=(R///$85994,$85994,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[303]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_12.html","S12D20");升角补偿.B
 
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[298]"/360,350,120/460,350,110//"UserGuide/section_11.html","S11D16");修整齿形偏转角度
+	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[298]"/360,350,120/460,350,110//"UserGuide/section_12.html","S12D21");修整齿形偏转角度
 
-	DEF SIZUI=(I/*0=$85013,1=$85014//$86000,$86000,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[1]"/10,150,110/120,150,30//"UserGuide/section_11.html","S11D17");螺纹0/丝锥1
-	DEF CAOSHU=(I/0,//$86001,$86001,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[2]"/10,170,210/120,170,60//"UserGuide/section_11.html","S11D18");槽数
-	DEF CAO_TYPE=(I/*0=$86002,1=$86003//$86012,$86012,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[3]"/10,190,210/120,190,60//"UserGuide/section_11.html","S11D19");直槽0/螺旋槽1
-	DEF LUOXUANG_ORI=(I/*0=$86005,1=$86006//$86004,$86004,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[4]"/10,210,210/120,210,60//"UserGuide/section_11.html","S11D20");螺旋槽右旋0/左旋1
-	DEF SHENGJIAO_DU=(R/0,90//$85055,$86007,,$85042/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[5]"/10,230,210/120,230,110//"UserGuide/section_11.html","S11D21");度
-	DEF CAN_XISHU=(R/0,//$86013,$86013,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[15]"/10,250,210/120,250,60//);铲磨比例系数
-	DEF CAN_CANBEI=(R/0,//$86014,$86014,,$85043/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[16]"/10,270,210/120,270,110//);铲磨量
+	DEF SIZUI=(I/*0=$85013,1=$85014//$86000,$86000,,/WR2,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[1]"/10,150,110/120,150,30//"UserGuide/section_12.html","S12D22");螺纹0/丝锥1
+	DEF CAOSHU=(I/0,//$86001,$86001,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[2]"/10,170,210/120,170,60//"UserGuide/section_12.html","S12D23");槽数
+	DEF CAO_TYPE=(I/*0=$86002,1=$86003//$86012,$86012,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[3]"/10,190,210/120,190,60//"UserGuide/section_12.html","S12D24");直槽0/螺旋槽1
+	DEF LUOXUANG_ORI=(I/*0=$86005,1=$86006//$86004,$86004,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[4]"/10,210,210/120,210,60//"UserGuide/section_12.html","S12D25");螺旋槽右旋0/左旋1
+	DEF SHENGJIAO_DU=(R/0,90//$85055,$86007,,$85042/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[5]"/10,230,210/120,230,110//"UserGuide/section_12.html","S12D26");度
+	DEF CAN_XISHU=(R/0,//$86013,$86013,,/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[15]"/10,250,210/120,250,60//"UserGuide/section_12.html","S12D27");铲磨比例系数
+	DEF CAN_CANBEI=(R/0,//$86014,$86014,,$85043/WR4,ac4//"/NC/_N_NC_GD2_ACX/SCREW_TAP[16]"/10,270,210/120,270,110//"UserGuide/section_12.html","S12D28");铲磨量
 
-	DEF VAR19=(R///$85158,$85158,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[248]"/10,310,210/120,310,60//"UserGuide/section_11.html","S11D22");当前磨削接触位.Y
-	DEF VAR19_Z=(R///$85173,$85173,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[311]"/10,330,210/120,330,60//"UserGuide/section_11.html","S11D23");当前磨削接触位.Z
-	DEF VAR19_X=(R///$85174,$85174,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/LADAO[512]"/10,350,210/120,350,60//"UserGuide/section_11.html","S11D23");当前磨削接触位.X
-	DEF SHOUJIAN=(I/*0=$85087,1=$85088/0/$85089,$85039,,/WR4,ac4/"panel_1_24_chs.png"/"/NC/_N_NC_GD2_ACX/TOOL_SET[58]"/190,350,20/210,350,70//"UserGuide/section_11.html","S11D24");是否是首件工件
+	DEF VAR19=(R///$85158,$85158,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[248]"/10,310,210/120,310,60//"UserGuide/section_12.html","S12D29");当前磨削接触位.Y
+	DEF VAR19_Z=(R///$85173,$85173,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[311]"/10,330,210/120,330,60//"UserGuide/section_12.html","S12D30");当前磨削接触位.Z
+	DEF VAR19_X=(R///$85174,$85174,,/WR1,ac4//"/NC/_N_NC_GD2_ACX/LADAO[512]"/10,350,210/120,350,60//"UserGuide/section_12.html","S12D30");当前磨削接触位.X
+	DEF SHOUJIAN=(I/*0=$85087,1=$85088/0/$85089,$85039,,/WR4,ac4/"panel_1_24_chs.png"/"/NC/_N_NC_GD2_ACX/TOOL_SET[58]"/190,350,20/210,350,70//"UserGuide/section_12.html","S12D31");是否是首件工件
 
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
@@ -2742,7 +2742,7 @@
 	HS1=(["\\S_003.png",$85066],ac7,se3,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
 	HS3=(["\\S_005.png",$85068],ac7,se1,pa0);修整参数
-	HS4=(["\\S_006.png",$85069],ac7,se1,pa0);自动对刀  ifIsAuto
+	HS4=(["\\S_006.png",$85069],ac7,se1,pa0);自动对刀
 	HS5=(["\\S_008.png",$85076],ac7,se1,pa0);加工数据
 	HS6=(["\\S_007.png",$85085],ac7,se1,pa0);
 	HS7=(["\\S_009.png",$85099],ac7,se1,pa0);磨削基准
@@ -2831,7 +2831,7 @@
 	HS1=(["\\S_003.png",$85066],ac7,se3,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
 	HS3=(["\\S_005.png",$85068],ac7,se1,pa0);修整参数
-	HS4=(["\\S_006.png",$85069],ac7,se1,pa0);自动对刀  ifIsAuto
+	HS4=(["\\S_006.png",$85069],ac7,se1,pa0);自动对刀
 	HS5=(["\\S_008.png",$85076],ac7,se1,pa0);加工数据
 	HS6=(["\\S_007.png",$85085],ac7,se1,pa0);
 	HS7=(["\\S_009.png",$85099],ac7,se1,pa0);磨削基准

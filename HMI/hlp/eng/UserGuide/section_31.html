@@ -1,0 +1,48 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Roller Interpolation &amp; Plunge Dressing Guide</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Machine Function Guide</a>
+            <hr>
+            <div class="head2">Roller Interpolation &amp; Plunge Dressing Guide
+                <hr>
+                <p>
+                    <a href="section_21.html" class="highlight">Roller Interpolation Dressing Parameters</a> · <a href="section_22.html" class="highlight">Roller Plunge Forming Dressing Parameters</a> · <a href="section_30.html" class="highlight">Wheel Dressing Overview</a><br>
+                </p>
+                <hr>
+                <div class="head3">Wheel &amp; Roller Station Selection
+                    <hr>
+                    <p>
+                        Both interpolation and plunge forming screens support <b class="highlight">Wheel Choice</b> (Wheel 1 / Wheel 2) and multi-station <b class="highlight">Roller Choice</b> (Left-Front, Left-Rear, Right-Front, Right-Rear; enable Left-Rear in <a href="section_29.html" class="highlight">Machine Configuration Screen</a> if equipped). Each station stores dedicated X/Y/Z datums, corner arc radius, roller diameter, and spacer dimensions.<br>
+                    </p>
+                    <p class="parameterExplain">
+                        Whenever changing the wheel arbor or spacer stack, update Arbor Length, Arbor Spacer, and Wheel Thickness so Z-axis centerline datums recalculate accurately.<br>
+                    </p>
+                </div>
+                <div class="head3">Roller Interpolation Dressing Workflow
+                    <hr>
+                    <ol class="list">
+                        <li>Open <a href="section_21.html" class="highlight">Roller Interpolation Dressing Parameters</a> and select the active <b class="highlight">Wheel Choice</b> and <b class="highlight">Roller Choice</b>.</li>
+                        <li>Enter measured <b class="highlight">Arc Radius</b>, <b class="highlight">Roller Dia</b>, <b class="highlight">Roller Spacer</b>, and <b class="highlight">Face-to-Arc Thk</b> for the selected station.</li>
+                        <li>Touch off wheel-to-roller contact manually and use the Teach keys / Z-datum calculation fields to record <b class="highlight">Dress Datum X / Y</b> and <b class="highlight">Face Datum Z</b>.</li>
+                        <li>Return to <a href="section_20.html" class="highlight">Wheel Dressing Main Screen</a>, specify <b class="highlight">Prog Path</b>, <b class="highlight">Prog Dir</b>, <b class="highlight">Prog Name</b>, <b class="highlight">Tooth Height</b>, and dressing <b class="highlight">Roller Speed / Direction</b>.</li>
+                        <li>Run the cycle in AUTO mode to execute rough and finish contour interpolation passes.</li>
+                    </ol>
+                </div>
+                <div class="head3">Roller Plunge Forming Dressing Workflow
+                    <hr>
+                    <ol class="list">
+                        <li>Open <a href="section_22.html" class="highlight">Roller Plunge Forming Dressing Parameters</a> and verify <b class="highlight">Wheel Choice</b>, <b class="highlight">Roller Choice</b>, and A/B <b class="highlight">Dress Pos</b> angles.</li>
+                        <li>Confirm <b class="highlight">Roller Spacer</b>, <b class="highlight">Face-to-Groove Thk</b>, and arbor stack dimensions, then verify <b class="highlight">Curr.Contact Y</b> and <b class="highlight">Dress Datum Z</b>.</li>
+                        <li>Set <b class="highlight">Dwell Time</b> (0.5–5 s spark-out dwell at full plunge depth) and <b class="highlight">Roller Speed</b>.</li>
+                        <li>Start the plunge forming cycle; the wheel plunges to target contact depth, dwells, and retracts automatically.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,150 +1,106 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
-    <title>磨削主界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">磨削主界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>欢迎页、导航与机床信息</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
             <hr>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D01">退刀位置.X</a></td>
-                        <td>推荐设置：向后移动到X轴正极限附近</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>机床X轴行程范围</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    磨削完成后X轴退刀位置<br>
-                    可通过坐标写入键将当前X轴实际坐标写入<br>
+            <div class="head2">欢迎页、导航与机床信息
+                <hr>
+                <p>
+                    <a href="section_30.html" class="highlight">砂轮修整总览与通用流程</a> · <a href="section_35.html" class="highlight">拉刀磨削总览与通用安全流程</a> · <a href="section_42.html" class="highlight">机床配置管理说明</a><br>
                 </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D02">退刀位置.Y</a></td>
-                        <td>推荐设置：向上移动到Y轴正极限附近</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>机床Y轴行程范围</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    磨削完成后Y轴退刀位置<br>
-                    可通过坐标写入键将当前Y轴实际坐标写入<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D03">退刀位置.Z</a></td>
-                        <td>推荐设置：移动到Z轴中间位置附近</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>机床Z轴行程范围</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    磨削完成后Z轴退刀位置<br>
-                    可通过坐标写入键将当前Z轴实际坐标写入<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D04">头架安全.C</a></td>
-                        <td>推荐设置：方便上下工件的角度</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>0~360°</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    程序结束后头架C轴调整到的安全角度<br>
-                    仅在圆拉刀模式/安装有摇篮机构下有效<br>
-                    可通过坐标写入键将当前C轴实际坐标写入<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D05">拉刀类型</a></td>
-                        <td>推荐设置：根据工件类型选择</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>平面拉刀/圆拉刀</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    选择当前加工的拉刀类型<br>
-                    平面拉刀：不需要C轴分度，无槽数概念<br>
-                    圆拉刀：需要C轴分度，有槽数和外径参数<br>
-                    此选项仅在机床配置有圆拉刀功能时显示<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D06">加工选择</a></td>
-                        <td>推荐设置：根据工艺需求选择</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>前角/通磨/平刃后角/铲背/齿背/齿端平面/吸铁台面/内圆加工/螺旋槽</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    选择当前需要进行的磨削加工工序<br>
-                    不同加工选择将打开对应的磨削参数和工艺参数界面<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D07">加工模式</a></td>
-                        <td>推荐设置：根据生产需求选择</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>单件调整/批量生产</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    单件调整：适用于首件试加工或单件修正，启动程序后按照上次最后磨削接触位置继续加工。<br>
-                    批量生产：适用于连续批量加工，启动程序后按照程序设定的起始位置开始加工。<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S01D08">加工方向</a></td>
-                        <td>推荐设置：根据工件安装方向确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>从左到右/从右到左</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">
-                    设置磨削加工的进给方向<br>
-                    从左到右：从工件左侧往右侧方向加工<br>
-                    从右到左：从工件右侧往左侧方向加工<br>
-                </p>
+                <hr>
+                <img src="resources/img/welcome_main.png" height="300"><br><span class="parameterExplain">红框：右侧为欢迎页功能入口软键（用户界面、自动测量、磨削基准、修整历史、备份恢复、机床信息等）；底部切换扩展功能页面</span><br>
+                <div class="head3">欢迎页与主导航软键
+                    <hr>
+                    <p>
+                        欢迎页用于展示机床型号标识（MK6120 数控拉刀磨床）并提供各核心功能模块的快速入口。按下底部软键进入加工参数主菜单，或通过右侧垂直软键直接进入专项辅助页面。<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D1">用户界面软键</a></td>
+                                <td>推荐设置：参数设置完毕后从此键进入磨削参数主菜单</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>软键</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            进入主磨削功能区域，可切换至设定、工件及各磨削工艺主界面。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D2">自动测量软键</a></td>
+                                <td>推荐设置：装夹新工件或需测齿时使用</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>软键</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            进入自动对刀与测头校准界面（参见 <a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>）。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D3">磨削基准软键</a></td>
+                                <td>推荐设置：更换砂轮、测头或重新标定时使用</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>软键</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            进入磨削基准与基准校准界面（参见 <a href="section_27.html" class="highlight">磨削基准与基准校准界面</a>）。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D4">修整历史 / 备份恢复 / 机床信息软键</a></td>
+                                <td>推荐设置：按日常维护需求切换</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>软键</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            右侧垂直软键及底部扩展页面分别提供修整历史记录、参数备份与恢复、机床配置及机床出厂信息入口。<br>
+                        </p>
+                    </div>
+                </div>
+                <img src="resources/img/machine_info.png" height="260"><br>
+                <div class="head3">机床信息画面
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D5">出厂编号</a></td>
+                                <td>推荐设置：按设备铭牌记录编号填写并核对</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>文本字符串（制造商/服务维护）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            显示和录入本台 MK6120 机床的出厂唯一编号，用于售后技术支持、参数档案核对与配置追溯。<br>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</body>
-
+    </body>
 </html>

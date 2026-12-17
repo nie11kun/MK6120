@@ -1,314 +1,636 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>齿背工艺参数界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">齿背工艺参数界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>滚轮插补修整参数</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
             <hr>
-            <p>齿背（后背）工艺参数分为<b class="highlight">底面</b>和<b class="highlight">侧面</b>两个子界面，分别独立设置加工工艺。</p>
-            <hr>
-            <h3>1. 齿背底面工艺参数</h3>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D01">底面单/双向磨削</a></td>
-                        <td>推荐设置：双向</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>单向 / 双向</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">设置齿背底面磨削各工艺段（粗/半粗/半精/精）的进刀方向模式。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D02">底面循环次数</a></td>
-                        <td>推荐设置：根据余量确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>正整数 (次)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背底面每道工艺段的往复加工次数。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D03">底面进给深度</a></td>
-                        <td>推荐设置：0.01~0.05</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm / 次</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背底面各工艺段每次循环的垂直向进刀深度量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D04">底面磨削速度</a></td>
-                        <td>推荐设置：根据精度控制</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm/min</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背底面磨削各工艺阶段的工作进给速度。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D05">底面磨削几件后修整</a></td>
-                        <td>推荐设置：根据损耗确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>正整数 (次)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">底面加工循环中，中途修整砂轮的间隔次数设置。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D06">底面砂轮线速度</a></td>
-                        <td>推荐设置：根据砂轮规格</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>m/s</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">底面磨削时设定的砂轮恒定线速度。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D07">底面头架转速</a></td>
-                        <td>推荐设置：实时更新</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>rpm (只读)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">圆拉刀底面加工时，由系统自动核算出的头架转动速度。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D08">底面砂轮转速</a></td>
-                        <td>推荐设置：根据砂轮规格</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>rpm</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">底面磨削时砂轮实际的旋转轴转速。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D09">底面累计磨削总量</a></td>
-                        <td>推荐设置：实时更新</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm (只读)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背底面实际执行出的累计垂直进给加工量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D10">底面工艺磨削总量</a></td>
-                        <td>推荐设置：实时更新</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm (只读)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">由工艺段设定的次数与深度计算出的齿背底面理论总加工量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D11">底面工件计数</a></td>
-                        <td>推荐设置：实际加工数</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">底面磨削完成后的工件累计加工数量统计。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D12">底面工件修整间隔</a></td>
-                        <td>推荐设置：根据经验确定</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">底面连续加工指定件数后自动执行一次砂轮修整动作。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D13">底面修整后空磨</a></td>
-                        <td>推荐设置：否</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>否 (0) / 是 (1)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">底面修整完成后，是否执行一次不带进给量的空走行程。<br></p>
-            </div>
-
-            <hr>
-            <h3>2. 齿背侧面工艺参数</h3>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D14">侧面单/双向磨削</a></td>
-                        <td>推荐设置：双向</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">同底面参数，设置齿背侧向进刀各阶段的运行模式。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D15">侧面循环次数</a></td>
-                        <td>推荐设置：根据需求确定</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背侧面各工艺段的加工循环往复次数。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D16">侧面进给深度</a></td>
-                        <td>推荐设置：0.005~0.02</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背侧面各工艺时每次循环的侧向进刀量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D17">侧面磨削速度</a></td>
-                        <td>推荐设置：根据工艺确定</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背侧面加工时各工艺阶段的工作速度。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D18">侧面磨削几件后修整</a></td>
-                        <td>推荐设置：根据损耗设定</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">侧面加工中途执行砂轮修整的间隔频率频率。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D19">侧面砂轮线速度</a></td>
-                        <td>推荐设置：根据砂轮规格</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">侧面磨削时设定的砂轮恒定线速度值。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D20">侧面头架转速</a></td>
-                        <td>推荐设置：实时更新</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>rpm (只读)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">圆拉刀侧面加工时，由系统自动换算出的头架对应转速。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D21">侧面砂轮转速</a></td>
-                        <td>推荐设置：根据砂轮规格</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">侧面磨削时的砂轮旋转轴实际转速。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D22">侧面累计磨削总量</a></td>
-                        <td>推荐设置：实时更新</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm (只读)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">齿背侧面实际已执行完毕的累计加工余量统计。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D23">侧面工艺磨削总量</a></td>
-                        <td>推荐设置：实时更新</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm (只读)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">根据侧面工艺段设定的次数与深度计算出的理论总余量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D24">侧面工件计数</a></td>
-                        <td>推荐设置：实际加工数</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">侧面模式下磨削完成后的累计工件数量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D25">侧面工件修整间隔</a></td>
-                        <td>推荐设置：根据砂轮损耗确定</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">加工指定件数后自动切换执行的砂轮修整周期。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S21D26">侧面修整后空磨</a></td>
-                        <td>推荐设置：否</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">侧面修整完成后是否执行光磨（空走行程）。<br></p>
+            <div class="head2">滚轮插补修整参数
+                <hr>
+                <p>
+                    <a href="section_20.html" class="highlight">砂轮修整主界面</a> · <a href="section_31.html" class="highlight">滚轮插补修整与滚压修整操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/dress_roller_interp.png" height="300"><br>
+                <div class="head3">界面参数说明
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D1">修整位.X</a></td>
+                                <td>推荐设置：实测/对刀确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮1在进行插补修整时，X 轴所在的机械坐标位置。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D2">修整基准.Y</a></td>
+                                <td>推荐设置：实测确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮1插补修整的 Y 轴起始参考基准位坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D3">修整基准.Z</a></td>
+                                <td>推荐设置：实测确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮1插补修整的 Z 轴起始参考基准位坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D4">修整位.A</a></td>
+                                <td>推荐设置：坐标写入确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮1插补修整时 A 轴的角度姿态，用于补偿螺旋角或倾斜度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D5">修整位.B</a></td>
+                                <td>推荐设置：坐标写入确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮1插补修整时 B 轴的角度姿态。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D6">修整位.X</a></td>
+                                <td>推荐设置：实测确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮2（通常为厚度方向砂轮）在插补修整时的 X 轴坐标位。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D7">修整基准.Y</a></td>
+                                <td>推荐设置：实测确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮2插补修整的 Y 轴起始参考基准位坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D8">修整基准.Z</a></td>
+                                <td>推荐设置：实测确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮2插补修整的 Z 轴起始参考基准位坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D9">修整位.A</a></td>
+                                <td>推荐设置：坐标写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮2插补修整时 A 轴的角度姿态。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D10">修整位.B</a></td>
+                                <td>推荐设置：坐标写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮2插补修整时 B 轴的角度姿态。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D11">砂轮选择</a></td>
+                                <td>推荐设置：根据实修砂轮选</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 砂轮一，1 = 砂轮二</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            切换当前进行参数配置或执行动作的砂轮组。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D12">滚轮选择</a></td>
+                                <td>推荐设置：根据物理配置选</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 左-前，2 = 右-前，3 = 右-后</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            选择激活使用的修整滚轮物理位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D13">修整基准.X</a></td>
+                                <td>推荐设置：根据选定滚轮实测</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当前选中滚轮在 X 轴方向的修整原始对刀点坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D14">修整基准.Y</a></td>
+                                <td>推荐设置：根据选定滚轮实测</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当前选中滚轮在 Y 轴方向的修整基准参考坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D15">端面基准.Z</a></td>
+                                <td>推荐设置：端面碰触确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            滚轮端面与工件主轴端面重合时的 Z 轴机械坐标值，用于计算轴向修整零位。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D16">修整基准.X</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对特定工况或第二砂轮设定的 X 轴修整位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D17">修整基准.Y</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对特定工况或第二砂轮设定的 Y 轴修整位。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D18">端面基准.Z</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对特定工况或第二砂轮设定的 Z 轴端面基准。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D19">修整基准.X</a></td>
+                                <td>推荐设置：对刀或试切标定后写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮一时的 X 轴接触基准坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D20">修整基准.Y</a></td>
+                                <td>推荐设置：对刀或试切标定后写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮一时的 Y 轴接触基准坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D21">端面基准.Z</a></td>
+                                <td>推荐设置：对刀或试切标定后写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            各工位滚轮端面轻触主轴（砂轮一）基准端面时记录的 Z 轴厚度修整零点坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D22">修整基准.X</a></td>
+                                <td>推荐设置：对刀或试切标定后写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮二时的 X 轴接触基准坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D23">修整基准.Y</a></td>
+                                <td>推荐设置：对刀或试切标定后写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮二时的 Y 轴接触基准坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D24">端面基准.Z</a></td>
+                                <td>推荐设置：对刀或试切标定后写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            各工位滚轮端面轻触主轴（砂轮二）基准端面时记录的 Z 轴厚度修整零点坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D25">圆弧半径</a></td>
+                                <td>推荐设置：实测/证书值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 10 mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            修整滚轮工作面的圆弧几何半径，对修整精度有直接影响。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D26">修整轮直径</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 500 mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当前选中滚轮的实际外径值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D27">滚轮垫圈厚度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            安装在滚轮座上的垫圈厚度，用于辅助计算轴向对中心位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D28">滚轮端面到圆弧厚度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            滚轮侧端面到其几何圆弧中心的轴向距离。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D29">滚轮垫圈厚度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            在进行 Z 轴基准自动计算时引用的全局滚轮垫圈配置参数。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D30">滚轮端面到圆弧厚度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            在进行 Z 轴基准自动计算时引用的全局端面到圆弧中心参数。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D31">磨杆长度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            安装砂轮的磨杆几何长度，用于辅助计算轴向位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D32">磨杆垫圈厚度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            磨杆上安装的垫圈厚度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D33">砂轮厚度</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当前安装砂轮的标称轴向厚度或实测厚度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D34">滚轮旋转方向</a></td>
+                                <td>推荐设置：正向</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 正向旋转，1 = 反向旋转</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置修整滚轮的主轴旋转方向，需与砂轮旋向配合以达到最佳修整效果。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D35">圆弧半径</a></td>
+                                <td>推荐设置：根据工艺要求</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 10（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮齿形顶部的特定圆弧半径参数（非滚轮半径）。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D36">初始接触.Y</a></td>
+                                <td>推荐设置：自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            系统根据修整基准、滚轮直径等参数预估的砂轮与滚轮初次接触的 Y 轴位置。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D37">当前接触.Y</a></td>
+                                <td>推荐设置：无（只读）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            随修整循环进行，实时更新的当前修整实际 Y 轴接触位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D38">修整轮直径</a></td>
+                                <td>推荐设置：实测值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 500 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            工作用修整轮（插补修整模式下）的实际外径。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D39">修整轮线速度</a></td>
+                                <td>推荐设置：15~40</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 60 m/s（单位：m/s）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            修整轮工作时的边缘切向速度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S21D40">修整轮转速</a></td>
+                                <td>推荐设置：自动更新</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（单位：rpm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            依据线速度和直径自动换算的修整轮主轴旋转转速。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</body>
-
+    </body>
 </html>

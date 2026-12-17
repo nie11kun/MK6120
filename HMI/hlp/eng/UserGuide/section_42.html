@@ -1,0 +1,38 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Machine Configuration Management</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Machine Function Guide</a>
+            <hr>
+            <div class="head2">Machine Configuration Management
+                <hr>
+                <p>
+                    <a href="section_29.html" class="highlight">Machine Configuration Screen</a> · <a href="section_41.html" class="highlight">Parameter Backup &amp; Restore Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/setting_cfg.png" height="280"><br>
+                <div class="head3">Access Levels &amp; Authorization
+                    <hr>
+                    <table class="tableStyle" border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><th>Access Level</th><th>Typical Role</th><th>Permitted Operations</th></tr>
+                        <tr><td>Key Switch 0–1</td><td>Machine Operator</td><td>Routine monitoring, pass counts/infeed adjustments, workpiece specs, cycle triggers</td></tr>
+                        <tr><td>Key Switch 3 (ac4)</td><td>Setter / Supervisor</td><td>Base offsets, advanced dressing/datum setup, and password entry screen access</td></tr>
+                        <tr><td>After Password Auth</td><td>Commissioning / Service</td><td>Geometry axis order, round-broach option, I/O channel, 2nd probe, Left-Rear dresser, factory reset</td></tr>
+                    </table>
+                </div>
+                <div class="head3">Configuration Precautions
+                    <hr>
+                    <ol class="list">
+                        <li>Never alter <b class="highlight">Geometry Axis Choice</b> or <b class="highlight">I/O Signal Mode</b> unless matched to the machine's electrical/PLC schematics.</li>
+                        <li>When enabling <b class="highlight">Round Broach</b>, <b class="highlight">2nd Datum Probe</b>, or <b class="highlight">Left-Rear Dresser</b>, immediately inspect newly exposed screens and datum calibration parameters.</li>
+                        <li>Always perform a full backup in <a href="section_28.html" class="highlight">Parameter Backup &amp; Restore Screen</a> before triggering <b class="highlight">Reset Data to Machine Default Configuration</b>.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

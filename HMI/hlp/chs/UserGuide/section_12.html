@@ -1,0 +1,515 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>螺旋槽磨削参数</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
+            <hr>
+            <div class="head2">螺旋槽磨削参数
+                <hr>
+                <p>
+                    <a href="section_19.html" class="highlight">螺旋槽工艺参数</a> · <a href="section_40.html" class="highlight">螺旋槽磨削操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_helical.png" height="300"><br>
+                <div class="head3">界面参数说明
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D1">斜线进刀</a></td>
+                                <td>推荐设置：通常设为 否；深槽斜进设为 是</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 是</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            选择螺旋槽磨削时是否启用斜线联动进刀。设为“是”时按下方设定的斜进刀角度斜向切入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D2">导程模式</a></td>
+                                <td>推荐设置：常规加工选 标准</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 标准，1 = 测量</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            选择螺旋槽加工使用的导程来源：标准使用图纸设定的标准螺旋距，测量则调用测头实测导程数组。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D3">分度模式</a></td>
+                                <td>推荐设置：按实际测量情况选择</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 标准，1 = 测量</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            多槽或多头加工时的分度依据：标准按理论等分角度分度，测量则调用测头实测的各槽分度位置。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D4">侧面进刀</a></td>
+                                <td>推荐设置：Z向（螺旋槽常规）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = Z向，1 = X向</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            选择螺旋槽侧面粗/精磨削时的进给偏移方向：0 为沿 Z 轴进刀，1 为沿 X 轴进刀。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D5">轴向锥度角.Y / 头架中心.X</a></td>
+                                <td>推荐设置：根据对刀仪确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床X轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            工件旋转中心在 X 轴方向的机械参考坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D6">螺纹旋向</a></td>
+                                <td>推荐设置：根据图纸确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 右旋，1 = 左旋</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置螺旋槽或螺旋齿形工件的螺旋方向（右旋或左旋）。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D7">工件头数</a></td>
+                                <td>推荐设置：按实际槽数/头数设置</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 50</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            螺旋槽或圆拉刀分度磨削的总头数（槽数），最多支持 50 头。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D8">标准螺旋距</a></td>
+                                <td>推荐设置：根据图纸确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            输入螺旋槽的标准导程或螺距数值。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D9">工件起始.Z</a></td>
+                                <td>推荐设置：根据实际确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            螺旋槽加工在 Z 轴方向的起始机械位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D10">初始磨削接触.Y</a></td>
+                                <td>推荐设置：根据对刀确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Y轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            对刀完成后，砂轮与工件初次接触时的 Y 轴进给坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D11">起始角.C</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 360 (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            磨削开始时，头架 C 轴的初始旋转相位角度。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D12">磨削位.A</a></td>
+                                <td>推荐设置：根据工艺确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            螺旋槽磨削时 A 轴的角度位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D13">磨削位.B</a></td>
+                                <td>推荐设置：根据工艺确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            螺旋槽磨削时 B 轴的角度位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D14">安全抬高.Y</a></td>
+                                <td>推荐设置：5 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            程序运行中，在退刀循环时砂轮的安全抬高坐标或增量位置。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D15">斜进刀角度</a></td>
+                                <td>推荐设置：与砂轮及齿形前角匹配</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            启用螺旋槽斜线进刀功能时，每次进给沿斜面切入的倾斜角度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D16">起始偏置.Z</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对 Z 轴起点的额外人为偏置微调补偿值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D17">起始偏置.Y / 起始偏置.X</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对 Y 轴磨削接触位的额外人为偏置微调补偿值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D18">起点补偿.Z / 终点补偿.Z</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            磨削加工到达终点位置时，在 Z 轴方向执行的补偿调整量。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D19">升角补偿.A</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            根据螺旋升角对 A 轴位置进行的理论修正补偿值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D20">升角补偿.B</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            根据螺旋升角对 B 轴位置进行的理论修正补偿值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D21">修-磨.角度差</a></td>
+                                <td>推荐设置：根据修整确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮修整齿中心与实际磨削位置之间的角度相位差补偿。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D22">螺旋铲磨</a></td>
+                                <td>推荐设置：根据工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 关，1 = 开</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            开启或关闭螺旋铲磨功能。关闭时按常规螺旋槽连续磨削；开启时按设定的铲磨比例系数与铲背量执行周期性铲背磨削。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D23">槽数</a></td>
+                                <td>推荐设置：根据图纸确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（正整数）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            丝锥加工时的圆周槽位分布总数。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D24">槽类型</a></td>
+                                <td>推荐设置：根据工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 直槽，1 = 螺旋槽</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            选择加工槽的几何定义：直槽(0)或螺旋槽(1)。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D25">螺旋槽旋向</a></td>
+                                <td>推荐设置：根据工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 右旋，1 = 左旋</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            具体定义加工槽位的旋转方向分支。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D26">螺旋槽升角</a></td>
+                                <td>推荐设置：根据计算确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 90（角度值 (°)）（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            螺旋槽位的理论导程角或升角具体数值。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D27">铲磨比例系数</a></td>
+                                <td>推荐设置：按丝锥/螺旋铲背量比例设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            启用螺旋铲磨后，用于换算铲背动作与C轴回转角度的比例系数。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D28">铲背量</a></td>
+                                <td>推荐设置：按工艺图纸设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            启用螺旋铲磨时单齿径向铲背的最大退让/铲削量。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D29">当前磨削接触.Y</a></td>
+                                <td>推荐设置：实时更新</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm (只读)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            系统当前实时计算出的 Y 轴实际磨削进给坐标。<br>
+                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D30">当前磨削接触.Z / 当前磨削接触.X</a></td>
+                                <td>推荐设置：实时更新</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm (只读)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            系统当前实时计算出的 Z 轴实际磨削对刀坐标。<br>
+                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D31">&lt;-</a></td>
+                                <td>推荐设置：根据阶段确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 首件工件，1 = 不是首件</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            标记当前是否正在进行批量加工中的首件试加工，以启用特定的校准逻辑。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

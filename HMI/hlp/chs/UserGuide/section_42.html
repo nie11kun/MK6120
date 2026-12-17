@@ -1,47 +1,41 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
-    <title>测量坐标界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">测量结果数据界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>机床配置管理说明</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
             <hr>
-            <p>本界面实时显示测头系统经过校准和实际探测后，转换生成的虚拟几何参数和工艺坐标结果。这些数据对于验证对刀精度及磨削定位至关重要。</p>
-            <hr>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S42D01">测头系统虚拟半径</a></td><td>推荐设置：系统自动计算</td></tr>
-                    <tr><td>取值范围</td><td>只读 (mm)</td></tr>
-                </table>
-                <p class="parameterExplain">
-                    根据校准程序拟合出的测头球心相对于砂轮回转中心在XY平面上的矢量半径。该数值是实现跨轴联动测量补偿的数学核心。<br>
+            <div class="head2">机床配置管理说明
+                <hr>
+                <p>
+                    <a href="section_29.html" class="highlight">机床配置界面</a> · <a href="section_41.html" class="highlight">参数备份与恢复操作指南</a><br>
                 </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S42D02">虚拟半径与测杆夹角</a></td><td>推荐设置：系统自动计算</td></tr>
-                    <tr><td>取值范围</td><td>只读 (°)</td></tr>
-                </table>
-                <p class="parameterExplain">
-                    反映物理测量杆中心线与系统虚拟径向矢量之间的相位偏差。该角度用于在旋转工作台（A轴）旋转时，实时校准测点坐标的投影精度。<br>
-                </p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S42D03">垂直向下参照夹角</a></td><td>推荐设置：系统自动计算</td></tr>
-                    <tr><td>取值范围</td><td>只读 (°)</td></tr>
-                </table>
-                <p class="parameterExplain">
-                    指示测头在标准测量姿态（通常为虚拟半径垂直向下）时的初始相位角。它是多维坐标转换循环的起始零位参考。<br>
-                </p>
+                <hr>
+                <img src="resources/img/setting_cfg.png" height="280"><br>
+                <div class="head3">权限管理与访问等级说明
+                    <hr>
+                    <p>
+                        MK6120 针对不同操作风险的操作划分了西门子标准访问权限等级，确保日常操作安全性与设备出厂配置稳定性：<br>
+                    </p>
+                    <table class="tableStyle" border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><th>权限等级</th><th>主要适用人员</th><th>典型可改内容</th></tr>
+                        <tr><td>钥匙开关 0 ~ 1 档</td><td>日常操作工</td><td>查看状态、日常单件加工次数与进给量、常用工件尺寸、触发修整与对刀</td></tr>
+                        <tr><td>钥匙开关 3 档（ac4）</td><td>工艺调整 / 班组长</td><td>修改基础偏置、修整/对刀/基准高级设定，进入配置界面口令验证页</td></tr>
+                        <tr><td>口令验证通过后</td><td>设备调试 / 维护工程师</td><td>几何轴排列、圆拉刀选配、信号通道类型、第二基准测头、左-后修整器及默认重置</td></tr>
+                    </table>
+                </div>
+                <div class="head3">配置项变更与默认重置注意事项
+                    <hr>
+                    <ol class="list">
+                        <li>更改<b class="highlight">几何轴排列选择</b>或<b class="highlight">输入输出信号检测模式</b>前，必须与电气原理图及 PLC 程序版本核对一致，否则会直接导致轴向动作或开关信号检测失效。</li>
+                        <li>加装或拆除<b class="highlight">圆拉刀分度附件</b>、<b class="highlight">第二基准测头</b>或<b class="highlight">左-后修整器</b>后，同步在<a href="section_29.html" class="highlight">机床配置界面</a>开启或关闭对应选项，随后重新进入对应功能画面核对隐藏/显示的参数及基准校准数据。</li>
+                        <li>执行<b class="highlight">重置数据为机床默认配置</b>前，务必先通过<a href="section_28.html" class="highlight">参数备份与恢复界面</a>备份当前所有正常运行的加工与基准参数；重置仅在全机初始化或参数严重紊乱时使用。</li>
+                    </ol>
+                </div>
             </div>
         </div>
-    </div>
-</body>
-
+    </body>
 </html>

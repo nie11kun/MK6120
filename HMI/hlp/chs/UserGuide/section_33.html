@@ -1,96 +1,58 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
-    <title>金刚笔修整界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">金刚笔修整界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>基准校准与测头校准操作指南</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
             <hr>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D01">修整位.X (砂轮1)</a></td><td>推荐设置：实测确定</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮1进行金刚笔修整时的 X 轴对刀参考位置。<br></p>
+            <div class="head2">基准校准与测头校准操作指南
+                <hr>
+                <p>
+                    <a href="section_27.html" class="highlight">磨削基准与基准校准界面</a> · <a href="section_25.html" class="highlight">自动对刀与测头校准界面</a> · <a href="section_34.html" class="highlight">自动对刀与手动对刀操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/datum_calib.png" height="280"><br>
+                <div class="head3">何时需要执行基准校准
+                    <hr>
+                    <p>
+                        系统通过基准校准建立<b class="highlight">头架回转中心</b>、<b class="highlight">砂轮一 / 砂轮二基准</b>以及<b class="highlight">测头一 / 测头二球心中心</b>三者之间的精确空间关系。以下情况必须重新校准并计算：<br>
+                    </p>
+                    <ol class="list">
+                        <li>新机首次调试或大修重新拆装头架、砂轮主轴、测量机构。</li>
+                        <li>更换不同长度的测头测量杆或重新装配标准基准磨杆。</li>
+                        <li>自动对刀后发现理论计算起点与砂轮实际试切位置出现系统性固定偏差。</li>
+                    </ol>
+                </div>
+                <div class="head3">基准校准（磨杆与测头相对位置标定）
+                    <hr>
+                    <ol class="list">
+                        <li>打开<a href="section_27.html" class="highlight">磨削基准与基准校准界面</a>的校准页面，在头架装夹已知精密直径的<b class="highlight">校准标准磨杆</b>，输入砂轮1/砂轮2对应的<b class="highlight">磨杆长度</b>与<b class="highlight">磨杆直径</b>。</li>
+                        <li>在手动方式下分别将 B 轴置于 0°（及 B=180°/A=0°、90° 等规定角度），用精密量块/千分表找正磨杆向前接触.X、向左接触.Z、向下接触.Y 并记录到对应校准输入框。</li>
+                        <li>将测头对准同一标准磨杆，输入<b class="highlight">角度1</b>、<b class="highlight">角度2</b>（需大于 0 且角度 2 大于角度 1）、<b class="highlight">测头总长</b>与<b class="highlight">测头半径</b>，录入两个角度下的向前.X / 向右.Z / 向下.Y 接触坐标。</li>
+                        <li>将底部的<b class="highlight">基准校准</b>开关置为“是”，系统自动结算并更新“基准数据”页中的砂轮一/二-基准 X/Y/Z 及测头-砂轮基准距；计算完成后记得复位开关，避免重复改写基准。</li>
+                    </ol>
+                </div>
+                <div class="head3">测头实际位置校准（标准棒动态校准）
+                    <hr>
+                    <p>
+                        当更换测针或仅需校正当前装夹工件附近的测头零点时，可在<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>开启<b class="highlight">测头校准</b>（需先配置标准棒测量起始位、<b class="highlight">测头校准直径/标准棒直径</b>、<b class="highlight">基准测头半径</b>与<b class="highlight">基准测量杆总长</b>）。<br>
+                    </p>
+                    <ol class="list">
+                        <li>确认床身或工装上的校准标准棒清洁无毛刺，测头在安全位不会发生碰撞。</li>
+                        <li>设定<b class="highlight">测头校准</b> = 是，在自动方式下启动测量循环，测头将自动移动至基准位置、沿 Y 轴下探并沿 X/Z/Y 方向触碰标准棒，自动刷新回转中心基准 X/Y/Z。</li>
+                        <li>程序执行期间系统会提示正在校准测头；若测头触发异常或超程，立即停止并核对起始安全坐标。</li>
+                    </ol>
+                    <div class="alarm1">校准与测头报警处理
+                        <ol class="list">
+                            <li><b class="highlight">测头Y轴方向无法进入测量位置</b> —— Y 向进入行程中提前碰触到障碍物或安全高度过低。检查工件/标准棒装夹位置，适当增大测量起始 Y 坐标或安全抬高距离。</li>
+                            <li><b class="highlight">测头X轴方向检测不到测头</b> —— 测头沿 X 向探测超出预设寻找范围仍未触发开关信号。检查测头供电/信号模式设置、标准棒坐标及搜索行程设定。</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D02">修整基准.Y (砂轮1)</a></td><td>推荐设置：实测确定</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮1金刚笔修整循环的 Y 轴起始参考基准位。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D03">修整基准.Z (砂轮1)</a></td><td>推荐设置：实测确定</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮1金刚笔修整循环的 Z 轴起始参考基准位。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D04">修整位.A (砂轮1)</a></td><td>推荐设置：坐标写入</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮1金刚笔修整时 A 轴的角度坐标。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D05">修整位.B (砂轮1)</a></td><td>推荐设置：坐标写入</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮1金刚笔修整时 B 轴的角度坐标。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D06">修整位.X (砂轮2)</a></td><td>推荐设置：实测确定</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮2进行金刚笔修整时的 X 轴对刀参考位置。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D07">修整基准.Y (砂轮2)</a></td><td>推荐设置：实测确定</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮2金刚笔修整循环的 Y 轴起始参考基准位。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D08">修整基准.Z (砂轮2)</a></td><td>推荐设置：实测确定</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮2金刚笔修整循环的 Z 轴起始参考基准位。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D09">修整位.A (砂轮2)</a></td><td>推荐设置：坐标写入</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮2金刚笔修整时 A 轴的角度坐标。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D10">修整位.B (砂轮2)</a></td><td>推荐设置：坐标写入</td></tr>
-            </table>
-            <p class="parameterExplain">砂轮2金刚笔修整时 B 轴的角度坐标。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D11"></a><a class="var_mark" name="S33D12"></a><a class="var_mark" name="S33D13"></a><a class="var_mark" name="S33D14"></a>新砂轮基准校准项</td><td>推荐设置：坐标写入/实测</td></tr>
-            </table>
-            <p class="parameterExplain">这组参数用于更换新砂轮后，通过金刚笔实测砂轮的实际外径和厚度，从而重新校准修整基准。系统会根据实测接触位自动反算实际尺寸。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D15">初始接触位</a></td><td>推荐设置：自动计算</td></tr>
-            </table>
-            <p class="parameterExplain">金刚笔与砂轮初次接触的预估高度坐标。<br></p>
-        </div>
-        <div class="parameterCell">
-            <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                <tr><td><a class="var_mark" name="S33D16">当前接触位</a></td><td>推荐设置：实时更新</td></tr>
-            </table>
-            <p class="parameterExplain">当前修整循环完成后，金刚笔实际停留的接触高度坐标。<br></p>
-        </div>
-        </div>
-    </div>
-</body>
-
+    </body>
 </html>

@@ -1,0 +1,106 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Welcome, Navigation &amp; Machine Info</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Welcome, Navigation &amp; Machine Info
+                <hr>
+                <p>
+                    <a href="section_30.html" class="highlight">Wheel Dressing Overview &amp; General Workflow</a> · <a href="section_35.html" class="highlight">Broach Grinding Overview &amp; Safety Workflow</a> · <a href="section_42.html" class="highlight">Machine Configuration Management</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/welcome_main.png" height="300"><br><span class="parameterExplain">Red box: Right-hand vertical softkeys open module screens (Auto Meas, Datum, Dress History, Backup/Restore, Machine Info); bottom softkeys switch extended pages</span><br>
+                <div class="head3">Welcome Screen &amp; Main Navigation Softkeys
+                    <hr>
+                    <p>
+                        The Welcome screen identifies the machine model (MK6120 CNC Broach Grinder) and provides direct entry to all functional modules. Use the bottom softkeys to open the main grinding menu, or the right-hand vertical softkeys for auxiliary screens.<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D1">User Interface Softkey</a></td>
+                                <td>Recommended setting: Press after setup to enter the main grinding menu</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Softkey</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Opens the main grinding parameter area to switch among Setup, Workpiece, and individual grinding process screens.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D2">Auto Measurement Softkey</a></td>
+                                <td>Recommended setting: Use after mounting a new part or before probing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Softkey</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Opens the Auto Tool-Setting &amp; Probe Calibration screen (see <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a>).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D3">Grinding Datum Softkey</a></td>
+                                <td>Recommended setting: Use when replacing wheels, probes, or recalibrating</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Softkey</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Opens the Grinding Datum &amp; Reference Calibration screen (see <a href="section_27.html" class="highlight">Grinding Datum &amp; Reference Calibration</a>).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D4">Dressing History / Backup-Restore / Machine Info Softkeys</a></td>
+                                <td>Recommended setting: Select per maintenance operation</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Softkey</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Right-hand vertical softkeys and bottom extension pages open Dressing History, Backup &amp; Restore, Machine Configuration, and Machine Information.<br>
+                        </p>
+                    </div>
+                </div>
+                <img src="resources/img/machine_info.png" height="260"><br>
+                <div class="head3">Machine Information Screen
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D5">Serial No.: </a></td>
+                                <td>Recommended setting: Enter and verify against the machine nameplate</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Text string (manufacturer / service)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Displays and edits the factory serial number of this MK6120 grinder for service traceability.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,113 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>磨削与测量数据表界面</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
+            <hr>
+            <div class="head2">磨削与测量数据表界面
+                <hr>
+                <p>
+                    <a href="section_25.html" class="highlight">自动对刀与测头校准界面</a> · <a href="section_27.html" class="highlight">磨削基准与基准校准界面</a> · <a href="section_34.html" class="highlight">自动对刀与手动对刀操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_data.png" height="260"><br>
+                <div class="head3">磨削数据表（各齿加工接触位与齿距）
+                    <hr>
+                    <p>
+                        磨削数据表以表格形式分 3 页展示全部齿槽的前角、齿背及后角底面/侧面的理论与当前磨削接触坐标、齿距数据，便于操作人员监控和校验每齿加工位置。<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D1">前角与齿背磨削数据（页1）</a></td>
+                                <td>推荐设置：自动加工时由系统自动更新</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>表格显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            按齿号列出各齿底面当前接触.Y、前刃当前接触.Z、齿背当前接触.Z 等坐标，随磨削循环进度实时更新。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D2">后角与辅助磨削数据（页2）</a></td>
+                                <td>推荐设置：用于核对平刃后角及齿端基准位置</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>表格显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            按齿号展示平刃后角底面/侧面磨削位置及辅助基准数据。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D3">全长分组齿距数据（页3）</a></td>
+                                <td>推荐设置：自动分齿及齿距补偿核对</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>表格显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            展示拉刀各齿实测齿距、标准理论齿距及相对首齿累计距离，供测量齿距模式磨削调用。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                </div>
+                <img src="resources/img/meas_data.png" height="260"><br>
+                <img src="resources/img/meas_flute_data.png" height="260"><br>
+                <div class="head3">测量数据表（测头实测数据与螺旋槽偏差）
+                    <hr>
+                    <p>
+                        测量数据表分 4 页展示自动测量采集的各齿实测坐标及误差数据，并与测头校准和自动对刀功能联动。<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D4">直槽/环槽测量数据（页1~3）</a></td>
+                                <td>推荐设置：自动测量完成后自动写入，必要时可在授权下复核</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>表格显示（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            按齿号记录实测前刃.Z、后背.Z、底面.Y、顶面.Y 及实测齿距/齿升量分布。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D5">螺旋槽分度与导程测量数据（页4）</a></td>
+                                <td>推荐设置：螺旋槽自动测量完成后自动更新</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>表格显示（单位：mm / °）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            分槽头展示实测导程、分度角度、前角与槽底偏差等数据，供螺旋槽按“测量”导程/分度模式加工时调用。<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

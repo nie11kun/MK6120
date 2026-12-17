@@ -9,7 +9,7 @@
 	VS8=(["\\sk_more_menu.png"," "],ac3,se1,pa2);扩展菜单 - 用户口令级别
 	
 	PRESS(HS7)
-		LM("MASK51","a_grind.com");磨削界面加载 ifIsExternal
+		LM("MASK51","a_grind.com");磨削界面加载
 ;
 ;
 	END_PRESS

@@ -1,0 +1,37 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Rake Face &amp; Tooth Back Grinding Guide</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Machine Function Guide</a>
+            <hr>
+            <div class="head2">Rake Face &amp; Tooth Back Grinding Guide
+                <hr>
+                <p>
+                    <a href="section_4.html" class="highlight">Rake Face Grinding Parameters</a> · <a href="section_5.html" class="highlight">Tooth Back Grinding Parameters</a> · <a href="section_13.html" class="highlight">Rake Face Process Parameters</a> · <a href="section_14.html" class="highlight">Tooth Back Process Parameters</a><br>
+                </p>
+                <hr>
+                <div class="head3">Rake Face Grinding (Bottom, Side &amp; Back-Side Relief)
+                    <hr>
+                    <ol class="list">
+                        <li>Confirm <b class="highlight">Grind Pos A / B</b> and <b class="highlight">Work Mount C</b> on <a href="section_4.html" class="highlight">Rake Face Grinding Parameters</a>. Enable <b class="highlight">CNC Interp</b> only when scanning flat-broach profiles by contour program.</li>
+                        <li>Select <b class="highlight">Pitch Mode</b> (Measured recommended after probing), <b class="highlight">Tooth Rise</b>, and <b class="highlight">Rise Setting</b> (Sync Rise / BtmOnly / TopOnly).</li>
+                        <li>Use the auto-start calculation keys with <b class="highlight">Tip-to-Wheel Offset Z / Y</b> and <b class="highlight">Wheel Datum Shift X</b> to compute Tooth-1 Start positions, then refine <b class="highlight">Start Offset Z / Y</b> after trial passes.</li>
+                        <li>Optionally enable <b class="highlight">Back-Side Relief</b> (incompatible with <b class="highlight">Inclined Feed</b>) to finish adjacent tooth backs during batch rake side grinding; set <b class="highlight">Tooth Width Comp</b> carefully.</li>
+                    </ol>
+                </div>
+                <div class="head3">Tooth Back Grinding
+                    <hr>
+                    <ol class="list">
+                        <li>Set <b class="highlight">Start X / End X</b>, <b class="highlight">Grind Pos A / B</b>, and <b class="highlight">Tooth1 Start Z / Y</b> on <a href="section_5.html" class="highlight">Tooth Back Grinding Parameters</a>.</li>
+                        <li>Configure <b class="highlight">Inclined Feed</b> and <b class="highlight">Inclined Angle</b> if plunging diagonally along the back slope.</li>
+                        <li>Monitor <b class="highlight">Diff to Rake Y</b> on <a href="section_14.html" class="highlight">Tooth Back Process Parameters</a> to keep back height aligned with rake root datum.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

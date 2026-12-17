@@ -1,0 +1,240 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Техпроцесс сквозного шлифования</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Техпроцесс сквозного шлифования
+                <hr>
+                <p>
+                    <a href="section_7.html" class="highlight">Параметры сквозного шлифования</a> · <a href="section_38.html" class="highlight">Руководство по сквозному шлифованию и торцам зубьев</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_through.png" height="300"><br>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D1">Получист.</a></td>
+                                <td>Рекомендуемое значение: Двунапр.</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = 1-стор., 1 = 2-стор.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Однонаправленная или двунаправленная подача на этапах сквозного шлифования.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D2">Получист.</a></td>
+                                <td>Рекомендуемое значение: По припуску</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Целое положит. (циклы)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Количество проходов по этапам сквозного шлифования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D3">Получист.</a></td>
+                                <td>Рекомендуемое значение: 0.01 ~ 0.05</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm / проход</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Подача за проход по этапам сквозного шлифования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D4">Получист.</a></td>
+                                <td>Рекомендуемое значение: По требованиям техпроцесса</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm/min</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Скорость подачи по этапам сквозного шлифования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D5">Получист.</a></td>
+                                <td>Рекомендуемое значение: По износу круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Целое положит. (циклы)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Интервал проходов для автоправки круга при сквозном шлифовании.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D6">Получист.</a></td>
+                                <td>Рекомендуемое значение: По характеристикам круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (m/s)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Линейная скорость круга при сквозном шлифовании.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D7">Получист.</a></td>
+                                <td>Рекомендуемое значение: Обновляется в реальном времени</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>rpm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Частота вращения бабки при сквозном шлифовании круглой протяжки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D8">Получист.</a></td>
+                                <td>Рекомендуемое значение: По характеристикам круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Обороты шпинделя круга при сквозном шлифовании.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D9">Общ. съем</a></td>
+                                <td>Рекомендуемое значение: Обновляется в реальном времени</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Накопленный фактический съём при сквозном шлифовании.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D10">Зад. припуск</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Автосумма произведений числа проходов на подачу (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Суммарный заданный припуск этапов бокового шлифования.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D11">Шлифов.</a></td>
+                                <td>Рекомендуемое значение: Фактическое число обработок</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число (ед.: зуб.)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Счётчик обработок при сквозном шлифовании.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D12">Прав. ч/з</a></td>
+                                <td>Рекомендуемое значение: По опыту наладки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число (ед.: зуб.)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Интервал автоматической правки по счётчику деталей/зубьев.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D13">Режим прох.</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = По пазам, 1 = По оборотам</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Режим сквозного шлифования круглой протяжки: по канавкам или по оборотам.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S16D14">Выхаж. после правки</a></td>
+                                <td>Рекомендуемое значение: Рекомендуется «Да» после чистовой правки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выполняет один выхаживающий проход без врезания сразу после правки круга.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

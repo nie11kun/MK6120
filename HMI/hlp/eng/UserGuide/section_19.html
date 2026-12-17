@@ -1,0 +1,378 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Helical Flute Process Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Helical Flute Process Parameters
+                <hr>
+                <p>
+                    <a href="section_12.html" class="highlight">Helical Flute Grinding Parameters</a> · <a href="section_40.html" class="highlight">Helical Flute Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_helical_root.png" height="300"><br>
+                <p class="parameterExplain">
+                    This screen is organized into tabs for Bottom Grinding and Side Grinding (plus Back-Side Relief where applicable). Every process supports independent Rough, Semi-Rough, Semi-Finish, and Finish stage settings.<br>
+                </p>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D1">Rough</a></td>
+                                <td>Recommended setting: As required</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            One-Way or Two-Way infeed mode for helical flute bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D2">Rough</a></td>
+                                <td>Recommended setting: Per stock allowance</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass count per stage for helical flute bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D3">Rough</a></td>
+                                <td>Recommended setting: 0.01 ~ 0.05</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Infeed per pass (mm) for helical flute bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D4">Rough</a></td>
+                                <td>Recommended setting: Per process plan</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Feedrate (mm/min) for helical flute bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D5">Rough</a></td>
+                                <td>Recommended setting: Per wear</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Automatic dressing interval (passes) during bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D6">Rough</a></td>
+                                <td>Recommended setting: 25 ~ 35</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel surface speed setpoint (m/s) during bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D7">Rough</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead rotation speed during bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D8">Rough</a></td>
+                                <td>Recommended setting: Per wheel</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel spindle speed (RPM) during bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D9">Total Ground Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Cumulative stock removed during helical flute bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D10">Set Grind Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-summed from stage passes × infeed (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total programmed bottom grinding stock summed across stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D11">Spark-out after Dress</a></td>
+                                <td>Recommended setting: Recommended: Yes after finish dressing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D12">Rough</a></td>
+                                <td>Recommended setting: As required</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            One-Way or Two-Way infeed mode for helical flute side grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D13">Rough</a></td>
+                                <td>Recommended setting: Per stock allowance</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass count per stage for helical flute side grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D14">Rough</a></td>
+                                <td>Recommended setting: 0.005 ~ 0.02</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Infeed per pass for helical flute side grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D15">Rough</a></td>
+                                <td>Recommended setting: Per process plan</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Feedrate per stage for helical flute side grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D16">Rough</a></td>
+                                <td>Recommended setting: Per wear</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass interval at which wheel dressing is automatically triggered during side grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D17">Rough</a></td>
+                                <td>Recommended setting: 25 ~ 35</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel surface speed setpoint for side grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D18">Rough</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead rotation speed during side grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D19">Rough</a></td>
+                                <td>Recommended setting: Per wheel</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel spindle RPM per minute during side grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D20">Total Ground Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Cumulative stock removed during helical flute side grinding.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D21">Set Grind Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-summed from stage passes × infeed (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total programmed side grinding stock summed across stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D22">Root Stock</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Accumulated automatically by program (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Read-only display of accumulated/programmed vertical or horizontal grinding stock.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

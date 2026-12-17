@@ -1,0 +1,57 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Обзор правки круга и общий порядок работы</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание функций станка</a>
+            <hr>
+            <div class="head2">Обзор правки круга и общий порядок работы
+                <hr>
+                <p>
+                    <a href="section_20.html" class="highlight">Главный экран правки круга</a> · <a href="section_31.html" class="highlight">Руководство по интерполяционной и врезной правке роликом</a> · <a href="section_32.html" class="highlight">Руководство по правке алмазным карандашом</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/dress_main.png" height="280"><br><span class="parameterExplain">Красная рамка: параметры черновой и чистовой правки в отдельном режиме и поля размеров круга</span><br>
+                <div class="head3">Способы и типы правки шлифовального круга
+                    <hr>
+                    <p>
+                        Станок MK6120 поддерживает три метода правки: <b class="highlight">Интерполяция</b> (контурная правка алмазным роликом), <b class="highlight">Накатка</b> (врезная правка профильным алмазным роликом) и <b class="highlight">Алм. карандаш</b> (правка алмазным карандашом). Возможна как <b class="highlight">отдельная правка</b>, так и <b class="highlight">автоматическая правка в цикле</b> шлифования.<br>
+                    </p>
+                    <table class="tableStyle" border="1" cellspacing="0" cellpadding="2" width="100%">
+                        <tr><th>Тип правки</th><th>Назначение</th><th>Экран параметров</th><th>Руководство</th></tr>
+                        <tr><td>Интерполяция роликом</td><td>Сложные и стандартные профили переднего угла и впадин</td><td><a href="section_21.html" class="highlight">Интерполяция роликом</a></td><td><a href="section_31.html" class="highlight">Правка роликом</a></td></tr>
+                        <tr><td>Накатка роликом</td><td>Серийная врезная правка фиксированных дуговых канавок</td><td><a href="section_22.html" class="highlight">Врезная правка роликом</a></td><td><a href="section_31.html" class="highlight">Правка роликом</a></td></tr>
+                        <tr><td>Алмазный карандаш</td><td>Прямые фаски, угловые кромки, правка диаметра и торца</td><td><a href="section_23.html" class="highlight">Алмазный карандаш</a></td><td><a href="section_32.html" class="highlight">Правка алмазом</a></td></tr>
+                    </table>
+                </div>
+                <div class="head3">Порядок выполнения отдельной правки
+                    <hr>
+                    <ol class="list">
+                        <li>Убедитесь, что заготовка и измерительный щуп отведены в безопасную зону.</li>
+                        <li>Откройте <a href="section_20.html" class="highlight">Главный экран правки круга</a>, выберите <b class="highlight">Выбор операции</b>, <b class="highlight">Режим правки</b> (По диаметру / По толщине) и <b class="highlight">Тип правщика</b> (Интерполяция / Накатка / Алм. карандаш).</li>
+                        <li>Проверьте <b class="highlight">Состояние круга</b>: при установке нового круга задайте <b class="highlight">Новый круг</b> и введите <b class="highlight">Диам. нового круга</b>, <b class="highlight">Толщ. нового круга</b>, <b class="highlight">Отвод нового круга</b>, <b class="highlight">Базовый диам. круга</b> и <b class="highlight">Тек. диам. круга</b>. В обычной работе используйте <b class="highlight">Старый круг</b>.</li>
+                        <li>Задайте <b class="highlight">Проходы, подачу и скорость черновой и чистовой правки</b>, а также <b class="highlight">Линейную скорость круга</b>.</li>
+                        <li>На экране выбранного типа правки проверьте <b class="highlight">Выбор круга</b>, <b class="highlight">Выбор ролика</b> и базовые координаты X/Y/Z/A/B.</li>
+                        <li>Включите тумблер правки на пульте, перейдите в режим AUTO и нажмите «Пуск цикла». После завершения состояние круга автоматически вернётся к «Старый круг».</li>
+                    </ol>
+                    <p class="parameterExplain">
+                        Примечание: при автоматической правке в цикле шлифования выполняются только чистовые проходы, заданные в технологических параметрах текущей операции.<br>
+                    </p>
+                </div>
+                <div class="head3">Аварийные сообщения при правке
+                    <hr>
+                    <div class="alarm1">Типовые ошибки размеров круга
+                        <ol class="list">
+                            <li><b class="highlight">Круг мал, замените круг!</b> — Текущий диаметр меньше <b class="highlight">Мин. диаметра круга</b> (или ширина меньше допустимой). Замените круг, введите новые размеры и обновите базу.</li>
+                            <li><b class="highlight">Круг велик, уменьшите диаметр правкой!</b> — Диаметр превышает допустимый максимум для шлифования. Выполните отдельную правку круга.</li>
+                            <li>При восстановлении профиля из <a href="section_24.html" class="highlight">Журнала истории правки</a> проверьте высоту зуба, длину оправки и толщину шайб перед запуском.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

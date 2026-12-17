@@ -1,158 +1,234 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
-    <title>螺旋槽工艺参数界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">螺旋槽工艺参数界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>参数备份与恢复界面</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
             <hr>
-            <p>螺旋槽工艺包括<b class="highlight">槽底磨削</b>和<b class="highlight">槽侧磨削</b>两个子界面。</p>
-            <hr>
-            <div class="head2">螺旋槽底面工艺参数
+            <div class="head2">参数备份与恢复界面
                 <hr>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D01">底面进刀方向</a></td><td>推荐设置：根据需求</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽底面磨削的进刀方式(单向/双向)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D02">底面循环次数</a></td><td>推荐设置：根据余量</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽底面磨削各阶段的往复循环次数。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D03">底面进给深度</a></td><td>推荐设置：0.01~0.05</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽底面磨削各阶段单次循环的进刀深度(mm)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D04">底面磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽底面磨削时的进给速度(mm/min)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D05">底面几次修整</a></td><td>推荐设置：根据磨损</td></tr>
-                    </table>
-                    <p class="parameterExplain">底面磨削过程中自动触发砂轮修整的频率。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D06">底面砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
-                    </table>
-                    <p class="parameterExplain">底面磨削时砂轮的运行线速度设定(m/s)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D07">底面头架转速</a></td><td>推荐设置：无</td></tr>
-                    </table>
-                    <p class="parameterExplain">底面磨削时工件头架的运行转速(只读)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D08">底面砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
-                    </table>
-                    <p class="parameterExplain">底面磨削时砂轮每分钟运行转速(RPM)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D09">底面累计总量</a></td><td>推荐设置：只读</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽底面实际执行出的累计加工余量总量。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D10">底面工艺总量</a></td><td>推荐设置：只读</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽底面各阶段设定的理论磨削总量之和。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D11">底面修整后空磨</a></td><td>推荐设置：否</td></tr>
-                    </table>
-                    <p class="parameterExplain">底面砂轮修整后是否执行一次不进刀的光磨。<br></p>
+                <p>
+                    <a href="section_41.html" class="highlight">参数备份与恢复操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/backup_restore.png" height="300"><br>
+                <div class="head3">界面参数说明
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D1">模式选择</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 加工，1 = 备份，2 = 恢复</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置为需要进行的选项<br>
+                            <br>
+                                                备份恢复完成后需要切换回加工<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D2">备份路径</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 内部SPF，2 = 前USB，3 = CF卡</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置需要将备份文件存储在那个地方<br>
+                            <br>
+                                                如需备份到前置USB，需要将配置文件 extdev.ini 放入 oem 或 user 系统目录下: /oem/sinumerik/nck，并重启系统。测试无法备份到后置 USB<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D3">备份目录</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>备份文件夹名称</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            如果文件夹不存在会自动创建<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D4">文件名称</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>备份文件名称</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            备份文件会存储在备份文件夹内，如果文件不存在会自动创建<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D5">备份模式</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 所有变量，1 = 自定义变量</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置备份所有全局变量或者指定备份某些变量<br>
+                            <br>
+                                                指定自定义备份变量需要额外定义：列表目录、列表名称、列表行数<br>
+                            <br>
+                                                具体列表规则参考参数备份恢复<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D6">列表目录</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>自定义变量备份表所在文件夹</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            此文件夹需要定义在系统子程序路径下<br>
+                            <br>
+                                                具体列表规则参考参数备份恢复<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D7">列表名称</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>自定义变量备份表名称</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            默认为txt文档，无需写后缀<br>
+                            <br>
+                                                具体列表规则参考参数备份恢复<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D8">列表行数</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 790（0-800）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置自定义变量列表文件总行数<br>
+                            <br>
+                                                系统会根据此处设置的行数，逐行读取自定义列表内的变量<br>
+                            <br>
+                                                具体列表规则参考参数备份恢复<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D9">恢复路径</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 内部SPF，1 = 后USB，2 = 前USB，3 = CF卡</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置需要恢复的变量备份文件存储在那个地方<br>
+                            <br>
+                                                如需恢复存储在后置USB的文件，需要在逻辑驱动器中配置好，名称设置为：//DEV_3<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D10">恢复目录</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>恢复文件夹名称</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            读取需要恢复的备份文件所在的文件夹<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D11">文件名称</a></td>
+                                <td>推荐设置：无</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>恢复文件名称</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            恢复文件存储在恢复文件夹内<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D12">操作提示与状态消息</a></td>
+                                <td>推荐设置：只读/状态显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>文本信息</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            在参数备份与恢复界面实时显示当前备份/恢复进度、文件路径确认提示及异常告警信息。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
                 </div>
             </div>
-            <hr>
-            <div class="head2">螺旋槽侧面工艺参数
-                <hr>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D12">侧面进刀方向</a></td><td>推荐设置：根据需求</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽侧面磨削的进刀方式(单向/双向)。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D13">侧面循环次数</a></td><td>推荐设置：根据余量</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽侧面磨削各阶段的循环次数。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D14">侧面进给深度</a></td><td>推荐设置：0.005~0.02</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽侧面磨削各阶段单次循环的进刀深度。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D15">侧面磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽侧面磨削时的进给速度。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D16">侧面几次修整</a></td><td>推荐设置：根据磨损</td></tr>
-                    </table>
-                    <p class="parameterExplain">侧面磨削过程中自动触发砂轮修整的频率。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D17">侧面砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
-                    </table>
-                    <p class="parameterExplain">侧面磨削时砂轮的运行线速度设定。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D18">侧面头架转速</a></td><td>推荐设置：无</td></tr>
-                    </table>
-                    <p class="parameterExplain">侧面磨削时工件头架的运行转速。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D19">侧面砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
-                    </table>
-                    <p class="parameterExplain">侧面磨削时砂轮每分钟运行转速。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D20">侧面累计总量</a></td><td>推荐设置：只读</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽侧面实际执行出的累计加工余量总量。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D21">侧面工艺总量</a></td><td>推荐设置：只读</td></tr>
-                    </table>
-                    <p class="parameterExplain">螺旋槽侧面各阶段设定的理论磨削总量之和。<br></p>
-                </div>
-                <div class="parameterCell">
-                    <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                        <tr><td><a class="var_mark" name="S28D22">侧面修整后空磨</a></td><td>推荐设置：否</td></tr>
-                    </table>
-                    <p class="parameterExplain">侧面砂轮修整后是否执行一次不进刀的光磨。<br></p>
-                </div>
         </div>
-    </div>
-</body>
-
+    </body>
 </html>

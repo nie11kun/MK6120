@@ -1,0 +1,113 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Grinding &amp; Measurement Data Tables</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Grinding &amp; Measurement Data Tables
+                <hr>
+                <p>
+                    <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a> · <a href="section_27.html" class="highlight">Grinding Datum &amp; Reference Calibration</a> · <a href="section_34.html" class="highlight">Auto &amp; Manual Tool-Setting Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_data.png" height="260"><br>
+                <div class="head3">Grinding Data Tables (Contact Positions &amp; Pitch)
+                    <hr>
+                    <p>
+                        The Grinding Data view displays 3 pages of per-tooth theoretical and active grinding contact coordinates and tooth pitch values across rake, tooth-back, and relief grinding operations.<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D1">Rake &amp; Tooth-Back Grinding Data (Page 1)</a></td>
+                                <td>Recommended setting: Updated automatically during machining</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Table display (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Lists active root contact Y, rake face contact Z, and tooth-back contact Z coordinates per tooth, updating live during the grinding cycle.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D2">Relief &amp; Auxiliary Grinding Data (Page 2)</a></td>
+                                <td>Recommended setting: Check relief and end-face reference positions</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Table display (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Displays flat-blade relief grinding root/side contact positions and auxiliary reference data per tooth.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D3">Full-Length Grouped Pitch Data (Page 3)</a></td>
+                                <td>Recommended setting: Verify auto pitch indexing and compensation</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Table display (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Displays measured tooth pitches, nominal theoretical pitches, and cumulative distances relative to tooth 1 for Measured Pitch mode grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+                <img src="resources/img/meas_data.png" height="260"><br>
+                <img src="resources/img/meas_flute_data.png" height="260"><br>
+                <div class="head3">Measurement Data Tables (Probe &amp; Helical Flute Deviations)
+                    <hr>
+                    <p>
+                        The Measurement Data view spans 4 pages displaying measured coordinates and error distributions captured during automatic probing, synchronized with probe calibration and auto tool-setting.<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D4">Straight / Ring-Tooth Measurement Data (Pages 1–3)</a></td>
+                                <td>Recommended setting: Written automatically after auto probing; review if authorized</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Table display (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Records measured rake Z, tooth-back Z, root Y, crest Y coordinates and measured pitch/rise distributions per tooth.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S26D5">Helical Flute Indexing &amp; Lead Data (Page 4)</a></td>
+                                <td>Recommended setting: Updated automatically after helical probing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Table display (unit: mm / °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Displays measured lead, indexing angle, and rake/root deviations per flute start for Measured Lead / Indexing helical grinding.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

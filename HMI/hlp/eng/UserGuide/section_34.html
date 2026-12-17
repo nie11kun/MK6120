@@ -1,0 +1,50 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Auto &amp; Manual Tool-Setting Guide</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Machine Function Guide</a>
+            <hr>
+            <div class="head2">Auto &amp; Manual Tool-Setting Guide
+                <hr>
+                <p>
+                    <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a> · <a href="section_26.html" class="highlight">Grinding &amp; Measurement Data Tables</a> · <a href="section_2.html" class="highlight">Grinding Setup</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/auto_meas.png" height="280"><br>
+                <div class="head3">Automatic Probing &amp; Tool-Setting
+                    <hr>
+                    <ol class="list">
+                        <li>Enter accurate tooth/flute geometry on <a href="section_3.html" class="highlight">Workpiece Parameters</a> first.</li>
+                        <li>Jog the probe to the recommended tooth-1 start gap and teach <b class="highlight">Tooth1 Meas X / Y / Z / A / B</b> (plus <b class="highlight">C</b> for round broaches) on <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a>.</li>
+                        <li>Verify <b class="highlight">Probe Rad</b>, <b class="highlight">Stylus Len</b>, <b class="highlight">Safe Retract Y</b>, <b class="highlight">Backoff Dist</b>, and Z probing offsets.</li>
+                        <li>Select <b class="highlight">Meas Mode</b> (All / Rake / Rake+Bottom / Rake+Relief / Rake+Btm+Rel) and <b class="highlight">Meas Teeth</b> (All Teeth or First Tooth). For round-broach spline inspection, enable <b class="highlight">Gear Acc Meas</b>.</li>
+                        <li>Select AUTO mode, engage the auto-probing trigger switch, and press Cycle Start. Live progress appears in <b class="highlight">Curr Meas Tooth</b>, and results populate <a href="section_26.html" class="highlight">Grinding &amp; Measurement Data Tables</a>.</li>
+                    </ol>
+                </div>
+                <div class="head3">Manual Tool-Setting
+                    <hr>
+                    <ol class="list">
+                        <li>Select the target <b class="highlight">Process Choice</b> on <a href="section_2.html" class="highlight">Grinding Setup</a>, engage manual tool-setting mode, and start the cycle.</li>
+                        <li>Once the prompt <b class="highlight">Manual tool-set active, jog to touch</b> appears, use MPG handwheel carefully to bring the wheel into light spark touch with tooth 1.</li>
+                        <li>Retract or confirm to store updated Z/Y/C starting contact coordinates.</li>
+                    </ol>
+                </div>
+                <div class="head3">Tool-Setting Alarms
+                    <hr>
+                    <div class="alarm1">Auto-Probing Alarm Messages
+                        <ol class="list">
+                            <li><b class="highlight">Y safe height too low, check!</b> — Probe contacted a tooth crest while indexing along Z. Increase <b class="highlight">Safe Retract Y</b>.</li>
+                            <li><b class="highlight">Probe cannot enter tooth gap (Y)</b> — Stylus hit tooth wall entering the gullet. Verify tooth-1 Z position and Z offsets.</li>
+                            <li><b class="highlight">Probe failed to detect rake face (Z)</b> / <b class="highlight">Probe failed to detect tooth back (Z)</b> / <b class="highlight">Probe failed to detect root (Y)</b> / <b class="highlight">Probe failed to detect relief face (Y)</b> — Search stroke finished without trigger. Check tooth pitch/depth and I/O probe channel.</li>
+                            <li><b class="highlight">Probe failed to detect tooth (C)</b> / <b class="highlight">OD runout &gt; limit</b> — Re-indicate round broach concentricity before re-probing.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

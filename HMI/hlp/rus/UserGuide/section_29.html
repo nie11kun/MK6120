@@ -1,0 +1,156 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Экран конфигурации станка</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Экран конфигурации станка
+                <hr>
+                <p>
+                    <a href="section_42.html" class="highlight">Управление конфигурацией станка</a> · <a href="section_28.html" class="highlight">Экран резервного копирования и восстановления</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/setting_pw.png" height="240"><br>
+                <img src="resources/img/setting_cfg.png" height="280"><br>
+                <div class="head3">Авторизация и базовые переключатели конфигурации
+                    <hr>
+                    <p>
+                        Перед входом в экран конфигурации станка требуется ввод пароля доступа. После подтверждения доступны переключатели раскладки осей, аппаратных опций станка и режима сигналов ввода/вывода, а также сброс к заводским настройкам.<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D1">Пароль</a></td>
+                                <td>Рекомендуемое значение: Только для изготовителя или авторизованного сервиса</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Ввод пароля доступа</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Введите пароль доступа и подтвердите для входа в конфигурацию станка.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D2">Порядок геом. осей</a></td>
+                                <td>Рекомендуемое значение: Сохранять согласно заводской схеме осей</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = XYZ, 1 = YZX</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выбор раскладки геометрических осей (XYZ или YZX).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D3">Круглая протяжка</a></td>
+                                <td>Рекомендуемое значение: Задать по фактической комплектации станка</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Есть</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Указывает, оснащён ли станок функцией обработки круглых протяжек.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D4">Режим сигналов I/O</a></td>
+                                <td>Рекомендуемое значение: Фиксируется по схеме электрошкафа и ПЛК</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = $A_DBB, 1 = $A_IN</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выбор канала сигналов ввода/вывода ($A_DBB или быстрые входы $A_IN).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D5">Автоизм. - 2-й баз. щуп</a></td>
+                                <td>Рекомендуемое значение: Задать по числу установленных щупов</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Есть</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Указывает наличие второго эталонного измерительного щупа.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D6">Лев.-задн. устр. правки</a></td>
+                                <td>Рекомендуемое значение: Задать по установленным правящим роликам</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Есть</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Указывает, установлен ли левый задний правящий ролик.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D7">Показ настр. напр. затылования</a></td>
+                                <td>Рекомендуемое значение: Выбрать Да при необходимости выбора направления затылования</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Есть</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Управляет отображением параметра направления подачи затылования на экране.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D8">Сбросить данные к заводской конфигурации станка</a></td>
+                                <td>Рекомендуемое значение: Только при первичной настройке или сервисе; обязательно сделайте резервную копию</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Окно подтверждения</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Нажатие клавиши сброса выводит запрос подтверждения; после подтверждения параметры конфигурации станка сбрасываются к заводским значениям по умолчанию.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

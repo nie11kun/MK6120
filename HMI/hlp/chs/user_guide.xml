@@ -3,164 +3,133 @@
 <HMI_SL_HELP language="chs">
 	<BOOK ref="index.html" title="用户手册" helpdir="UserGuide">
 		<ENTRY ref ="section_1.html" title="HMI界面参数定义" >
-			<ENTRY ref ="section_1.html" title="磨削参数" >
-				<ENTRY ref ="section_1.html" title="磨削主界面" >
-					<INDEX_ENTRY ref="section_1.html" title="磨削主界面" />
-				</ENTRY>
-				<ENTRY ref ="section_2.html" title="工件参数" >
-					<INDEX_ENTRY ref="section_2.html" title="工件参数" />
-				</ENTRY>
-				<ENTRY ref ="section_3.html" title="前角" >
-					<INDEX_ENTRY ref="section_3.html" title="前角" />
-				</ENTRY>
-				<ENTRY ref ="section_4.html" title="齿背" >
-					<INDEX_ENTRY ref="section_4.html" title="齿背" />
-				</ENTRY>
-				<ENTRY ref ="section_5.html" title="后角" >
-					<INDEX_ENTRY ref="section_5.html" title="后角" />
-				</ENTRY>
-				<ENTRY ref ="section_6.html" title="通磨" >
-					<INDEX_ENTRY ref="section_6.html" title="通磨" />
-				</ENTRY>
-				<ENTRY ref ="section_7.html" title="铲背" >
-					<INDEX_ENTRY ref="section_7.html" title="铲背" />
-				</ENTRY>
-				<ENTRY ref ="section_8.html" title="齿端平面" >
-					<INDEX_ENTRY ref="section_8.html" title="齿端平面" />
-				</ENTRY>
-				<ENTRY ref ="section_9.html" title="吸铁台面" >
-					<INDEX_ENTRY ref="section_9.html" title="吸铁台面" />
-				</ENTRY>
-				<ENTRY ref ="section_10.html" title="内圆加工" >
-					<INDEX_ENTRY ref="section_10.html" title="内圆加工" />
-				</ENTRY>
-				<ENTRY ref ="section_11.html" title="螺旋槽" >
-					<INDEX_ENTRY ref="section_11.html" title="螺旋槽" />
-				</ENTRY>	
+			<ENTRY ref ="section_1.html" title="欢迎页、导航与机床信息" >
+				<INDEX_ENTRY ref="section_1.html" title="欢迎页、导航与机床信息" />
 			</ENTRY>
-			<ENTRY ref ="section_20.html" title="工艺参数" >
-				<ENTRY ref ="section_20.html" title="前角" >
-					<INDEX_ENTRY ref="section_20.html" title="前角" />
-				</ENTRY>
-				<ENTRY ref ="section_21.html" title="齿背" >
-					<INDEX_ENTRY ref="section_21.html" title="齿背" />
-				</ENTRY>
-				<ENTRY ref ="section_22.html" title="后角" >
-					<INDEX_ENTRY ref="section_22.html" title="后角" />
-				</ENTRY>
-				<ENTRY ref ="section_23.html" title="通磨" >
-					<INDEX_ENTRY ref="section_23.html" title="通磨" />
-				</ENTRY>
-				<ENTRY ref ="section_24.html" title="铲背" >
-					<INDEX_ENTRY ref="section_24.html" title="铲背" />
-				</ENTRY>
-				<ENTRY ref ="section_25.html" title="齿端平面" >
-					<INDEX_ENTRY ref="section_25.html" title="齿端平面" />
-				</ENTRY>
-				<ENTRY ref ="section_25.html" title="吸铁台面" >
-					<INDEX_ENTRY ref="section_25.html" title="吸铁台面" />
-				</ENTRY>
-				<ENTRY ref ="section_25.html" title="内圆加工" >
-					<INDEX_ENTRY ref="section_25.html" title="内圆加工" />
-				</ENTRY>
-				<ENTRY ref ="section_28.html" title="螺旋槽" >
-					<INDEX_ENTRY ref="section_28.html" title="螺旋槽" />
-				</ENTRY>	
+			<ENTRY ref ="section_2.html" title="磨削设定界面" >
+				<INDEX_ENTRY ref="section_2.html" title="磨削设定界面" />
 			</ENTRY>
-			<ENTRY ref ="section_30.html" title="修整参数" >
-				<ENTRY ref ="section_30.html" title="修整主界面" >
-					<INDEX_ENTRY ref="section_30.html" title="修整主界面" />
-				</ENTRY>
-				<ENTRY ref ="section_31.html" title="插补" >
-					<INDEX_ENTRY ref="section_31.html" title="插补" />
-				</ENTRY>
-				<ENTRY ref ="section_32.html" title="滚压" >
-					<INDEX_ENTRY ref="section_32.html" title="滚压" />
-				</ENTRY>
-				<ENTRY ref ="section_33.html" title="金刚笔" >
-					<INDEX_ENTRY ref="section_33.html" title="金刚笔" />
-				</ENTRY>
-				<ENTRY ref ="section_34.html" title="历史记录" >
-					<INDEX_ENTRY ref="section_34.html" title="历史记录" />
-				</ENTRY>
+			<ENTRY ref ="section_3.html" title="工件参数界面" >
+				<INDEX_ENTRY ref="section_3.html" title="工件参数界面" />
 			</ENTRY>
-			<ENTRY ref ="section_40.html" title="自动对刀" >
-				<ENTRY ref ="section_40.html" title="自动对刀主界面" >
-					<INDEX_ENTRY ref="section_40.html" title="自动对刀主界面" />
-				</ENTRY>
-				<ENTRY ref ="section_41.html" title="测头校准" >
-					<INDEX_ENTRY ref="section_41.html" title="测头校准" />
-				</ENTRY>
-				<ENTRY ref ="section_42.html" title="测量坐标" >
-					<INDEX_ENTRY ref="section_42.html" title="测量坐标" />
-				</ENTRY>
+			<ENTRY ref ="section_4.html" title="前角磨削参数" >
+				<INDEX_ENTRY ref="section_4.html" title="前角磨削参数" />
 			</ENTRY>
-			<ENTRY ref ="section_50.html" title="磨削基准" >
-				<ENTRY ref ="section_50.html" title="基准数据" >
-					<INDEX_ENTRY ref="section_50.html" title="基准数据" />
-				</ENTRY>
-				<ENTRY ref ="section_51.html" title="基准校准" >
-					<INDEX_ENTRY ref="section_51.html" title="基准校准" />
-				</ENTRY>
+			<ENTRY ref ="section_5.html" title="齿背磨削参数" >
+				<INDEX_ENTRY ref="section_5.html" title="齿背磨削参数" />
 			</ENTRY>
-			<ENTRY ref ="section_60.html" title="备份恢复" >
-				<INDEX_ENTRY ref="section_60.html" title="备份恢复" />
+			<ENTRY ref ="section_6.html" title="平刃后角磨削参数" >
+				<INDEX_ENTRY ref="section_6.html" title="平刃后角磨削参数" />
+			</ENTRY>
+			<ENTRY ref ="section_7.html" title="通磨磨削参数" >
+				<INDEX_ENTRY ref="section_7.html" title="通磨磨削参数" />
+			</ENTRY>
+			<ENTRY ref ="section_8.html" title="铲背磨削参数" >
+				<INDEX_ENTRY ref="section_8.html" title="铲背磨削参数" />
+			</ENTRY>
+			<ENTRY ref ="section_9.html" title="齿端平面磨削参数" >
+				<INDEX_ENTRY ref="section_9.html" title="齿端平面磨削参数" />
+			</ENTRY>
+			<ENTRY ref ="section_10.html" title="吸铁台面磨削参数" >
+				<INDEX_ENTRY ref="section_10.html" title="吸铁台面磨削参数" />
+			</ENTRY>
+			<ENTRY ref ="section_11.html" title="内圆加工参数" >
+				<INDEX_ENTRY ref="section_11.html" title="内圆加工参数" />
+			</ENTRY>
+			<ENTRY ref ="section_12.html" title="螺旋槽磨削参数" >
+				<INDEX_ENTRY ref="section_12.html" title="螺旋槽磨削参数" />
+			</ENTRY>
+			<ENTRY ref ="section_13.html" title="前角工艺参数" >
+				<INDEX_ENTRY ref="section_13.html" title="前角工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_14.html" title="齿背工艺参数" >
+				<INDEX_ENTRY ref="section_14.html" title="齿背工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_15.html" title="平刃后角工艺参数" >
+				<INDEX_ENTRY ref="section_15.html" title="平刃后角工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_16.html" title="通磨工艺参数" >
+				<INDEX_ENTRY ref="section_16.html" title="通磨工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_17.html" title="铲背工艺参数" >
+				<INDEX_ENTRY ref="section_17.html" title="铲背工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_18.html" title="齿端平面/吸铁台面/内圆工艺参数" >
+				<INDEX_ENTRY ref="section_18.html" title="齿端平面/吸铁台面/内圆工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_19.html" title="螺旋槽工艺参数" >
+				<INDEX_ENTRY ref="section_19.html" title="螺旋槽工艺参数" />
+			</ENTRY>
+			<ENTRY ref ="section_20.html" title="砂轮修整主界面" >
+				<INDEX_ENTRY ref="section_20.html" title="砂轮修整主界面" />
+			</ENTRY>
+			<ENTRY ref ="section_21.html" title="滚轮插补修整参数" >
+				<INDEX_ENTRY ref="section_21.html" title="滚轮插补修整参数" />
+			</ENTRY>
+			<ENTRY ref ="section_22.html" title="滚轮滚压修整参数" >
+				<INDEX_ENTRY ref="section_22.html" title="滚轮滚压修整参数" />
+			</ENTRY>
+			<ENTRY ref ="section_23.html" title="金刚笔修整参数" >
+				<INDEX_ENTRY ref="section_23.html" title="金刚笔修整参数" />
+			</ENTRY>
+			<ENTRY ref ="section_24.html" title="修整历史记录界面" >
+				<INDEX_ENTRY ref="section_24.html" title="修整历史记录界面" />
+			</ENTRY>
+			<ENTRY ref ="section_25.html" title="自动对刀与测头校准界面" >
+				<INDEX_ENTRY ref="section_25.html" title="自动对刀与测头校准界面" />
+			</ENTRY>
+			<ENTRY ref ="section_26.html" title="磨削与测量数据表界面" >
+				<INDEX_ENTRY ref="section_26.html" title="磨削与测量数据表界面" />
+			</ENTRY>
+			<ENTRY ref ="section_27.html" title="磨削基准与基准校准界面" >
+				<INDEX_ENTRY ref="section_27.html" title="磨削基准与基准校准界面" />
+			</ENTRY>
+			<ENTRY ref ="section_28.html" title="参数备份与恢复界面" >
+				<INDEX_ENTRY ref="section_28.html" title="参数备份与恢复界面" />
+			</ENTRY>
+			<ENTRY ref ="section_29.html" title="机床配置界面" >
+				<INDEX_ENTRY ref="section_29.html" title="机床配置界面" />
 			</ENTRY>
 		</ENTRY>
-		<ENTRY ref ="section_70.html" title="机床功能介绍" >
-			<ENTRY ref ="section_70.html" title="砂轮修整" >
-				<ENTRY ref ="section_71.html" title="插补" >
-					<INDEX_ENTRY ref="section_71.html" title="插补" />
-				</ENTRY>
-				<ENTRY ref ="section_72.html" title="滚压" >
-					<INDEX_ENTRY ref="section_72.html" title="滚压" />
-				</ENTRY>
-				<ENTRY ref ="section_73.html" title="金刚笔" >
-					<INDEX_ENTRY ref="section_73.html" title="金刚笔" />
-				</ENTRY>
+		<ENTRY ref ="section_30.html" title="机床功能介绍" >
+			<ENTRY ref ="section_30.html" title="砂轮修整总览与通用流程" >
+				<INDEX_ENTRY ref="section_30.html" title="砂轮修整总览与通用流程" />
 			</ENTRY>
-			<ENTRY ref ="section_80.html" title="自动对刀" >
-				<ENTRY ref ="section_81.html" title="基准校准" >
-					<INDEX_ENTRY ref="section_81.html" title="基准校准" />
-				</ENTRY>
-				<ENTRY ref ="section_82.html" title="测头校准" >
-					<INDEX_ENTRY ref="section_82.html" title="测头校准" />
-				</ENTRY>
-				<ENTRY ref ="section_83.html" title="自动测量" >
-					<INDEX_ENTRY ref="section_83.html" title="自动测量" />
-				</ENTRY>
+			<ENTRY ref ="section_31.html" title="滚轮插补修整与滚压修整操作指南" >
+				<INDEX_ENTRY ref="section_31.html" title="滚轮插补修整与滚压修整操作指南" />
 			</ENTRY>
-			<ENTRY ref ="section_90.html" title="加工磨削" >
-				<ENTRY ref ="section_91.html" title="前角" >
-					<INDEX_ENTRY ref="section_91.html" title="前角" />
-				</ENTRY>
-				<ENTRY ref ="section_92.html" title="齿背" >
-					<INDEX_ENTRY ref="section_92.html" title="齿背" />
-				</ENTRY>
-				<ENTRY ref ="section_93.html" title="后角" >
-					<INDEX_ENTRY ref="section_93.html" title="后角" />
-				</ENTRY>
-				<ENTRY ref ="section_94.html" title="通磨" >
-					<INDEX_ENTRY ref="section_94.html" title="通磨" />
-				</ENTRY>
-				<ENTRY ref ="section_95.html" title="铲背" >
-					<INDEX_ENTRY ref="section_95.html" title="铲背" />
-				</ENTRY>
-				<ENTRY ref ="section_96.html" title="齿端平面" >
-					<INDEX_ENTRY ref="section_96.html" title="齿端平面" />
-				</ENTRY>
-				<ENTRY ref ="section_97.html" title="吸铁台面" >
-					<INDEX_ENTRY ref="section_97.html" title="吸铁台面" />
-				</ENTRY>
-				<ENTRY ref ="section_98.html" title="内圆加工" >
-					<INDEX_ENTRY ref="section_98.html" title="内圆加工" />
-				</ENTRY>
-				<ENTRY ref ="section_99.html" title="螺旋槽" >
-					<INDEX_ENTRY ref="section_99.html" title="螺旋槽" />
-				</ENTRY>	
+			<ENTRY ref ="section_32.html" title="金刚笔与自定义齿形修整操作指南" >
+				<INDEX_ENTRY ref="section_32.html" title="金刚笔与自定义齿形修整操作指南" />
 			</ENTRY>
-			<ENTRY ref ="section_61.html" title="备份恢复" >
-				<INDEX_ENTRY ref="section_61.html" title="备份恢复" />
+			<ENTRY ref ="section_33.html" title="基准校准与测头校准操作指南" >
+				<INDEX_ENTRY ref="section_33.html" title="基准校准与测头校准操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_34.html" title="自动对刀与手动对刀操作指南" >
+				<INDEX_ENTRY ref="section_34.html" title="自动对刀与手动对刀操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_35.html" title="拉刀磨削总览与通用安全流程" >
+				<INDEX_ENTRY ref="section_35.html" title="拉刀磨削总览与通用安全流程" />
+			</ENTRY>
+			<ENTRY ref ="section_36.html" title="前角与齿背磨削操作指南" >
+				<INDEX_ENTRY ref="section_36.html" title="前角与齿背磨削操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_37.html" title="后角与铲背磨削操作指南" >
+				<INDEX_ENTRY ref="section_37.html" title="后角与铲背磨削操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_38.html" title="通磨与齿端平面磨削操作指南" >
+				<INDEX_ENTRY ref="section_38.html" title="通磨与齿端平面磨削操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_39.html" title="吸铁台面与内圆加工操作指南" >
+				<INDEX_ENTRY ref="section_39.html" title="吸铁台面与内圆加工操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_40.html" title="螺旋槽磨削操作指南" >
+				<INDEX_ENTRY ref="section_40.html" title="螺旋槽磨削操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_41.html" title="参数备份与恢复操作指南" >
+				<INDEX_ENTRY ref="section_41.html" title="参数备份与恢复操作指南" />
+			</ENTRY>
+			<ENTRY ref ="section_42.html" title="机床配置管理说明" >
+				<INDEX_ENTRY ref="section_42.html" title="机床配置管理说明" />
 			</ENTRY>
 		</ENTRY>
 	</BOOK>

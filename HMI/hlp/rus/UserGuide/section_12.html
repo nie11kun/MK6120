@@ -1,0 +1,515 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Параметры шлифования винтовых канавок</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Параметры шлифования винтовых канавок
+                <hr>
+                <p>
+                    <a href="section_19.html" class="highlight">Техпроцесс шлифования винтовых канавок</a> · <a href="section_40.html" class="highlight">Руководство по шлифованию винтовых канавок</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_helical.png" height="300"><br>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D1">Наклон. подача</a></td>
+                                <td>Рекомендуемое значение: Обычно Нет; Да для наклонного врезания</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает наклонную подачу под заданным углом при винтовом шлифовании.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D2">Режим шага</a></td>
+                                <td>Рекомендуемое значение: Стандарт для обычной обработки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Стандарт, 1 = Измер.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Источник хода спирали: стандартный или измеренный по заходам.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D3">Реж. деления</a></td>
+                                <td>Рекомендуемое значение: Выбрать по фактическим измерениям</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Стандарт, 1 = Измер.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Источник данных деления: Стандарт (теоретический шаг) или Измер. (данные щупа).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D4">Бок. подача</a></td>
+                                <td>Рекомендуемое значение: По оси Z (стандартно для винтовых канавок)</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = По Z, 1 = По X</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выбор оси боковой подачи при винтовом шлифовании (Z или X).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D5">Осев.конус.Y / Центр бабки.X</a></td>
+                                <td>Рекомендуемое значение: По показаниям щупа</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси X (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Координата X оси вращения передней бабки.<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D6">Напр. спирали</a></td>
+                                <td>Рекомендуемое значение: По чертежу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Правая, 1 = Левая</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Направление винтовой канавки: правая или левая спираль.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D7">Число заходов</a></td>
+                                <td>Рекомендуемое значение: Задать по фактическому числу канавок / заходов</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 50</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число заходов/канавок (до 50) при винтовом или круглом шлифовании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D8">Станд. шаг винт.</a></td>
+                                <td>Рекомендуемое значение: По чертежу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номинальный ход винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D9">Нач. заготов.Z</a></td>
+                                <td>Рекомендуемое значение: По факту</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси Z (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата Z винтового шлифования.<br>
+                            Записывается клавишей привязки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D10">Нач. контакт.Y</a></td>
+                                <td>Рекомендуемое значение: По результатам привязки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси Y (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата касания по оси Y после привязки.<br>
+                            Записывается клавишей привязки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D11">Нач. угол.C</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 360 (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальный угол индексации оси C.<br>
+                            Записывается клавишей привязки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D12">Поз. шлиф.A</a></td>
+                                <td>Рекомендуемое значение: По техпроцессу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол оси A при шлифовании винтовых канавок.<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D13">Поз. шлиф.B</a></td>
+                                <td>Рекомендуемое значение: По техпроцессу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол оси B при шлифовании винтовых канавок.<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D14">Безоп. подъем.Y</a></td>
+                                <td>Рекомендуемое значение: 5 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Безопасный отвод по оси Y при выполнении цикла.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D15">Угол наклона</a></td>
+                                <td>Рекомендуемое значение: Согласовать с профилем круга и передним углом</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол наклонного врезания при шлифовании винтовых канавок.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D16">Смещ. нач.Z</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Ручная коррекция по оси Z для заднего угла / затылования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D17">Смещ. нач.Y / Смещ. нач.X</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Ручная коррекция по оси Y для заднего угла / затылования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D18">Комп. нач.Z / Комп. кон.Z</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция конца хода по оси Z.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D19">Комп.угла.A</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция угла наклона оси A по углу подъёма спирали.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D20">Комп.угла.B</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция угла наклона оси B по углу подъёма спирали.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D21">Разн.угл.П-Ш</a></td>
+                                <td>Рекомендуемое значение: По настройке правки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угловая поправка между профилем правки и углом шлифования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D22">Винт. затыл.</a></td>
+                                <td>Рекомендуемое значение: По заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = OFF, 1 = ON</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает или отключает винтовое затылование: Выкл — обычная канавка; Вкл — затылование по коэффициенту и величине отвода.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D23">Число пазов</a></td>
+                                <td>Рекомендуемое значение: По чертежу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (целое &gt;= 0)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Общее число стружечных канавок по окружности метчика или протяжки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D24">Тип паза</a></td>
+                                <td>Рекомендуемое значение: По заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Прямой, 1 = Винтовой</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выбор типа канавки: прямая (0) или винтовая (1).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D25">Напр. паза</a></td>
+                                <td>Рекомендуемое значение: По заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Правое, 1 = Левое</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Задаёт направление винтовой канавки (правая или левая).<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D26">Угол винт. паза</a></td>
+                                <td>Рекомендуемое значение: По расчёту</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 90 (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол подъёма винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D27">Коэф. затыл.</a></td>
+                                <td>Рекомендуемое значение: Задать по коэффициенту затылования</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коэффициент пропорциональности для расчёта затылования при винтовом шлифовании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D28">Вел. затыл.</a></td>
+                                <td>Рекомендуемое значение: Задать по техпроцессу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Величина радиального затылования на один зуб при винтовом затыловании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D29">Тек. контакт.Y</a></td>
+                                <td>Рекомендуемое значение: Обновляется в реальном времени</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Текущая координата шлифования по оси Y.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D30">Тек. контакт.Z / Тек. контакт.X</a></td>
+                                <td>Рекомендуемое значение: Обновляется в реальном времени</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Текущие координаты Z и X в процессе шлифования.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D31">&lt;-</a></td>
+                                <td>Рекомендуемое значение: По этапу шлифования</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Первая, 1 = Не перв.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Признак первой детали серии для применения стартовой коррекции.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!DOCTYPE HMI_SL_HELP>
+<HMI_SL_HELP language="eng">
+	<BOOK ref="index.html" title="User Guide" helpdir="UserGuide">
+		<ENTRY ref ="section_1.html" title="HMI Parameter Definitions" >
+			<ENTRY ref ="section_1.html" title="Welcome, Navigation &amp; Machine Info" >
+				<INDEX_ENTRY ref="section_1.html" title="Welcome, Navigation &amp; Machine Info" />
+			</ENTRY>
+			<ENTRY ref ="section_2.html" title="Grinding Setup" >
+				<INDEX_ENTRY ref="section_2.html" title="Grinding Setup" />
+			</ENTRY>
+			<ENTRY ref ="section_3.html" title="Workpiece Parameters" >
+				<INDEX_ENTRY ref="section_3.html" title="Workpiece Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_4.html" title="Rake Face Grinding Parameters" >
+				<INDEX_ENTRY ref="section_4.html" title="Rake Face Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_5.html" title="Tooth Back Grinding Parameters" >
+				<INDEX_ENTRY ref="section_5.html" title="Tooth Back Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_6.html" title="Flat-Blade Relief Grinding Parameters" >
+				<INDEX_ENTRY ref="section_6.html" title="Flat-Blade Relief Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_7.html" title="Through-Grinding Parameters" >
+				<INDEX_ENTRY ref="section_7.html" title="Through-Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_8.html" title="Relief-Backing Grinding Parameters" >
+				<INDEX_ENTRY ref="section_8.html" title="Relief-Backing Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_9.html" title="Tooth-End Face Grinding Parameters" >
+				<INDEX_ENTRY ref="section_9.html" title="Tooth-End Face Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_10.html" title="Magnetic Chuck Surface Grinding Parameters" >
+				<INDEX_ENTRY ref="section_10.html" title="Magnetic Chuck Surface Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_11.html" title="Internal Grinding Parameters" >
+				<INDEX_ENTRY ref="section_11.html" title="Internal Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_12.html" title="Helical Flute Grinding Parameters" >
+				<INDEX_ENTRY ref="section_12.html" title="Helical Flute Grinding Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_13.html" title="Rake Face Process Parameters" >
+				<INDEX_ENTRY ref="section_13.html" title="Rake Face Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_14.html" title="Tooth Back Process Parameters" >
+				<INDEX_ENTRY ref="section_14.html" title="Tooth Back Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_15.html" title="Relief Face Process Parameters" >
+				<INDEX_ENTRY ref="section_15.html" title="Relief Face Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_16.html" title="Through-Grinding Process Parameters" >
+				<INDEX_ENTRY ref="section_16.html" title="Through-Grinding Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_17.html" title="Relief-Backing Process Parameters" >
+				<INDEX_ENTRY ref="section_17.html" title="Relief-Backing Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_18.html" title="End-Face / Chuck / ID Process Parameters" >
+				<INDEX_ENTRY ref="section_18.html" title="End-Face / Chuck / ID Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_19.html" title="Helical Flute Process Parameters" >
+				<INDEX_ENTRY ref="section_19.html" title="Helical Flute Process Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_20.html" title="Wheel Dressing Main Screen" >
+				<INDEX_ENTRY ref="section_20.html" title="Wheel Dressing Main Screen" />
+			</ENTRY>
+			<ENTRY ref ="section_21.html" title="Roller Interpolation Dressing Parameters" >
+				<INDEX_ENTRY ref="section_21.html" title="Roller Interpolation Dressing Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_22.html" title="Roller Plunge Forming Dressing Parameters" >
+				<INDEX_ENTRY ref="section_22.html" title="Roller Plunge Forming Dressing Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_23.html" title="Diamond Point Dressing Parameters" >
+				<INDEX_ENTRY ref="section_23.html" title="Diamond Point Dressing Parameters" />
+			</ENTRY>
+			<ENTRY ref ="section_24.html" title="Dressing History Log" >
+				<INDEX_ENTRY ref="section_24.html" title="Dressing History Log" />
+			</ENTRY>
+			<ENTRY ref ="section_25.html" title="Auto Tool-Setting &amp; Probe Calibration" >
+				<INDEX_ENTRY ref="section_25.html" title="Auto Tool-Setting &amp; Probe Calibration" />
+			</ENTRY>
+			<ENTRY ref ="section_26.html" title="Grinding &amp; Measurement Data Tables" >
+				<INDEX_ENTRY ref="section_26.html" title="Grinding &amp; Measurement Data Tables" />
+			</ENTRY>
+			<ENTRY ref ="section_27.html" title="Grinding Datum &amp; Reference Calibration" >
+				<INDEX_ENTRY ref="section_27.html" title="Grinding Datum &amp; Reference Calibration" />
+			</ENTRY>
+			<ENTRY ref ="section_28.html" title="Parameter Backup &amp; Restore Screen" >
+				<INDEX_ENTRY ref="section_28.html" title="Parameter Backup &amp; Restore Screen" />
+			</ENTRY>
+			<ENTRY ref ="section_29.html" title="Machine Configuration Screen" >
+				<INDEX_ENTRY ref="section_29.html" title="Machine Configuration Screen" />
+			</ENTRY>
+		</ENTRY>
+		<ENTRY ref ="section_30.html" title="Machine Function Guide" >
+			<ENTRY ref ="section_30.html" title="Wheel Dressing Overview &amp; General Workflow" >
+				<INDEX_ENTRY ref="section_30.html" title="Wheel Dressing Overview &amp; General Workflow" />
+			</ENTRY>
+			<ENTRY ref ="section_31.html" title="Roller Interpolation &amp; Plunge Dressing Guide" >
+				<INDEX_ENTRY ref="section_31.html" title="Roller Interpolation &amp; Plunge Dressing Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_32.html" title="Diamond Dressing &amp; Custom Profile Guide" >
+				<INDEX_ENTRY ref="section_32.html" title="Diamond Dressing &amp; Custom Profile Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_33.html" title="Datum &amp; Probe Calibration Guide" >
+				<INDEX_ENTRY ref="section_33.html" title="Datum &amp; Probe Calibration Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_34.html" title="Auto &amp; Manual Tool-Setting Guide" >
+				<INDEX_ENTRY ref="section_34.html" title="Auto &amp; Manual Tool-Setting Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_35.html" title="Broach Grinding Overview &amp; Safety Workflow" >
+				<INDEX_ENTRY ref="section_35.html" title="Broach Grinding Overview &amp; Safety Workflow" />
+			</ENTRY>
+			<ENTRY ref ="section_36.html" title="Rake Face &amp; Tooth Back Grinding Guide" >
+				<INDEX_ENTRY ref="section_36.html" title="Rake Face &amp; Tooth Back Grinding Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_37.html" title="Relief Face &amp; Relief-Backing Grinding Guide" >
+				<INDEX_ENTRY ref="section_37.html" title="Relief Face &amp; Relief-Backing Grinding Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_38.html" title="Through-Grinding &amp; Tooth-End Face Guide" >
+				<INDEX_ENTRY ref="section_38.html" title="Through-Grinding &amp; Tooth-End Face Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_39.html" title="Magnetic Chuck &amp; ID Grinding Guide" >
+				<INDEX_ENTRY ref="section_39.html" title="Magnetic Chuck &amp; ID Grinding Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_40.html" title="Helical Flute Grinding Guide" >
+				<INDEX_ENTRY ref="section_40.html" title="Helical Flute Grinding Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_41.html" title="Parameter Backup &amp; Restore Guide" >
+				<INDEX_ENTRY ref="section_41.html" title="Parameter Backup &amp; Restore Guide" />
+			</ENTRY>
+			<ENTRY ref ="section_42.html" title="Machine Configuration Management" >
+				<INDEX_ENTRY ref="section_42.html" title="Machine Configuration Management" />
+			</ENTRY>
+		</ENTRY>
+	</BOOK>
+</HMI_SL_HELP>

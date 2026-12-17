@@ -1,0 +1,826 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Grinding Datum &amp; Reference Calibration</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Grinding Datum &amp; Reference Calibration
+                <hr>
+                <p>
+                    <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a> · <a href="section_33.html" class="highlight">Datum &amp; Probe Calibration Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/datum_data.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D1">Wheel 1 Datum.X</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis datum of Wheel 1 relative to workhead rotation center at B=0°, updated by calibration.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D2">Wheel 1 Datum.Y</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis datum of Wheel 1 relative to workhead rotation center at B=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D3">Wheel 1 Datum.Z</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis datum of Wheel 1 relative to workhead rotation center at B=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D4">Wheel 2 Datum.X</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis datum of Wheel 2 relative to workhead rotation center at B=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D5">Wheel 2 Datum.Y</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis datum of Wheel 2 relative to workhead rotation center at B=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D6">Wheel 2 Datum.Z</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis datum of Wheel 2 relative to workhead rotation center at B=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D7">Wheel 1 Datum.X</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis datum of Wheel 1 relative to workhead center at B=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D8">Wheel 1 Datum.Y</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis datum of Wheel 1 relative to workhead center at B=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D9">Wheel 1 Datum.Z</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis datum of Wheel 1 relative to workhead center at B=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D10">Wheel 2 Datum.X</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis datum of Wheel 2 relative to workhead center at B=-90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D11">Wheel 2 Datum.Y</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis datum of Wheel 2 relative to workhead center at B=-90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D12">Wheel 2 Datum.Z</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis datum of Wheel 2 relative to workhead center at B=-90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D13">Radial Dist</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Radial distance between Probe 1 ball center and Wheel 1 working OD datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D14">Axial Dist</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Axial Z distance between probe ball center and Wheel 1 datum face.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D15">Vertical Dist</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Vertical height distance between probe ball center and Wheel 1 datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D16">Radial Dist</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Radial distance between probe ball center and Wheel 2 datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D17">Axial Dist</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Axial Z distance between probe ball center and Wheel 2 datum face.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D18">Vertical Dist</a></td>
+                                <td>Recommended setting: Calculated by system</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Vertical height distance between probe ball center and Wheel 2 datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D19">Arbor Length</a></td>
+                                <td>Recommended setting: Measured nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Length of the calibration datum arbor for Wheel 1 (must be longer than arbor 2).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D20">Arbor Dia</a></td>
+                                <td>Recommended setting: Measured nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Precision ground diameter of the calibration datum arbor.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D21">B0_A0_FwdTouch.X</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Forward X-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D22">B0_A0_LeftTouch.Z</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Leftward Z-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D23">B0_A0_DownTouch.Y</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Downward Y-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D24">B0_A90_LeftTouch.Z</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Leftward Z-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D25">B0_A90_DownTouch.Y</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Downward Y-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D26">Arbor L=0 Ref Len</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated zero-arbor equivalent datum length for Wheel 1.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D27">Arbor-Pivot Offs</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated eccentricity offset of the calibration arbor relative to the workhead center.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D28">Arbor Length</a></td>
+                                <td>Recommended setting: Measured nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Length of the calibration datum arbor for Wheel 2.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D29">Arbor Dia</a></td>
+                                <td>Recommended setting: Measured nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Diameter of the calibration datum arbor for Wheel 2.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D30">B0_A0_FwdTouch.X</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Forward X touch coordinate of Wheel 2 at B=0°, A=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D31">B180_A0_LeftTouch.Z</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Leftward Z touch coordinate of Wheel 2 at B=180°, A=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D32">B180_A0_DownTouch.Y</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Downward Y touch coordinate of Wheel 2 at B=180°, A=0°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D33">B180_A90_LeftTouch.Z</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Leftward Z touch coordinate of Wheel 2 at B=180°, A=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D34">B180_A90_DownTouch.Y</a></td>
+                                <td>Recommended setting: Trial cut / measured</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Downward Y touch coordinate of Wheel 2 at B=180°, A=90°.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D35">Arbor L=0 Ref Len</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated zero-arbor equivalent datum length for Wheel 2.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D36">Arbor-Pivot Offs</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated eccentricity offset of Wheel 2 calibration arbor relative to the workhead center.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D37">Angle 1</a></td>
+                                <td>Recommended setting: &gt; 0°</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            First A-axis calibration angle (must be &gt; 0°) used to calibrate the probe ball trajectory.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D38">Angle 2</a></td>
+                                <td>Recommended setting: Greater than Angle 1</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Second A-axis calibration angle (must be greater than Angle 1).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D39">Probe Total Len</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total physical length of Probe 1 from flange face to tip.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D40">Probe Radius</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal stylus ball radius of Probe 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D41">B0_A1_FwdTouch.X</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis contact coordinate recorded by Probe 1 at B0° and Angle 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D42">B0_A1_RightTouch.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis contact coordinate of Probe 1 at the calibration angle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D43">B0_A1_DownTouch.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis contact coordinate of Probe 1 at the calibration angle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D44">Probe Total Len</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal physical length of Probe 2.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D45">Probe Radius</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal stylus ball radius of Probe 2.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D46">B0_A1_RightTouch.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis contact coordinate of Probe 2 at Angle 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D47">B0_A1_DownTouch.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis contact coordinate of Probe 2 at Angle 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D48">B0_A2_RightTouch.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis contact coordinate of Probe 2 at Angle 2.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D49">B0_A2_DownTouch.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis contact coordinate of Probe 2 at Angle 2.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D50">A0-Probe Vert Ang</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Angle between probe stylus centerline and vertical axis when A=0°, computed by datum calibration.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D51">Probe L=0 Ref Len</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Zero-stylus axial Z calibration reference of the probe assembly.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D52">Probe-Pivot Offs</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Offset of the probe centerline relative to the rotation axis centerline.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S27D53">Datum Calib</a></td>
+                                <td>Recommended setting: 1 (Yes)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Triggers global relative datum recalculation between wheels, workhead, and probes when set to Yes.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

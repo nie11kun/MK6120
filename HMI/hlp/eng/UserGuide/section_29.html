@@ -1,0 +1,156 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Machine Configuration Screen</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Machine Configuration Screen
+                <hr>
+                <p>
+                    <a href="section_42.html" class="highlight">Machine Configuration Management</a> · <a href="section_28.html" class="highlight">Parameter Backup &amp; Restore Screen</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/setting_pw.png" height="240"><br>
+                <img src="resources/img/setting_cfg.png" height="280"><br>
+                <div class="head3">Authorization &amp; Basic Configuration Switches
+                    <hr>
+                    <p>
+                        Password verification is required before opening the Machine Configuration screen. Once authorized, you can adjust axis layout, machine hardware options, and I/O signal modes, or reset parameters to factory defaults.<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D1">Password</a></td>
+                                <td>Recommended setting: Authorized manufacturer / service personnel only</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Authorized password input</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enter the authorized password and confirm to unlock Machine Configuration.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D2">Geometry Axis Order</a></td>
+                                <td>Recommended setting: Keep per factory axis definition; do not change casually</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = XYZ, 1 = YZX</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects geometry axis mapping (XYZ or YZX) matching machine kinematics.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D3">Round Broach Option</a></td>
+                                <td>Recommended setting: Configure per machine hardware options</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = None, 1 = Enable</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables or disables Round Broach C-axis indexing hardware options.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D4">I/O Signal Mode</a></td>
+                                <td>Recommended setting: Fixed per cabinet PLC wiring</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = $A_DBB, 1 = $A_IN</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects PLC/NC I/O signal channel mode ($A_DBB fast bus vs $A_IN NCK digital inputs).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D5">Auto Measure - 2nd Ref Probe</a></td>
+                                <td>Recommended setting: Configure per installed probes</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = None, 1 = Enable</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Configures whether a second reference probe station is installed.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D6">Left-Rear Dresser Option</a></td>
+                                <td>Recommended setting: Configure per installed roller dressers</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = None, 1 = Enable</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Configures whether a Left-Rear dressing roller station is installed on the machine.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D7">Show Back-off Feed Dir Setting</a></td>
+                                <td>Recommended setting: Set Yes when flat-broach relief direction switch is needed</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = None, 1 = Enable</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Shows or hides the Relief-Backing Infeed Direction selector in the grinding screen.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D8">Reset Data to Machine Default Configuration</a></td>
+                                <td>Recommended setting: Factory initialization or authorized service only; back up parameters first</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Confirmation dialog</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pressing the Restore Defaults softkey prompts for confirmation; confirming resets the machine configuration parameters to factory defaults.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

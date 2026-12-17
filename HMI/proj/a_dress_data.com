@@ -1,7 +1,7 @@
 //M(Mask1/$85037//);历史记录
 
-	DEF CUR_SHAPE=(I/0,50//$85038,$85038,,/WR2//"/NC/_N_NC_GD2_ACX/CUR_SHAPE"/10,10,110/120,10,60//"UserGuide/section_34.html","S34D01");当前行号
-	DEF RESTORE_LINE=(I/0,50//$85030,$85030,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[500]"/360,10,110/470,10,60//"UserGuide/section_34.html","S34D02");历史记录恢复行号
+	DEF CUR_SHAPE=(I/0,50//$85038,$85038,,/WR2//"/NC/_N_NC_GD2_ACX/CUR_SHAPE"/10,10,110/120,10,60//"UserGuide/section_24.html","S24D1");当前行号
+	DEF RESTORE_LINE=(I/0,50//$85030,$85030,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[500]"/360,10,110/470,10,60//"UserGuide/section_24.html","S24D2");历史记录恢复行号
 	DEF RESTORE_WORKPAR=(I//0//WR4//"/NC/_N_NC_GD2_ACX/LADAO[505]"/0,0,0/0,0,0//);恢复工件数据(0否1是)
 
 	DEF RESTORE_COMFIRM=(I//0//WR4,ac4///0,0,0/0,0,0/);参数恢复判断参数
@@ -54,9 +54,9 @@
 			ELSE
 				LM("MASK16","a_dressware.com")
 			ENDIF
-			DLGL("数据恢复完成,请核对修整界面/插补或滚压界面参数是否正确！")
+			DLGL($87321)
 		ELSE
-			DLGL("数据恢复取消")
+			DLGL($87322)
 		ENDIF
 	END_PRESS
 

@@ -1,0 +1,334 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Tooth-End Face Grinding Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Tooth-End Face Grinding Parameters
+                <hr>
+                <p>
+                    <a href="section_18.html" class="highlight">End-Face / Chuck / ID Process Parameters</a> · <a href="section_38.html" class="highlight">Through-Grinding &amp; Tooth-End Face Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_toothend.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D1">Root Start.Z</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Root Z-axis start coordinate for tooth-end face grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D2">Grind Start.Y</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial Y-axis wheel-to-workpiece contact coordinate.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D3">Grind Start.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis start coordinate for tooth-end face grinding (+X rear side).<br>
+                            Teachable.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D4">Grind End.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis end coordinate for tooth-end face grinding (-X front side).<br>
+                            Teachable.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D5">Grind Pos.A</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angle for tooth-end face grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D6">Grind Pos.B</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angle for tooth-end face grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D7">Safe Lift.Y</a></td>
+                                <td>Recommended setting: Greater than tooth height</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis retract height during index and return strokes.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D8">Grind Len.Z</a></td>
+                                <td>Recommended setting: Per workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinding stroke length along Z from start coordinate.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D9">Shift Step.Z</a></td>
+                                <td>Recommended setting: Per precision requirement</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis step-over distance per pass during tooth-end face grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D10">Work Setup Ang.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360 (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial C-axis mounting orientation angle in the fixture.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D11">Start Offset.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Manual fine Z-axis offset added before starting the grinding cycle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D12">Start Offset.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Manual fine Y-axis offset added before starting the grinding cycle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D13">Axial Offs Ang.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y &gt; X start Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D14">Comp Angle.X</a></td>
+                                <td>Recommended setting: Measured adjustment</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Axial X-axis trajectory compensation angle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D15">Comp Angle.Z</a></td>
+                                <td>Recommended setting: Measured adjustment</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis compensation angle per tooth progression along X.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D16">Grind Position</a></td>
+                                <td>Recommended setting: Per actual setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 = 1st Face, -1 = Last Face</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects whether tooth-end face grinding targets the first tooth face or last tooth face.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D17">Last Std Comp.Z</a></td>
+                                <td>Recommended setting: Per actual setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Theoretical Z-axis compensation value for the last tooth end face.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D18">Last Meas Comp.Z</a></td>
+                                <td>Recommended setting: Per actual setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Measured Z-axis end-face compensation value for the last tooth.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D19">Total Tooth Rise</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total accumulated tooth rise from first tooth to last tooth.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S9D20">Grind Curr.Y</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live Y-axis grinding infeed coordinate calculated by the active program.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

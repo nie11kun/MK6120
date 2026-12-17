@@ -1,0 +1,672 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Параметры шлифования переднего угла</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Параметры шлифования переднего угла
+                <hr>
+                <p>
+                    <a href="section_13.html" class="highlight">Техпроцесс шлифования переднего угла</a> · <a href="section_36.html" class="highlight">Руководство по шлифованию переднего угла и спинки зуба</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_rake.png" height="300"><br>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D1">Старт 1-го з.Z</a></td>
+                                <td>Рекомендуемое значение: По фактической заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси Z</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата Z касания передней грани первого зуба.<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D2">Старт 1-го з.Y</a></td>
+                                <td>Рекомендуемое значение: По фактической заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси Y</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата Y контакта впадины 1-го зуба (передний угол).<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D3">Старт шлиф.X</a></td>
+                                <td>Рекомендуемое значение: По фактической заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси X</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата X при шлифовании переднего угла (выход за пределы заготовки в сторону +X).<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D4">Конец шлиф.X</a></td>
+                                <td>Рекомендуемое значение: По фактической заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Диапазон хода оси X</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Конечная координата X при шлифовании переднего угла (выход за пределы заготовки в сторону -X).<br>
+                            Записывается клавишей привязки; скрыта для круглой протяжки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D5">Поз. шлиф.A</a></td>
+                                <td>Рекомендуемое значение: Задать по переднему углу и профилю круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Позиция оси A при шлифовании переднего угла (в режиме круглой протяжки рассчитывается автоматически).<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D6">Поз. шлиф.B</a></td>
+                                <td>Рекомендуемое значение: По факту</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Позиция оси B при шлифовании переднего угла (обычно 0° для плоских протяжек).<br>
+                            Записывается клавишей привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D7">Безоп. подъем.Y</a></td>
+                                <td>Рекомендуемое значение: Больше высоты зуба</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (mm) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Безопасный отвод по Y над зубьями при переходе между ними.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D8">Угол наклона</a></td>
+                                <td>Рекомендуемое значение: Между передним углом и углом спинки зуба</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол наклона траектории врезания при включённой наклонной подаче.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D9">Угол устан.C</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 360° (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Установочный начальный угол бабки (ось C).<br>
+                            Активен для круглой протяжки или при наличии поворотного узла.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D10">Смещ. нач.Z</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция начальной позиции по оси Z.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D11">Смещ. нач.Y</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция начальной позиции по оси Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D12">Угол смещ.Y</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол поперечной конусности Y-X вдоль ширины зуба (положит. при подъёме Y к концу X).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D13">Осев.комп.уг.X</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол осевой компенсации по X вдоль зубьев (положит. — смещение в +X, отрицат. — в -X).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D14">Осев.комп.уг.Z</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°) (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол перекоса по оси Z вдоль ширины зуба по X.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D15">Комп.угла.A</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение угла (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Дополнительная угловая коррекция оси A для переднего угла круглой протяжки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D16">Комп. шир. з.</a></td>
+                                <td>Рекомендуемое значение: Толщина круга по высоте зуба</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Компенсация ширины профиля при попутном подшлифовывании спинки (например, эффективная толщина круга на высоте зуба).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D17">Накоп. комп.</a></td>
+                                <td>Рекомендуемое значение: По фактическим условиям обработки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Дополнительная коррекция ширины зуба (только при включённом затыловании спинки).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D18">Подъем зуба</a></td>
+                                <td>Рекомендуемое значение: По заготовке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Есть</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает или отключает учёт подъёма на зуб между последовательными зубьями.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D19">Наклон. подача</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает наклонную подачу при шлифовании переднего угла.<br>
+                            Несовместимо с одновременным затылованием спинки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D20">Режим шага</a></td>
+                                <td>Рекомендуемое значение: Стандарт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Измер., 1 = Стандарт</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Режим шага:<br>
+                            Стандарт (номинальный) или Измер. (по замерам щупа).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D21">Режим подъема</a></td>
+                                <td>Рекомендуемое значение: Синхр. подъём</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Синхр. подъем, 1 = Дно+/Верш-, -1 = Дно-/Верш+</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Режим подъёма вершины и дна: Синхр.подъём (везде), Тольк.дно или Тольк.верш.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D22">Подшлиф. спин.</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает попутное подшлифовывание спинки соседнего зуба при обработке переднего угла.<br>
+                            Несовместимо с наклонной подачей; требует настройки коррекции ширины зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D23">Калибр. нов. круга</a></td>
+                                <td>Рекомендуемое значение: Выкл</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = OFF, 1 = ON</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает автоматический пересчёт исходной точки после правки нового круга.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D24">Метка нач.Z</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение (авторасчёт)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Отмеченная координата Z начала контакта 1-го зуба.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D25">Метка нач.Y</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение (авторасчёт)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Отмеченная координата Y начала контакта 1-го зуба.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D26">Метка диам.кр.</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Текущий фактический диаметр шлифовального круга.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D27">ЧПУ интерпол.</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает контурную интерполяцию с ЧПУ для переднего угла.<br>
+                            Недоступно для круглой протяжки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D28">Путь профиля</a></td>
+                                <td>Рекомендуемое значение: Внутренняя память</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Внутр., 1 = Задн. USB, 2 = Перед. USB, 3 = Карта CF</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Устройство хранения программы профиля зуба для шлифования с ЧПУ.<br>
+                            Активно только при включённом режиме ЧПУ-интерполяции.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D29">Папка проф.</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Имя папки</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Имя папки с программой профиля зуба для шлифования с ЧПУ.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D30">Имя профиля</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Имя программы</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Имя файла программы профиля зуба для шлифования с ЧПУ.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D31">Высота зуба</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Высота профилируемого зуба.<br>
+                            Используется при расчёте траектории контурной правки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D32">Режим шлиф.</a></td>
+                                <td>Рекомендуемое значение: По требованиям техпроцесса</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Дуга верш.YZ, 1 = Рад. круга.YX</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выбор режима интерполяции для контурного шлифования с ЧПУ.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D33">Рад. кромки кр.</a></td>
+                                <td>Рекомендуемое значение: По характеристикам круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Радиус закругления вершины круга при контурном шлифовании с ЧПУ.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D34">Шаг шлиф.X</a></td>
+                                <td>Рекомендуемое значение: По допускам точности</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Шаг смещения по оси X при контурном шлифовании с ЧПУ.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D35">Тек. диам. круга (диаметр)</a></td>
+                                <td>Рекомендуемое значение: Поддерживать по фактическому диаметру круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 1000 (между мин. и новым диаметром круга) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Текущий наружный диаметр круга по диаметру. Уменьшается при правке; сверять при замене круга.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D36">Комп. радиуса</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция радиуса при контурном шлифовании в плоскости Y-X.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D37">Старт.Z/Y</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Автоматически рассчитывает и записывает начальные координаты Z/Y по данным измерений.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D38">Старт-Кр.Z</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Горизонтальное расстояние (Z) от вершины круга до базы правки для авторасчёта начала шлифования.<br>
+                            При наличии радиуса R используется точка пересечения касательных.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D39">Старт-Кр.Y</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Вертикальное расстояние (Y) от вершины круга до базы правки для авторасчёта начала шлифования.<br>
+                            При наличии радиуса R используется точка пересечения касательных.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D40">Смещ.глуб.Y</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Фактическая глубина зуба для расчёта начальной точки шлифования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D41">Старт.X</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Автоматически рассчитывает и записывает начальную координату X шлифования.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D42">Смещ.базы кр.X</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Смещение базы круга по X для авторасчёта начала переднего угла.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

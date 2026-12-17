@@ -1,0 +1,225 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Техпроцесс шлифования заднего угла</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Техпроцесс шлифования заднего угла
+                <hr>
+                <p>
+                    <a href="section_6.html" class="highlight">Параметры шлифования заднего угла плоского зуба</a> · <a href="section_37.html" class="highlight">Руководство по шлифованию заднего угла и затылованию</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_relief.png" height="300"><br>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D1">Получист.</a></td>
+                                <td>Рекомендуемое значение: Двунапр.</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = 1-стор., 1 = 2-стор.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Режим подачи на этапах шлифования заднего угла (одно-/двунаправленный).<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D2">Получист.</a></td>
+                                <td>Рекомендуемое значение: По припуску</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Целое положит. (циклы)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Количество проходов на этапах шлифования заднего угла.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D3">Получист.</a></td>
+                                <td>Рекомендуемое значение: 0.01 ~ 0.05</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm / проход</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Глубина подачи за проход по этапам шлифования заднего угла.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D4">Получист.</a></td>
+                                <td>Рекомендуемое значение: По требованиям техпроцесса</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm/min</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Скорость подачи при шлифовании заднего угла.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D5">Получист.</a></td>
+                                <td>Рекомендуемое значение: По износу круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Целое положит. (циклы)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Интервал проходов для автоправки круга при шлифовании заднего угла.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D6">Получист.</a></td>
+                                <td>Рекомендуемое значение: По характеристикам круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (m/s)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Постоянная линейная скорость круга при шлифовании заднего угла.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D7">Получист.</a></td>
+                                <td>Рекомендуемое значение: Обновляется в реальном времени</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>rpm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Частота вращения передней бабки для этапов круглой протяжки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D8">Получист.</a></td>
+                                <td>Рекомендуемое значение: По характеристикам круга</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Частота вращения шпинделя круга при шлифовании заднего угла.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D9">Съем 1-го зуба</a></td>
+                                <td>Рекомендуемое значение: Обновляется в реальном времени</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (только чтение)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Накопленный фактический съём при шлифовании заднего угла.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D10">Зад. припуск</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Автосумма произведений числа проходов на подачу (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Суммарный заданный припуск этапов бокового шлифования.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D11">Шлифов.</a></td>
+                                <td>Рекомендуемое значение: Фактическое число обработок</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число (ед.: зуб.)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Счётчик обработанных зубьев/деталей при шлифовании заднего угла.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D12">Прав. ч/з</a></td>
+                                <td>Рекомендуемое значение: По требованиям техпроцесса</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число (ед.: зуб.)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Интервал автоматической правки по счётчику деталей/зубьев.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D13">Выхаж. после правки</a></td>
+                                <td>Рекомендуемое значение: Рекомендуется «Да» после чистовой правки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выполняет один выхаживающий проход без врезания сразу после правки круга.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

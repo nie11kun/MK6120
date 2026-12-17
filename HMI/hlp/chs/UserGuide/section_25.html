@@ -1,81 +1,812 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=" UTF-8" />
-    <title>齿端平面/吸铁台面/内圆加工工艺参数界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">齿端平面/吸铁台面/内圆加工工艺参数界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>自动对刀与测头校准界面</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
             <hr>
-            <p>本界面为通用加工工艺界面，适用于<b class="highlight">齿端平面磨削</b>、<b class="highlight">吸铁台面磨削</b>以及<b class="highlight">内圆磨削</b>模式。</p>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D01">磨削进刀方向</a></td><td>推荐设置：根据需求</td></tr>
-                </table>
-                <p class="parameterExplain">设定磨削过程中的进刀方向(单向/双向)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D02">循环次数</a></td><td>推荐设置：根据余量</td></tr>
-                </table>
-                <p class="parameterExplain">磨削各阶段(粗/半/精)的往复运动循环次数。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D03">进给深度</a></td><td>推荐设置：0.005~0.05</td></tr>
-                </table>
-                <p class="parameterExplain">磨削各阶段单次循环的进刀量(mm)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D04">磨削速度</a></td><td>推荐设置：根据工艺</td></tr>
-                </table>
-                <p class="parameterExplain">磨削加工时的进给运动速度(mm/min)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D05">几次磨削后修整</a></td><td>推荐设置：根据磨损</td></tr>
-                </table>
-                <p class="parameterExplain">执行设定次数的磨削循环后自动触发砂轮修整。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D06">砂轮线速度</a></td><td>推荐设置：25~35</td></tr>
-                </table>
-                <p class="parameterExplain">磨削时砂轮的运行线速度设定(m/s)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D07">头架转速</a></td><td>推荐设置：无</td></tr>
-                </table>
-                <p class="parameterExplain">磨削过程中工件头架的运行转速(只读)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D08">砂轮转速</a></td><td>推荐设置：根据砂轮</td></tr>
-                </table>
-                <p class="parameterExplain">磨削过程中砂轮的每分钟转速(RPM)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D09">累计磨削总量</a></td><td>推荐设置：只读</td></tr>
-                </table>
-                <p class="parameterExplain">当前工艺下实际执行出的累计加工余量总量。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D10">工艺磨削总量</a></td><td>推荐设置：只读</td></tr>
-                </table>
-                <p class="parameterExplain">当前工艺各阶段设定的理论磨削总量之和。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D11">工件计数</a></td><td>推荐设置：0</td></tr>
-                </table>
-                <p class="parameterExplain">加工周期完成后自动累加的工件件数。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D12">几件后修整</a></td><td>推荐设置：根据磨损</td></tr>
-                </table>
-                <p class="parameterExplain">连续加工设定件数的工件后自动进行砂轮修整。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D13">需加工余量设定(前刃)</a></td><td>推荐设置：根据工件</td></tr>
-                </table>
-                <p class="parameterExplain">设定前刃磨削加工需要完成的总余量(mm)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D14">需加工余量设定(后背)</a></td><td>推荐设置：根据工件</td></tr>
-                </table>
-                <p class="parameterExplain">设定后背磨削加工需要完成的总余量(mm)。<br></p>
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr><td><a class="var_mark" name="S25D15">修整后空磨</a></td><td>推荐设置：否</td></tr>
-                </table>
-                <p class="parameterExplain">砂轮修整完成后是否执行一次不进刀的光磨行程。<br></p>
+            <div class="head2">自动对刀与测头校准界面
+                <hr>
+                <p>
+                    <a href="section_26.html" class="highlight">磨削与测量数据表界面</a> · <a href="section_33.html" class="highlight">基准校准与测头校准操作指南</a> · <a href="section_34.html" class="highlight">自动对刀与手动对刀操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/auto_meas.png" height="300"><br>
+                <div class="head3">界面参数说明
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D1">当前测量齿</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>1 ~ 总齿数</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            自动测量过程中实时显示当前正在测量的齿号/槽号，便于监控测量进度。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D2">首齿测量.X</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床X轴行程上限</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义自动测量循环触发时，X轴的初始进给参考位。确保测针能安全对准首个待测齿槽。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D3">首齿测量.Y</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Y轴行程上限</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义前刃测量时的Y轴起始探测位。应确保此位置测针球部能准确接触前刃工作面。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D4">首齿测量.Z</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴行程上限</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义第一个探测点在Z轴方向的起始基准位。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D5">首齿测量.A</a></td>
+                                <td>推荐设置：根据分度确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            测量触发时A轴的初始分度相位，确保测针轴线与齿槽对称线对正。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D6">首齿测量.B</a></td>
+                                <td>推荐设置：根据齿形角确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            测量触发时轴头的倾斜角度B。应与工件设计的前角或侧向角度相匹配。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D7">首齿测量.C</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            仅在圆拉刀模式下适用。定义头架分度轴C的起始测量相位。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D8">测头半径</a></td>
+                                <td>推荐设置：标称值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            输入当前安装测针球部的标称半径值，系统据此进行几何中心补偿。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D9">测量杆总长</a></td>
+                                <td>推荐设置：标称值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            从连接座端面到球头中心的测量系统总长度。它是测头中心与坐标系映射的关键常数。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D10">安全抬高.Y</a></td>
+                                <td>推荐设置：1.0 ~ 5.0 mm</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            在逐齿测量循环中，测头从一个齿槽移动到下一个齿槽之前，Y轴向远离工件方向撤退的安全位移，防止划伤工件或损坏测头。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D11">接触反向距离</a></td>
+                                <td>推荐设置：0.5 ~ 2.0 mm</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当测头接收到触发信号后，系统停止并向相反方向快速回退的距离。确保测针在快速移动与精准探测之间能快速衔接。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D12">测量前角偏置.Z</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（± 50.0 mm）（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            在执行前刃自动探测时，相对于预设Z基准的额外调整偏移量。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D13">测量底面偏置.Z</a></td>
+                                <td>推荐设置：按图纸设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（± 100.0 mm）（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义欲探测齿向底面相对于当前前刃探测点的Z向距离。用于测量齿高方向或底平面的偏差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D14">测量顶面偏置.Z</a></td>
+                                <td>推荐设置：按图纸设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>± 100.0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义欲探测齿顶刃口相对于当前前刃探测点的Z向距离。用于获取顶面分度或直线度偏差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D15">最后齿背底面偏置.Z</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（± 50.0 mm）（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            专门针对整流齿或最后一个切削齿的背面探测设置的补偿值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D16">测头校准</a></td>
+                                <td>推荐设置：否</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 是</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            决定在执行自动对刀循环前，是否需要对测头的当前物理安装位置进行重标定。通常在更换测针、重新装配测量系统或怀疑测头由于撞击发生位移后选用。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D17">测量模式</a></td>
+                                <td>推荐设置：全测</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 全测，1 = 前角，2 = 前角+底面，3 = 前角+后角，4 = 前+底+后</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义自动循环中探测针的接触目标面：<br>
+                            <br>
+                                                - 全测：完整覆盖所有可测量齿形特征面。<br>
+                            <br>
+                                                - 前角：仅探测前刃面，用于基准对正。<br>
+                            <br>
+                                                - 前角+底面/后角/顶面：根据工艺不同组合探测目标，以获取复合偏差数据。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D18">测量齿数</a></td>
+                                <td>推荐设置：全部齿</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 全部齿，1 = 第一齿</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            控制测量循环的完整度。选择“全部齿”时系统会对整把拉刀进行逐齿探测；选择“第一齿”则仅对首个可用齿槽进行探测，适用于快速预设或校验。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D19">测量第一齿基准 / 测量导程</a></td>
+                                <td>推荐设置：否</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 是</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            是否探测第一齿的侧向基准。该数据是通磨（侧磨）工艺计算起始位偏移量的核心依据。仅在需要高精度侧向定位时开启。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D20">测量安全位.Y / 偏置距离.Z</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（机床Y轴行程上限）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            在测量侧向/轴向硬基准坐标（XY平面）时，系统处于待机或过渡状态的全局安全高度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D21">测量方向.X</a></td>
+                                <td>推荐设置：正向</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>1 = 正向，-1 = 负向</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            指示测量系统在探测齿侧定位块或基准面时，X轴应向哪个方向逼近触发点。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D22">基准X测量.X</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>坐标值</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义侧面偏差测量周期在X轴上的逼近目标点位。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D23">基准X测量.Y</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>坐标值</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义侧面偏差测量周期在Y轴上的参考测点高度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D24">基准X测量.Z</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>坐标值</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            定义侧面偏差测量周期在Z轴上的探测深度位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D25">测量角度</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 90°（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置测针接触面的夹角特性：<br>
+                            <br>
+                                                - 0度：直接测量垂直参照面。<br>
+                            <br>
+                                                - 非0度：通过计算标准圆柱体（标准棒）的相关切面来拟合基准。此时必须填写标准棒直径。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D26">标准棒直径</a></td>
+                                <td>推荐设置：按规格输入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当“偏斜测量角”不为0时，输入放置在基准槽内的标准测量棒直径。用于反算测头球心的补偿向量。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D27">基准Y测量</a></td>
+                                <td>推荐设置：否</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 是</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            控制系统是否需要额外执行一次垂直方向（Y轴）的测头对零。通常仅在垂直基准（如0度基准面）探测时开启。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D28">基准Y测量.X</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>坐标值</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            探测基准Y平面时的水平参考X位置。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D29">基准Y测量.Y</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>坐标值</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            探测基准Y平面时的垂直参考Y起始点。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D30">基准Y测量.Z</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>坐标值</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            探测基准Y平面时的轴向深度位。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D31">齿轮精度测量</a></td>
+                                <td>推荐设置：根据需求选择</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 分度，2 = 直线度</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            该参数针对特定高精度零件（如齿轮轮廓）开启附加检测任务：<br>
+                            <br>
+                                                - 分度误差：测量圆周分度累积偏差和齿向偏差。<br>
+                            <br>
+                                                - 直线度：仅在通磨过程中探测外圆或平面的直线几何偏差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D32">齿槽长度</a></td>
+                                <td>推荐设置：按图纸设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>正值 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            执行“专机齿槽精度测量”时，测针沿轴线扫掠的有效工作行程长度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D33">最大分度误差</a></td>
+                                <td>推荐设置：只读</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>显示测量结果</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            系统执行分度测量后实时反馈的最大误差值（μm级）。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D34">最大齿向误差</a></td>
+                                <td>推荐设置：只读</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>显示测量结果</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            系统执行齿向线扫掠后实时反馈的齿向偏差值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D35">最大直线误差</a></td>
+                                <td>推荐设置：只读</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>显示测量结果</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            反映工件在直线磨削扫描路径下的几何平整度误差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D36">测量起始.X</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床X轴行程上限</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            测头校准循环启动时的X轴起始探测目标位。需确保在此位置测针能安全避障并准确逼近校准基准面。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D37">测量起始.Y</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Y轴行程上限</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            测头校准循环启动时的Y轴起始探测目标位。应设定在校准平面的有效探测量程内。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D38">测量起始.Z</a></td>
+                                <td>推荐设置：实测写入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴行程上限</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            测头校准循环启动时的Z轴起始参考坐标。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D39">基准测头半径</a></td>
+                                <td>推荐设置：标称值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当前用于校准的硬质合金探测球标称半径。系统将以此为基准消除探测过程中的接触厚度偏差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D40">基准测量杆总长</a></td>
+                                <td>推荐设置：标称值</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt; 0 mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            探测系统从物理接口端面至球头的标称长度。它是计算Z轴回转中心基准的物理常数。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D41">回转中心基准.X</a></td>
+                                <td>推荐设置：系统自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>显示计算结果 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            由校准程序自动修正后的测头球心相对于机床砂轮回转中心在X轴方向的几何偏差。数值越小表示物理安装对中性越好。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D42">回转中心基准.Y</a></td>
+                                <td>推荐设置：系统自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>显示计算结果 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            由校准程序自动修正后的测头球心相对于机床砂轮回转中心在Y轴方向的几何偏差。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D43">回转中心基准.Z</a></td>
+                                <td>推荐设置：系统自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>显示计算结果 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当测量杆长度定义为0时，探测触发平面相对于砂轮回转中心在Z轴方向的物理映射位。用于不同长度测杆的统一动态补偿。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D44">虚拟半径</a></td>
+                                <td>推荐设置：系统自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            根据校准程序拟合出的测头球心相对于砂轮回转中心在XY平面上的矢量半径。该数值是实现跨轴联动测量补偿的数学核心。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D45">同测量杆夹角</a></td>
+                                <td>推荐设置：系统自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读 (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            反映物理测量杆中心线与系统虚拟径向矢量之间的相位偏差。该角度用于在旋转工作台（A轴）旋转时，实时校准测点坐标的投影精度。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D46">相对垂直夹角</a></td>
+                                <td>推荐设置：系统自动计算</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读 (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            指示测头在标准测量姿态（通常为虚拟半径垂直向下）时的初始相位角。它是多维坐标转换循环的起始零位参考。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D47">基准测量值.X</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床X轴有效行程内（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            自动测量第一齿基准面或标准棒基准时记录的X轴实测坐标值。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D48">基准测量值.Y</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Y轴有效行程内（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            自动测量基准时记录的Y轴实测坐标值，用于前角尖高度基准折算。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D49">基准测量值.Z</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴有效行程内（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            自动测量第一齿前刃基准或标准棒基准时记录的Z轴实测坐标值。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D50">前角尖基准.Y</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Y轴有效行程内（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            根据测量基准自动推算或记录的前角齿尖Y向基准坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D51">前角尖基准.Z</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴有效行程内（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            根据测量基准自动推算或记录的前角齿尖Z向基准坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</body>
-
+    </body>
 </html>

@@ -1,0 +1,156 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>机床配置界面</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
+            <hr>
+            <div class="head2">机床配置界面
+                <hr>
+                <p>
+                    <a href="section_42.html" class="highlight">机床配置管理说明</a> · <a href="section_28.html" class="highlight">参数备份与恢复界面</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/setting_pw.png" height="240"><br>
+                <img src="resources/img/setting_cfg.png" height="280"><br>
+                <div class="head3">权限验证与基础配置开关
+                    <hr>
+                    <p>
+                        进入机床配置前需先通过权限口令验证；验证通过后可调整涉及轴定义、机型选配与信号接口的基础配置开关，必要时也可执行出厂默认配置重置。<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D1">口令验证</a></td>
+                                <td>推荐设置：仅制造商或授权维护人员输入</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>授权口令输入</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            输入正确的配置解锁口令后按下确认进入配置页面；若输入错误界面将提示“口令错误”并阻止进入。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D2">几何轴排列选择</a></td>
+                                <td>推荐设置：按出厂机械轴向定义保持，勿随意更改</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = XYZ，1 = YZX</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定控制系统使用的几何轴排列映射关系（XYZ 或 YZX），用于适配不同机械结构布局或坐标系习惯。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D3">是否有圆拉刀</a></td>
+                                <td>推荐设置：按机床实际配置选配</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 无，1 = 有</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            配置当前机床是否配备圆拉刀及分度头架功能。设为“有”时开放圆拉刀相关磨削与测量选项。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D4">输入输出信号检测模式</a></td>
+                                <td>推荐设置：按电气柜PLC接线方式固定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = $A_DBB，1 = $A_IN</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            选择修整/对刀/退刀及测头等开关信号的检测通道类型：0 通过快速总线变量检测，1 通过 NCK 高速数字量输入检测。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D5">自动对刀-是否有第二基准测头</a></td>
+                                <td>推荐设置：按机床实装测头数量配置</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 无，1 = 有</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置机床是否安装第二套基准测头，用于测头校准与自动对刀时的测量机构切换。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D6">是否有 左-后 修整器</a></td>
+                                <td>推荐设置：按机床实装滚轮修整器位置配置</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 无，1 = 有</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            指示机床上是否安装左-后工位的修整滚轮装置，启用后在修整界面开放对应工位标定坐标输入。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D7">铲背进刀方向设置显示</a></td>
+                                <td>推荐设置：需切换平拉刀铲背进刀方向时设为 有</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 无，1 = 有</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            控制加工界面中是否显示“铲背进刀方向”选项参数，用于适配不同结构拉刀的铲背进刀方式。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S29D8">重置数据为机床默认配置</a></td>
+                                <td>推荐设置：仅新机初始化或授权维护时使用，操作前务必备份当前参数</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>确认弹窗</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            点击恢复默认软键后弹出“确认重置”提示，确认后将机床配置参数恢复为出厂默认值。<br>
+                            <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

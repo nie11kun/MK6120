@@ -1,0 +1,53 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Руководство по калибровке баз и измерительного щупа</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание функций станка</a>
+            <hr>
+            <div class="head2">Руководство по калибровке баз и измерительного щупа
+                <hr>
+                <p>
+                    <a href="section_27.html" class="highlight">Базы шлифования и эталонная калибровка</a> · <a href="section_25.html" class="highlight">Автопривязка и калибровка щупа</a> · <a href="section_34.html" class="highlight">Руководство по привязке</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/datum_calib.png" height="280"><br>
+                <div class="head3">Когда необходима калибровка баз
+                    <hr>
+                    <p>
+                        Эталонная калибровка определяет точное взаимное положение <b class="highlight">оси передней бабки</b>, <b class="highlight">Круга 1 / Круга 2</b> и <b class="highlight">центров наконечников Щупа 1 / Щупа 2</b>. Повторная калибровка обязательна:<br>
+                    </p>
+                    <ol class="list">
+                        <li>При первом вводе станка в эксплуатацию или после ремонта бабки, шпинделя круга и измерительной головки.</li>
+                        <li>При смене длины наконечника щупа или эталонной оправки.</li>
+                        <li>При появлении систематического смещения между расчётной и фактической точками врезания.</li>
+                    </ol>
+                </div>
+                <div class="head3">Эталонная калибровка по оправке
+                    <hr>
+                    <ol class="list">
+                        <li>Установите эталонную оправку в бабку, откройте <a href="section_27.html" class="highlight">Базы шлифования и эталонная калибровка</a> и введите <b class="highlight">Длину оправки</b> и <b class="highlight">Диаметр оправки</b> для Круга 1 / Круга 2.</li>
+                        <li>Коснитесь оправки кругами при B=0° (и B=180°, A=0°/90°), записав координаты касания по X, Z и Y.</li>
+                        <li>Выполните замеры оправки щупом на двух углах оси A (<b class="highlight">Угол 1</b> и <b class="highlight">Угол 2</b>, &gt; 0°, Угол 2 &gt; Угла 1), заполните X/Z/Y и размеры щупа.</li>
+                        <li>Включите <b class="highlight">Калибровка баз = Да</b> для пересчёта таблиц баз, затем верните переключатель в <b class="highlight">Нет</b>.</li>
+                    </ol>
+                </div>
+                <div class="head3">Калибровка щупа по калибровочному штифту
+                    <hr>
+                    <p>
+                        При смене наконечника активируйте <b class="highlight">Калибровка щупа</b> в <a href="section_25.html" class="highlight">Автопривязке и калибровке щупа</a>, указав <b class="highlight">Старт измер. X/Y/Z</b>, <b class="highlight">Радиус этал. щупа</b>, <b class="highlight">Длину этал. стержня</b> и <b class="highlight">Диам. калибр. стержня</b>.<br>
+                    </p>
+                    <div class="alarm1">Аварийные сообщения при калибровке щупа
+                        <ol class="list">
+                            <li><b class="highlight">Щуп не входит в поз. измер. по Y</b> — Помеха на ходе входа по Y. Увеличьте безопасную высоту старта Y.</li>
+                            <li><b class="highlight">Нет сигнала щупа по оси X</b> — Щуп не коснулся штифта в пределах хода поиска. Проверьте канал сигнала и координаты штифта.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

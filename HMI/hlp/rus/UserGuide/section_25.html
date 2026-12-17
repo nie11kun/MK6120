@@ -1,0 +1,798 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Автопривязка и калибровка щупа</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Автопривязка и калибровка щупа
+                <hr>
+                <p>
+                    <a href="section_26.html" class="highlight">Таблицы данных шлифования и измерений</a> · <a href="section_33.html" class="highlight">Руководство по калибровке баз и измерительного щупа</a> · <a href="section_34.html" class="highlight">Руководство по автоматической и ручной привязке</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/auto_meas.png" height="300"><br>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D1">Тек. изм. зуб</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>1 ~ Всего зубьев</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Текущий номер измеряемого зуба / канавки в ходе автоизмерения.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D2">Изм.1-го з.X</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Предел хода оси X</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата X при измерении первого зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D3">Изм.1-го з.Y</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Предел хода оси Y</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная высота Y измерения первого зуба для надёжного касания передней грани.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D4">Изм.1-го з.Z</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Предел хода оси Z</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата Z измерения первого зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D5">Изм.1-го з.A</a></td>
+                                <td>Рекомендуемое значение: По шагу деления</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол оси A при автоматическом измерении зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D6">Изм.1-го з.B</a></td>
+                                <td>Рекомендуемое значение: По углу профиля</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол оси B при автоматическом измерении зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D7">Изм.1-го з.C</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Применимо только для круглой протяжки; задаёт начальный угол оси C при измерении первого зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D8">Радиус щупа</a></td>
+                                <td>Рекомендуемое значение: Номинальное значение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номинальный радиус шарика измерительного щупа.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D9">Длина щупа</a></td>
+                                <td>Рекомендуемое значение: Номинальное значение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Полная длина щуповой системы от базового торца до центра сферы наконечника; ключевая константа привязки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D10">Безоп.подъем.Y</a></td>
+                                <td>Рекомендуемое значение: 1.0 ~ 5.0 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Безопасный отвод по оси Y при переходе щупа между соседними зубьями.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D11">Отход щупа</a></td>
+                                <td>Рекомендуемое значение: 0.5 ~ 2.0 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Расстояние быстрого отвода после первого срабатывания щупа перед точным замером.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D12">Смещ.перед.Z</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (± 50.0 mm) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Смещение подвода по оси Z при измерении передней грани.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D13">Смещ.изм.дна.Z</a></td>
+                                <td>Рекомендуемое значение: Задать по чертежу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (± 100.0 mm) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Смещение по оси Z от передней грани к точке измерения дна впадины.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D14">Смещ.изм.вер.Z</a></td>
+                                <td>Рекомендуемое значение: Задать по чертежу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>± 100.0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Смещение по оси Z от передней грани к точке измерения вершины зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D15">Смещ.посл.д.Z</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (± 50.0 mm) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Коррекция по оси Z при измерении дна со стороны спинки последнего зуба.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D16">Калибр. щупа</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Определяет необходимость калибровки положения щупа перед циклом автопривязки. Включать после смены наконечника или переборки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D17">Режим измер.</a></td>
+                                <td>Рекомендуемое значение: Полное измерение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Полное, 1 = Перед. угол, 2 = Перед.+Дно, 3 = Перед.+Задн., 4 = Пер+Дно+Зад</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Задаёт измеряемые поверхности в цикле автоизмерения (Все / Перед. угол / комбинации со дном и задним углом).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D18">Изм. зубьев</a></td>
+                                <td>Рекомендуемое значение: Все зубья</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Все зубья, 1 = 1-й зуб</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Определяет объём автоизмерения: все зубья протяжки или только первый зуб.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D19">Замер базы 1 з. / Изм. шага</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает измерение боковой базы на первом зубе перед циклом.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D20">Безоп.изм.Y / Смещ. Z</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (до предела хода по оси Y)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Безопасная высота по оси Y при измерении боковых и осевых баз.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D21">Напр.изм.X</a></td>
+                                <td>Рекомендуемое значение: Прямое</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>1 = Прямое, -1 = Обрат.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Направление подхода по оси X (+1 или -1) при поиске боковой базы.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D22">Изм.базы X.X</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение координаты</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Целевая координата X при измерении боковой базовой точки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D23">Изм.базы X.Y</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение координаты</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Целевая высота Y при измерении боковой базовой точки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D24">Изм.базы X.Z</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение координаты</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Целевая координата Z при измерении боковой базовой точки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D25">Угол измер.</a></td>
+                                <td>Рекомендуемое значение: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 90° (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол измерения базы (0° — вертикальная грань; &gt;0° — расчёт по диаметру калибровочного штифта).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D26">Диам. калибра</a></td>
+                                <td>Рекомендуемое значение: Ввести по спецификации</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Диаметр эталонного штифта в пазу при ненулевом угле измерения.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D27">Замер базы Y</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Включает дополнительное измерение базы по оси Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D28">Изм.базы Y.X</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение координаты</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Координата X при измерении базовой плоскости по Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D29">Изм.базы Y.Y</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение координаты</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Координата Y начала при измерении базовой плоскости по Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D30">Изм.базы Y.Z</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Значение координаты</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Координата Z при измерении базовой плоскости по Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D31">Точность шлица</a></td>
+                                <td>Рекомендуемое значение: Выбрать по задаче</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Делен., 2 = Прям.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выбор контроля точности круглой протяжки: деление или прямолинейность.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D32">Длина паза</a></td>
+                                <td>Рекомендуемое значение: Задать по чертежу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Положительное значение (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Длина осевого участка Z между точками замера при контроле точности.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D33">Макс.ош.дел.</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Отображение результата измерения</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Максимальная измеренная ошибка окружного деления.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D34">Макс.ош.напр.</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Отображение результата измерения</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Максимальная измеренная ошибка направления канавки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D35">Макс.ош.прям.</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Отображение результата измерения</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Максимальное измеренное отклонение прямолинейности вдоль канавки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D36">Старт изм.X</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Предел хода оси X</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата X при калибровке щупа по эталонному штифту.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D37">Старт изм.Y</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Предел хода оси Y</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата Y при калибровке щупа по эталонному штифту.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D38">Старт изм.Z</a></td>
+                                <td>Рекомендуемое значение: Записано по измерению</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Предел хода оси Z</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Начальная координата Z при калибровке щупа по эталонному штифту.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D39">Рад.баз.щупа</a></td>
+                                <td>Рекомендуемое значение: Номинальное значение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номинальный радиус сферического наконечника эталонного щупа.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D40">Дл.баз.щупа</a></td>
+                                <td>Рекомендуемое значение: Номинальное значение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt; 0 mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Общая длина эталонного щупа от торца крепления до центра шарика.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D41">База центра.X</a></td>
+                                <td>Рекомендуемое значение: Вычисляется автоматически</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Отображение расчётного результата (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Откалиброванное смещение центра щупа по оси X относительно оси вращения.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D42">База центра.Y</a></td>
+                                <td>Рекомендуемое значение: Вычисляется автоматически</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Отображение расчётного результата (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Откалиброванное смещение центра щупа по оси Y относительно оси вращения.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D43">База центра.Z</a></td>
+                                <td>Рекомендуемое значение: Вычисляется автоматически</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Отображение расчётного результата (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Базовая длина по оси Z при нулевой длине наконечника.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D44">Вирт. радиус</a></td>
+                                <td>Рекомендуемое значение: Вычисляется автоматически</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Расчётный виртуальный радиус центра щупа относительно оси вращения в плоскости XY.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D45">Угол стержня</a></td>
+                                <td>Рекомендуемое значение: Вычисляется автоматически</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол между осью щупа и виртуальным радиусом для компенсации координат при повороте оси A.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D46">Верт. угол</a></td>
+                                <td>Рекомендуемое значение: Вычисляется автоматически</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол виртуального радиуса щупа при вертикальном измерении.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D47">Изм. базы.X</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>В пределах хода оси X (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Измеренная базовая координата X при автоизмерении.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D48">Изм. базы.Y</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>В пределах хода оси Y (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Измеренная базовая координата Y при автоизмерении.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D49">Изм. базы.Z</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>В пределах хода оси Z (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Измеренная базовая координата Z при автоизмерении.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D50">База верш.Y</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>В пределах хода оси Y (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Расчётная или измеренная координата Y вершины переднего угла.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D51">База верш.Z</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>В пределах хода оси Z (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Расчётная или измеренная координата Z вершины переднего угла.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

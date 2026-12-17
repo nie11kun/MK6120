@@ -1,0 +1,53 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Datum &amp; Probe Calibration Guide</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Machine Function Guide</a>
+            <hr>
+            <div class="head2">Datum &amp; Probe Calibration Guide
+                <hr>
+                <p>
+                    <a href="section_27.html" class="highlight">Grinding Datum &amp; Reference Calibration</a> · <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a> · <a href="section_34.html" class="highlight">Auto &amp; Manual Tool-Setting Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/datum_calib.png" height="280"><br>
+                <div class="head3">When Reference Calibration Is Required
+                    <hr>
+                    <p>
+                        Datum calibration establishes the exact geometric offsets between the <b class="highlight">workhead centerline</b>, <b class="highlight">Wheel 1 / Wheel 2</b>, and <b class="highlight">Probe 1 / Probe 2</b> ball centers. Recalibrate whenever:<br>
+                    </p>
+                    <ol class="list">
+                        <li>Commissioning a new machine or after servicing the workhead, wheelhead, or probe head.</li>
+                        <li>Changing stylus length or mounting a different calibration datum arbor.</li>
+                        <li>Auto-calculated grinding positions show a consistent fixed offset across parts.</li>
+                    </ol>
+                </div>
+                <div class="head3">Master Arbor &amp; Probe Datum Calibration
+                    <hr>
+                    <ol class="list">
+                        <li>Mount a precision <b class="highlight">calibration arbor</b> in the workhead, open <a href="section_27.html" class="highlight">Grinding Datum &amp; Reference Calibration</a>, and enter <b class="highlight">Arbor Length</b> and <b class="highlight">Arbor Dia</b> for Wheel 1 / Wheel 2.</li>
+                        <li>Indicate and touch the arbor with each wheel at B=0° (and B=180°, A=0°/90°) and record forward X, leftward Z, and downward Y coordinates.</li>
+                        <li>Probe the same arbor with Probe 1 (and Probe 2 if equipped) at two A-axis angles (<b class="highlight">Angle 1</b> and <b class="highlight">Angle 2</b>, both &gt; 0° with Angle 2 &gt; Angle 1), recording contact X/Z/Y plus <b class="highlight">Probe Length</b> and <b class="highlight">Probe Rad</b>.</li>
+                        <li>Set <b class="highlight">Datum Calibrate</b> to Yes to compute updated Wheel-to-Workhead and Probe-to-Wheel datums, then return the switch to No.</li>
+                    </ol>
+                </div>
+                <div class="head3">Dynamic Probe Position Calibration
+                    <hr>
+                    <p>
+                        When replacing a stylus tip, enable <b class="highlight">Probe Calib</b> on <a href="section_25.html" class="highlight">Auto Tool-Setting &amp; Probe Calibration</a> after setting <b class="highlight">Calib Start X/Y/Z</b>, <b class="highlight">Datum Probe Rad</b>, <b class="highlight">Datum Stylus Len</b>, and <b class="highlight">Calib Pin Dia</b>.<br>
+                    </p>
+                    <div class="alarm1">Calibration &amp; Probe Alarms
+                        <ol class="list">
+                            <li><b class="highlight">Probe cannot reach meas pos (Y)</b> — Stylus hit an obstacle before reaching Y target height. Increase clearance height and check setup.</li>
+                            <li><b class="highlight">Probe signal not detected (X)</b> — No probe trigger detected within X search range. Verify probe power/I/O channel and pin coordinates.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

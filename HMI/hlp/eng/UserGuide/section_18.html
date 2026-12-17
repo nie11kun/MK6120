@@ -1,0 +1,255 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>End-Face / Chuck / ID Process Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">End-Face / Chuck / ID Process Parameters
+                <hr>
+                <p>
+                    <a href="section_9.html" class="highlight">Tooth-End Face Grinding Parameters</a> · <a href="section_10.html" class="highlight">Magnetic Chuck Surface Grinding Parameters</a> · <a href="section_11.html" class="highlight">Internal Grinding Parameters</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_common.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D1">Rough</a></td>
+                                <td>Recommended setting: As required</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Sets One-Way or Two-Way grinding pass direction.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D2">Rough / Semi-Rough / Semi-Fin / Finish Passes</a></td>
+                                <td>Recommended setting: Allocate across stages by stock allowance (total &gt;= 1)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of passes per stage for tooth-end, chuck, or ID grinding (0 skips the stage).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D3">Rough / Semi-Rough / Semi-Fin / Finish Infeed</a></td>
+                                <td>Recommended setting: Larger in roughing, finer in finishing (typically 0.002 ~ 0.02 mm)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Infeed depth per pass for each grinding stage.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D4">Rough / Semi-Rough / Semi-Fin / Finish Feedrate</a></td>
+                                <td>Recommended setting: Faster in roughing, slower in finishing for surface finish</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real &gt; 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Work feedrate per grinding stage.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D5">Rough / Semi-Rough / Semi-Fin / Finish Dress Interval</a></td>
+                                <td>Recommended setting: Set per wheel life (0 disables auto-dress in this stage)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Automatic wheel dressing pass interval per stage.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D6">Rough / Semi-Rough / Semi-Fin / Finish Wheel Speed</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Read-only display of configured wheel surface speed per stage.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D7">Rough / Semi-Rough / Semi-Fin / Finish Workhead Speed</a></td>
+                                <td>Recommended setting: Set per bore / OD speed rating</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead spindle RPM per stage for tooth-end, chuck, or ID grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D8">Rough / Semi-Rough / Semi-Fin / Finish Wheel RPM</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel spindle RPM automatically computed from surface speed and current wheel diameter.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D9">Total Ground Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live cumulative infeed stock actually removed in the current operation.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D10">Set Grind Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-summed from stage passes × infeed (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total programmed infeed sum across all grinding stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D11">Ground</a></td>
+                                <td>Recommended setting: Monitoring counter; resettable to restart dress interval</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0 (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Processed workpiece/tooth counter (increments by 1 upon completion).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D12">Dress Set</a></td>
+                                <td>Recommended setting: Set per batch cycle and wheel wear (0 = disabled)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0 (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Triggers automatic finish dressing before the next cycle once processed count reaches this interval.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D13">Diff 1st Tooth.Y</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated automatically by program (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live Y-axis difference relative to tooth-1 or last-tooth face datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D14">Diff Last Tooth.Y</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated automatically by program (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live Y-axis difference relative to tooth-1 or last-tooth face datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D15">Spark-out after Dress</a></td>
+                                <td>Recommended setting: Recommended: Yes after finish dressing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

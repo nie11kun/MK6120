@@ -1,53 +1,53 @@
 ;***********************MASK3:修整参数_主界面:panel_3**********************
 //M(Mask3/$85022//)
 
-	DEF VAR5=(I/0,1000//$85340,$85340,,/WR2/"panel_3_5_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[26]"/330,40,110/440,40,60//"UserGuide/section_30.html","S30D01");粗修次数
-	DEF VAR6=(R/0,0.5//$85308,$85308,,$85043/WR2/"panel_3_5_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[28]"/330,60,110/440,60,110//"UserGuide/section_30.html","S30D02");粗修量
-	DEF VAR7=(R/0,1000//$85306,$85306,,$85045/WR2/"panel_3_5_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[30]"/330,80,110/440,80,110//"UserGuide/section_30.html","S30D03");粗修速度
+	DEF VAR5=(I/0,1000//$85340,$85340,,/WR2/"panel_3_5_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[26]"/330,40,110/440,40,60//"UserGuide/section_20.html","S20D1");粗修次数
+	DEF VAR6=(R/0,0.5//$85308,$85308,,$85043/WR2/"panel_3_5_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[28]"/330,60,110/440,60,110//"UserGuide/section_20.html","S20D2");粗修量
+	DEF VAR7=(R/0,1000//$85306,$85306,,$85045/WR2/"panel_3_5_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[30]"/330,80,110/440,80,110//"UserGuide/section_20.html","S20D3");粗修速度
 
-	DEF VAR8=(I/0,1000//$85341,$85341,,/WR2/"panel_3_6_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[27]"/330,110,110/440,110,60/,"#d3e8ff"/"UserGuide/section_30.html","S30D04");精修次数 ifIsNotHasWorm
-	DEF VAR9=(R/0,0.5//$85309,$85309,,$85043/WR2/"panel_3_6_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[29]"/330,130,110/440,130,110/,"#d3e8ff"/"UserGuide/section_30.html","S30D05");精修量
-	DEF VAR10=(R/0,1000//$85307,$85307,,$85045/WR2/"panel_3_6_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[31]"/330,150,110/440,150,110/,"#d3e8ff"/"UserGuide/section_30.html","S30D06");精修速度
+	DEF VAR8=(I/0,1000//$85341,$85341,,/WR2/"panel_3_6_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[27]"/330,110,110/440,110,60/,"#d3e8ff"/"UserGuide/section_20.html","S20D4");精修次数
+	DEF VAR9=(R/0,0.5//$85309,$85309,,$85043/WR2/"panel_3_6_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[29]"/330,130,110/440,130,110/,"#d3e8ff"/"UserGuide/section_20.html","S20D5");精修量
+	DEF VAR10=(R/0,1000//$85307,$85307,,$85045/WR2/"panel_3_6_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[31]"/330,150,110/440,150,110/,"#d3e8ff"/"UserGuide/section_20.html","S20D6");精修速度
 
-	DEF VAR15=(R/0,80//$85317,$85317,,$85046/WR1/"panel_3_8_chs.png"/"/NC/_N_NC_GD2_ACX/WHEEL_LINESPEED_DRESS[2]"/330,180,110/440,180,110//"UserGuide/section_30.html","S30D07");砂轮线速度
-	DEF VAR16=(I/0,//$85221,$85221,,$85044/WR1/"panel_3_15_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[37]"/330,200,110/440,200,110//"UserGuide/section_30.html","S30D08");修整时砂轮转速
+	DEF VAR15=(R/0,80//$85317,$85317,,$85046/WR1/"panel_3_8_chs.png"/"/NC/_N_NC_GD2_ACX/WHEEL_LINESPEED_DRESS[2]"/330,180,110/440,180,110//"UserGuide/section_20.html","S20D7");砂轮线速度
+	DEF VAR16=(I/0,//$85221,$85221,,$85044/WR1/"panel_3_15_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[37]"/330,200,110/440,200,110//"UserGuide/section_20.html","S20D8");修整时砂轮转速
 
-	DEF STORE_AREA=(I/*0=$85322,1=$85323,2=$85324,3=$85326/0/$85321,$85321,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[157]"/330,230,110/440,230,60/,"#fff4f1"/"UserGuide/section_30.html","S30D09");齿形程序存储位置
-	DEF MODEL_DIR=(S///$85456,$85456,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_DIR"/330,250,80/440,250,110/,"#fff4f1"/"UserGuide/section_30.html","S30D10");外部齿形文件夹名称
-	DEF MODEL_NAME=(S///$85464,$85464,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_EXTERNAL"/330,270,80/440,270,110/,"#fff4f1"/"UserGuide/section_30.html","S30D11");存储齿形程序名
-	DEF CIGAO=(R///$85602,$85602,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[93]"/330,290,110/440,290,110/,"#fff4f1"/"UserGuide/section_30.html","S30D12");修整齿形齿高
-	DEF TAIDAO=(R///$85637,$85637,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[17]"/330,310,110/440,310,110/,"#fff4f1"/"UserGuide/section_30.html","S30D13");新砂轮抬刀高度
+	DEF STORE_AREA=(I/*0=$85322,1=$85323,2=$85324,3=$85326/0/$85321,$85321,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[157]"/330,230,110/440,230,60/,"#fff4f1"/"UserGuide/section_20.html","S20D9");齿形程序存储位置
+	DEF MODEL_DIR=(S///$85456,$85456,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_DIR"/330,250,80/440,250,110/,"#fff4f1"/"UserGuide/section_20.html","S20D10");外部齿形文件夹名称
+	DEF MODEL_NAME=(S///$85464,$85464,,/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_EXTERNAL"/330,270,80/440,270,110/,"#fff4f1"/"UserGuide/section_20.html","S20D11");存储齿形程序名
+	DEF CIGAO=(R///$85602,$85602,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[93]"/330,290,110/440,290,110/,"#fff4f1"/"UserGuide/section_20.html","S20D12");修整齿形齿高
+	DEF TAIDAO=(R///$85637,$85637,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[17]"/330,310,110/440,310,110/,"#fff4f1"/"UserGuide/section_20.html","S20D13");新砂轮抬刀高度
 
-	DEF CIGAO_ROLL=(R///$85602,$85602,,$85043/WR4//"/NC/_N_NC_GD2_ACX/DRESSER[2]"/330,230,110/440,230,110/,"#fff4f1"/"UserGuide/section_30.html","S30D14");修整齿形齿高
+	DEF CIGAO_ROLL=(R///$85602,$85602,,$85043/WR4//"/NC/_N_NC_GD2_ACX/DRESSER[2]"/330,230,110/440,230,110/,"#fff4f1"/"UserGuide/section_20.html","S20D14");修整齿形齿高
 
-	DEF SAFE_Z=(R//0/$85370,$85370,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[185]"/330,350,110/440,350,110//);修整安全距离.Z
+	DEF SAFE_Z=(R//0/$85370,$85370,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[185]"/330,350,110/440,350,110//"UserGuide/section_20.html","S20D15");修整安全距离.Z
 
-	DEF GRIND_CHOICE=(I/*0=$85078,1=$85077,2=$85079,3=$85081,4=$85080,5=$85086,6=$85092,7=$85093//$85131,$85131,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[38]"/0,0,0/250,230,70/,"#ffc5c5"/"UserGuide/section_30.html","S30D15");加工选择(0前刃、1齿形平磨，2齿顶后刃，3齿侧后刃)
+	DEF GRIND_CHOICE=(I/*0=$85078,1=$85077,2=$85079,3=$85081,4=$85080,5=$85086,6=$85092,7=$85093//$85131,$85131,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[38]"/0,0,0/250,230,70/,"#ffc5c5"/"UserGuide/section_20.html","S20D16");加工选择(0前刃、1齿形平磨，2齿顶后刃，3齿侧后刃)
 
 	;*******************************************
 
-	DEF SHALUN_LEIXIN=(I/*0=$85368,1=$85369//$85367,$85367,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[39]"/10,10,110/130,10,70/,"#ffc5c5"/"UserGuide/section_30.html","S30D16");砂轮类型
+	DEF SHALUN_LEIXIN=(I/*0=$85368,1=$85369//$85367,$85367,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[39]"/10,10,110/130,10,70/,"#ffc5c5"/"UserGuide/section_20.html","S20D17");砂轮类型
 
 	DEF ZHIJIN_MSG=(R///$85329,$85329,,/WR4///10,40,200/0,0,0//);
-	DEF VAR13=(R/0,1000//$85319,$85319,,$85043/WR4/"panel_3_7_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[24]"/10,60,110/130,60,110//"UserGuide/section_30.html","S30D17");新砂轮直径
-	DEF VAR14=(R/0,1000//$85320,$85320,,$85043/WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/10,80,110/130,80,110/);砂轮当前直径
-	DEF WHEEL_W_MIN=(R/0,1000//$85303,$85303,,$85043/WR4/"panel_3_10_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[36]"/10,100,130/130,100,110//"UserGuide/section_30.html","S30D18");外螺纹砂轮最小直径 ifIsExternal
-	DEF WHEEL_RAD=(R/0,//$85331,$85331,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[277]"/10,120,130/130,120,110//);直径方向-齿顶圆弧半径 - 圆拉刀前角加工A角度计算用
+	DEF VAR13=(R/0,1000//$85319,$85319,,$85043/WR4/"panel_3_7_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[24]"/10,60,110/130,60,110//"UserGuide/section_20.html","S20D18");新砂轮直径
+	DEF VAR14=(R/0,1000//$85320,$85320,,$85043/WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/10,80,110/130,80,110//"UserGuide/section_20.html","S20D19");砂轮当前直径
+	DEF WHEEL_W_MIN=(R/0,1000//$85303,$85303,,$85043/WR4/"panel_3_10_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[36]"/10,100,130/130,100,110//"UserGuide/section_20.html","S20D20");外螺纹砂轮最小直径
+	DEF WHEEL_RAD=(R/0,//$85331,$85331,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[277]"/10,120,130/130,120,110//"UserGuide/section_20.html","S20D21");直径方向-齿顶圆弧半径 - 圆拉刀前角加工A角度计算用
 
 	DEF HOUDU_MSG=(R///$85330,$85330,,/WR4///10,40,200/0,0,0//);
-	DEF VAR12=(R/0,200//$85316,$85316,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[23]"/10,60,110/130,60,110//"UserGuide/section_30.html","S30D19");新砂轮厚度
-	DEF HOUDU_CURR=(R///$85313,$85313,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[113]"/10,80,110/130,80,110//"UserGuide/section_30.html","S30D20");当前砂轮厚度
-	DEF HOUDU_MIN=(R///$85314,$85314,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[114]"/10,100,110/130,100,110//"UserGuide/section_30.html","S30D21");最小砂轮厚度
-	DEF HOUDU_DIA=(R///$85315,$85315,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[115]"/10,120,110/130,120,110//"UserGuide/section_30.html","S30D22");基准砂轮直径
-	DEF HOUDU_ZUIDU=(R///$85325,$85325,,$85042/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[178]"/10,140,110/130,140,110//"UserGuide/section_30.html","S30D23");砂轮锥度角
-	DEF HOUDU_CURR_DIA=(R///$86010,$86010,,$85043/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[22]"/10,160,110/130,160,110/"#de8d77");厚度方向-当前砂轮直径
+	DEF VAR12=(R/0,200//$85316,$85316,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[23]"/10,60,110/130,60,110//"UserGuide/section_20.html","S20D22");新砂轮厚度
+	DEF HOUDU_CURR=(R///$85313,$85313,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[113]"/10,80,110/130,80,110//"UserGuide/section_20.html","S20D23");当前砂轮厚度
+	DEF HOUDU_MIN=(R///$85314,$85314,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[114]"/10,100,110/130,100,110//"UserGuide/section_20.html","S20D24");最小砂轮厚度
+	DEF HOUDU_DIA=(R///$85315,$85315,,$85043/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[115]"/10,120,110/130,120,110//"UserGuide/section_20.html","S20D25");基准砂轮直径
+	DEF HOUDU_ZUIDU=(R///$85325,$85325,,$85042/WR4/"panel_3_9_chs.png"/"/NC/_N_NC_GD2_ACX/LADAO[178]"/10,140,110/130,140,110//"UserGuide/section_20.html","S20D26");砂轮锥度角
+	DEF HOUDU_CURR_DIA=(R///$86010,$86010,,$85043/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[22]"/10,160,110/130,160,110/"#de8d77"/"UserGuide/section_20.html","S20D27");厚度方向-当前砂轮直径
 
 	;************************************************
 
-	DEF VAR1=(I/*1=$85345,4=$85348,6=$85371//$85387,,,/WR2//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/335,10,60/,"#ffc5c5"/"UserGuide/section_30.html","S30D24");Y_Z/Y  ifIsDressWare3
-	DEF VAR4=(I/*0=$85327,1=$85328//$85350,,,/WR2/"panel_3_4_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[6]"/0,0,0/440,10,60/,"#ffc5c5"/"UserGuide/section_30.html","S30D25");砂轮状态
+	DEF VAR1=(I/*1=$85345,4=$85348,6=$85371//$85387,,,/WR2//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/335,10,60/,"#ffc5c5"/"UserGuide/section_20.html","S20D28");Y_Z/Y
+	DEF VAR4=(I/*0=$85327,1=$85328//$85350,,,/WR2/"panel_3_4_chs.png"/"/NC/_N_NC_GD2_ACX/DRESSER[6]"/0,0,0/440,10,60/,"#ffc5c5"/"UserGuide/section_20.html","S20D29");砂轮状态
 
-	DEF N_CX_X_TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/DRESSER[38]"/0,0,0/0,0,0/);成型X修整时修整器在前 ifIsFrontDress
+	DEF N_CX_X_TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/DRESSER[38]"/0,0,0/0,0,0/);成型X修整时修整器在前
 	DEF EXTERNAL_SHAPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/DRESSER[140]"/0,0,0/0,0,0/);使用外部齿形程序
 
 	DEF VAR20=(S1////WR4//"/NC/_N_NC_GD2_ACX/AXIS_VER"/0,0,0/0,0,0/);垂直轴
@@ -77,7 +77,7 @@
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
 	HS3=(["\\S_005.png",$85068],ac7,se3,pa0);修整参数
-	HS4=(["\\S_006.png",$85069],ac7,se1,pa0);自动对刀  ifIsAuto
+	HS4=(["\\S_006.png",$85069],ac7,se1,pa0);自动对刀
 	HS5=(["\\S_008.png",$85076],ac7,se1,pa0);加工数据
 	HS6=(["\\S_007.png",$85085],ac7,se1,pa0);
 	HS7=(["\\S_009.png",$85099],ac7,se1,pa0);磨削基准
@@ -86,7 +86,7 @@
 
 	HS8=(["\\S_010.png",$85073],ac7,se1,pa0);返回
 
-	VS1=($85345,ac7,se2);"单滚轮" ifIsSingleAndRound
+	VS1=($85345,ac7,se2);"单滚轮"
 ;
 	VS2=($85348,ac7,se2);"滚压轮"
 	VS3=($85371,ac7,se2);"金刚笔"
@@ -106,11 +106,9 @@
 			VAR15.WR=1
 			VAR16.WR=2
 		ENDIF
-		;ifIsDressWare3Begin
 		IF (VAR1.VAL<>1)AND(VAR1.VAL<>4)AND(VAR1.VAL<>6)
 			VAR1.VAL=1
 		ENDIF
-		;ifIsDressWare3End
 
 		IF LOAD_YUANLADAO.VAL==1
 			LISTADDITEM("GRIND_CHOICE",8,"$85094");列表栏添加一个元素

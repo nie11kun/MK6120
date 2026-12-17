@@ -1,122 +1,242 @@
-<html>
-
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>内圆加工界面</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-</head>
-
-<body>
-    <div class="head1"><a href="index.html">HMI界面参数定义</a>
-        <hr>
-        <div class="head2">内圆加工界面
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>吸铁台面磨削参数</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
             <hr>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D01">圆心.X</a></td>
-                        <td>推荐设置：根据实际确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>机床X轴行程范围 (mm)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆加工路径在 X 轴方向的圆心坐标值。<br>可通过坐标写入键将当前坐标写入。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D02">圆心.Y</a></td>
-                        <td>推荐设置：根据实际确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>机床Y轴行程范围 (mm)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆加工路径在 Y 轴方向的圆心坐标值。<br>可通过坐标写入键将当前坐标写入。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D03">圆心.Z</a></td>
-                        <td>推荐设置：根据实际确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>机床Z轴行程范围 (mm)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆加工路径在 Z 轴方向的圆心坐标值。<br>可通过坐标写入键将当前坐标写入。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D04">右侧磨削接触.Z</a></td>
-                        <td>推荐设置：根据实际确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆磨削起点的 Z 轴偏移或实际接触坐标位置。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D05">磨削深度.Y</a></td>
-                        <td>推荐设置：根据工艺确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>mm</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆磨削相对于圆心的切入进刀深度量。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D06">磨削圈数</a></td>
-                        <td>推荐设置：根据工艺确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>正整数 (次)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆加工过程中执行的完整旋转加工圈数。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D07">磨削位.A</a></td>
-                        <td>推荐设置：根据工艺确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>角度值 (°)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆加工时 A 轴的角度位置坐标坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
-            </div>
-            <div class="parameterCell">
-                <table border="1" cellspacing="0" cellpadding="2" width="100%">
-                    <tr>
-                        <td><a class="var_mark" name="S10D08">磨削位.B</a></td>
-                        <td>推荐设置：根据工艺确定</td>
-                    </tr>
-                    <tr>
-                        <td>取值范围</td>
-                        <td>角度值 (°)</td>
-                    </tr>
-                </table>
-                <p class="parameterExplain">内圆加工时 B 轴的角度位置坐标坐标。<br>可通过坐标写入键将当前坐标写入。<br></p>
+            <div class="head2">吸铁台面磨削参数
+                <hr>
+                <p>
+                    <a href="section_18.html" class="highlight">齿端平面/吸铁台面/内圆工艺参数</a> · <a href="section_39.html" class="highlight">吸铁台面与内圆加工操作指南</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_magchuck.png" height="300"><br>
+                <div class="head3">界面参数说明
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D1">磨削起点.Z</a></td>
+                                <td>推荐设置：根据实际工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            加工在 Z 轴方向的起始位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D2">磨削终点.Z</a></td>
+                                <td>推荐设置：根据实际工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Z轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            加工在 Z 轴方向的终点位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D3">磨削起始.Y</a></td>
+                                <td>推荐设置：根据实际工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床Y轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮与工件表面在 Y 轴方向的初始接触位坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D4">磨削起点.X</a></td>
+                                <td>推荐设置：根据实际工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床X轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            磨削的X轴起始位置。需要整个砂轮在工件外以防止干涉。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D5">磨削终点.X</a></td>
+                                <td>推荐设置：根据实际工件确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>机床X轴行程范围 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            磨削的X轴终点位置。需要整个砂轮在工件外以防止干涉。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D6">磨削位.A</a></td>
+                                <td>推荐设置：根据工艺确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            加工时 A 轴的角度位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D7">磨削位.B</a></td>
+                                <td>推荐设置：根据工艺确定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            加工时 B 轴的角度位置坐标。<br>
+                            可通过坐标写入键将当前坐标写入。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D8">工件安装角.C</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 ~ 360（角度值 (°)）（单位：°）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            工件安装在头架上的 C 轴参考安装偏转角度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D9">安全抬高.Y</a></td>
+                                <td>推荐设置：5 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（mm）（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            加工过程中退刀时的 Y 轴安全提升高度量。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D10">平移步距.X</a></td>
+                                <td>推荐设置：根据精度控制</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0（mm）（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            加工过程中 X 轴往复循环时的侧向进给平移步距量。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D11">起始偏置.Z</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对 Z 轴磨削起点的人为额外偏移量修正值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D12">起始偏置.Y</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            针对 Y 轴磨削接触位的人为额外偏移量修正值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D13">锥度.Y</a></td>
+                                <td>推荐设置：0</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>角度值 (°)（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            用于调整平面加工时 Y 方向的微量锥度偏差值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D14">磨削当前.Y</a></td>
+                                <td>推荐设置：实时更新</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>mm (只读)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            系统实时计算显示的当前实际磨削 Y 轴坐标。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</body>
-
+    </body>
 </html>

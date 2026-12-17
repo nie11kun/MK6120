@@ -1,0 +1,197 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Grinding Setup</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Grinding Setup
+                <hr>
+                <p>
+                    <a href="section_35.html" class="highlight">Broach Grinding Overview &amp; Safety Workflow</a> · <a href="section_3.html" class="highlight">Workpiece Parameters</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_setup.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D1">Retract Pos.X</a></td>
+                                <td>Recommended setting: Retract near the positive X limit</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis park/retract position after machining.<br>
+                            Teachable from current X position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D2">Retract Pos.Y</a></td>
+                                <td>Recommended setting: Move upward near the positive Y limit</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis park/retract position after machining.<br>
+                            Teachable from current Y position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D3">Retract Pos.Z</a></td>
+                                <td>Recommended setting: Move near middle Z travel</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis park/retract position after machining.<br>
+                            Teachable from current Z position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D4">Head Safe.C</a></td>
+                                <td>Recommended setting: Convenient angle for loading/unloading</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe C-axis park angle moved to at program end (round broach / rotary cradle only).<br>
+                            Teachable from current position.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D5">Broach Type</a></td>
+                                <td>Recommended setting: Select per workpiece type</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Flat Broach, 1 = Round Broach</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects Flat Broach or Round Broach (C-axis indexing, OD, flute count enabled).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D6">Process Select</a></td>
+                                <td>Recommended setting: Select per process requirement</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects the active grinding operation and switches grinding/process screens accordingly.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D7">Grind Mode</a></td>
+                                <td>Recommended setting: Select per production demand</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Single, 1 = Batch</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Single Piece: for first-article setup or rework; resumes from the last active contact position.<br>
+                            Batch Prod: for series production; always starts from the programmed initial workpiece contact.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D8">Grind Dir</a></td>
+                                <td>Recommended setting: Per workpiece mounting orientation</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 = Left-&gt;Right, -1 = Right-&gt;Left</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Machining feed direction along workpiece: Left to Right (+Z) or Right to Left (-Z).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D9">Spindle Load</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 150 (unit: %)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live display of grinding spindle load percentage to monitor cutting force and touch-off contact.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D10">Spindle RPM</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read live by controller (unit: rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live read-only display of actual grinding wheel spindle speed (rpm).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S2D11">Dresser RPM</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read live by controller (unit: rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live read-only display of actual diamond dressing roller speed (rpm).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

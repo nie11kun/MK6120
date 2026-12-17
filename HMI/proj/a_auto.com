@@ -4,7 +4,7 @@
 	DEF SIGNAL=(I/*0=$85013,1=$85014//$85534,$85534,,/WR4//"/Plc/DB2700.DBX1.0"/10,10,40/50,10,50/"#00FF00");测头信号
 	DEF SIGNAL_1=(I/*0=$85013,1=$85014//$85534,$85534,,/WR4//"/Plc/DB10.DBX107.0"/10,10,40/50,10,50/"#00FF00");测头信号1
 	DEF SIGNAL_2=(I/*0=$85013,1=$85014//$85534,$85534,,/WR4//"/Plc/DB10.DBX107.1"/0,0,0/110,10,50/"#00FF00");测头信号2
-	DEF VAR7=(I///$85577,$85577,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[28]"/10,35,110/80,35,60//);自动测量当前测量齿槽
+	DEF VAR7=(I///$85577,$85577,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[28]"/10,35,110/80,35,60//"UserGuide/section_25.html","S25D1");自动测量当前测量齿槽
 
 	DEF X_IM=(R///$85118,$85118,,/WR1//"$AA_IM[X]"/10,60,20/30,60,60/3);X_IM
 	DEF Y_IM=(R///$85126,$85126,,/WR1//"$AA_IM[Y]"/10,80,20/30,80,60/3);Y_IM
@@ -13,68 +13,66 @@
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/120,80,20/140,80,60/3);B_IM
 	DEF C_IM=(R///$85120,$85120,,/WR4//"$AA_IM[C]"/120,100,20/140,100,60/3);C_IM
 
-	;ifIsCeTouCeLiangBegin
 	DEF KAIGUAN=(I//0//WR4//"/NC/_N_NC_GD2_ACX/TOOL_SET[32]"/0,0,0/0,0,0);自动对刀是否有接近开关测量机构
 	DEF CETOU=(I//1//WR4//"/NC/_N_NC_GD2_ACX/TOOL_SET[50]"/0,0,0/0,0,0);自动对刀是否有测量头测量结构
 	;测量头(0-测量机构1/1-测量机构2)  程序中根据需要切换 1 2
-	;ifIsCeTouCeLiangEnd
 
-	DEF VAR0=(R///$85570,$85570,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[21]"/320,40,150/440,40,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D05");自动测量起始X位置
+	DEF VAR0=(R///$85570,$85570,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[21]"/320,40,150/440,40,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D2");自动测量起始X位置
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,40,15/);坐标写入键
-	DEF VAR5=(R///$85575,$85575,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[26]"/320,60,150/440,60,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D06");自动测量Y轴前刃测量位
+	DEF VAR5=(R///$85575,$85575,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[26]"/320,60,150/440,60,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D3");自动测量Y轴前刃测量位
 	DEF POS_INPUT_6=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,60,15/);坐标写入键
-	DEF VAR2=(R///$85572,$85572,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[23]"/320,80,150/440,80,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D07");自动测量起始Z位置
+	DEF VAR2=(R///$85572,$85572,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[23]"/320,80,150/440,80,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D4");自动测量起始Z位置
 	DEF POS_INPUT_3=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,80,15/);坐标写入键
-	DEF VAR3=(R///$85573,$85573,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[24]"/320,100,150/440,100,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D08");自动测量起始A位置
+	DEF VAR3=(R///$85573,$85573,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[24]"/320,100,150/440,100,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D5");自动测量起始A位置
 	DEF POS_INPUT_4=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,100,15/);坐标写入键
-	DEF VAR4=(R///$85574,$85574,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[25]"/320,120,150/440,120,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D09");自动测量起始B位置
+	DEF VAR4=(R///$85574,$85574,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[25]"/320,120,150/440,120,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D6");自动测量起始B位置
 	DEF POS_INPUT_5=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,120,15/);坐标写入键
-	DEF VAR_C=(R///$85500,$85500,,/WR4//"/NC/_N_NC_GD2_ACX/INI[88]"/320,140,150/440,140,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D10");自动测量起始C位置
+	DEF VAR_C=(R///$85500,$85500,,/WR4//"/NC/_N_NC_GD2_ACX/INI[88]"/320,140,150/440,140,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D7");自动测量起始C位置
 	DEF POS_INPUT_7=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/530,140,15/);坐标写入键
 
-	DEF VAR6=(R/0,//$85582,$85582,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[37]"/320,170,150/440,170,110/,"#fff4f1"/"UserGuide/section_40.html","S40D11");测头半径
-	DEF GAN_LENGTH=(R/0,//$85676,$85676,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[239]"/320,190,150/440,190,110/,"#fff4f1"/"UserGuide/section_40.html","S40D12");测量杆总长
-	DEF VAR1=(R/0,//$85571,$85571,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[22]"/320,210,150/440,210,110/,"#fff4f1"/"UserGuide/section_40.html","S40D13");安全抬高
-	DEF VAR11=(R/0,//$85599,$85599,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[132]"/320,230,150/440,230,110/,"#fff4f1"/"UserGuide/section_40.html","S40D14");测量接触反向距离
+	DEF VAR6=(R/0,//$85582,$85582,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[37]"/320,170,150/440,170,110/,"#fff4f1"/"UserGuide/section_25.html","S25D8");测头半径
+	DEF GAN_LENGTH=(R/0,//$85676,$85676,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[239]"/320,190,150/440,190,110/,"#fff4f1"/"UserGuide/section_25.html","S25D9");测量杆总长
+	DEF VAR1=(R/0,//$85571,$85571,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[22]"/320,210,150/440,210,110/,"#fff4f1"/"UserGuide/section_25.html","S25D10");安全抬高
+	DEF VAR11=(R/0,//$85599,$85599,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[132]"/320,230,150/440,230,110/,"#fff4f1"/"UserGuide/section_25.html","S25D11");测量接触反向距离
 
-	DEF VAR10=(R/0,//$85598,$85598,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[131]"/320,260,150/440,260,110/,"#e1ffe3"/"UserGuide/section_40.html","S40D15");自动测量前刃相对接触位偏移.z
-	DEF VAR8=(R/0,//$85580,$85580,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[29]"/320,280,150/440,280,110/,"#e1ffe3"/"UserGuide/section_40.html","S40D16");自动测量底面相对前刃距离Z
-	DEF VAR9=(R///$85581,$85581,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[30]"/320,300,150/440,300,110/,"#e1ffe3"/"UserGuide/section_40.html","S40D17");自动测量顶面相对前刃距离Z
-	DEF LAST_BEI=(R/0,//$85557,$85557,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[184]"/290,320,200/440,320,110/,"#e1ffe3"/"UserGuide/section_40.html","S40D18");最后一个齿背底面测量偏置.Z
+	DEF VAR10=(R/0,//$85598,$85598,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[131]"/320,260,150/440,260,110/,"#e1ffe3"/"UserGuide/section_25.html","S25D12");自动测量前刃相对接触位偏移.z
+	DEF VAR8=(R/0,//$85580,$85580,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[29]"/320,280,150/440,280,110/,"#e1ffe3"/"UserGuide/section_25.html","S25D13");自动测量底面相对前刃距离Z
+	DEF VAR9=(R///$85581,$85581,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[30]"/320,300,150/440,300,110/,"#e1ffe3"/"UserGuide/section_25.html","S25D14");自动测量顶面相对前刃距离Z
+	DEF LAST_BEI=(R/0,//$85557,$85557,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[184]"/290,320,200/440,320,110/,"#e1ffe3"/"UserGuide/section_25.html","S25D15");最后一个齿背底面测量偏置.Z
 
-	DEF CETOU_POS_REFINE=(I/*0=$85190,1=$85191//$85504,$85504,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[481]"/170,10,202/240,10,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D01");测头实际位置校准(0否1是)
+	DEF CETOU_POS_REFINE=(I/*0=$85190,1=$85191//$85504,$85504,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[481]"/170,10,202/240,10,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D16");测头实际位置校准(0否1是)
 
-	DEF AUTO_CHOICE=(I/*0=$85595,1=$85596,2=$85597,3=$85672,4=$85677//$85594,$85594,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[94]"/320,10,202/400,10,80/,"#ffc5c5"/"UserGuide/section_40.html","S40D02");自动测量-测量位置(0全测/1前刃)
-	DEF AUTO_CI_NUM=(I/*0=$85502,1=$85503//$85501,$85501,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[337]"/0,0,0/490,10,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D03");自动对刀-测量齿数量(0全测  1测第一齿)
+	DEF AUTO_CHOICE=(I/*0=$85595,1=$85596,2=$85597,3=$85672,4=$85677//$85594,$85594,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[94]"/320,10,202/400,10,80/,"#ffc5c5"/"UserGuide/section_25.html","S25D17");自动测量-测量位置(0全测/1前刃)
+	DEF AUTO_CI_NUM=(I/*0=$85502,1=$85503//$85501,$85501,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[337]"/0,0,0/490,10,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D18");自动对刀-测量齿数量(0全测  1测第一齿)
 
-	DEF MEAS_1ST_SIDE=(I/*0=$85190,1=$85191//$85679,$85679,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[466]"/10,140,202/130,140,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D04");自动对刀-是否测量第一齿齿侧面(0否1是) -- 用来计算通磨起始
-	DEF MEAS_1ST_SAFE_Y=(R///$85699,$85699,,/WR4//"/NC/_N_NC_GD2_ACX/TOOL_SET[49]"/10,160,202/130,160,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D19");自动对刀-测量基准XY时安全位.Y
+	DEF MEAS_1ST_SIDE=(I/*0=$85190,1=$85191//$85679,$85679,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[466]"/10,140,202/130,140,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D19");自动对刀-是否测量第一齿齿侧面(0否1是) -- 用来计算通磨起始
+	DEF MEAS_1ST_SAFE_Y=(R///$85699,$85699,,/WR4//"/NC/_N_NC_GD2_ACX/TOOL_SET[49]"/10,160,202/130,160,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D20");自动对刀-测量基准XY时安全位.Y
 	DEF POS_INPUT_14=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,160,15/);坐标写入键
-	DEF MEAS_1ST_DIRECTION=(I/*1=$85609,-1=$85610//$85608,$85608,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/10,180,202/130,180,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D20");自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
-	DEF MEAS_1ST_PIANYI_X=(R///$85680,$85680,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[467]"/10,200,202/130,200,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D21");测量第一齿齿侧面.X
+	DEF MEAS_1ST_DIRECTION=(I/*1=$85609,-1=$85610//$85608,$85608,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[336]"/10,180,202/130,180,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D21");自动对刀-测量第一齿齿侧面测量方向.X(1正向 -1负向)
+	DEF MEAS_1ST_PIANYI_X=(R///$85680,$85680,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[467]"/10,200,202/130,200,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D22");测量第一齿齿侧面.X
 	DEF POS_INPUT_8=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,200,15/);坐标写入键
-	DEF MEAS_1ST_PIANYI_Y=(R///$85681,$85681,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[468]"/10,220,202/130,220,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D22");测量第一齿齿侧面.Y
+	DEF MEAS_1ST_PIANYI_Y=(R///$85681,$85681,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[468]"/10,220,202/130,220,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D23");测量第一齿齿侧面.Y
 	DEF POS_INPUT_9=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,220,15/);坐标写入键
-	DEF MEAS_1ST_PIANYI_Z=(R///$85686,$85686,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[470]"/10,240,202/130,240,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D23");测量第一齿齿侧面.Z
+	DEF MEAS_1ST_PIANYI_Z=(R///$85686,$85686,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[470]"/10,240,202/130,240,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D24");测量第一齿齿侧面.Z
 	DEF POS_INPUT_10=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,240,15/);坐标写入键
-	DEF MEAS_1ST_ANG=(R/0,90//$85515,$85515,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[490]"/10,260,202/130,260,110/,"#fff4f1"/"UserGuide/section_40.html","S40D24");自动对刀-测量第一齿齿侧-测量角度(0度测量垂直面  非0则为测量标准棒)
-	DEF MEAS_1ST_LB_DIA=(R/0,//$85516,$85516,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[491]"/10,280,202/130,280,110/,"#fff4f1"/"UserGuide/section_40.html","S40D25");自动对刀-测量第一齿齿侧-测量标准棒直径
-	DEF MEAS_1ST_DING_ENABLE=(I/*0=$85190,1=$85191//$85524,$85524,,/WR4//"/NC/_N_NC_GD2_ACX/TOOL_SET[48]"/10,280,202/130,280,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D26");自动对刀-是否探测基准Y(0否1是)
-	DEF MEAS_1ST_DING_X=(R///$85517,$85517,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[494]"/10,300,202/130,300,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D27");测量第一齿顶面测量.X
+	DEF MEAS_1ST_ANG=(R/0,90//$85515,$85515,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[490]"/10,260,202/130,260,110/,"#fff4f1"/"UserGuide/section_25.html","S25D25");自动对刀-测量第一齿齿侧-测量角度(0度测量垂直面  非0则为测量标准棒)
+	DEF MEAS_1ST_LB_DIA=(R/0,//$85516,$85516,,$85043/WR4//"/NC/_N_NC_GD2_ACX/LADAO[491]"/10,280,202/130,280,110/,"#fff4f1"/"UserGuide/section_25.html","S25D26");自动对刀-测量第一齿齿侧-测量标准棒直径
+	DEF MEAS_1ST_DING_ENABLE=(I/*0=$85190,1=$85191//$85524,$85524,,/WR4//"/NC/_N_NC_GD2_ACX/TOOL_SET[48]"/10,280,202/130,280,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D27");自动对刀-是否探测基准Y(0否1是)
+	DEF MEAS_1ST_DING_X=(R///$85517,$85517,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[494]"/10,300,202/130,300,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D28");测量第一齿顶面测量.X
 	DEF POS_INPUT_11=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,300,15/);坐标写入键
-	DEF MEAS_1ST_DING_Y=(R///$85518,$85518,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[495]"/10,320,202/130,320,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D28");测量第一齿顶面测量.Y
+	DEF MEAS_1ST_DING_Y=(R///$85518,$85518,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[495]"/10,320,202/130,320,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D29");测量第一齿顶面测量.Y
 	DEF POS_INPUT_12=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,320,15/);坐标写入键
-	DEF MEAS_1ST_DING_Z=(R///$85519,$85519,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[496]"/10,340,202/130,340,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D29");测量第一齿顶面测量.Z
+	DEF MEAS_1ST_DING_Z=(R///$85519,$85519,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[496]"/10,340,202/130,340,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D30");测量第一齿顶面测量.Z
 	DEF POS_INPUT_13=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR4///0,0,0/200,340,15/);坐标写入键
 
-	DEF MEAS_LUOXUAN_DAOCHENG_MODE=(I/*0=$85190,1=$85191//$85663,$85663,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[514]"/10,160,202/130,160,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D04");自动对刀-螺旋槽-测量导程(0否1是)
-	DEF MEAS_LUOXUAN_DAOCHENG_LENGTH=(R/0,//$85664,$85664,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[515]"/10,180,202/130,180,60/,"#d3e8ff"/"UserGuide/section_40.html","S40D19");自动对刀-螺旋槽-测量导程-Z向移动距离
+	DEF MEAS_LUOXUAN_DAOCHENG_MODE=(I/*0=$85190,1=$85191//$85663,$85663,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[514]"/10,160,202/130,160,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D19");自动对刀-螺旋槽-测量导程(0否1是)
+	DEF MEAS_LUOXUAN_DAOCHENG_LENGTH=(R/0,//$85664,$85664,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[515]"/10,180,202/130,180,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D20");自动对刀-螺旋槽-测量导程-Z向移动距离
 
-	DEF MEAS_FENGDU=(I/*0=$85190,1=$85738,2=$85739//$85697,$85697,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[324]"/10,160,202/130,160,60/,"#ffc5c5"/"UserGuide/section_40.html","S40D30");自动测量-是否测量齿轮齿槽精度(0否1是)
-	DEF CAO_LENGTH=(R///$85698,$85698,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[325]"/10,180,202/130,180,60/,"#e1ffe3"/"UserGuide/section_40.html","S40D31");自动测量-测量齿轮齿槽-齿槽长度
-	DEF MEAS_MAX_FENGDU=(R4///$85735,$85735,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[322]"/10,200,202/130,200,60/"#5ded67"/"UserGuide/section_40.html","S40D32");自动测量-通磨槽-最大分度误差
-	DEF MEAS_MAX_CIXIANG=(R4///$85736,$85736,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[323]"/10,220,202/130,220,60/"#5ded67"/"UserGuide/section_40.html","S40D33");自动测量-通磨槽-最大齿向误差
-	DEF MEAS_MAX_DIA=(R4///$85737,$85737,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[334]"/10,200,202/130,200,60/"#5ded67"/"UserGuide/section_40.html","S40D34");自动测量-通磨槽-最大外径误差
+	DEF MEAS_FENGDU=(I/*0=$85190,1=$85738,2=$85739//$85697,$85697,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[324]"/10,160,202/130,160,60/,"#ffc5c5"/"UserGuide/section_25.html","S25D31");自动测量-是否测量齿轮齿槽精度(0否1是)
+	DEF CAO_LENGTH=(R///$85698,$85698,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[325]"/10,180,202/130,180,60/,"#e1ffe3"/"UserGuide/section_25.html","S25D32");自动测量-测量齿轮齿槽-齿槽长度
+	DEF MEAS_MAX_FENGDU=(R4///$85735,$85735,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[322]"/10,200,202/130,200,60/"#5ded67"/"UserGuide/section_25.html","S25D33");自动测量-通磨槽-最大分度误差
+	DEF MEAS_MAX_CIXIANG=(R4///$85736,$85736,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[323]"/10,220,202/130,220,60/"#5ded67"/"UserGuide/section_25.html","S25D34");自动测量-通磨槽-最大齿向误差
+	DEF MEAS_MAX_DIA=(R4///$85737,$85737,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[334]"/10,200,202/130,200,60/"#5ded67"/"UserGuide/section_25.html","S25D35");自动测量-通磨槽-最大外径误差
 
 	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
@@ -352,19 +350,19 @@
 	DEF A_IM=(R///$85122,$85122,,/WR1//"$AA_IM[A]"/10,70,20/30,70,60/3);A_IM
 	DEF B_IM=(R///$85121,$85121,,/WR1//"$AA_IM[B]"/10,90,20/30,90,60/3);B_IM
 
-	DEF VAR0=(R///$85508,$85508,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[486]"/320,10,150/440,10,60/,"#d3e8ff"/"UserGuide/section_41.html","S41D01");自动测量起始X位置
+	DEF VAR0=(R///$85508,$85508,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[486]"/320,10,150/440,10,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D36");自动测量起始X位置
 	DEF POS_INPUT_0=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,10,15/);坐标写入键
-	DEF VAR1=(R///$85509,$85509,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[487]"/320,30,150/440,30,60/,"#d3e8ff"/"UserGuide/section_41.html","S41D02");自动测量Y轴前刃测量位
+	DEF VAR1=(R///$85509,$85509,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[487]"/320,30,150/440,30,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D37");自动测量Y轴前刃测量位
 	DEF POS_INPUT_1=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,30,15/);坐标写入键
-	DEF VAR2=(R///$85510,$85510,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[488]"/320,50,150/440,50,60/,"#d3e8ff"/"UserGuide/section_41.html","S41D03");自动测量起始Z位置
+	DEF VAR2=(R///$85510,$85510,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[488]"/320,50,150/440,50,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D38");自动测量起始Z位置
 	DEF POS_INPUT_2=(I/*0=$85017,1=$85017/0/$85058,$85058,,/WR2///0,0,0/530,50,15/);坐标写入键
 
-	DEF VAR3=(R/0,//$85511,$85511,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[485]"/320,80,150/440,80,110/,"#fff4f1"/"UserGuide/section_41.html","S41D04");测头半径
-	DEF GAN_LENGTH=(R/0,//$85512,$85512,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[489]"/320,100,150/440,100,110/,"#fff4f1"/"UserGuide/section_41.html","S41D05");测量杆总长
+	DEF VAR3=(R/0,//$85511,$85511,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[485]"/320,80,150/440,80,110/,"#fff4f1"/"UserGuide/section_25.html","S25D39");测头半径
+	DEF GAN_LENGTH=(R/0,//$85512,$85512,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[489]"/320,100,150/440,100,110/,"#fff4f1"/"UserGuide/section_25.html","S25D40");测量杆总长
 
-	DEF VAR4=(R///$85505,$85505,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[482]"/320,130,150/440,130,60/,"#d3e8ff"/"UserGuide/section_41.html","S41D06");基准测头球中心相对-砂轮回转中心.X
-	DEF VAR5=(R///$85506,$85506,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[483]"/320,150,150/440,150,60/,"#d3e8ff"/"UserGuide/section_41.html","S41D07");基准测头球中心相对-砂轮回转中心.Y
-	DEF VAR6=(R///$85507,$85507,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[484]"/320,170,150/440,170,60/,"#d3e8ff"/"UserGuide/section_41.html","S41D08");基准测量杆为0时相对-砂轮回转中心.Z
+	DEF VAR4=(R///$85505,$85505,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[482]"/320,130,150/440,130,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D41");基准测头球中心相对-砂轮回转中心.X
+	DEF VAR5=(R///$85506,$85506,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[483]"/320,150,150/440,150,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D42");基准测头球中心相对-砂轮回转中心.Y
+	DEF VAR6=(R///$85507,$85507,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[484]"/320,170,150/440,170,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D43");基准测量杆为0时相对-砂轮回转中心.Z
 
 	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
@@ -403,16 +401,16 @@
 ;**************MASK21:测量数据:panel_51********************
 //M(Mask51/$85513//)
 
-	DEF MEAS_BASE_1=(R///$85691,$85694,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[476]"/320,10,150/440,10,60/"#d34d2f",129/"UserGuide/section_42.html","S42D01");自动计算磨削位_实际测量-测头相对回转中心虚拟半径
-	DEF MEAS_BASE_2=(R///$85692,$85695,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[477]"/320,30,150/440,30,60/"#d34d2f",129/"UserGuide/section_42.html","S42D02");自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
-	DEF MEAS_BASE_3=(R///$85693,$85696,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[478]"/320,50,150/440,50,60/"#d34d2f",129/"UserGuide/section_42.html","S42D03");自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
+	DEF MEAS_BASE_1=(R///$85691,$85694,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[476]"/320,10,150/440,10,60/"#d34d2f",129/"UserGuide/section_25.html","S25D44");自动计算磨削位_实际测量-测头相对回转中心虚拟半径
+	DEF MEAS_BASE_2=(R///$85692,$85695,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[477]"/320,30,150/440,30,60/"#d34d2f",129/"UserGuide/section_25.html","S25D45");自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
+	DEF MEAS_BASE_3=(R///$85693,$85696,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[478]"/320,50,150/440,50,60/"#d34d2f",129/"UserGuide/section_25.html","S25D46");自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 
-	DEF MEAS_1ST_VALUE_X=(R///$85682,$85682,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[469]"/320,80,150/440,80,60//);测量基准面测量值.X
-	DEF MEAS_1ST_VALUE_Y=(R///$85520,$85520,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[465]"/320,100,150/440,100,60//);测量基准面测量值.Y
-	DEF MEAS_1ST_VALUE_Z=(R///$85521,$85521,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[464]"/320,120,150/440,120,60//);测量基准面测量值.Z
+	DEF MEAS_1ST_VALUE_X=(R///$85682,$85682,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[469]"/320,80,150/440,80,60//"UserGuide/section_25.html","S25D47");测量基准面测量值.X
+	DEF MEAS_1ST_VALUE_Y=(R///$85520,$85520,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[465]"/320,100,150/440,100,60//"UserGuide/section_25.html","S25D48");测量基准面测量值.Y
+	DEF MEAS_1ST_VALUE_Z=(R///$85521,$85521,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[464]"/320,120,150/440,120,60//"UserGuide/section_25.html","S25D49");测量基准面测量值.Z
 
-	DEF QIANJIAO_BASE_Y=(R///$85522,$85522,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[364]"/320,150,150/440,150,60//);前角基准坐标.Y
-	DEF QIANJIAO_BASE_Z=(R///$85523,$85523,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[363]"/320,170,150/440,170,60//);前角基准坐标.Z
+	DEF QIANJIAO_BASE_Y=(R///$85522,$85522,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[364]"/320,150,150/440,150,60//"UserGuide/section_25.html","S25D50");前角基准坐标.Y
+	DEF QIANJIAO_BASE_Z=(R///$85523,$85523,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[363]"/320,170,150/440,170,60//"UserGuide/section_25.html","S25D51");前角基准坐标.Z
 
 	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
@@ -432,7 +430,7 @@
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
 	HS3=(["\\S_005.png",$85068],ac7,se1,pa0);修整参数
-	HS4=(["\\S_006.png",$85069],ac7,se3,pa0);自动对刀 ifIsAuto
+	HS4=(["\\S_006.png",$85069],ac7,se3,pa0);自动对刀
 	HS5=(["\\S_008.png",$85076],ac7,se1,pa0);加工数据
 	HS6=(["\\S_007.png",$85085],ac7,se1,pa0);
 	HS7=(["\\S_009.png",$85099],ac7,se1,pa0);磨削基准

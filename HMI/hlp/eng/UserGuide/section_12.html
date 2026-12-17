@@ -1,0 +1,515 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Helical Flute Grinding Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Helical Flute Grinding Parameters
+                <hr>
+                <p>
+                    <a href="section_19.html" class="highlight">Helical Flute Process Parameters</a> · <a href="section_40.html" class="highlight">Helical Flute Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_helical.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D1">Inclined Feed</a></td>
+                                <td>Recommended setting: Usually No; Yes for deep inclined slot entry</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables or disables inclined feed entry along the specified helix flank angle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D2">Lead Mode</a></td>
+                                <td>Recommended setting: Standard for regular jobs</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Standard, 1 = Measured</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects Standard theoretical lead or Measured probed lead per start.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D3">Index Mode</a></td>
+                                <td>Recommended setting: Select per actual measurement setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Standard, 1 = Measured</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute positions.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D4">Side Feed</a></td>
+                                <td>Recommended setting: Z Dir (standard for helical flute)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Z Dir, 1 = X Dir</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects side infeed axis for helical flute grinding (Z Dir or X Dir).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D5">Axial Taper.Y / Head Center.X</a></td>
+                                <td>Recommended setting: Per probe measurement</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Machine X-axis coordinate of the workhead rotation centerline.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D6">Helix Hand</a></td>
+                                <td>Recommended setting: Set per drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Right, 1 = Left</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects right-hand or left-hand helix direction for helical flutes.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D7">Starts</a></td>
+                                <td>Recommended setting: Set to actual number of flutes / starts</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 50</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of starts/flutes (up to 50) for helical or indexed broach grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D8">Std Helix Lead</a></td>
+                                <td>Recommended setting: Set per drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal theoretical helical lead/pitch value.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D9">Work Start.Z</a></td>
+                                <td>Recommended setting: Per actual setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis start position for helical flute grinding.<br>
+                            Teachable from current Z position.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D10">Init Touch.Y</a></td>
+                                <td>Recommended setting: Determined by touch-off</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial Y-axis workpiece contact coordinate determined by tool-setting.<br>
+                            Teachable from current position.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D11">Start Angle.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360 (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial C-axis indexing angle at machining start.<br>
+                            Teachable from current C coordinate.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D12">Grind Pos.A</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angle during helical flute grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D13">Grind Pos.B</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angle during helical flute grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D14">Safe Lift.Y</a></td>
+                                <td>Recommended setting: 5 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis retract distance during machining cycles.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D15">Inclined Angle</a></td>
+                                <td>Recommended setting: Match wheel geometry and flute rake angle</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Inclination angle used for inclined infeed moves in helical flute grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D16">Start Offset.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Manual fine Z-axis offset adjustment for relief/backing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D17">Start Offset.Y / Start Offset.X</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Manual fine Y-axis offset adjustment for relief/backing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D18">Start Comp.Z / End Comp.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis end stroke extension compensation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D19">Helix Comp.A</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angular compensation applied to the calculated helix tilt.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D20">Helix Comp.B</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angular compensation applied to the calculated helix tilt.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D21">Dress-Grind dA</a></td>
+                                <td>Recommended setting: Determined by dressing setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Angular difference compensation between the dressed wheel angle and the grinding angle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D22">Helical Back-off</a></td>
+                                <td>Recommended setting: Per workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = OFF, 1 = ON</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables or disables helical relief-backing grinding. Off: continuous helical flute grinding; On: synchronized radial relief stroke.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D23">Flutes</a></td>
+                                <td>Recommended setting: Set per drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (integer)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total number of circumferential flutes on the tap/helical workpiece.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D24">Flute Type</a></td>
+                                <td>Recommended setting: Per workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Straight, 1 = Helical</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects Straight Flute (0) or Helical Flute (1) relief-backing geometry.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D25">Flute Hand</a></td>
+                                <td>Recommended setting: Per workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Right, 1 = Left</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Defines whether helical flute grinding follows a right-hand or left-hand helix.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D26">Flute Helix Ang</a></td>
+                                <td>Recommended setting: Determined by calculation</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 90 (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Helix angle of the helical flutes.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D27">Back-off Ratio</a></td>
+                                <td>Recommended setting: Set per tap / helical relief ratio</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Proportional cam ratio linking relief-backing stroke to C-axis rotation during helical relief grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D28">Back-off Amt</a></td>
+                                <td>Recommended setting: Set per process drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Radial relief-backing stroke amount per flute during helical relief grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D29">Curr Touch.Y</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live active Y-axis grinding position.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D30">Curr Touch.Z / Curr Touch.X</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live active Z/X-axis grinding position.<br>
+                            <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S12D31">&lt;-</a></td>
+                                <td>Recommended setting: Per grinding stage</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1st Work, 1 = Not 1st</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Indicates whether the current workpiece is the first part of a production batch.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

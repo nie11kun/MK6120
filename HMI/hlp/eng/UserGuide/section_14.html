@@ -1,0 +1,384 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Tooth Back Process Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Tooth Back Process Parameters
+                <hr>
+                <p>
+                    <a href="section_5.html" class="highlight">Tooth Back Grinding Parameters</a> · <a href="section_36.html" class="highlight">Rake Face &amp; Tooth Back Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_back_root.png" height="300"><br>
+                <p class="parameterExplain">
+                    This screen is organized into tabs for Bottom Grinding and Side Grinding (plus Back-Side Relief where applicable). Every process supports independent Rough, Semi-Rough, Semi-Finish, and Finish stage settings.<br>
+                </p>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D1">Rough</a></td>
+                                <td>Recommended setting: Two-Way</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Sets One-Way or Two-Way pass mode for tooth-back bottom grinding stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D2">Rough</a></td>
+                                <td>Recommended setting: Determined by stock allowance</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive integer (cycles)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass count per stage during tooth-back bottom grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D3">Rough</a></td>
+                                <td>Recommended setting: 0.01 ~ 0.05</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm / pass</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Vertical infeed depth per pass during tooth-back bottom grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D4">Rough</a></td>
+                                <td>Recommended setting: Per precision target</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm/min</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Feedrate per stage during tooth-back bottom grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D5">Rough</a></td>
+                                <td>Recommended setting: Per wheel wear rate</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive integer (cycles)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass interval triggering automatic wheel dressing during bottom grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D6">Rough</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (m/s)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Configured constant wheel surface speed for bottom grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D7">Rough</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>rpm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead rotation speed during round broach bottom grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D8">Rough</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinding wheel spindle RPM during bottom grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D9">1st Tooth Cumul.</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Cumulative vertical stock removed during tooth-back bottom grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D10">Set Grind Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-summed from stage passes × infeed (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total programmed infeed sum for the side-grinding stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D11">Ground</a></td>
+                                <td>Recommended setting: Actual processed count</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Accumulated processed tooth/workpiece count for bottom grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D12">Dress Set</a></td>
+                                <td>Recommended setting: Per operator experience</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of teeth/parts between automatic dressings triggered during bottom grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D13">Diff to Rake.Y</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated automatically by program (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live Y-axis height difference between tooth-back contact and the corresponding rake datum.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D14">Spark-out after Dress</a></td>
+                                <td>Recommended setting: Recommended: Yes after finish dressing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D15">Rough</a></td>
+                                <td>Recommended setting: Two-Way</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Sets One-Way or Two-Way infeed per stage for tooth-back side grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D16">Rough</a></td>
+                                <td>Recommended setting: As required</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass count per stage during tooth-back side grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D17">Rough</a></td>
+                                <td>Recommended setting: 0.005 ~ 0.02</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Lateral infeed depth per pass during tooth-back side grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D18">Rough</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Feedrate per stage during tooth-back side grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D19">Rough</a></td>
+                                <td>Recommended setting: Set per wheel wear</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass interval triggering automatic wheel dressing during side grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D20">Rough</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Configured constant wheel surface speed for side grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D21">Rough</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>rpm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead rotation speed for round broach side grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D22">Rough</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Active wheel spindle RPM during side grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S14D23">1st Tooth Cumul.</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Cumulative lateral stock removed during tooth-back side grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,676 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Rake Face Grinding Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Rake Face Grinding Parameters
+                <hr>
+                <p>
+                    <a href="section_13.html" class="highlight">Rake Face Process Parameters</a> · <a href="section_36.html" class="highlight">Rake Face &amp; Tooth Back Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_rake.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D1">1st Tooth Start.Z</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis start position where the wheel contacts the first tooth rake face.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D2">1st Tooth Start.Y</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial Y-axis contact coordinate at tooth 1 rake root.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D3">Grind Start.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis stroke start coordinate for rake grinding; place fully clear behind the workpiece (+X side).<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D4">Grind End.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis stroke end coordinate for rake grinding; place fully clear of the workpiece front (-X side) to prevent interference.<br>
+                            Teachable from current position; hidden in round broach mode.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D5">Grind Pos.A</a></td>
+                                <td>Recommended setting: Set per rake angle and dressed wheel profile</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angle during rake grinding (auto-calculated in round broach mode; typically using a cup/dish wheel).<br>
+                            Can be taught from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D6">Grind Pos.B</a></td>
+                                <td>Recommended setting: Per actual setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angle during rake grinding (typically 0° for flat broaches; set per helix angle and dressed shape for round broaches).<br>
+                            Can be taught from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D7">Safe Lift.Y</a></td>
+                                <td>Recommended setting: Greater than tooth height</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis clearance above tooth tips when indexing between teeth.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D8">Inclined Angle</a></td>
+                                <td>Recommended setting: Between rake angle and back-face angle</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Inclined feed angle used when grinding flanks under synchronized Y-Z inclined feed mode.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D9">Work Setup Ang.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360° (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead C-axis mounting/start angle.<br>
+                            Active in round broach mode or on machines equipped with a rotary cradle.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D10">Start Offset.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine Z-axis start offset for position adjustment.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D11">Start Offset.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine Y-axis start offset for position adjustment.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D12">Axial Offs Ang.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y &gt; X start Y.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D13">Comp Angle.X</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Axial X-axis compensation angle across teeth (positive shifts toward +X along tooth progression, negative toward -X).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D14">Comp Angle.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-X skewness compensation angle across the tooth face width (positive if wheel shifts toward -Z from start X to end X).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D15">Angle Comp.A</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Additional A-axis compensation angle for round broach rake grinding (round broach mode only).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D16">Tooth Width Comp</a></td>
+                                <td>Recommended setting: Wheel thickness across tooth height</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Tooth profile width compensation used when Back-Side Relief is enabled during rake grinding (e.g., enter 10 mm if the effective wheel thickness at tooth height is 10 mm).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D17">Stack Comp</a></td>
+                                <td>Recommended setting: Per actual machining conditions</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Additional additive offset to Tooth Width Compensation (active only when Back-Side Relief is enabled).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D18">Tooth Rise</a></td>
+                                <td>Recommended setting: Per workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = None, 1 = Enable</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables or disables tooth-rise stepping between consecutive teeth (No: zero rise; Yes: step by rise).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D19">Inclined Feed</a></td>
+                                <td>Recommended setting: No</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables inclined synchronized infeed for rake face grinding.<br>
+                            Cannot be used simultaneously with Back-Side Relief grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D20">Pitch Mode</a></td>
+                                <td>Recommended setting: Standard</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Measured, 1 = Standard</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pitch mode:<br>
+                            Standard: uniform nominal tooth pitch.<br>
+                            Measured: actual per-tooth pitch from auto probing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D21">Rise/Tooth Mode</a></td>
+                                <td>Recommended setting: Sync Rise</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Sync Rise, 1 = Root Only, -1 = Top Only</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Top/Root rise mode:<br>
+                            Sync Rise: applies tooth rise to both crest and root.<br>
+                            BtmOnly: rise on bottom root only.<br>
+                            TopOnly: rise on crest only.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D22">Side Relief</a></td>
+                                <td>Recommended setting: No</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinds the adjacent tooth back directly during rake side grinding.<br>
+                            Cannot be combined with Inclined Infeed; requires setting Tooth Width Compensation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D23">New Wheel Calib</a></td>
+                                <td>Recommended setting: Off</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = OFF, 1 = ON</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D24">Mark 1st Init.Z</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (auto-calculated)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Marked tooth-1 start contact Z coordinate, updated from dressing and datum data.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D25">Mark 1st Init.Y</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (auto-calculated)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Marked tooth-1 start contact Y coordinate, updated from dressing and datum data.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D26">Marked Wheel Dia</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Current actual diameter of the grinding wheel.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D27">CNC Interpol.</a></td>
+                                <td>Recommended setting: No</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables CNC contour interpolation for rake face grinding.<br>
+                            Requires profile program path and radius settings; unavailable in round broach mode.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D28">Profile Path</a></td>
+                                <td>Recommended setting: Internal</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Storage device where the CNC interpolation profile program resides.<br>
+                            Active only when CNC interpolation grinding is enabled.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D29">Profile Dir</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Folder name</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Folder name containing the CNC interpolation tooth-profile program.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D30">Profile Name</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Program filename</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Filename of the CNC interpolation tooth-profile program.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D31">Tooth Height</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Dressed profile tooth height.<br>
+                            Used for CNC interpolation tooth profile calculations.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D32">Grind Mode</a></td>
+                                <td>Recommended setting: Per process requirements</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Tip Arc.YZ, 1 = Wheel R.YX</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects the geometry plane/mode for CNC interpolation grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D33">Wheel Corner R</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel tip corner arc radius used during CNC interpolation grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D34">Grind Step.X</a></td>
+                                <td>Recommended setting: Per tolerance requirement</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis step-over distance per pass during CNC interpolation grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D35">Curr.Wheel Dia (Diameter)</a></td>
+                                <td>Recommended setting: Keep synchronized with actual measured wheel diameter</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 1000 (between min and new wheel diameter) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Current wheel outside diameter in diameter direction. Automatically decremented during dressing; verify after wheel change.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D36">Radius Comp</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Radial compensation applied in Wheel-Radius Y-X contour interpolation mode.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D37">Start.Z/Y</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Automatically calculates start Z/Y coordinates from measurement and wheel data and writes them to tooth-1 start.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D38">Start-Tip.Z</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Horizontal distance (Z) from wheel tip to dressing origin for auto start calculation.<br>
+                            If the wheel tip has a radius R, use the virtual sharp intersection of the flanks as datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D39">Start-Tip.Y</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Vertical distance (Y) from wheel tip to dressing origin for auto start calculation.<br>
+                            If the wheel tip has a radius R, use the virtual sharp intersection of the flanks as datum.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D40">Depth Offset.Y</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Actual tooth height/depth used to offset auto start position calculation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D41">Start.X</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Automatically calculates and writes the X-axis grinding start position from measurement data.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S4D42">Wheel Offs.X</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis wheel datum offset for rake grinding start calculation.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

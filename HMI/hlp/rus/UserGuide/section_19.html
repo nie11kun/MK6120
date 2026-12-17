@@ -1,0 +1,378 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Техпроцесс шлифования винтовых канавок</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Техпроцесс шлифования винтовых канавок
+                <hr>
+                <p>
+                    <a href="section_12.html" class="highlight">Параметры шлифования винтовых канавок</a> · <a href="section_40.html" class="highlight">Руководство по шлифованию винтовых канавок</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_helical_root.png" height="300"><br>
+                <p class="parameterExplain">
+                    Экран разделён на вкладки для шлифования дна и боковой стороны (а также затылования спинки, где применимо). На каждом этапе доступны независимые настройки чернового, получернового, получистового и чистового проходов.<br>
+                </p>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D1">Получист.</a></td>
+                                <td>Рекомендуемое значение: По необходимости</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = 1-стор., 1 = 2-стор.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Однонаправленная или двунаправленная подача по дну винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D2">Получист.</a></td>
+                                <td>Рекомендуемое значение: По припуску</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число проходов по дну винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D3">Получист.</a></td>
+                                <td>Рекомендуемое значение: 0.01 ~ 0.05</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Подача за проход (мм) при шлифовании дна винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D4">Получист.</a></td>
+                                <td>Рекомендуемое значение: По техпроцессу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Скорость подачи (мм/мин) по дну винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D5">Получист.</a></td>
+                                <td>Рекомендуемое значение: По износу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Периодичность автоправки при шлифовании дна впадины.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D6">Получист.</a></td>
+                                <td>Рекомендуемое значение: 25 ~ 35</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Заданная линейная скорость круга (м/с) при шлифовании дна.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D7">Получист.</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Скорость вращения передней бабки при шлифовании дна.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D8">Получист.</a></td>
+                                <td>Рекомендуемое значение: По кругу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Частота вращения круга (об/мин) при шлифовании дна.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D9">Общ. съем</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Накопленный съём по дну винтовой канавки.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D10">Зад. припуск</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Автосумма произведений числа проходов на подачу (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Суммарный заданный припуск по дну винтовой канавки.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D11">Выхаж. после правки</a></td>
+                                <td>Рекомендуемое значение: Рекомендуется «Да» после чистовой правки</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Нет, 1 = Да</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Выполняет один выхаживающий проход без врезания сразу после правки круга.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D12">Получист.</a></td>
+                                <td>Рекомендуемое значение: По необходимости</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = 1-стор., 1 = 2-стор.</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Однонаправленная или двунаправленная подача при боковом шлифовании канавок.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D13">Получист.</a></td>
+                                <td>Рекомендуемое значение: По припуску</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число проходов на этапах бокового шлифования винтовых канавок.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D14">Получист.</a></td>
+                                <td>Рекомендуемое значение: 0.005 ~ 0.02</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Подача за проход при боковом шлифовании винтовых канавок.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D15">Получист.</a></td>
+                                <td>Рекомендуемое значение: По техпроцессу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Скорость подачи при боковом шлифовании винтовых канавок.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D16">Получист.</a></td>
+                                <td>Рекомендуемое значение: По износу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Частота автоправки круга (в проходах) при боковом шлифовании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D17">Получист.</a></td>
+                                <td>Рекомендуемое значение: 25 ~ 35</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Заданная линейная скорость круга при боковом шлифовании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D18">Получист.</a></td>
+                                <td>Рекомендуемое значение: Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Действительное число</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Частота вращения передней бабки при боковом шлифовании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D19">Получист.</a></td>
+                                <td>Рекомендуемое значение: По кругу</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Обороты шлифовального круга (об/мин) при боковом шлифовании.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D20">Общ. съем</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Накопленный съём при боковом шлифовании винтовых канавок.<br>
+                            <i>Уровень доступа: положение 3 ключа и выше; Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D21">Зад. припуск</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Автосумма произведений числа проходов на подачу (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Суммарный заданный припуск при боковом шлифовании канавок.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S19D22">Прип. дна</a></td>
+                                <td>Рекомендуемое значение: Только чтение</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Накапливается программой автоматически (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Отображение накопленного или заданного съёма по вертикали/горизонтали.<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

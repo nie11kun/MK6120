@@ -1,0 +1,209 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Relief-Backing Process Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Relief-Backing Process Parameters
+                <hr>
+                <p>
+                    <a href="section_8.html" class="highlight">Relief-Backing Grinding Parameters</a> · <a href="section_37.html" class="highlight">Relief Face &amp; Relief-Backing Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_backoff.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D1">Rough</a></td>
+                                <td>Recommended setting: As required</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Sets One-Way or Two-Way infeed mode for relief-backing grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D2">Rough / Semi-Rough / Semi-Fin / Finish Passes</a></td>
+                                <td>Recommended setting: Allocate across stages by stock allowance (total &gt;= 1)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of passes per stage in relief-backing grinding (0 skips the stage).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D3">Rough / Semi-Rough / Semi-Fin / Finish Infeed</a></td>
+                                <td>Recommended setting: Larger in roughing, smaller in finishing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real &gt;= 0 (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Infeed depth per pass per stage in relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D4">Rough / Semi-Rough / Semi-Fin / Finish Feedrate</a></td>
+                                <td>Recommended setting: Faster in roughing, slower in finishing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 (unit: mm/min)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Work feedrate per stage in relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D5">Rough / Semi-Rough / Semi-Fin / Finish Dress Interval</a></td>
+                                <td>Recommended setting: Set per wheel life (0 disables auto-dress in this stage)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass interval triggering automatic wheel dressing during relief-backing stages.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D6">Rough / Semi-Rough / Semi-Fin / Finish Wheel Speed</a></td>
+                                <td>Recommended setting: Per wheel specification (typically 25 ~ 45 m/s)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (unit: m/s)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Wheel peripheral surface speed per stage in relief-backing grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D7">Rough / Semi-Rough / Semi-Fin / Finish Wheel RPM</a></td>
+                                <td>Recommended setting: Auto-calculated from surface speed or set manually</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (unit: rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinding wheel spindle RPM per stage in relief-backing grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D8">1st Tooth Cumul.</a></td>
+                                <td>Recommended setting: Read-only display (reset per piece or accumulate in batch)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Cumulative relief-backing grinding infeed completed so far.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D9">Set Grind Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-summed from stage passes × infeed (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total programmed infeed sum for the side-grinding stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D10">Ground</a></td>
+                                <td>Recommended setting: Monitoring counter; resettable to zero</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0 (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Processed tooth counter for relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D11">Dress Set</a></td>
+                                <td>Recommended setting: Set per batch cycle and wheel wear (0 = disabled)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Integer &gt;= 0 (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Batch interval (in teeth/parts) between automatic wheel dressings during relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S17D12">Spark-out after Dress</a></td>
+                                <td>Recommended setting: Recommended: Yes after finish dressing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

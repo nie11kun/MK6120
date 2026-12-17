@@ -1,0 +1,216 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Parameter Backup &amp; Restore Screen</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Parameter Backup &amp; Restore Screen
+                <hr>
+                <p>
+                    <a href="section_41.html" class="highlight">Parameter Backup &amp; Restore Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/backup_restore.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D1">Mode Select</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Grind, 1 = Backup, 2 = Restore</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Select operation mode (Machining / Backup / Restore); always switch back to Machining afterwards.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D2">Backup Path</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Internal SPF, 2 = Front USB, 3 = CF Card</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects backup destination (Internal SPF, Front USB, or CF Card).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D3">Backup Dir</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Backup folder name</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Backup folder name on the selected storage medium (created if absent).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D4">File Name</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Backup filename</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Name of the backup file (created automatically inside the backup folder if absent).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D5">Backup Mode</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = All Vars, 1 = Custom Vars</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Backup All Variables or a Custom Variable list file (requires List Dir, List Name, and List Lines).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D6">List Dir</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Folder containing custom variable list</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Directory containing the custom backup variable list file (see Parameter Backup &amp; Restore Guide).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D7">List File</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Custom variable list filename</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Filename of the custom variable backup list (defaults to .txt extension; omit extension).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D8">List Lines</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 790</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of variable entries in the custom backup list file (0–790).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D9">Restore Path</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Internal SPF, 1 = Rear USB, 2 = Front USB, 3 = CF Card</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects restore source device (Internal SPF, Rear USB, Front USB, or CF Card).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D10">Restore Dir</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Restore folder name</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Directory containing the backup file to restore.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D11">File Name</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Restore filename</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Filename to restore from the selected restore directory.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S28D12">Status &amp; Prompt Message</a></td>
+                                <td>Recommended setting: Read-only status display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Text message</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Displays live backup/restore progress, path confirmation messages, and error notifications.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

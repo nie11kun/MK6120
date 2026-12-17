@@ -1,0 +1,360 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Параметры заготовки</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Параметры заготовки
+                <hr>
+                <p>
+                    <a href="section_2.html" class="highlight">Настройка шлифования</a> · <a href="section_35.html" class="highlight">Обзор шлифования протяжек и требования безопасности</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/workpiece.png" height="300"><br>
+                <div class="head3">Описание параметров экрана
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D1">Всего зубьев</a></td>
+                                <td>Рекомендуемое значение: Автоматически суммируется по группам</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Целое положит. (сумма по группам)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Общее число зубьев протяжки (автосумма по группам).<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D2">Нужно зубьев</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Целое положит. (авторасчёт)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число обрабатываемых зубьев (рассчитывается по начальному и конечному зубьям).<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D3">Обраб. зуб.</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число уже обработанных зубьев (увеличивается автоматически).<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D4">Сумм. подъем</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Авторасчёт (mm) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Общий подъём по длине протяжки (автосумма по всем группам).<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D5">Общий шаг</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Авторасчёт (mm) (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Общая длина шага протяжки (автосумма по всем группам).<br>
+                            <i>Только чтение на экране, значение записывается программой автоматически</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D6">Нач. зуб</a></td>
+                                <td>Рекомендуемое значение: 1 для новой детали; обработано + 1 при доработке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>1 ~ Всего зубьев</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номер начального зуба шлифования (не больше конечного зуба).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D7">Кон. зуб</a></td>
+                                <td>Рекомендуемое значение: Всего зубьев</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Нач. зуб ~ Всего зубьев</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номер конечного зуба шлифования (от начального до общего числа зубьев).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D8">Нач. паз</a></td>
+                                <td>Рекомендуемое значение: 1 для новой детали; обработано + 1 при доработке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>1 ~ Число канавок</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номер канавки, с которой начинается шлифование (только для круглой протяжки).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D9">Кон. паз</a></td>
+                                <td>Рекомендуемое значение: Число канавок</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Нач. канавка ~ Число канавок</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Номер конечной канавки шлифования (только для круглой протяжки).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D10">Нужно пазов</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение (авторасчёт)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число подлежащих обработке канавок (рассчитывается по начальной и конечной канавкам).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D11">Обраб. пазов</a></td>
+                                <td>Рекомендуемое значение: Авторасчёт</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Только чтение</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Количество уже обработанных канавок круглой протяжки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D12">Перед. угол</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 90° (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Передний угол зуба относительно вертикали.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D13">Угол спинки</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 90° (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Угол спинки зуба относительно горизонтали.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D14">Задн. угол</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 90° (ед.: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Задний угол вершины зуба относительно горизонтали.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D15">Толщ. зуба</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Толщина спинки зуба заготовки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D16">Глубина зуба</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm (ед.: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Высота зуба (глубина впадины) заготовки.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D17">Диам. протяж.</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>&gt;= 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Наружный диаметр круглой протяжки (только для круглой протяжки).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D18">Число пазов</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ 50 (целое &gt; 0)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Число продольных канавок круглой протяжки (только для круглой протяжки).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D19">Порядок шлиф. / Реж. деления</a></td>
+                                <td>Рекомендуемое значение: Спереди назад</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 = Спер.-назад, 1 = Сзади-впер.; 1 = Бабка+, -1 = Бабка-</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Направление перебора зубьев при обработке:<br>
+                            Спереди назад (по возрастанию) или Сзади вперёд (по убыванию).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D20">Число зубьев в группе (группы 1~10)</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>0 ~ целое положит. (до 10 групп)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Количество зубьев в каждой группе (до 10 групп); сумма даёт общее число зубьев.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D21">Подъём на зуб (группы 1~10)</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Подъём на зуб (по Y) для каждой группы.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D22">Шаг в группе (группы 1~10)</a></td>
+                                <td>Рекомендуемое значение: По чертежу детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Шаг зубьев (по Z) в каждой группе.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

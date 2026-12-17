@@ -1,0 +1,43 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>通磨与齿端平面磨削操作指南</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">机床功能介绍</a>
+            <hr>
+            <div class="head2">通磨与齿端平面磨削操作指南
+                <hr>
+                <p>
+                    <a href="section_7.html" class="highlight">通磨磨削参数</a> · <a href="section_9.html" class="highlight">齿端平面磨削参数</a> · <a href="section_16.html" class="highlight">通磨工艺参数</a><br>
+                </p>
+                <hr>
+                <div class="head3">通磨加工操作流程（通磨槽 / 通磨外圆 / 圆弧修磨）
+                    <hr>
+                    <p>
+                        <a href="section_7.html" class="highlight">通磨磨削参数</a>支持平面通磨及圆拉刀的多槽分度通磨或带 C 轴旋转的<b class="highlight">通磨外圆</b>加工，并可选配<b class="highlight">磨圆弧</b>功能以磨削凸圆弧或凹圆弧表面。<br>
+                    </p>
+                    <ol class="list">
+                        <li>在<b class="highlight">磨削类型</b>中选择“通磨槽”或“通磨外圆”；若为圆拉刀通磨槽，可在<a href="section_16.html" class="highlight">通磨工艺参数</a>选择<b class="highlight">通磨槽模式</b>（按槽计数 / 按圈计数），并在<a href="section_3.html" class="highlight">工件参数界面</a>设定<b class="highlight">起始磨削槽</b>与<b class="highlight">终止磨削槽</b>。</li>
+                        <li>设定<b class="highlight">通磨起点.Z</b>、<b class="highlight">磨削起始.Y</b>、起止.X 及<b class="highlight">平移步距.X</b>（每步跨距需小于砂轮有效宽度以确保重叠光顺）。</li>
+                        <li>如需在通磨长度内叠加圆弧母线轮廓，开启<b class="highlight">磨圆弧</b>并选择<b class="highlight">圆弧类型</b>（凸圆弧 / 凹圆弧），正确填写<b class="highlight">圆心偏移.Z</b>、<b class="highlight">加工长度.Z</b>、<b class="highlight">圆弧半径</b>与<b class="highlight">半径补偿</b>。</li>
+                        <li>通磨长度较大时可利用<b class="highlight">起点补偿.Z</b>、<b class="highlight">终点补偿.Z</b> 与<b class="highlight">轴向补偿系数.X</b> 对两端让刀或热变形进行精确修正。</li>
+                    </ol>
+                </div>
+                <div class="head3">齿端平面磨削操作流程
+                    <hr>
+                    <p>
+                        <a href="section_9.html" class="highlight">齿端平面磨削参数</a>专用于磨削首齿或尾齿端面基准平面，使端面垂直度与端齿高度差达到图样公差。<br>
+                    </p>
+                    <ol class="list">
+                        <li>在<b class="highlight">磨削位置</b>中选择“首齿平面”或“尾齿平面”。若选尾齿平面，系统会在右侧自动计算显示<b class="highlight">尾齿标准补偿.Z</b> 与<b class="highlight">尾齿测量补偿.Z</b>。</li>
+                        <li>设定<b class="highlight">齿根起点.Z</b>、<b class="highlight">磨削长度.Z</b> 及<b class="highlight">平移步距.Z</b>（Z 向步进扫描端面）。</li>
+                        <li>在对应工艺页核对<b class="highlight">与首齿差值.Y / 与尾齿差值.Y</b> 后执行单齿光磨修平。</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

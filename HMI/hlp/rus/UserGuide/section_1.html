@@ -1,0 +1,106 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Главная страница, навигация и данные станка</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание параметров ЧМИ</a>
+            <hr>
+            <div class="head2">Главная страница, навигация и данные станка
+                <hr>
+                <p>
+                    <a href="section_30.html" class="highlight">Обзор правки круга и общий порядок работы</a> · <a href="section_35.html" class="highlight">Обзор шлифования протяжек и требования безопасности</a> · <a href="section_42.html" class="highlight">Управление конфигурацией станка</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/welcome_main.png" height="300"><br><span class="parameterExplain">Красная рамка: правые вертикальные клавиши открывают экраны модулей (автоизмерение, базы, история правки, копирование, данные станка); нижние клавиши переключают страницы</span><br>
+                <div class="head3">Главная страница и программные клавиши навигации
+                    <hr>
+                    <p>
+                        Главная страница отображает обозначение модели станка (MK6120 CNC Broach Grinder) и обеспечивает быстрый доступ ко всем функциональным модулям. Нижние программные клавиши открывают главное меню параметров шлифования, а правые вертикальные клавиши — вспомогательные экраны.<br>
+                    </p>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D1">Клавиша пользовательского интерфейса</a></td>
+                                <td>Рекомендуемое значение: Нажать после настройки для перехода в главное меню шлифования</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Программная клавиша</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Открывает главный раздел параметров шлифования для перехода к экранам настройки, заготовки и отдельных операций.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D2">Клавиша автоматического измерения</a></td>
+                                <td>Рекомендуемое значение: Использовать после установки новой детали</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Программная клавиша</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Открывает экран автопривязки и калибровки щупа (см. <a href="section_25.html" class="highlight">Автопривязка и калибровка щупа</a>).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D3">Клавиша баз шлифования</a></td>
+                                <td>Рекомендуемое значение: Использовать при смене круга, щупа или перекалибровке</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Программная клавиша</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Открывает экран баз шлифования и эталонной калибровки (см. <a href="section_27.html" class="highlight">Базы шлифования и эталонная калибровка</a>).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D4">Клавиши: история правки / копирование / данные станка</a></td>
+                                <td>Рекомендуемое значение: Выбрать по необходимости обслуживания</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Программная клавиша</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Правые вертикальные клавиши и нижние страницы расширения открывают журнал правки, резервное копирование/восстановление, конфигурацию и данные о станке.<br>
+                        </p>
+                    </div>
+                </div>
+                <img src="resources/img/machine_info.png" height="260"><br>
+                <div class="head3">Экран информации о станке
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S1D5">Зав. №: </a></td>
+                                <td>Рекомендуемое значение: Ввести и сверить с шильдиком станка</td>
+                            </tr>
+                            <tr>
+                                <td>Диапазон значений</td>
+                                <td>Текстовая строка (изготовитель / сервис)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Отображает и задаёт заводской номер станка MK6120 для сервиса и учёта конфигурации.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

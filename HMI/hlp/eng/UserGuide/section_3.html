@@ -1,0 +1,361 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Workpiece Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Workpiece Parameters
+                <hr>
+                <p>
+                    <a href="section_2.html" class="highlight">Grinding Setup</a> · <a href="section_35.html" class="highlight">Broach Grinding Overview &amp; Safety Workflow</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/workpiece.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D1">Total Teeth</a></td>
+                                <td>Recommended setting: Automatically summed from groups</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive integer (auto-summed across groups)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total tooth count of the broach, automatically summed from all groups.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D2">Req Teeth</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive integer (auto-calculated)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total teeth to grind, automatically computed from Start Tooth and End Tooth.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D3">Done Teeth</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of teeth completed so far (increments automatically during grinding).<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D4">Total Tooth Rise</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-calculated (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total rise over full broach length, automatically summed from all group tooth counts × rises.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D5">Total Pitch</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-calculated (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total pitch length over full broach, automatically summed from all group tooth counts × pitches.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D6">Start Tooth</a></td>
+                                <td>Recommended setting: 1 for new part; processed teeth + 1 for rework</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 ~ Total Teeth</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            First tooth index to grind (must not exceed End Tooth).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D7">End Tooth</a></td>
+                                <td>Recommended setting: Total Teeth</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Start Tooth ~ Total Teeth</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Last tooth index to grind (between Start Tooth and Total Teeth).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D8">Start Flute</a></td>
+                                <td>Recommended setting: 1 for new part; processed flutes + 1 for rework</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 ~ Number of Flutes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            First flute index to start grinding from (round broach mode only).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D9">End Flute</a></td>
+                                <td>Recommended setting: Number of Flutes</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Start Flute ~ Number of Flutes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Last flute index to finish grinding at (round broach mode only).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D10">Req Flutes</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (auto-calculated)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total flutes to grind in round broach mode, automatically computed from Start and End Flute numbers.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D11">Done Flutes</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of flutes already completed in round broach mode.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D12">Rake Angle</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 90° (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece rake angle measured relative to the vertical axis.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D13">Back Angle</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 90° (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece tooth-back angle relative to the horizontal plane.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D14">Relief Angle</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 90° (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece tooth-crest relief angle relative to the horizontal plane.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D15">Tooth Thk</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece tooth-back thickness parameter.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D16">Tooth Depth</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece tooth height (gullet depth) parameter.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D17">Broach OD</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Outside diameter of the round broach (round broach mode only).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D18">Flutes</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 50 (positive integer)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total number of longitudinal flutes on the round broach (round broach mode only).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D19">Grind Order / Index Mode</a></td>
+                                <td>Recommended setting: Front-&gt;Back</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Front-&gt;Back, 1 = Back-&gt;Front; 1 = Head+, -1 = Head-</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinding tooth/flute progression order:<br>
+                            Front to Back: ascending order from front teeth rearward.<br>
+                            Back to Front: descending order from rear teeth forward.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D20">Teeth per Group (Groups 1~10)</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ positive integer (max 10 groups)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Tooth count per group (up to 10 groups); summed into Total Teeth.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D21">Rise per Tooth (Groups 1~10)</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Tooth rise per tooth (Y) for each group; summed into Total Rise.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S3D22">Pitch per Group (Groups 1~10)</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Tooth pitch (Z) per group; summed into Total Pitch.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

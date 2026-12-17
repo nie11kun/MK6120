@@ -1,0 +1,242 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Magnetic Chuck Surface Grinding Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Magnetic Chuck Surface Grinding Parameters
+                <hr>
+                <p>
+                    <a href="section_18.html" class="highlight">End-Face / Chuck / ID Process Parameters</a> · <a href="section_39.html" class="highlight">Magnetic Chuck &amp; ID Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_magchuck.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D1">Grind Start.Z</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis start coordinate of the grinding pass.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D2">Grind End.Z</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis end coordinate of the grinding pass.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D3">Grind Start.Y</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial Y-axis wheel-to-workpiece contact coordinate.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D4">Grind Start.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis start coordinate; keep fully clear of workpiece edges.<br>
+                            Teachable from current X coordinate.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D5">Grind End.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis end coordinate; keep fully clear of workpiece edges.<br>
+                            Teachable from current X coordinate.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D6">Grind Pos.A</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angular coordinate for grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D7">Grind Pos.B</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angular coordinate for grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D8">Work Setup Ang.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360 (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            C-axis mounting orientation angle of the workpiece on the workhead.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D9">Safe Lift.Y</a></td>
+                                <td>Recommended setting: 5 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis retract clearance during index and return moves.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D10">Shift Step.X</a></td>
+                                <td>Recommended setting: Per precision target</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Cross-feed step-over along X axis between passes.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D11">Start Offset.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Manual fine Z-axis start offset before machining.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D12">Start Offset.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Manual fine Y-axis start offset before machining.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D13">Taper.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis longitudinal taper adjustment for magnetic chuck or axial grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S10D14">Grind Curr.Y</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live active Y-axis grinding position calculated by the controller.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

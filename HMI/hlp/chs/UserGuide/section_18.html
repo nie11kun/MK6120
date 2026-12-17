@@ -1,0 +1,255 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>齿端平面/吸铁台面/内圆工艺参数</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI界面参数定义</a>
+            <hr>
+            <div class="head2">齿端平面/吸铁台面/内圆工艺参数
+                <hr>
+                <p>
+                    <a href="section_9.html" class="highlight">齿端平面磨削参数</a> · <a href="section_10.html" class="highlight">吸铁台面磨削参数</a> · <a href="section_11.html" class="highlight">内圆加工参数</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_common.png" height="300"><br>
+                <div class="head3">界面参数说明
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D1">磨削进刀方向</a></td>
+                                <td>推荐设置：根据需求</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 单  向，1 = 双  向</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定磨削过程中的进刀方向(单向/双向)。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D2">粗磨 / 半精磨 / 精磨 / 终磨循环次数</a></td>
+                                <td>推荐设置：按加工余量分段设置（总和不少于1次）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>整数 &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设置齿端平面、吸铁台面或内圆加工各阶段的往复磨削循环次数，设为 0 则跳过对应阶段。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D3">粗磨 / 半精磨 / 精磨 / 终磨进给量</a></td>
+                                <td>推荐设置：粗磨较大、精/终磨逐步减小（通常 0.002 ~ 0.02 mm）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数 &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定各加工阶段单次磨削循环的切入深度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D4">粗磨 / 半精磨 / 精磨 / 终磨磨削速度</a></td>
+                                <td>推荐设置：粗磨较快、精/终磨适当放慢以保证表面粗糙度</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数 &gt; 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定各加工阶段砂轮沿加工轨迹运动的工作进给速度。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D5">粗磨 / 半精磨 / 精磨 / 终磨磨削几次修整</a></td>
+                                <td>推荐设置：按砂轮耐用度设定（0表示本阶段不自动修整）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>整数 &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定各加工阶段内每完成多少次磨削循环自动触发一次砂轮精修。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D6">粗磨 / 半精磨 / 精磨 / 终磨砂轮线速度</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            显示当前工序各加工阶段设定的砂轮运行线速度基准。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D7">粗磨 / 半精磨 / 精磨 / 终磨头架转速</a></td>
+                                <td>推荐设置：内圆或旋转工序按工件外径合理设定</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>实数 &gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定齿端平面、吸铁台面或内圆加工各阶段工件头架主轴转速。<br>
+                            <i>修改权限：钥匙开关3档及以上</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D8">粗磨 / 半精磨 / 精磨 / 终磨砂轮转速</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>&gt;= 0</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            根据砂轮线速度与当前砂轮直径自动换算显示的砂轮主轴转速。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D9">累计磨削总量</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>只读显示</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            实时累计当前工序已实际执行完成的磨削总进给量，便于监控余量消耗进度。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D10">设定磨削总量</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>由各阶段次数×进给量自动求和（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            当前磨削工序各阶段设定进给总量之和。<br>
+                            <i>界面只读显示，由程序自动写入</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D11">已加工</a></td>
+                                <td>推荐设置：监控用，需要重计周期时可手动清零</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>整数 &gt;= 0（单位：齿）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            统计当前工序已完成的磨削件数或齿数计数，每完成一次主加工自动累加 1。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D12">修整设定</a></td>
+                                <td>推荐设置：按批量节拍与砂轮损耗设定（0禁用）</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>整数 &gt;= 0（单位：齿）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            设定在加工计数达到指定次数后，于下一循环开始前自动触发一次砂轮精修。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D13">与首齿差值.Y</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>由程序自动计算（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            齿端平面磨削时实时显示当前基准位置与首齿或尾齿之间的 Y 向差值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D14">与尾齿差值.Y</a></td>
+                                <td>推荐设置：只读显示</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>由程序自动计算（单位：mm）</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            齿端平面磨削时实时显示当前基准位置与首齿或尾齿之间的 Y 向差值。<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S18D15">修整后空刀加工一次</a></td>
+                                <td>推荐设置：精修后建议选 是</td>
+                            </tr>
+                            <tr>
+                                <td>取值范围</td>
+                                <td>0 = 否，1 = 是</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            砂轮修整完成后恢复磨削时，是否先执行一次不进刀的光磨走刀以消除让刀误差、确认接触基准。<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

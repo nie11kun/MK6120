@@ -1,0 +1,48 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Руководство по автоматической и ручной привязке</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">Описание функций станка</a>
+            <hr>
+            <div class="head2">Руководство по автоматической и ручной привязке
+                <hr>
+                <p>
+                    <a href="section_25.html" class="highlight">Автопривязка и калибровка щупа</a> · <a href="section_26.html" class="highlight">Таблицы данных шлифования и измерений</a> · <a href="section_2.html" class="highlight">Настройка шлифования</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/auto_meas.png" height="280"><br>
+                <div class="head3">Автоматическое измерение и привязка
+                    <hr>
+                    <ol class="list">
+                        <li>Предварительно заполните геометрию детали на экране <a href="section_3.html" class="highlight">Параметры заготовки</a>.</li>
+                        <li>Подведите щуп к первому зубу и запишите <b class="highlight">Изм. 1-го зуба X / Y / Z / A / B</b> (и <b class="highlight">C</b> для круглой протяжки) в <a href="section_25.html" class="highlight">Автопривязке и калибровке щупа</a>.</li>
+                        <li>Проверьте <b class="highlight">Радиус щупа</b>, <b class="highlight">Длину стержня</b>, <b class="highlight">Безоп. отвод Y</b>, <b class="highlight">Дист. отвода</b> и смещения по оси Z.</li>
+                        <li>Выберите <b class="highlight">Режим измер.</b> и <b class="highlight">Число измер. зубьев</b> (Все зубья или 1-й зуб), затем в режиме AUTO включите переключатель автопривязки и нажмите «Пуск цикла». Результаты обновят <a href="section_26.html" class="highlight">Таблицы данных</a>.</li>
+                    </ol>
+                </div>
+                <div class="head3">Ручная привязка
+                    <hr>
+                    <ol class="list">
+                        <li>Выберите нужную операцию на <a href="section_2.html" class="highlight">Настройке шлифования</a>, включите ручную привязку и запустите цикл.</li>
+                        <li>При появлении сообщения <b class="highlight">Ручная привязка активна, подведите круг</b> аккуратно подведите круг маховичком до лёгкого касания поверхности первого зуба и завершите привязку.</li>
+                    </ol>
+                </div>
+                <div class="head3">Аварийные сообщения при привязке
+                    <hr>
+                    <div class="alarm1">Диагностика ошибок автоизмерения
+                        <ol class="list">
+                            <li><b class="highlight">Безоп. высота Y слишком мала!</b> — Задевание вершины зуба при переходе по Z. Увеличьте <b class="highlight">Безоп. отвод Y</b>.</li>
+                            <li><b class="highlight">Щуп не может войти во впадину по Y</b> — Касание стенки при опускании во впадину. Проверьте позицию 1-го зуба по Z.</li>
+                            <li><b class="highlight">Щуп не находит передний угол по оси Z</b> / <b class="highlight">спинку зуба по оси Z</b> / <b class="highlight">дно впадины по оси Y</b> / <b class="highlight">задний угол по оси Y</b> — Проверьте шаг, глубину зуба и сигнал щупа.</li>
+                            <li><b class="highlight">Щуп не находит зуб по оси C</b> / <b class="highlight">Биение превысило порог</b> — Переустановите и выверьте биение круглой протяжки.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

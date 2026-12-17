@@ -1,0 +1,594 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Relief-Backing Grinding Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Relief-Backing Grinding Parameters
+                <hr>
+                <p>
+                    <a href="section_17.html" class="highlight">Relief-Backing Process Parameters</a> · <a href="section_37.html" class="highlight">Relief Face &amp; Relief-Backing Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/grind_backoff.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D1">1st Tooth Start.Z</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis start contact coordinate on the first tooth back face.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D2">1st Tooth Start.Y</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial Y-axis contact coordinate at tooth 1 relief-backing root.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D3">Grind Start.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis start coordinate for relief-backing; align with tooth center if form-ground.<br>
+                            Teachable.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D4">Grind End.X</a></td>
+                                <td>Recommended setting: Per actual workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel range (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis end coordinate for relief-backing; align with tooth center if form-ground.<br>
+                            Teachable.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D5">Grind Pos.A</a></td>
+                                <td>Recommended setting: Determined by process</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angle during relief-backing (typically 0°).<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D6">Grind Pos.B</a></td>
+                                <td>Recommended setting: Per helix angle</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angle during relief-backing (typically 90° for flat broaches).<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D7">Start Angle.C</a></td>
+                                <td>Recommended setting: Determined by touch-off</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360 (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            C-axis start indexing angle for relief-backing grinding.<br>
+                            Teachable from current position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D8">Safe Lift.Y</a></td>
+                                <td>Recommended setting: 5 ~ 10</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis clearance above tooth tips when indexing between teeth.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D9">Work Setup Ang.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 360 (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece mounting C-axis angle adjustment.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D10">Even Tooth Comp.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            C-axis angular offset applied on even-numbered teeth during relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D11">Shift Step.X</a></td>
+                                <td>Recommended setting: Adjust per wheel width</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis cross step-over during relief-backing when wheel width &lt; land width.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D12">Tooth Thk</a></td>
+                                <td>Recommended setting: Per workpiece drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workpiece tooth thickness parameter used for cycle path offsets.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D13">Start Offset.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine Z-axis start offset added before grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D14">Start Offset.Y</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine Y-axis start offset added before grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D15">Front Comp.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis compensation offset at the tooth front edge.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D16">Back Comp.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis compensation offset at the tooth rear edge.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D17">Axial Comp.X</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis compensation offset for the grinding start position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D18">Axial Comp Coef.X</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coefficient</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis compensation factor. Multiplied by the current tooth total rise to determine the X-axis shift per tooth.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D19">Start Adj.C</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Angle value (°) (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Fine adjustment angle for the C-axis start position.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D20">Pitch Mode</a></td>
+                                <td>Recommended setting: 1 (Standard)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Measured, 1 = Standard</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pitch mode: Standard (nominal pitch) or Measured (probed actual pitches).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D21">Tooth Rise</a></td>
+                                <td>Recommended setting: 1 (Yes)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = None, 1 = Enable</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables or disables tooth-rise stepping during relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D22">Rise Mode</a></td>
+                                <td>Recommended setting: 2 (Standard)</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Relief Meas, 1 = Rake Meas, 2 = Standard</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects tooth-rise source (Relief Meas, Rake Meas, or Standard) for relief-backing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D23">Feed Dir</a></td>
+                                <td>Recommended setting: 0 Y Down</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Y-, 1 = X+, -1 = X-</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Infeed direction axis for flat-broach relief-backing grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D24">Back-off Dir</a></td>
+                                <td>Recommended setting: Select per broach relief-backing mechanism</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Z Dir, 1 = C Dir</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects relief-backing feed axis direction (Z Dir or C Dir).<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D25">Index Mode</a></td>
+                                <td>Recommended setting: Select per actual measurement setup</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Standard, 1 = Measured</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute positions.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D26">Starts</a></td>
+                                <td>Recommended setting: Set to actual number of flutes / starts</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 50</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of starts/flutes (up to 50) for helical or indexed broach grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D27">New Wheel Calib</a></td>
+                                <td>Recommended setting: Off</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = OFF, 1 = ON</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables automatic grinding position update after dressing a new grinding wheel.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D28">Mark 1st Init.Z</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Marked actual tooth-1 start Z coordinate after calibration.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D29">Mark 1st Init.Y</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Marked actual tooth-1 start Y coordinate after calibration.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D30">Marked Wheel Dia</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated active wheel diameter reference.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D31">Start.Z</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Auto-calculates and writes the Z-axis grinding start coordinate from measurement datum and wheel offset.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D32">Start.X</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Auto-calculates and writes the X-axis grinding start coordinate from measurement datum and wheel offset.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D33">Wheel Offs.X</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis probe-to-wheel center offset for relief start calculation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D34">Wheel Offs.X</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis offset between wheel center and workhead centerline.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D35">Start.Y</a></td>
+                                <td>Recommended setting: None</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = ↩, 1 = ↩</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Auto-calculates and writes the Y-axis grinding start coordinate from measurement datum and wheel offset.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D36">Wheel Offs.Y</a></td>
+                                <td>Recommended setting: Auto-calculated</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis wheel datum offset for start calculation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S8D37">Total Tooth Rise</a></td>
+                                <td>Recommended setting: Per workpiece</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total tooth rise summed over the full broach length.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,801 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Auto Tool-Setting &amp; Probe Calibration</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Auto Tool-Setting &amp; Probe Calibration
+                <hr>
+                <p>
+                    <a href="section_26.html" class="highlight">Grinding &amp; Measurement Data Tables</a> · <a href="section_33.html" class="highlight">Datum &amp; Probe Calibration Guide</a> · <a href="section_34.html" class="highlight">Auto &amp; Manual Tool-Setting Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/auto_meas.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D1">Curr Meas Tooth</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 ~ Total Teeth</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Live display of the tooth/flute index currently being measured.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D2">1st Meas.X</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel limit</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Initial X-axis position for probing tooth 1, aligned safely with the first tooth gap.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D3">1st Meas.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel limit</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis start height for probing tooth 1 so the stylus contacts the rake face cleanly.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D4">1st Meas.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel limit</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis start position for probing tooth 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D5">1st Meas.A</a></td>
+                                <td>Recommended setting: Determined by indexing pitch</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            A-axis angle during automatic tooth probing to align the stylus with the flute.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D6">1st Meas.B</a></td>
+                                <td>Recommended setting: Per tooth profile angle</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            B-axis angle during automatic tooth probing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D7">1st Meas.C</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>-360° ~ +360°</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Applicable in round broach mode only; defines the starting C-axis indexing angle for probing tooth 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D8">Probe Radius</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal ball radius of the active auto-probing stylus.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D9">Probe Length</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total stylus assembly length from mounting flange to stylus ball center; key geometric constant for coordinate mapping.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D10">Safe Lift.Y</a></td>
+                                <td>Recommended setting: 1.0 ~ 5.0 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safe Y-axis retract clearance between teeth during auto probing to avoid collisions.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D11">Touch Retract</a></td>
+                                <td>Recommended setting: 0.5 ~ 2.0 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Reverse retract distance after initial probe trigger before slow precision second touch.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D12">Meas Rake Offs.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (± 50.0 mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis approach offset relative to nominal rake face coordinate during auto probing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D13">Meas Root Offs.Z</a></td>
+                                <td>Recommended setting: Set per part drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (± 100.0 mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis offset from the rake contact point to the tooth root bottom probing target.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D14">Meas Top Offs.Z</a></td>
+                                <td>Recommended setting: Set per part drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>± 100.0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis offset from the rake contact point to the tooth crest top probing target.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D15">Last Back Offs.Z</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (± 50.0 mm) (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis offset applied specifically when probing the root/back of the final tooth or finishing teeth.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D16">Probe Calib</a></td>
+                                <td>Recommended setting: No</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects whether to run probe physical position calibration before auto tool-setting. Enable after stylus replacement, reassembly, or suspected probe deflection.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D17">Meas. Mode</a></td>
+                                <td>Recommended setting: Full Measurement</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = Full, 1 = Rake Only, 2 = Rake+Root, 3 = Rake+Relief, 4 = Rake+Root+Rel</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Defines which tooth surfaces are measured during auto probing:<br>
+                            All: full profile features.<br>
+                            Rake: rake face only.<br>
+                            Rake+Bottom / Rake+Relief / Rake+Btm+Rel: combined feature sets.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D18">Meas Teeth</a></td>
+                                <td>Recommended setting: All Teeth</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = All Teeth, 1 = 1st Tooth</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Controls whether auto probing measures all teeth along the broach or only tooth 1.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D19">Meas 1st Datum / Measure Lead</a></td>
+                                <td>Recommended setting: No</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables side datum probing on tooth 1 prior to tooth measurements.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D20">Meas Safe.Y / Offset Dist.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (up to Y-axis limit)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Safety Y height during side/axial hard-datum probing transitions.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D21">Meas Dir.X</a></td>
+                                <td>Recommended setting: Forward</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>1 = Positive, -1 = Negative</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Selects X-axis probing approach direction (+1 positive or -1 negative) for datum detection.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D22">Datum X Meas.X</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Target X coordinate when probing the tooth side datum point.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D23">Datum X Meas.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Target Y height when probing the tooth side datum point.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D24">Datum X Meas.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Target Z depth when probing the tooth side datum point.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D25">Meas Angle</a></td>
+                                <td>Recommended setting: 0</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 ~ 90° (unit: °)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Probing angle for datum groove (0° probes vertical datum directly; nonzero uses standard pin diameter).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D26">Gauge Pin Dia</a></td>
+                                <td>Recommended setting: Enter per specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Diameter of the calibration pin placed in the datum groove when Meas Angle is nonzero.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D27">Datum Y Meas</a></td>
+                                <td>Recommended setting: No</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Enables additional Y-axis datum probing for vertical reference zeroing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D28">Datum Y Meas.X</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis reference coordinate when probing the Y datum plane.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D29">Datum Y Meas.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis start/reference coordinate when probing the Y datum plane.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D30">Datum Y Meas.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Coordinate value</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis reference depth when probing the Y datum plane.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D31">Spline Accuracy</a></td>
+                                <td>Recommended setting: Select as needed</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Index, 2 = Straight</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Optional accuracy inspection for round broaches/splines (Indexing error or OD straightness).<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D32">Flute Length</a></td>
+                                <td>Recommended setting: Set per part drawing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive value (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Axial Z scan length between the two measuring points during gear/spline accuracy probing.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D33">Max Index Err</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Measured result display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Maximum circumferential indexing error measured across all flutes.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D34">Max Lead Err</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Measured result display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Maximum flute lead/alignment error measured across tooth length.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D35">Max Runout Err</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Measured result display</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Measured maximum straightness deviation along the longitudinal scan path.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D36">Meas Start.X</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>X-axis travel limit</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            X-axis start coordinate for dynamic calibration-pin probe calibration.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D37">Meas Start.Y</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Y-axis travel limit</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Y-axis start coordinate for dynamic calibration-pin probe calibration.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D38">Meas Start.Z</a></td>
+                                <td>Recommended setting: Measured and taught</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Z-axis travel limit</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Z-axis start coordinate for dynamic calibration-pin probe calibration.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D39">Ref Probe Rad</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Nominal stylus ball radius of the reference calibration probe.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D40">Ref Probe Len</a></td>
+                                <td>Recommended setting: Nominal value</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt; 0 mm (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Effective length of the reference calibration stylus from flange to ball center.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D41">Pivot Datum.X</a></td>
+                                <td>Recommended setting: Calculated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result display (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calibrated X-axis offset of the probe ball center relative to the rotation center.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D42">Pivot Datum.Y</a></td>
+                                <td>Recommended setting: Calculated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result display (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calibrated Y-axis offset of the probe ball center relative to the rotation center.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D43">Pivot Datum.Z</a></td>
+                                <td>Recommended setting: Calculated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Calculated result display (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Zero-stylus Z reference length relative to rotation center for dynamic probe length compensation.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D44">Virtual Radius</a></td>
+                                <td>Recommended setting: Calculated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated virtual radial offset of the probe ball center relative to the rotation centerline in the XY plane.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D45">Stylus Angle</a></td>
+                                <td>Recommended setting: Calculated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Angle between physical probe stylus centerline and virtual radial vector for multi-axis A-rotary compensation.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D46">Vertical Angle</a></td>
+                                <td>Recommended setting: Calculated automatically</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Read-only (°)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Virtual radial reference angle pointing vertically downward during probing.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D47">Datum Meas.X</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Within X-axis travel (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Recorded X datum coordinate from auto measurement.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D48">Datum Meas.Y</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Within Y-axis travel (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Recorded Y datum coordinate from auto measurement.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D49">Datum Meas.Z</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Within Z-axis travel (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Recorded Z datum coordinate from auto measurement.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D50">Rake Tip Datum.Y</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Within Y-axis travel (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated or recorded Y-axis datum of the rake tooth tip.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S25D51">Rake Tip Datum.Z</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Within Z-axis travel (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Calculated or recorded Z-axis datum of the rake tooth tip.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

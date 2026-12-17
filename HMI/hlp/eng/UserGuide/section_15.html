@@ -1,0 +1,225 @@
+﻿<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>Relief Face Process Parameters</title>
+        <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    </head>
+    
+    <body>
+        <div class="head1"><a href="index.html">HMI Parameter Definitions</a>
+            <hr>
+            <div class="head2">Relief Face Process Parameters
+                <hr>
+                <p>
+                    <a href="section_6.html" class="highlight">Flat-Blade Relief Grinding Parameters</a> · <a href="section_37.html" class="highlight">Relief Face &amp; Relief-Backing Grinding Guide</a><br>
+                </p>
+                <hr>
+                <img src="resources/img/proc_relief.png" height="300"><br>
+                <div class="head3">Screen Parameter Definitions
+                    <hr>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D1">Rough</a></td>
+                                <td>Recommended setting: Two-Way</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = 1-Way, 1 = 2-Way</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Sets One-Way or Two-Way pass mode for relief grinding stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D2">Rough</a></td>
+                                <td>Recommended setting: Determined by stock allowance</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive integer (cycles)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Number of passes in each stage of relief face grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D3">Rough</a></td>
+                                <td>Recommended setting: 0.01 ~ 0.05</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm / pass</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Infeed depth per pass across each stage of relief face grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D4">Rough</a></td>
+                                <td>Recommended setting: Per process control</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm/min</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Work feedrate in each stage of relief face grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D5">Rough</a></td>
+                                <td>Recommended setting: Per wheel wear</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Positive integer (cycles)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Pass interval triggering automatic wheel dressing in relief grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D6">Rough</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (m/s)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Constant wheel surface speed during relief grinding; spindle RPM updates automatically with wheel diameter.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D7">Rough</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>rpm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Workhead spindle speed per stage for round broach grinding.<br>
+                            <i>Access level: key switch position 3 or higher</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D8">Rough</a></td>
+                                <td>Recommended setting: Per wheel specification</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>&gt;= 0 (rpm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Grinding wheel spindle RPM during relief face grinding.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D9">1st Tooth Cumul.</a></td>
+                                <td>Recommended setting: Updated in real time</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>mm (read-only)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total cumulative relief grinding infeed executed so far.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D10">Set Grind Amt</a></td>
+                                <td>Recommended setting: Read-only display</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Auto-summed from stage passes × infeed (unit: mm)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Total programmed infeed sum for the side-grinding stages.<br>
+                            <i>Read-only on the screen, written automatically by the program</i><br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D11">Ground</a></td>
+                                <td>Recommended setting: Actual processed count</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Completed tooth/part counter for relief face grinding.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D12">Dress Set</a></td>
+                                <td>Recommended setting: Per process requirement</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>Real number (unit: teeth)</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Automatic dressing interval based on completed workpiece/tooth count.<br>
+                        </p>
+                    </div>
+                    <div class="parameterCell">
+                        <table border="1" cellspacing="0" cellpadding="2" width="100%">
+                            <tr>
+                                <td><a class="var_mark" name="S15D13">Spark-out after Dress</a></td>
+                                <td>Recommended setting: Recommended: Yes after finish dressing</td>
+                            </tr>
+                            <tr>
+                                <td>Value range</td>
+                                <td>0 = No, 1 = Yes</td>
+                            </tr>
+                        </table>
+                        <p class="parameterExplain">
+                            Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
