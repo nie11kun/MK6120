@@ -19,12 +19,7 @@ IF DRESSER[5]==0;新砂轮
         IF DRESSER[113]==0;新砂轮是否是成型砂轮(0否1是)
             IF (DRESSER[0]==6)OR(DRESSER[0]==1);插补/金刚笔
                 IF DRESSER[133]==0;新砂轮修整模式(0抬齿高/1偏半个砂轮宽度)
-                    IF DRESSER[139]==0;是否使用外部齿形程序(0否1是)
-                        E_COMMON_SHAPE_CACU;通用齿形参数计算程序
-                        SHAPE_VER_REAL=COMMON_VER_HEIGHT;实际齿高
-                    ELSE
-                        SHAPE_VER_REAL=LADAO[16];实际齿高
-                    ENDIF
+                    SHAPE_VER_REAL=LADAO[16];实际齿高
                 ELSE;偏半个砂轮宽度
                     SHAPE_VER_REAL=DRESSER[22]/2
                 ENDIF

@@ -39,7 +39,6 @@
 
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
 
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 
 	LOAD
 		H_SEPARATOR(320,1,"#2c16ed",1);实线
@@ -197,12 +196,9 @@
 
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
 
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 
 	DEF GRIND_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[38]"/0,0,0/0,0,0/);加工选择
 	DEF CNC_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[201]"/0,0,0/0,0,0//);前角CNC插补磨削(0否1是)
-	DEF JINDAOMODE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[253]"/0,0,0/0,0,0//);前刃后背加工是否斜向进刀(0否1是)
-	DEF MO_CIBEI=(I////WR4//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[348]"/0,0,0/0,0,0//);前角-直接靠磨后背(0否1是)
 
 	LOAD
 		LINE(0,69,370,69,"#ff0000",1);实线
@@ -508,7 +504,6 @@
 	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[175]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D13");磨削x向补偿角度
 	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[148]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_4.html","S4D14");磨削z向补偿角度
 	DEF GRIND_A_ADDON=(R///$85990,$85990,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[278]"/360,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_4.html","S4D15");圆拉刀-前角-A轴补偿角
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/SHAPE_MODEL[8]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF MO_CIBEI_BUCHANG=(R///$85999,$85999,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[183]"/180,70,202/250,70,60/,"#e1ffe3"/"UserGuide/section_4.html","S4D16");前角-直接靠磨后背-齿型宽度补偿
 	DEF MO_CIBEI_BUCHANG_ADDON=(R///$85989,$85989,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[18]"/180,90,202/250,90,60/,"#e1ffe3"/"UserGuide/section_4.html","S4D17");前角-直接靠磨后背-齿型宽度补偿-叠加补偿
@@ -559,7 +554,6 @@
 	DEF BASE_LENGTH_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[340]"/0,0,0/0,0,0//);砂轮2-基准长度(磨杆长度为0时)
 	DEF BASE_PIANYI_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[341]"/0,0,0/0,0,0//);砂轮2-中心偏移(磨杆距离回转中心偏移)
 	DEF MEAS_BASE_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[476]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头相对回转中心虚拟半径
-	DEF MEAS_BASE_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[477]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
 	DEF MEAS_BASE_3=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[478]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 
 	DEF POS_INPUT_AUTO_X=(I/*0=$85017,1=$85017/0/$85662,$85662,,/WR4///10,250,202/70,250,15/,"#0fb766"/"UserGuide/section_4.html","S4D41");坐标写入键
@@ -581,13 +575,9 @@
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 
-	DEF YUAN_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[262]"/0,0,0/0,0,0//);圆拉刀-外径
-	DEF WHEEL_RAD=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[277]"/0,0,0/0,0,0//);直径方向-齿顶圆弧半径
-	DEF HEIGHT=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[36]"/0,0,0/0,0,0//);齿形参数：齿高
 	DEF QIAN_ANG=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[31]"/0,0,0/0,0,0//);齿形参数：前刃角度
 
 	DEF TEMP_1
@@ -920,7 +910,6 @@
 	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[176]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D13");磨削x向补偿角度
 	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[149]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_5.html","S5D14");磨削z向补偿角度
 	DEF GRIND_A_ADDON=(R///$85990,$85990,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[279]"/360,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_5.html","S5D15");圆拉刀-前角-A轴补偿角
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[15]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF DIMIANCISHENG=(I/*0=$85157,1=$85162//$85156,$85156,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[92]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_5.html","S5D16");底面加工是否有齿升量-0没有/1有
 	DEF JINDAOMODE=(I/*0=$85190,1=$85191//$85189,$85189,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[254]"/360,30,202/460,30,60/,"#ffc5c5"/"UserGuide/section_5.html","S5D17");前刃后背加工是否斜向进刀(0否1是)
@@ -956,7 +945,6 @@
 	DEF BASE_LENGTH_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[340]"/0,0,0/0,0,0//);砂轮2-基准长度(磨杆长度为0时)
 	DEF BASE_PIANYI_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[341]"/0,0,0/0,0,0//);砂轮2-中心偏移(磨杆距离回转中心偏移)
 	DEF MEAS_BASE_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[476]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头相对回转中心虚拟半径
-	DEF MEAS_BASE_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[477]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
 	DEF MEAS_BASE_3=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[478]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 	DEF CUJU_2=(R////WR4//"/NC/_N_NC_GD2_ACX/MEASURE_RESULT[452]"/0,0,0/0,0,0//);第二齿齿距
 	DEF Y_DELTA_1=(R4////WR4//"/NC/_N_NC_GD2_ACX/LADAO[8]"/0,0,0/0,0,0/);第一组齿升量
@@ -981,13 +969,9 @@
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 
-	DEF YUAN_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[262]"/0,0,0/0,0,0//);圆拉刀-外径
-	DEF WHEEL_RAD=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[277]"/0,0,0/0,0,0//);直径方向-齿顶圆弧半径
-	DEF HEIGHT=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[36]"/0,0,0/0,0,0//);齿形参数：齿高
 	DEF QIAN_ANG=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[31]"/0,0,0/0,0,0//);齿形参数：前刃角度
 
 	DEF TEMP_1
@@ -1239,7 +1223,6 @@
 	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[134]"/360,280,110/460,280,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D11");磨削x向锥度调整
 	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[135]"/360,300,110/460,300,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D12");磨削x向补偿角度
 	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[68]"/360,320,110/460,320,110/,"#e1ffe3"/"UserGuide/section_6.html","S6D13");磨削z向补偿角度
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[108]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_6.html","S6D14");磨削齿距模式(0测量齿距/1标准齿距)
 	DEF CISHENG_MODE=(I/*0=$85262,1=$85215,2=$85195//$85673,$85673,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[404]"/180,10,202/260,10,70/,"#ffc5c5"/"UserGuide/section_6.html","S6D15");后角-齿升量模式(0后角测量/1前角测量/2标准)
@@ -1253,7 +1236,6 @@
 	DEF WHEEL_DIA_ACT=(R///$85972,$85972,,/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[78]"/10,350,202/130,350,60//"UserGuide/section_6.html","S6D19");当前砂轮直径
 	DEF WHEEL_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[25]"/0,0,0/0,0,0/);砂轮当前直径
 	DEF WHEEL_HOU_ACT=(R///$85973,$85973,,/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[78]"/10,350,202/130,350,60//"UserGuide/section_6.html","S6D19");当前砂轮厚度
-	DEF WHEEL_HOU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[113]"/0,0,0/0,0,0/);砂轮当前厚度
 
 	DEF POS_INPUT_AUTO_MSG=(I///$85688,$85688,,/WR1///10,150,202/0,0,0/);MSG
 	DEF POS_INPUT_AUTO_Z_Y=(I/*0=$85017,1=$85017/0/$86015,$86015,,/WR2///10,170,202/70,170,15/,"#0fb766"/"UserGuide/section_6.html","S6D20");坐标写入键
@@ -1274,7 +1256,6 @@
 	DEF BASE_LENGTH_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[340]"/0,0,0/0,0,0//);砂轮2-基准长度(磨杆长度为0时)
 	DEF BASE_PIANYI_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[341]"/0,0,0/0,0,0//);砂轮2-中心偏移(磨杆距离回转中心偏移)
 	DEF MEAS_BASE_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[476]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头相对回转中心虚拟半径
-	DEF MEAS_BASE_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[477]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
 	DEF MEAS_BASE_3=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[478]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 
 	DEF HOUDU_BUCHANG_KUANDU=(R///$86008,$86008,,/WR4//"/NC/_N_NC_GD2_ACX/PROCESS[23]"/10,190,202/120,190,60/,"#fff4f1"/"UserGuide/section_6.html","S6D23");后角-起点自动计算-厚度方向-砂轮宽度补偿
@@ -1304,7 +1285,6 @@
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 
@@ -1395,13 +1375,6 @@
 		IF POS_INPUT_7.VAL==1
 			POS_INPUT_7.VAL=0
 			GRIND_B.VAL=B_IM.VAL
-		ENDIF
-	END_CHANGE
-
-	CHANGE(POS_INPUT_9)
-		IF POS_INPUT_9.VAL==1
-			POS_INPUT_9.VAL=0
-			GRIND_C.VAL=C_IM.VAL
 		ENDIF
 	END_CHANGE
 
@@ -1572,7 +1545,6 @@
 	DEF GRIND_BUCHANG_X=(R///$85949,$85949,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[137]"/360,330,110/460,330,60/,"#e1ffe3"/"UserGuide/section_7.html","S7D15");通磨X向偏移
 	DEF BUCHANG_X_XISHU=(R///$85995,$85995,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[312]"/350,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_7.html","S7D16");X轴向补偿系数
 	DEF GRIND_C_FIX=(R///$85991,$85991,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[299]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_7.html","S7D17");C轴起始位调整
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[109]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[403]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_7.html","S7D18");磨削齿距模式(0测量齿距/1标准齿距)
 	DEF GRIND_MODE=(I/*0=$85292,1=$85293//$85291,$85291,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[282]"/180,10,202/260,10,80/,"#ffc5c5"/"UserGuide/section_7.html","S7D19");圆拉刀-通磨-加工方式(0通磨槽/1通磨外圆)
@@ -1631,7 +1603,6 @@
 	DEF BASE_LENGTH_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[340]"/0,0,0/0,0,0//);砂轮2-基准长度(磨杆长度为0时)
 	DEF BASE_PIANYI_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[341]"/0,0,0/0,0,0//);砂轮2-中心偏移(磨杆距离回转中心偏移)
 	DEF MEAS_BASE_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[476]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头相对回转中心虚拟半径
-	DEF MEAS_BASE_2=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[477]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头虚拟半径和测量杆的夹角
 	DEF MEAS_BASE_3=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[478]"/0,0,0/0,0,0//);自动计算磨削位_实际测量-测头测量时虚拟半径垂直向下的夹角
 
 	DEF XIUZHENG_MODE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0//);Y_Z/Y
@@ -1642,14 +1613,9 @@
 	DEF CHENGXIN_MOGAN_LENGTH=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[195]"/0,0,0/0,0,0//);磨杆长度
 	DEF CHENGXIN_MOGAN_DIANQUAN_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[196]"/0,0,0/0,0,0//);磨杆垫圈厚度
 	DEF CHENGXIN_SHALUN_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[197]"/0,0,0/0,0,0//);砂轮厚度
-	DEF SHALUN1_0=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[371]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴0度-头架中心-砂轮一-基准.X
-	DEF SHALUN2_0=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[374]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴0度-头架中心-砂轮二-基准.X
-	DEF SHALUN1_90=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[377]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴90度-头架中心-砂轮一-基准.X
-	DEF SHALUN2__90=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[380]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴-90度-头架中心-砂轮二-基准.X
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 	DEF GRIND_DIERCTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[99]"/0,0,0/0,0,0/);加工方向(1从左到右/-1从右到左)
@@ -2009,7 +1975,6 @@
 	DEF GRIND_BUCHANG_X=(R///$85949,$85949,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[140]"/360,330,110/460,330,60/,"#e1ffe3"/"UserGuide/section_8.html","S8D17");X向偏移
 	DEF GRIND_X_ANG=(R///$85995,$85995,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[217]"/350,350,110/460,350,60/,"#e1ffe3"/"UserGuide/section_8.html","S8D18");铲背-X向补偿系数(当前齿总齿升量成系数就是当前齿x偏移量)
 	DEF GRIND_C_FIX=(R///$85991,$85991,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[300]"/360,350,110/460,350,110/,"#e1ffe3"/"UserGuide/section_8.html","S8D19");C轴起始位调整
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/TECH_ADDED[110]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF CIJU_MODE=(I/*0=$85194,1=$85195//$85193,$85193,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[97]"/360,10,202/460,10,60/,"#ffc5c5"/"UserGuide/section_8.html","S8D20");磨削齿距模式(0测量齿距/1标准齿距)
 
@@ -2067,10 +2032,6 @@
 	DEF CHENGXIN_MOGAN_LENGTH=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[195]"/0,0,0/0,0,0//);磨杆长度
 	DEF CHENGXIN_MOGAN_DIANQUAN_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[196]"/0,0,0/0,0,0//);磨杆垫圈厚度
 	DEF CHENGXIN_SHALUN_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[197]"/0,0,0/0,0,0//);砂轮厚度
-	DEF SHALUN1_0=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[371]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴0度-头架中心-砂轮一-基准.X
-	DEF SHALUN2_0=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[374]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴0度-头架中心-砂轮二-基准.X
-	DEF SHALUN1_90=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[377]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴90度-头架中心-砂轮一-基准.X
-	DEF SHALUN2__90=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[380]"/0,0,0/0,0,0//);圆拉刀-磨削基准-B轴-90度-头架中心-砂轮二-基准.X
 
 	DEF GRIND_DIERCTION=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[99]"/0,0,0/0,0,0/);加工方向(1从左到右/-1从右到左)
 	DEF PITCH=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[35]"/0,0,0/0,0,0//);齿形参数：齿距
@@ -2082,7 +2043,6 @@
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 
@@ -2355,7 +2315,6 @@
 	DEF GRIND_ZUIDU=(R///$85914,$85914,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[151]"/360,290,110/460,290,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D13");磨削x向锥度调整
 	DEF GRIND_X_ANG=(R///$85946,$85946,,$85042/WR2//"/NC/_N_NC_GD2_ACX/LADAO[177]"/360,310,110/460,310,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D14");磨削x向补偿角度
 	DEF GRIND_Z_ANG=(R///$85970,$85970,,$85042/WR2//"/NC/_N_NC_GD2_ACX/TECH_ADDED[218]"/360,330,110/460,330,110/,"#e1ffe3"/"UserGuide/section_9.html","S9D15");磨削z向补偿角度
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[150]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF GRIND_POS=(I/*1=$85953,-1=$85954//$85952,$85952,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[152]"/360,10,202/460,10,70/,"#ffc5c5"/"UserGuide/section_9.html","S9D16");齿平面磨-平面位置(1首齿/-1尾齿)
 
@@ -2373,7 +2332,6 @@
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 
@@ -2483,13 +2441,11 @@
 	DEF Z_INIT_UP=(R///$85199,$85199,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[252]"/360,230,202/460,230,110/,"#e1ffe3"/"UserGuide/section_10.html","S10D11");磨削起始Z偏置
 	DEF Y_INIT_UP=(R///$85198,$85198,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[211]"/360,250,202/460,250,110/,"#e1ffe3"/"UserGuide/section_10.html","S10D12");磨削起始Y偏置
 	DEF GRIND_ZUIDU=(R///$85967,$85967,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[173]"/360,270,110/460,270,110/,"#e1ffe3"/"UserGuide/section_10.html","S10D13");磨削Y向锥度调整
-	DEF PIANZHUAN=(R///$85477,$85477,,$85042/WR4//"/NC/_N_NC_GD2_ACX/LADAO[172]"/0,0,0/0,0,0/);修整齿形偏转角度
 
 	DEF Y_POSITION_CURR=(R///$85936,$85936,,/WR1//"/NC/_N_NC_GD2_ACX/TECHNOLOGY[239]"/200,350,202/280,350,60//"UserGuide/section_10.html","S10D14");当前磨削接触位Y
 
 	DEF TYPE=(I//0//WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
 	DEF GRINDING_TYPE=(I//1//WR4//"/NC/_N_NC_GD2_ACX/RING[1]"/0,0,0/0,0,0//);螺纹/环形槽加工
-	DEF VAR45=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 
@@ -2668,14 +2624,6 @@
 		CAO_COUNT.VAL=VAR6.VAL
 	END_CHANGE
 	
-	CHANGE(VAR11)
-		IF VAR11.VAL==2
-			DUIDAOWEI.WR=2
-		ELSE
-			DUIDAOWEI.WR=4
-		ENDIF
-	END_CHANGE
-
 	CHANGE(POS_INPUT_1)
 		IF POS_INPUT_1.VAL==1
 			POS_INPUT_1.VAL=0

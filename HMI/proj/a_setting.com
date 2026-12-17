@@ -4,7 +4,6 @@
 	DEF PASSWD_CHECK=(V//0/$87300,$87300,,/WR2,ac4,DT5///10,10,110/150,10,150//"UserGuide/section_29.html","S29D1");口令验证
 	DEF PASSWD_SOURCE=(I//353121//WR4,ac4///0,0,0/450,350,100/"#78c0c7"/);口令解密源码
 
-	DEF MSG=(S////WR1,ac4///0,0,0/330,10,200/"#FF0000",);
 	DEF PWD_ERR=(V///$87318,$87318,,/WR4,ac4///330,10,200/0,0,0/,,"#FF0000"/);口令错误提示
 
 	HS8=(["\\S_010.png",$85073],ac7,se1,pa0);返回
@@ -33,7 +32,6 @@
 				PWD_ERR.WR=4
 				LM("Mask1","a_setting.com")
 			ELSE
-				MSG.VAL=""
 				PWD_ERR.WR=1
 			ENDIF
 		ENDIF

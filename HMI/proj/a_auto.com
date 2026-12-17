@@ -74,9 +74,6 @@
 	DEF MEAS_MAX_CIXIANG=(R4///$85736,$85736,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[323]"/10,220,202/130,220,60/"#5ded67"/"UserGuide/section_25.html","S25D34");自动测量-通磨槽-最大齿向误差
 	DEF MEAS_MAX_DIA=(R4///$85737,$85737,,/WR4//"/NC/_N_NC_GD2_ACX/LADAO[334]"/10,200,202/130,200,60/"#5ded67"/"UserGuide/section_25.html","S25D35");自动测量-通磨槽-最大外径误差
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
 	DEF GRIND_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[38]"/0,0,0/0,0,0/);加工选择
@@ -364,13 +361,6 @@
 	DEF VAR5=(R///$85506,$85506,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[483]"/320,150,150/440,150,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D42");基准测头球中心相对-砂轮回转中心.Y
 	DEF VAR6=(R///$85507,$85507,,/WR2//"/NC/_N_NC_GD2_ACX/LADAO[484]"/320,170,150/440,170,60/,"#d3e8ff"/"UserGuide/section_25.html","S25D43");基准测量杆为0时相对-砂轮回转中心.Z
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
-	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
-	DEF GRIND_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[38]"/0,0,0/0,0,0/);加工选择
-
 	LOAD
 		LS("MENU_1");默认调用 MENU_1
 		VS1.SE=3
@@ -412,13 +402,6 @@
 	DEF QIANJIAO_BASE_Y=(R///$85522,$85522,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[364]"/320,150,150/440,150,60//"UserGuide/section_25.html","S25D50");前角基准坐标.Y
 	DEF QIANJIAO_BASE_Z=(R///$85523,$85523,,/WR1//"/NC/_N_NC_GD2_ACX/LADAO[363]"/320,170,150/440,170,60//"UserGuide/section_25.html","S25D51");前角基准坐标.Z
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
-	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
-	DEF GRIND_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[38]"/0,0,0/0,0,0/);加工选择
-
 	LOAD
 		LS("MENU_1");默认调用 MENU_1
 		VS2.SE=3
@@ -440,11 +423,7 @@
 	VS2=($85513,ac7,se1);"测量数据"
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)

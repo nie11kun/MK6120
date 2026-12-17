@@ -3,9 +3,6 @@
 
 	DEF GRID={TYP="R",TGL="%Measure_1",X=10,W=540,H=365}
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
 	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
@@ -37,11 +34,7 @@
 	END_LOAD
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -95,10 +88,6 @@
 
 	DEF GRID={TYP="R",TGL="%Measure_2",X=10,W=540,H=365}
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
@@ -122,11 +111,7 @@
 	END_LOAD
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -176,10 +161,6 @@
 
 	DEF GRID={TYP="R",TGL="%Measure_3",X=10,W=540,H=365}
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
@@ -203,11 +184,7 @@
 	END_LOAD
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -257,10 +234,6 @@
 
 	DEF GRID={TYP="R",TGL="%Measure_5",X=10,W=540,H=365}
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
@@ -286,11 +259,7 @@
 	END_LOAD
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)

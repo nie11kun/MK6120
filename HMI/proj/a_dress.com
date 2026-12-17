@@ -52,7 +52,6 @@
 
 	DEF VAR20=(S1////WR4//"/NC/_N_NC_GD2_ACX/AXIS_VER"/0,0,0/0,0,0/);垂直轴
 	DEF VAR21=(S1////WR4//"/NC/_N_NC_GD2_ACX/AXIS_HORI"/0,0,0/0,0,0/);水平轴
-	DEF QCHECK=(I////WR4//"/Plc/Q113.5"/0,0,0/0,0,0);循环启动Q点检测
 
 	DEF VAR30_0=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[3]"/0,0,0/0,0,0);插补-直径方向-修整基准.Y
 	DEF VAR30_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[128]"/0,0,0/0,0,0);插补-厚度方向-修整基准.Y
@@ -66,9 +65,6 @@
 	DEF VAR34_0=(R////WR4//"/NC/_N_NC_GD2_ACX/WHEEL[1]"/0,0,0/0,0,0/);成型-修整轮直径
 	DEF VAR34_1=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[127]"/0,0,0/0,0,0/);插补-修整轮直径
 	
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
 	DEF WHEEL_RUN_MODE=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[145]"/0,0,0/0,0,0/);砂轮是否恒转速(0否1是)
 
 	DEF LADAO_CHOICE=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[220]"/0,0,0/0,0,0/);拉刀类型(0平面拉刀/1圆拉刀)
@@ -116,11 +112,7 @@
 	END_LOAD
 	
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -152,19 +144,11 @@
 	END_PRESS
 
 	PRESS(VS1)
-		IF (VAR1.VAL==0) OR (VAR1.VAL==2);VW/V
-			LM("MASK4","a_dressware.com")
-		ELSE;XZ/X
-			LM("MASK12","a_dressware.com")
-		ENDIF
+		LM("MASK12","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS2)
-		IF (VAR1.VAL==0) OR (VAR1.VAL==2);VW/V
-			LM("MASK11","a_dressware.com")
-		ELSE;XZ/X
-			LM("MASK16","a_dressware.com")
-		ENDIF
+		LM("MASK16","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS3)
@@ -173,10 +157,6 @@
 
 	PRESS(VS5)
 		LM("MASK1","a_dress_data.com")
-	END_PRESS
-
-	PRESS(VS8)
-		LM("MASK15","a_dressware.com")
 	END_PRESS
 
 	CHANGE(VAR1);Y_Z/Y
@@ -340,34 +320,12 @@
 	END_SUB
 
 	SUB(UP3)
-		IF VAR1.VAL==0
-			VAR20.VAL="V"
-			VAR21.VAL="W"
+		IF (VAR1.VAL==1) OR (VAR1.VAL==6)
+			VAR20.VAL="Y"
+			VAR21.VAL="Z"
 		ELSE
-			IF VAR1.VAL==1
-				VAR20.VAL="Y"
-				VAR21.VAL="Z"
-			ELSE
-				IF VAR1.VAL==2
-					VAR20.VAL="V"
-					VAR21.VAL=""
-				ELSE
-					IF VAR1.VAL==3
-						VAR20.VAL="V"
-						VAR21.VAL=""
-					ELSE
-						IF VAR1.VAL==4
-							VAR20.VAL="Y"
-							VAR21.VAL=""
-						ELSE
-							IF VAR1.VAL==6
-								VAR20.VAL="Y"
-								VAR21.VAL="Z"
-							ENDIF
-						ENDIF
-					ENDIF
-				ENDIF
-			ENDIF
+			VAR20.VAL="Y"
+			VAR21.VAL=""
 		ENDIF
 	END_SUB
 

@@ -129,13 +129,6 @@
 	DEF NEW_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[24]"/0,0,0/0,0,0/);新砂轮直径
 	DEF NEW_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[23]"/0,0,0/0,0,0/);新砂轮厚度
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF WARE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0/);修整器
-	DEF N_CX_X_TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[38]"/0,0,0/0,0,0/);成型X修整时修整器前后
-	DEF cixindiaoyong=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[115]"/0,0,0/0,0,0/);调用默认齿形程序0/通用齿形程序1
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
@@ -163,11 +156,7 @@
 	END_LOAD
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -199,36 +188,17 @@
 	END_PRESS
 
 	PRESS(VS1)
-		IF (WARE.VAL==0) OR (WARE.VAL==2);VW/V
-			LM("MASK4","a_dressware.com")
-		ELSE;XZ/X
-			LM("MASK12","a_dressware.com")
-		ENDIF
+		LM("MASK12","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS2)
-		IF (WARE.VAL==0) OR (WARE.VAL==2);VW/V
-			LM("MASK11","a_dressware.com")
-		ELSE;XZ/X
-			IF TYPE.VAL==0;WAI
-				LM("MASK16","a_dressware.com")
-			ELSE;NEI
-				IF N_CX_X_TYPE.VAL==0;NEI-QIAN
-					LM("MASK17","a_dressware.com")
-				ELSE
-					LM("MASK19","a_dressware.com")
-				ENDIF
-			ENDIF
-		ENDIF
+		LM("MASK16","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS3)
 		LM("MASK20","a_dressware.com")
 	END_PRESS
 
-	PRESS(VS8)
-		LM("MASK15","a_dressware.com")
-	END_PRESS
 
 	CHANGE(POS_INPUT_5)
 		IF POS_INPUT_5.VAL==1
@@ -1198,7 +1168,6 @@
 	DEF DUANMIAN_TOUCH=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[192]"/0,0,0/0,0,0//);两端面基准坐标.Z
 	DEF HOUDU_DUANMIAN_TOUCH_Y=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[456]"/0,0,0/0,0,0//);厚度方向-两端面基准坐标.Y
 	DEF HOUDU_DUANMIAN_TOUCH_Z=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[457]"/0,0,0/0,0,0//);厚度方向-两端面基准坐标.Z
-	DEF HOUDU_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/LADAO[115]"/0,0,0/0,0,0//);厚度方向-砂轮直径
 	DEF GUNLUN_DIANQUAN_HOUDU=(R///$85648,$85648,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[193]"/10,270,202/150,270,110/"#22578f"/"UserGuide/section_22.html","S22D28");滚轮垫圈厚度
 	DEF GUNLUN_YUANHU_HOUDU=(R///$85659,$85659,,$85043/WR1//"/NC/_N_NC_GD2_ACX/LADAO[194]"/10,290,202/150,290,110/"#22578f"/"UserGuide/section_22.html","S22D29");滚轮端面到圆弧厚度
 	DEF MOGAN_LENGTH=(R///$85650,$85650,,$85043/WR2//"/NC/_N_NC_GD2_ACX/LADAO[195]"/10,310,202/150,310,110/,"#d3e8ff"/"UserGuide/section_22.html","S22D30");磨杆长度
@@ -1224,13 +1193,6 @@
 	DEF NEW_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[24]"/0,0,0/0,0,0/);新砂轮直径
 	DEF NEW_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[23]"/0,0,0/0,0,0/);新砂轮厚度
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF WARE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0/);修整器
-	DEF N_CX_X_TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[38]"/0,0,0/0,0,0/);成型X修整时修整器前后
-	DEF cixindiaoyong=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[115]"/0,0,0/0,0,0/);调用默认齿形程序0/通用齿形程序1
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
@@ -1258,11 +1220,7 @@
 	END_LOAD
 
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -1294,36 +1252,17 @@
 	END_PRESS
 
 	PRESS(VS1)
-		IF (WARE.VAL==0) OR (WARE.VAL==2);VW/V
-			LM("MASK4","a_dressware.com")
-		ELSE;XZ/X
-			LM("MASK12","a_dressware.com")
-		ENDIF
+		LM("MASK12","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS2)
-		IF (WARE.VAL==0) OR (WARE.VAL==2);VW/V
-			LM("MASK11","a_dressware.com")
-		ELSE;XZ/X
-			IF TYPE.VAL==0;WAI
-				LM("MASK16","a_dressware.com")
-			ELSE;NEI
-				IF N_CX_X_TYPE.VAL==0;NEI-QIAN
-					LM("MASK17","a_dressware.com")
-				ELSE
-					LM("MASK19","a_dressware.com")
-				ENDIF
-			ENDIF
-		ENDIF
+		LM("MASK16","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS3)
 		LM("MASK20","a_dressware.com")
 	END_PRESS
 
-	PRESS(VS8)
-		LM("MASK15","a_dressware.com")
-	END_PRESS
 
 	CHANGE(POS_INPUT_5)
 		IF POS_INPUT_5.VAL==1
@@ -2220,13 +2159,6 @@
 	DEF NEW_DIA=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[24]"/0,0,0/0,0,0/);新砂轮直径
 	DEF NEW_HOUDU=(R////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[23]"/0,0,0/0,0,0/);新砂轮厚度
 
-	DEF TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/GRIND[1]"/0,0,0/0,0,0/);磨削类型
-	DEF TECH=(I////WR4//"/NC/_N_NC_GD2_ACX/PROCESS[16]"/0,0,0/0,0,0);精简工艺参数/扩展工艺参数
-	DEF PIECE_VOLUME=(I////WR4//"/NC/_N_NC_GD2_ACX/INI[27]"/0,0,0/0,0,0/);单件/批量磨削方式选择
-	DEF WARE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[1]"/0,0,0/0,0,0/);修整器
-	DEF N_CX_X_TYPE=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[38]"/0,0,0/0,0,0/);成型X修整时修整器前后
-	DEF cixindiaoyong=(I////WR4//"/NC/_N_NC_GD2_ACX/DRESSER[115]"/0,0,0/0,0,0/);调用默认齿形程序0/通用齿形程序1
-	DEF LOAD_YUANLADAO=(I////WR4//"/NC/_N_NC_GD2_ACX/LADAO[257]"/0,0,0/0,0,0);是否有圆拉刀
 
 	HS1=(["\\S_003.png",$85066],ac7,se1,pa0);磨削参数
 	HS2=(["\\S_004.png",$85067],ac7,se1,pa0);工艺参数
@@ -2252,11 +2184,7 @@
 	END_LOAD
 	
 	PRESS(HS1)
-		IF TYPE.VAL<>1
-			LM("MASK51","a_grind.com")
-		ELSE
-			LM("MASK18","a_grind.com")
-		ENDIF
+		LM("MASK51","a_grind.com")
 	END_PRESS
 
 	PRESS(HS2)
@@ -2288,36 +2216,17 @@
 	END_PRESS
 
 	PRESS(VS1)
-		IF (WARE.VAL==0) OR (WARE.VAL==2);VW/V
-			LM("MASK4","a_dressware.com")
-		ELSE;XZ/X
-			LM("MASK12","a_dressware.com")
-		ENDIF
+		LM("MASK12","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS2)
-		IF (WARE.VAL==0) OR (WARE.VAL==2);VW/V
-			LM("MASK11","a_dressware.com")
-		ELSE;XZ/X
-			IF TYPE.VAL==0;WAI
-				LM("MASK16","a_dressware.com")
-			ELSE;NEI
-				IF N_CX_X_TYPE.VAL==0;NEI-QIAN
-					LM("MASK17","a_dressware.com")
-				ELSE
-					LM("MASK19","a_dressware.com")
-				ENDIF
-			ENDIF
-		ENDIF
+		LM("MASK16","a_dressware.com")
 	END_PRESS
 
 	PRESS(VS3)
 		LM("MASK20","a_dressware.com")
 	END_PRESS
 
-	PRESS(VS8)
-		LM("MASK15","a_dressware.com")
-	END_PRESS
 
 	CHANGE(POS_INPUT_3)
 		IF POS_INPUT_3.VAL==1
