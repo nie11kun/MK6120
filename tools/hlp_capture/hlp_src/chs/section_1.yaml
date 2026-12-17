@@ -1,0 +1,47 @@
+title: 欢迎页、导航与机床信息
+head1: HMI界面参数定义
+refs: '[砂轮修整总览与通用流程](section_30.html) · [拉刀磨削总览与通用安全流程](section_35.html) · [机床配置管理说明](section_42.html)'
+blocks:
+- img:
+    src: welcome_main.png
+    h: 300
+- h3: 欢迎页与主导航软键
+  body:
+  - p: 欢迎页用于展示机床型号标识（MK6120 数控拉刀磨床）并提供各核心功能模块的快速入口。按下底部软键进入加工参数主菜单，或通过右侧垂直软键直接进入专项辅助页面。
+  - params:
+    - id: S1D1
+      name: 用户界面软键
+      rec: 参数设置完毕后从此键进入磨削参数主菜单
+      range: 软键
+      nofield: true
+      text: 进入主磨削功能区域，可切换至设定、工件及各磨削工艺主界面。
+    - id: S1D2
+      name: 自动测量软键
+      rec: 装夹新工件或需测齿时使用
+      range: 软键
+      nofield: true
+      text: 进入自动对刀与测头校准界面（参见 [自动对刀与测头校准界面](section_25.html)）。
+    - id: S1D3
+      name: 磨削基准软键
+      rec: 更换砂轮、测头或重新标定时使用
+      range: 软键
+      nofield: true
+      text: 进入磨削基准与基准校准界面（参见 [磨削基准与基准校准界面](section_27.html)）。
+    - id: S1D4
+      name: 修整历史 / 备份恢复 / 机床信息软键
+      rec: 按日常维护需求切换
+      range: 软键
+      nofield: true
+      text: 右侧垂直软键及底部扩展页面分别提供修整历史记录、参数备份与恢复、机床配置及机床出厂信息入口。
+- img:
+    src: machine_info.png
+    h: 260
+- h3: 机床信息画面
+  body:
+  - params:
+    - id: S1D5
+      name: 出厂编号
+      rec: 按设备铭牌记录编号填写并核对
+      range: 文本字符串（制造商/服务维护）
+      var: INI[131]
+      text: 显示和录入本台 MK6120 机床的出厂唯一编号，用于售后技术支持、参数档案核对与配置追溯。

@@ -1,0 +1,7 @@
+{
+  "screen_width": 1920,
+  "screen_height": 1139,
+  "hmi_box_px": [150, 72, 950, 672],
+  "hmi_crop_ratios": [0.078125, 0.063213, 0.494792, 0.589991],
+  "notes": "SinuTrain 4.93 HF5 maximized 800x600 HMI inside 1920x1200 VM display"
+}

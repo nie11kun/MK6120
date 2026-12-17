@@ -1,0 +1,68 @@
+title: Internal Grinding Parameters
+head1: HMI Parameter Definitions
+refs: '[End-Face / Chuck / ID Process Parameters](section_18.html) · [Magnetic Chuck & ID Grinding Guide](section_39.html)'
+blocks:
+- img:
+    src: grind_id.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S11D1
+      name: Arc Center.X
+      rec: Per actual setup
+      range: X-axis travel range (mm)
+      var: LADAO[241]
+      text: 'X-axis center coordinate of the bore for ID grinding.
+
+        Can be taught from the current position.'
+    - id: S11D2
+      name: Arc Center.Y
+      rec: Per actual setup
+      range: Y-axis travel range (mm)
+      var: LADAO[242]
+      text: 'Y-axis center coordinate of the bore for ID grinding.
+
+        Can be taught from the current position.'
+    - id: S11D3
+      name: Arc Center.Z
+      rec: Per actual setup
+      range: Z-axis travel range (mm)
+      var: LADAO[240]
+      text: 'Z-axis start/center reference coordinate for ID grinding.
+
+        Can be taught from the current position.'
+    - id: S11D4
+      name: Right Touch.Z
+      rec: Per actual setup
+      range: mm
+      var: LADAO[243]
+      text: Right-side Z contact coordinate for ID grinding stroke.
+    - id: S11D5
+      name: Grind Depth.Y
+      rec: Determined by process
+      range: mm
+      var: LADAO[244]
+      text: Radial grinding depth along the Y axis relative to the bore center.
+    - id: S11D6
+      name: Grind Passes
+      rec: Determined by process
+      range: Positive integer (cycles)
+      var: LADAO[245]
+      text: Total number of full bore revolutions executed during the ID grinding cycle.
+    - id: S11D7
+      name: Grind Pos.A
+      rec: Determined by process
+      range: Angle value (°)
+      var: LADAO[255]
+      text: 'A-axis angular coordinate for ID grinding.
+
+        Can be taught from the current position.'
+    - id: S11D8
+      name: Grind Pos.B
+      rec: Determined by process
+      range: Angle value (°)
+      var: LADAO[256]
+      text: 'B-axis angular coordinate for ID grinding.
+
+        Can be taught from the current position.'

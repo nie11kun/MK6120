@@ -1,0 +1,22 @@
+title: Parameter Backup & Restore Guide
+head1: Machine Function Guide
+refs: '[Parameter Backup & Restore Screen](section_28.html) · [Machine Configuration Management](section_42.html)'
+blocks:
+- img:
+    src: backup_restore.png
+    h: 280
+- h3: Backup Procedure
+  body:
+  - steps:
+    - t: Open [Parameter Backup & Restore Screen](section_28.html) and set **Mode Choice** to **Backup**.
+    - t: Select **Backup Path** (Internal SPF / Front USB / CF Card), verify **Backup Dir** exists, and enter a clear **File
+        Name**.
+    - t: Choose **Backup Mode** (**All Variables** recommended for full part/datum archiving, or **Custom Variables** with
+        List Dir/Name/Lines).
+    - t: Run in AUTO mode until completion messages finish, then immediately switch **Mode Choice** back to **Machining**.
+- h3: Restore Procedure
+  body:
+  - steps:
+    - t: Set **Mode Choice** to **Restore**, choose **Restore Path**, and enter **Restore Dir** and **File Name**.
+    - t: Execute the cycle until completion, then switch **Mode Choice** back to **Machining** and carefully verify workpiece
+        and datum values before running.

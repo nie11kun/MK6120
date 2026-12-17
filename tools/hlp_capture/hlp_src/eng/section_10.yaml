@@ -1,0 +1,117 @@
+title: Magnetic Chuck Surface Grinding Parameters
+head1: HMI Parameter Definitions
+refs: '[End-Face / Chuck / ID Process Parameters](section_18.html) · [Magnetic Chuck & ID Grinding Guide](section_39.html)'
+blocks:
+- img:
+    src: grind_magchuck.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S10D1
+      name: Grind Start.Z
+      rec: Per actual workpiece
+      range: Z-axis travel range (mm)
+      var: LADAO[164]
+      text: 'Z-axis start coordinate of the grinding pass.
+
+        Teachable from current position.'
+    - id: S10D2
+      name: Grind End.Z
+      rec: Per actual workpiece
+      range: Z-axis travel range (mm)
+      var: LADAO[165]
+      text: 'Z-axis end coordinate of the grinding pass.
+
+        Teachable from current position.'
+    - id: S10D3
+      name: Grind Start.Y
+      rec: Per actual workpiece
+      range: Y-axis travel range (mm)
+      var: LADAO[168]
+      text: 'Initial Y-axis wheel-to-workpiece contact coordinate.
+
+        Teachable from current position.'
+    - id: S10D4
+      name: Grind Start.X
+      rec: Per actual workpiece
+      range: X-axis travel range (mm)
+      var: LADAO[166]
+      text: 'X-axis start coordinate; keep fully clear of workpiece edges.
+
+        Teachable from current X coordinate.'
+    - id: S10D5
+      name: Grind End.X
+      rec: Per actual workpiece
+      range: X-axis travel range (mm)
+      var: LADAO[174]
+      text: 'X-axis end coordinate; keep fully clear of workpiece edges.
+
+        Teachable from current X coordinate.'
+    - id: S10D6
+      name: Grind Pos.A
+      rec: Determined by process
+      range: Angle value (°)
+      unit: °
+      var: LADAO[169]
+      text: 'A-axis angular coordinate for grinding.
+
+        Teachable from current position.'
+    - id: S10D7
+      name: Grind Pos.B
+      rec: Determined by process
+      range: Angle value (°)
+      unit: °
+      var: LADAO[170]
+      text: 'B-axis angular coordinate for grinding.
+
+        Teachable from current position.'
+    - id: S10D8
+      name: Work Setup Ang.C
+      rec: '0'
+      range: 0 ~ 360 (°)
+      unit: °
+      var: TECHNOLOGY[300]
+      text: C-axis mounting orientation angle of the workpiece on the workhead.
+    - id: S10D9
+      name: Safe Lift.Y
+      rec: 5 ~ 10
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[167]
+      text: Safe Y-axis retract clearance during index and return moves.
+    - id: S10D10
+      name: Shift Step.X
+      rec: Per precision target
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[171]
+      text: Cross-feed step-over along X axis between passes.
+    - id: S10D11
+      name: Start Offset.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[252]
+      text: Manual fine Z-axis start offset before machining.
+    - id: S10D12
+      name: Start Offset.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[211]
+      text: Manual fine Y-axis start offset before machining.
+    - id: S10D13
+      name: Taper.Y
+      rec: '0'
+      range: Angle value (°)
+      unit: mm
+      var: LADAO[173]
+      text: Y-axis longitudinal taper adjustment for magnetic chuck or axial grinding.
+    - id: S10D14
+      name: Grind Curr.Y
+      rec: Updated in real time
+      range: mm (read-only)
+      var: TECHNOLOGY[239]
+      readonly: true
+      text: Live active Y-axis grinding position calculated by the controller.

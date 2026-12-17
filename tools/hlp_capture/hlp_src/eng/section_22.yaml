@@ -1,0 +1,267 @@
+title: Roller Plunge Forming Dressing Parameters
+head1: HMI Parameter Definitions
+refs: '[Wheel Dressing Main Screen](section_20.html) · [Roller Interpolation & Plunge Dressing Guide](section_31.html)'
+blocks:
+- img:
+    src: dress_roller_form.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S22D1
+      name: Dress Pos.X
+      rec: Measured / determined by touch-off
+      range: Read-only display
+      var: LADAO[98]
+      readonly: true
+      text: Wheel 1 X-axis reference position for plunge roller dressing.
+    - id: S22D2
+      name: Dress Datum.Y
+      rec: Measured
+      range: Read-only display
+      var: LADAO[129]
+      readonly: true
+      text: Wheel 1 Y-axis datum coordinate for plunge roller dressing.
+    - id: S22D3
+      name: Dress Datum.Z
+      rec: Measured
+      range: Read-only display
+      var: LADAO[125]
+      readonly: true
+      text: Wheel 1 Z-axis datum coordinate for plunge roller dressing.
+    - id: S22D4
+      name: Dress Pos.A
+      rec: Confirm via position teach
+      range: Real number
+      var: LADAO[118]
+      text: Wheel 1 A-axis angle during plunge roller dressing.
+    - id: S22D5
+      name: Dress Pos.B
+      rec: Confirm via position teach
+      range: Real number
+      var: LADAO[119]
+      text: Wheel 1 B-axis angle during plunge roller dressing.
+    - id: S22D6
+      name: Dress Pos.X
+      rec: Measured
+      range: Read-only display
+      var: LADAO[123]
+      readonly: true
+      text: Wheel 2 X-axis reference position for plunge roller dressing.
+    - id: S22D7
+      name: Dress Datum.Y
+      rec: Measured
+      range: Read-only display
+      var: LADAO[130]
+      readonly: true
+      text: Wheel 2 Y-axis datum coordinate for plunge roller dressing.
+    - id: S22D8
+      name: Dress Datum.Z
+      rec: Measured
+      range: Read-only display
+      var: LADAO[126]
+      readonly: true
+      text: Wheel 2 Z-axis datum coordinate for plunge roller dressing.
+    - id: S22D9
+      name: Dress Pos.A
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[120]
+      text: Wheel 2 A-axis angle during plunge roller dressing.
+    - id: S22D10
+      name: Dress Pos.B
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[121]
+      text: Wheel 2 B-axis angle during plunge roller dressing.
+    - id: S22D11
+      name: Wheel Select
+      rec: Select per active dressing wheel
+      range: 0 = Wheel 1, 1 = Wheel 2
+      var: LADAO[285]
+      text: Selects the active grinding wheel spindle/station (Wheel 1 or Wheel 2) for plunge roller dressing.
+    - id: S22D12
+      name: Roller Select
+      rec: Select per physical roller mounting
+      range: 0 = Left-Front, 2 = Right-Front, 3 = Right-Rear
+      var: LADAO[154]
+      text: Selects the active physical plunge forming roller station.
+    - id: S22D13
+      name: Dress Datum.X
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[155], LADAO[156], LADAO[267], LADAO[272]
+      text: X-axis centering datum per plunge roller station (Left-Front/Left-Rear/Right-Front/Right-Rear) for Wheel 1 diameter
+        dressing; selected automatically via Roller Choice.
+    - id: S22D14
+      name: Dress Datum.Y
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[235], LADAO[236], LADAO[268], LADAO[273]
+      text: Radial Y contact datum of each plunge roller station for Wheel 1 diameter dressing.
+    - id: S22D15
+      name: Face Datum.Z
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[198], LADAO[199], LADAO[269], LADAO[274]
+      text: Z-axis contact coordinate when each plunge roller face touches the spindle datum face (Wheel 1 diameter direction).
+    - id: S22D16
+      name: Dress Datum.X
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[286], LADAO[289], LADAO[292], LADAO[295]
+      text: X-axis centering datum of each plunge roller station for Wheel 2 diameter dressing.
+    - id: S22D17
+      name: Dress Datum.Y
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[287], LADAO[290], LADAO[293], LADAO[296]
+      text: Radial Y contact datum of each plunge roller station for Wheel 2 diameter dressing.
+    - id: S22D18
+      name: Face Datum.Z
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[288], LADAO[291], LADAO[294], LADAO[297]
+      text: Z-axis contact coordinate when each plunge roller face touches the spindle datum face (Wheel 2 diameter direction).
+    - id: S22D19
+      name: Dress Datum.X
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[430], LADAO[436], LADAO[442], LADAO[448]
+      text: X-axis datum of each plunge roller station for Wheel 1 thickness dressing.
+    - id: S22D20
+      name: Dress Datum.Y
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[431], LADAO[437], LADAO[443], LADAO[449]
+      text: Y-axis datum of each plunge roller station for Wheel 1 thickness dressing.
+    - id: S22D21
+      name: Face Datum.Z
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[432], LADAO[438], LADAO[444], LADAO[450]
+      text: Z-axis end-face datum of each plunge roller station for Wheel 1 thickness dressing.
+    - id: S22D22
+      name: Dress Datum.X
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[433], LADAO[439], LADAO[445], LADAO[451]
+      text: X-axis datum of each plunge roller station for Wheel 2 thickness dressing.
+    - id: S22D23
+      name: Dress Datum.Y
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[434], LADAO[440], LADAO[446], LADAO[452]
+      text: Y-axis datum of each plunge roller station for Wheel 2 thickness dressing.
+    - id: S22D24
+      name: Face Datum.Z
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[435], LADAO[441], LADAO[447], LADAO[453]
+      text: Z-axis end-face datum of each plunge roller station for Wheel 2 thickness dressing.
+    - id: S22D25
+      name: Roller Dia
+      rec: Measured value
+      range: 0 ~ 500
+      var: LADAO[264], LADAO[266], LADAO[271], LADAO[276]
+      text: Actual effective outside diameter of the active plunge forming roller.
+    - id: S22D26
+      name: Roller Spacer Thk
+      rec: Measured value
+      range: '>= 0'
+      var: LADAO[395], LADAO[396], LADAO[397], LADAO[398]
+      text: Spacer thickness on each roller arbor; combined with Face-to-Arc thickness to compute the roller groove Z centerline.
+    - id: S22D27
+      name: Roller Face to Arc
+      rec: Enter measured roller dimensions
+      range: '>= 0'
+      var: LADAO[399], LADAO[400], LADAO[401], LADAO[402]
+      text: Axial distance from the plunge roller face to its form groove center.
+    - id: S22D28
+      name: Roller Spacer Thk
+      rec: Read-only display
+      range: Read-only display
+      unit: mm
+      var: LADAO[193]
+      readonly: true
+      text: Read-only display of the selected plunge roller's spacer thickness used in Z-datum calculation.
+    - id: S22D29
+      name: Roller Face to Root
+      rec: Read-only display
+      range: Read-only display
+      unit: mm
+      var: LADAO[194]
+      readonly: true
+      text: Read-only display of the selected plunge roller's Face-to-Groove thickness.
+    - id: S22D30
+      name: Arbor Length
+      rec: Measure installed arbor overhang
+      range: Real number
+      unit: mm
+      var: LADAO[195]
+      text: Overhang length of the installed wheel arbor; updating after arbor change helps recalculate Z dressing datum.
+    - id: S22D31
+      name: Arbor Spacer Thk
+      rec: Measure arbor spacer thickness
+      range: Real number
+      unit: mm
+      var: LADAO[196]
+      text: Total thickness of spacers mounted between the arbor shoulder and the grinding wheel.
+    - id: S22D32
+      name: Wheel Thickness
+      rec: Measure effective wheel width
+      range: Real number
+      unit: mm
+      var: LADAO[197]
+      text: Effective axial width of the grinding wheel used for plunge forming dressing.
+    - id: S22D33
+      name: Roller Dir
+      rec: Forward
+      range: 0 = Forward, 1 = Reverse
+      var: $R[295]
+      text: Selects plunge forming roller rotation direction.
+    - id: S22D34
+      name: Dwell Time
+      rec: 3 ~ 5 s
+      range: 0 ~ 80
+      unit: s
+      var: WHEEL[19]
+      text: Spark-out dwell duration at full plunge depth during roller forming dressing.
+    - id: S22D35
+      name: Init Touch.Y
+      rec: Auto-calculated
+      range: Read-only display
+      unit: mm
+      var: WHEEL[15]
+      readonly: true
+      text: Estimated initial Y contact coordinate between wheel and forming roller.
+    - id: S22D36
+      name: Curr Touch.Y
+      rec: None
+      range: Real number
+      unit: mm
+      var: WHEEL[11]
+      text: Live Y-axis contact height updated as dressing progresses.
+    - id: S22D37
+      name: Roller Dia
+      rec: Measured value
+      range: 0 ~ 500
+      unit: mm
+      var: LADAO[127]
+      readonly: true
+      text: Forming roller diameter used for surface speed to RPM conversion.
+    - id: S22D38
+      name: Roller Line Spd
+      rec: 10 ~ 30
+      range: 0 ~ 60
+      unit: m/s
+      var: WHEEL[2]
+      text: Nominal surface speed of the plunge forming roller.
+    - id: S22D39
+      name: Roller RPM
+      rec: Auto-updated
+      range: '>= 0'
+      unit: rpm
+      var: WHEEL[20]
+      readonly: true
+      text: Target roller RPM automatically computed from surface speed and diameter.

@@ -1,0 +1,21 @@
+title: Helical Flute Grinding Guide
+head1: Machine Function Guide
+refs: '[Helical Flute Grinding Parameters](section_12.html) · [Helical Flute Process Parameters](section_19.html) · [Grinding
+  & Measurement Data Tables](section_26.html)'
+blocks:
+- img:
+    src: grind_helical.png
+    h: 280
+- h3: Helical Flute & Helical Relief Workflow
+  body:
+  - steps:
+    - t: On [Helical Flute Grinding Parameters](section_12.html), set **Thread Dir** (Right-Hand / Left-Hand), **Work Starts**,
+        **Std Lead**, **Start/End Flute**, and **Workhead Center X**.
+    - t: Set **Lead Mode** and **Index Mode** to **Measured** only after completing helical probing on [Auto Tool-Setting](section_25.html);
+        otherwise keep **Standard**.
+    - t: Confirm **Grind Pos A / B**, **Helix Comp A / B**, **Dress-Grind Diff Angle**, and optional **Inclined Feed / Side
+        Feed**.
+    - t: For tap-style relief backing, turn **Helical Relief** On and set flute count, straight/helical flute type, helix
+        angle, **Relief Ratio**, and **Relief Amt**.
+    - t: Perform manual touch-off for tooth 1 **Start Angle C**, **Work Start Z**, and **Init Contact Y**, verify **First
+        Batch Part**, configure bottom/side tabs in [Helical Process](section_19.html), and run.

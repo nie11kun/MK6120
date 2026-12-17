@@ -1,0 +1,95 @@
+language: chs
+book: 用户手册
+header:
+- '机床型号: MK6120'
+- '机床名称: 数控拉刀磨床'
+- '软件版本: MK6120'
+parts:
+- title: HMI界面参数定义
+  entries:
+  - ref: section_1.html
+    title: 欢迎页、导航与机床信息
+  - ref: section_2.html
+    title: 磨削设定界面
+  - ref: section_3.html
+    title: 工件参数界面
+  - ref: section_4.html
+    title: 前角磨削参数
+  - ref: section_5.html
+    title: 齿背磨削参数
+  - ref: section_6.html
+    title: 平刃后角磨削参数
+  - ref: section_7.html
+    title: 通磨磨削参数
+  - ref: section_8.html
+    title: 铲背磨削参数
+  - ref: section_9.html
+    title: 齿端平面磨削参数
+  - ref: section_10.html
+    title: 吸铁台面磨削参数
+  - ref: section_11.html
+    title: 内圆加工参数
+  - ref: section_12.html
+    title: 螺旋槽磨削参数
+  - ref: section_13.html
+    title: 前角工艺参数
+  - ref: section_14.html
+    title: 齿背工艺参数
+  - ref: section_15.html
+    title: 平刃后角工艺参数
+  - ref: section_16.html
+    title: 通磨工艺参数
+  - ref: section_17.html
+    title: 铲背工艺参数
+  - ref: section_18.html
+    title: 齿端平面/吸铁台面/内圆工艺参数
+  - ref: section_19.html
+    title: 螺旋槽工艺参数
+  - ref: section_20.html
+    title: 砂轮修整主界面
+  - ref: section_21.html
+    title: 滚轮插补修整参数
+  - ref: section_22.html
+    title: 滚轮滚压修整参数
+  - ref: section_23.html
+    title: 金刚笔修整参数
+  - ref: section_24.html
+    title: 修整历史记录界面
+  - ref: section_25.html
+    title: 自动对刀与测头校准界面
+  - ref: section_26.html
+    title: 磨削与测量数据表界面
+  - ref: section_27.html
+    title: 磨削基准与基准校准界面
+  - ref: section_28.html
+    title: 参数备份与恢复界面
+  - ref: section_29.html
+    title: 机床配置界面
+- title: 机床功能介绍
+  entries:
+  - ref: section_30.html
+    title: 砂轮修整总览与通用流程
+  - ref: section_31.html
+    title: 滚轮插补修整与滚压修整操作指南
+  - ref: section_32.html
+    title: 金刚笔与自定义齿形修整操作指南
+  - ref: section_33.html
+    title: 基准校准与测头校准操作指南
+  - ref: section_34.html
+    title: 自动对刀与手动对刀操作指南
+  - ref: section_35.html
+    title: 拉刀磨削总览与通用安全流程
+  - ref: section_36.html
+    title: 前角与齿背磨削操作指南
+  - ref: section_37.html
+    title: 后角与铲背磨削操作指南
+  - ref: section_38.html
+    title: 通磨与齿端平面磨削操作指南
+  - ref: section_39.html
+    title: 吸铁台面与内圆加工操作指南
+  - ref: section_40.html
+    title: 螺旋槽磨削操作指南
+  - ref: section_41.html
+    title: 参数备份与恢复操作指南
+  - ref: section_42.html
+    title: 机床配置管理说明

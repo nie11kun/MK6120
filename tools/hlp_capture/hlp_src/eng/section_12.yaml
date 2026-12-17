@@ -1,0 +1,243 @@
+title: Helical Flute Grinding Parameters
+head1: HMI Parameter Definitions
+refs: '[Helical Flute Process Parameters](section_19.html) · [Helical Flute Grinding Guide](section_40.html)'
+blocks:
+- img:
+    src: grind_helical.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S12D1
+      name: Inclined Feed
+      rec: Usually No; Yes for deep inclined slot entry
+      range: 0 = No, 1 = Yes
+      var: TECHNOLOGY[312]
+      text: Enables or disables inclined feed entry along the specified helix flank angle.
+    - id: S12D2
+      name: Lead Mode
+      rec: Standard for regular jobs
+      range: 0 = Standard, 1 = Measured
+      var: TECHNOLOGY[302]
+      ac: 4
+      text: Selects Standard theoretical lead or Measured probed lead per start.
+    - id: S12D3
+      name: Index Mode
+      rec: Select per actual measurement setup
+      range: 0 = Standard, 1 = Measured
+      var: LADAO[509]
+      ac: 4
+      text: 'Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute
+        positions.'
+    - id: S12D4
+      name: Side Feed
+      rec: Z Dir (standard for helical flute)
+      range: 0 = Z Dir, 1 = X Dir
+      var: LADAO[511]
+      ac: 4
+      text: Selects side infeed axis for helical flute grinding (Z Dir or X Dir).
+    - id: S12D5
+      name: Axial Taper.Y / Head Center.X
+      rec: Per probe measurement
+      range: X-axis travel range (mm)
+      var: LADAO[517], LADAO[258]
+      text: 'Machine X-axis coordinate of the workhead rotation centerline.
+
+        Teachable from current position.'
+    - id: S12D6
+      name: Helix Hand
+      rec: Set per drawing
+      range: 0 = Right, 1 = Left
+      var: INI[1]
+      ac: 4
+      text: Selects right-hand or left-hand helix direction for helical flutes.
+    - id: S12D7
+      name: Starts
+      rec: Set to actual number of flutes / starts
+      range: 0 ~ 50
+      var: WORK[1]
+      ac: 4
+      text: Number of starts/flutes (up to 50) for helical or indexed broach grinding.
+    - id: S12D8
+      name: Std Helix Lead
+      rec: Set per drawing
+      range: '>= 0 (mm)'
+      var: INI[5]
+      ac: 4
+      text: Nominal theoretical helical lead/pitch value.
+    - id: S12D9
+      name: Work Start.Z
+      rec: Per actual setup
+      range: Z-axis travel range (mm)
+      var: TECHNOLOGY[242]
+      ac: 4
+      text: 'Z-axis start position for helical flute grinding.
+
+        Teachable from current Z position.'
+    - id: S12D10
+      name: Init Touch.Y
+      rec: Determined by touch-off
+      range: Y-axis travel range (mm)
+      var: TECHNOLOGY[247]
+      ac: 4
+      text: 'Initial Y-axis workpiece contact coordinate determined by tool-setting.
+
+        Teachable from current position.'
+    - id: S12D11
+      name: Start Angle.C
+      rec: '0'
+      range: 0 ~ 360 (°)
+      var: TOOL_SET[5]
+      ac: 4
+      text: 'Initial C-axis indexing angle at machining start.
+
+        Teachable from current C coordinate.'
+    - id: S12D12
+      name: Grind Pos.A
+      rec: Determined by process
+      range: Angle value (°)
+      unit: °
+      var: TECHNOLOGY[244]
+      text: 'A-axis angle during helical flute grinding.
+
+        Teachable from current position.'
+    - id: S12D13
+      name: Grind Pos.B
+      rec: Determined by process
+      range: Angle value (°)
+      unit: °
+      var: TECHNOLOGY[245]
+      text: 'B-axis angle during helical flute grinding.
+
+        Teachable from current position.'
+    - id: S12D14
+      name: Safe Lift.Y
+      rec: 5 ~ 10
+      range: '>= 0 (mm)'
+      var: TECHNOLOGY[249]
+      ac: 4
+      text: Safe Y-axis retract distance during machining cycles.
+    - id: S12D15
+      name: Inclined Angle
+      rec: Match wheel geometry and flute rake angle
+      range: Real number
+      unit: °
+      var: TECHNOLOGY[313]
+      text: Inclination angle used for inclined infeed moves in helical flute grinding.
+    - id: S12D16
+      name: Start Offset.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: TECHNOLOGY[285]
+      text: Manual fine Z-axis offset adjustment for relief/backing.
+    - id: S12D17
+      name: Start Offset.Y / Start Offset.X
+      rec: '0'
+      range: mm
+      unit: mm
+      var: TECHNOLOGY[246], LADAO[516]
+      text: Manual fine Y-axis offset adjustment for relief/backing.
+    - id: S12D18
+      name: Start Comp.Z / End Comp.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[507], TECHNOLOGY[243]
+      text: Z-axis end stroke extension compensation.
+    - id: S12D19
+      name: Helix Comp.A
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: TECHNOLOGY[284]
+      text: A-axis angular compensation applied to the calculated helix tilt.
+    - id: S12D20
+      name: Helix Comp.B
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: TECHNOLOGY[303]
+      text: B-axis angular compensation applied to the calculated helix tilt.
+    - id: S12D21
+      name: Dress-Grind dA
+      rec: Determined by dressing setup
+      range: Angle value (°)
+      unit: °
+      var: LADAO[298]
+      text: Angular difference compensation between the dressed wheel angle and the grinding angle.
+    - id: S12D22
+      name: Helical Back-off
+      rec: Per workpiece
+      range: 0 = OFF, 1 = ON
+      var: SCREW_TAP[1]
+      ac: 4
+      text: 'Enables or disables helical relief-backing grinding. Off: continuous helical flute grinding; On: synchronized
+        radial relief stroke.'
+    - id: S12D23
+      name: Flutes
+      rec: Set per drawing
+      range: '>= 0 (integer)'
+      var: SCREW_TAP[2]
+      ac: 4
+      text: Total number of circumferential flutes on the tap/helical workpiece.
+    - id: S12D24
+      name: Flute Type
+      rec: Per workpiece
+      range: 0 = Straight, 1 = Helical
+      var: SCREW_TAP[3]
+      ac: 4
+      text: Selects Straight Flute (0) or Helical Flute (1) relief-backing geometry.
+    - id: S12D25
+      name: Flute Hand
+      rec: Per workpiece
+      range: 0 = Right, 1 = Left
+      var: SCREW_TAP[4]
+      ac: 4
+      text: Defines whether helical flute grinding follows a right-hand or left-hand helix.
+    - id: S12D26
+      name: Flute Helix Ang
+      rec: Determined by calculation
+      range: 0 ~ 90 (°)
+      unit: °
+      var: SCREW_TAP[5]
+      ac: 4
+      text: Helix angle of the helical flutes.
+    - id: S12D27
+      name: Back-off Ratio
+      rec: Set per tap / helical relief ratio
+      range: '>= 0'
+      var: SCREW_TAP[15]
+      ac: 4
+      text: Proportional cam ratio linking relief-backing stroke to C-axis rotation during helical relief grinding.
+    - id: S12D28
+      name: Back-off Amt
+      rec: Set per process drawing
+      range: '>= 0'
+      unit: mm
+      var: SCREW_TAP[16]
+      ac: 4
+      text: Radial relief-backing stroke amount per flute during helical relief grinding.
+    - id: S12D29
+      name: Curr Touch.Y
+      rec: Updated in real time
+      range: mm (read-only)
+      var: TECHNOLOGY[248]
+      ac: 4
+      readonly: true
+      text: Live active Y-axis grinding position.
+    - id: S12D30
+      name: Curr Touch.Z / Curr Touch.X
+      rec: Updated in real time
+      range: mm (read-only)
+      var: TECHNOLOGY[311], LADAO[512]
+      ac: 4
+      readonly: true
+      text: Live active Z/X-axis grinding position.
+    - id: S12D31
+      name: <-
+      rec: Per grinding stage
+      range: 0 = 1st Work, 1 = Not 1st
+      var: TOOL_SET[58]
+      ac: 4
+      text: Indicates whether the current workpiece is the first part of a production batch.

@@ -1,0 +1,335 @@
+title: 磨削基准与基准校准界面
+head1: HMI界面参数定义
+refs: '[自动对刀与测头校准界面](section_25.html) · [基准校准与测头校准操作指南](section_33.html)'
+blocks:
+- img:
+    src: datum_data.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S27D1
+      name: 砂轮一-基准.X
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[371]
+      text: 当B轴处于0°位置时，砂轮一中心点相对于头架旋转中心的X轴位置。由基准校准程序自动修正。
+    - id: S27D2
+      name: 砂轮一-基准.Y
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[372]
+      text: 当B轴处于0°位置时，砂轮一中心点相对于头架旋转中心的Y轴位置。
+    - id: S27D3
+      name: 砂轮一-基准.Z
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[373]
+      text: 当B轴处于0°位置时，砂轮一中心点相对于头架旋转中心的Z轴位置。
+    - id: S27D4
+      name: 砂轮二-基准.X
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[374]
+      text: 当B轴处于0°位置时，砂轮二中心点相对于头架旋转中心的X轴位置。
+    - id: S27D5
+      name: 砂轮二-基准.Y
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[375]
+      text: 当B轴处于0°位置时，砂轮二中心点相对于头架旋转中心的Y轴位置。
+    - id: S27D6
+      name: 砂轮二-基准.Z
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[376]
+      text: 当B轴处于0°位置时，砂轮二中心点相对于头架旋转中心的Z轴位置。
+    - id: S27D7
+      name: 砂轮一-基准.X
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[377]
+      text: 当B轴偏转至90°时，砂轮一相对于头架中心的X轴物理位置。
+    - id: S27D8
+      name: 砂轮一-基准.Y
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[378]
+      text: 当B轴偏转至90°时，砂轮一相对于头架中心的Y轴物理位置。
+    - id: S27D9
+      name: 砂轮一-基准.Z
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[379]
+      text: 当B轴偏转至90°时，砂轮一相对于头架中心的Z轴物理位置。
+    - id: S27D10
+      name: 砂轮二-基准.X
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[380]
+      text: 当B轴偏转至-90°时，砂轮二相对于头架中心的X轴物理位置。
+    - id: S27D11
+      name: 砂轮二-基准.Y
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[381]
+      text: 当B轴偏转至-90°时，砂轮二相对于头架中心的Y轴物理位置。
+    - id: S27D12
+      name: 砂轮二-基准.Z
+      rec: 系统计算
+      range: 坐标值 (mm)
+      var: LADAO[382]
+      text: 当B轴偏转至-90°时，砂轮二相对于头架中心的Z轴物理位置。
+    - id: S27D13
+      name: 径向距离
+      rec: 系统计算
+      range: '> 0 (mm)'
+      var: LADAO[383]
+      text: 测头球心与砂轮一工作外圆面在径向方向上的物理偏差量。用于测量循环中砂轮切入位的自动转换。
+    - id: S27D14
+      name: 轴向距离
+      rec: 系统计算
+      range: '> 0 (mm)'
+      var: LADAO[384]
+      text: 测头球心与砂轮一端面在轴向轴（Z轴）方向上的物理间距。
+    - id: S27D15
+      name: 垂直距离
+      rec: 系统计算
+      range: '> 0 (mm)'
+      var: LADAO[385]
+      text: 测头球心与砂轮一相对垂直平面的高度差。
+    - id: S27D16
+      name: 径向距离
+      rec: 系统计算
+      range: '> 0 (mm)'
+      var: LADAO[392]
+      text: 测头球心与砂轮二工作面在径向方向上的物理间距。
+    - id: S27D17
+      name: 轴向距离
+      rec: 系统计算
+      range: '> 0 (mm)'
+      var: LADAO[393]
+      text: 测头球心与砂轮二端面在轴向轴（Z轴）方向上的物理偏移。
+    - id: S27D18
+      name: 垂直距离
+      rec: 系统计算
+      range: '> 0 (mm)'
+      var: LADAO[394]
+      text: 测头球心与砂轮二相对垂直平面的高度差。
+    - id: S27D19
+      name: 磨杆长度
+      rec: 实测标称值
+      range: '> 0 (mm)'
+      var: LADAO[314]
+      text: 砂轮一校准用标准磨杆的有效长度。需确保磨杆1长于磨杆2。
+    - id: S27D20
+      name: 磨杆直径
+      rec: 实测标称值
+      range: '> 0 (mm)'
+      var: LADAO[315]
+      text: 基准磨杆的精确直径。
+    - id: S27D21
+      name: B0_A0_向前接触.X
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[361]
+      text: 在B轴0°、A轴0°姿态下，砂轮一向前逼近磨杆触发的X轴物理位置。
+    - id: S27D22
+      name: B0_A0_向左接触.Z
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[316]
+      text: 在B轴0°、A轴0°姿态下，砂轮一向左探测触发的Z轴位置。
+    - id: S27D23
+      name: B0_A0_向下接触.Y
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[317]
+      text: 在B轴0°、A轴0°姿态下，砂轮一向下探测触发的Y轴位置。
+    - id: S27D24
+      name: B0_A90_向左接触.Z
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[318]
+      text: 在B轴0°、A轴90°姿态下，砂轮一轴向探测触发位。
+    - id: S27D25
+      name: B0_A90_向下接触.Y
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[319]
+      text: 在B轴0°、A轴90°姿态下，砂轮一径向探测触发位。
+    - id: S27D26
+      name: 磨杆长0-基准长度
+      rec: 只读
+      range: 计算结果 (mm)
+      var: LADAO[326]
+      readonly: true
+      text: 自动计算出的砂轮一在磨杆长度为零时的等效基准长度。
+    - id: S27D27
+      name: 磨杆距回转中心偏移
+      rec: 只读
+      range: 计算结果 (mm)
+      var: LADAO[327]
+      readonly: true
+      text: 由校准周期拟合出的磨杆轴线相对于机床主轴回转中心的安装偏差。
+    - id: S27D28
+      name: 磨杆长度
+      rec: 实测标称值
+      range: '> 0 (mm)'
+      var: LADAO[328]
+      text: 砂轮二校准用基准磨杆长度。
+    - id: S27D29
+      name: 磨杆直径
+      rec: 实测标称值
+      range: '> 0 (mm)'
+      var: LADAO[329]
+      text: 砂轮二基准磨杆直径。
+    - id: S27D30
+      name: B0_A0_向前接触.X
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[362]
+      text: 砂轮二在B轴0°姿态下的向前向接触探测位。
+    - id: S27D31
+      name: B180_A0_向左接触.Z
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[330]
+      text: 砂轮二在B轴180°姿态下的轴向接触探测位。
+    - id: S27D32
+      name: B180_A0_向下接触.Y
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[331]
+      text: 砂轮二在B轴180°姿态下的径向接触探测位。
+    - id: S27D33
+      name: B180_A90_向左接触.Z
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[332]
+      text: 砂轮二在B轴180°和A轴90°复合姿态下的轴向探测结果。
+    - id: S27D34
+      name: B180_A90_向下接触.Y
+      rec: 试切/实测
+      range: 坐标值 (mm)
+      var: LADAO[333]
+      text: 砂轮二在B轴180°和A轴90°复合姿态下的径向探测结果。
+    - id: S27D35
+      name: 磨杆长0-基准长度
+      rec: 只读
+      range: 计算结果 (mm)
+      var: LADAO[340]
+      readonly: true
+      text: 自动计算出的砂轮二关键几何基准。
+    - id: S27D36
+      name: 磨杆距回转中心偏移
+      rec: 只读
+      range: 计算结果 (mm)
+      var: LADAO[341]
+      readonly: true
+      text: 砂轮二校准获得的安装偏心量。
+    - id: S27D37
+      name: 角度1
+      rec: '> 0°'
+      range: 角度值
+      var: LADAO[344]
+      text: 执行测头校准时，A轴旋转到的第一个参考相位。用于拟合测头球心轨迹。
+    - id: S27D38
+      name: 角度2
+      rec: 大于角度1
+      range: 角度值
+      var: LADAO[345]
+      text: 执行测头校准时，A轴旋转到的第二个参考相位。
+    - id: S27D39
+      name: 测头总长
+      rec: 标称值
+      range: '> 0 (mm)'
+      var: LADAO[342]
+      text: 测头1从接口端面到球体前端的物理总长度（包含测球半径）。
+    - id: S27D40
+      name: 测头半径
+      rec: 标称值
+      range: '> 0 (mm)'
+      var: LADAO[343]
+      text: 测头1触点测球的标称半径。
+    - id: S27D41
+      name: B0_A角度1_向前接触.X
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[366]
+      text: 在B0和角度1状态下，测头1接触基准面时的X轴反馈坐标。
+    - id: S27D42
+      name: B0_A角度1_向右接触.Z
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[346]
+      text: 测头1在标定位的Z轴探测坐标。
+    - id: S27D43
+      name: B0_A角度1_向下接触.Y
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[347]
+      text: 测头1在标定位的Y轴探测坐标。
+    - id: S27D44
+      name: 测头总长
+      rec: 标称值
+      range: '> 0 (mm)'
+      var: LADAO[352]
+      text: 测头2的标称物理长度。
+    - id: S27D45
+      name: 测头半径
+      rec: 标称值
+      range: '> 0 (mm)'
+      var: LADAO[353]
+      text: 测头2测球标称半径。
+    - id: S27D46
+      name: B0_A角度1_向右接触.Z
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[354]
+      text: 测头2在第一测量角度下的Z轴探测位。
+    - id: S27D47
+      name: B0_A角度1_向下接触.Y
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[355]
+      text: 测头2在第一测量角度下的Y轴探测位。
+    - id: S27D48
+      name: B0_A角度2_向右接触.Z
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[356]
+      text: 测头2在第二测量角度下的Z轴探测位。
+    - id: S27D49
+      name: B0_A角度2_向下接触.Y
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[357]
+      text: 测头2在第二测量角度下的Y轴探测位。
+    - id: S27D50
+      name: A0-测杆垂直夹角
+      rec: 只读
+      range: 计算结果 (°)
+      var: LADAO[358]
+      readonly: true
+      text: 当A轴为0°时，测杆中心线与垂直方向的实际安装夹角。由标定程序计算。
+    - id: S27D51
+      name: 测杆长0-基准长度
+      rec: 只读
+      range: 计算结果 (mm)
+      var: LADAO[359]
+      readonly: true
+      text: 测头系统在测针长度为0时的几何投影基准。
+    - id: S27D52
+      name: 测杆距回转中心偏移
+      rec: 只读
+      range: 计算结果 (mm)
+      var: LADAO[360]
+      readonly: true
+      text: 测头探测中心轴线相对于机床回转中心的水平偏移距离。
+    - id: S27D53
+      name: 基准校准
+      rec: 1 (是)
+      range: 0 = 否，1 = 是
+      var: LADAO[313]
+      text: 控制系统是否在当前数据基础上执行全局相对位置更新计算。开启后将同步刷新磨削基准数据。

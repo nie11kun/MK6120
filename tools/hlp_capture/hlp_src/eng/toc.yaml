@@ -1,0 +1,95 @@
+language: eng
+book: User Guide
+header:
+- 'Machine Model: MK6120'
+- 'Machine Name: CNC Broach Grinder'
+- 'Software Version: MK6120'
+parts:
+- title: HMI Parameter Definitions
+  entries:
+  - ref: section_1.html
+    title: Welcome, Navigation & Machine Info
+  - ref: section_2.html
+    title: Grinding Setup
+  - ref: section_3.html
+    title: Workpiece Parameters
+  - ref: section_4.html
+    title: Rake Face Grinding Parameters
+  - ref: section_5.html
+    title: Tooth Back Grinding Parameters
+  - ref: section_6.html
+    title: Flat-Blade Relief Grinding Parameters
+  - ref: section_7.html
+    title: Through-Grinding Parameters
+  - ref: section_8.html
+    title: Relief-Backing Grinding Parameters
+  - ref: section_9.html
+    title: Tooth-End Face Grinding Parameters
+  - ref: section_10.html
+    title: Magnetic Chuck Surface Grinding Parameters
+  - ref: section_11.html
+    title: Internal Grinding Parameters
+  - ref: section_12.html
+    title: Helical Flute Grinding Parameters
+  - ref: section_13.html
+    title: Rake Face Process Parameters
+  - ref: section_14.html
+    title: Tooth Back Process Parameters
+  - ref: section_15.html
+    title: Relief Face Process Parameters
+  - ref: section_16.html
+    title: Through-Grinding Process Parameters
+  - ref: section_17.html
+    title: Relief-Backing Process Parameters
+  - ref: section_18.html
+    title: End-Face / Chuck / ID Process Parameters
+  - ref: section_19.html
+    title: Helical Flute Process Parameters
+  - ref: section_20.html
+    title: Wheel Dressing Main Screen
+  - ref: section_21.html
+    title: Roller Interpolation Dressing Parameters
+  - ref: section_22.html
+    title: Roller Plunge Forming Dressing Parameters
+  - ref: section_23.html
+    title: Diamond Point Dressing Parameters
+  - ref: section_24.html
+    title: Dressing History Log
+  - ref: section_25.html
+    title: Auto Tool-Setting & Probe Calibration
+  - ref: section_26.html
+    title: Grinding & Measurement Data Tables
+  - ref: section_27.html
+    title: Grinding Datum & Reference Calibration
+  - ref: section_28.html
+    title: Parameter Backup & Restore Screen
+  - ref: section_29.html
+    title: Machine Configuration Screen
+- title: Machine Function Guide
+  entries:
+  - ref: section_30.html
+    title: Wheel Dressing Overview & General Workflow
+  - ref: section_31.html
+    title: Roller Interpolation & Plunge Dressing Guide
+  - ref: section_32.html
+    title: Diamond Dressing & Custom Profile Guide
+  - ref: section_33.html
+    title: Datum & Probe Calibration Guide
+  - ref: section_34.html
+    title: Auto & Manual Tool-Setting Guide
+  - ref: section_35.html
+    title: Broach Grinding Overview & Safety Workflow
+  - ref: section_36.html
+    title: Rake Face & Tooth Back Grinding Guide
+  - ref: section_37.html
+    title: Relief Face & Relief-Backing Grinding Guide
+  - ref: section_38.html
+    title: Through-Grinding & Tooth-End Face Guide
+  - ref: section_39.html
+    title: Magnetic Chuck & ID Grinding Guide
+  - ref: section_40.html
+    title: Helical Flute Grinding Guide
+  - ref: section_41.html
+    title: Parameter Backup & Restore Guide
+  - ref: section_42.html
+    title: Machine Configuration Management

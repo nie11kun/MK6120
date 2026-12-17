@@ -1,0 +1,202 @@
+title: Flat-Blade Relief Grinding Parameters
+head1: HMI Parameter Definitions
+refs: '[Relief Face Process Parameters](section_15.html) · [Relief Face & Relief-Backing Grinding Guide](section_37.html)'
+blocks:
+- img:
+    src: grind_relief.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S6D1
+      name: 1st Tooth Start.Z
+      rec: Per actual workpiece
+      range: Z-axis travel range
+      var: LADAO[52]
+      text: 'Z-axis start position where the wheel contacts the first tooth relief face.
+
+        Teachable from current position.'
+    - id: S6D2
+      name: 1st Tooth Start.Y
+      rec: Per actual workpiece
+      range: Y-axis travel range
+      var: TECHNOLOGY[234]
+      text: 'Initial Y-axis contact coordinate at tooth 1 relief face.
+
+        Teachable from current position.'
+    - id: S6D3
+      name: Grind Start.X
+      rec: Per actual workpiece
+      range: X-axis travel range
+      var: LADAO[53]
+      text: 'X-axis stroke start coordinate for relief grinding (+X side, fully clear of workpiece).
+
+        Teachable from current position.'
+    - id: S6D4
+      name: Grind End.X
+      rec: Per actual workpiece
+      range: X-axis travel range
+      var: LADAO[54]
+      text: 'X-axis stroke end coordinate for relief grinding (-X side, fully clear of workpiece).
+
+        Teachable; hidden in round broach mode.'
+    - id: S6D5
+      name: Grind Pos.A
+      rec: Set per relief angle and dressed wheel profile
+      range: Angle value (°)
+      unit: °
+      var: LADAO[49]
+      text: 'A-axis angle during relief grinding (auto-calculated in round broach mode).
+
+        Teachable from current position.'
+    - id: S6D6
+      name: Grind Pos.B
+      rec: Per actual setup
+      range: Angle value (°)
+      unit: °
+      var: LADAO[50]
+      text: 'B-axis angle during relief grinding (typically 0° for flat broaches).
+
+        Teachable from current position.'
+    - id: S6D7
+      name: Safe Lift.Y
+      rec: Greater than tooth height
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[51]
+      text: Safe Y-axis clearance above tooth tips when indexing between teeth.
+    - id: S6D8
+      name: Work Setup Ang.C
+      rec: '0'
+      range: 0 ~ 360°
+      unit: °
+      var: TECHNOLOGY[296]
+      text: 'Workhead C-axis mounting/start angle.
+
+        Active in round broach mode or on machines equipped with a rotary cradle.'
+    - id: S6D9
+      name: Start Offset.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[248]
+      text: Fine Z-axis start offset for position adjustment.
+    - id: S6D10
+      name: Start Offset.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[209]
+      text: Fine Y-axis start offset for position adjustment.
+    - id: S6D11
+      name: Axial Offs Ang.Y
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[134]
+      text: Y-X taper angle for slanted teeth across workpiece width (Y rises with X). Positive if X end Y > X start Y.
+    - id: S6D12
+      name: Comp Angle.X
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[135]
+      text: Axial X-axis compensation angle across teeth (positive shifts toward +X along tooth progression, negative toward
+        -X).
+    - id: S6D13
+      name: Comp Angle.Z
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: TECH_ADDED[68]
+      text: Z-X skewness compensation angle across the tooth face width (positive if wheel shifts toward -Z from start X to
+        end X).
+    - id: S6D14
+      name: Pitch Mode
+      rec: Standard
+      range: 0 = Measured, 1 = Standard
+      var: LADAO[97]
+      text: 'Pitch mode:
+
+        Standard: uniform nominal tooth pitch.
+
+        Measured: actual per-tooth pitch from auto probing.'
+    - id: S6D15
+      name: Rise Mode
+      rec: 2 (Standard)
+      range: 0 = Relief Meas, 1 = Rake Meas, 2 = Standard
+      var: LADAO[404]
+      text: 'Tooth-rise source mode for relief grinding:
+
+        0 Relief Meas: calculate rise from measured relief crest heights.
+
+        1 Rake Meas: calculate rise from measured rake root heights.
+
+        2 Standard: use nominal tooth-rise values.'
+    - id: S6D16
+      name: New Wheel Calib
+      rec: 'Off'
+      range: 0 = OFF, 1 = ON
+      var: TECH_ADDED[58]
+      text: Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.
+    - id: S6D17
+      name: Mark 1st Init.Z
+      rec: None
+      range: Read-only
+      var: TECH_ADDED[59]
+      readonly: true
+      text: Marked initial Z contact coordinate for tooth 1.
+    - id: S6D18
+      name: Mark 1st Init.Y
+      rec: None
+      range: Read-only
+      var: TECH_ADDED[60]
+      readonly: true
+      text: Marked initial Y contact coordinate for tooth 1.
+    - id: S6D19
+      name: Marked Wheel Dia / Marked Wheel Thk
+      rec: None
+      range: Read-only
+      var: TECH_ADDED[78]
+      text: Current effective grinding wheel diameter stored by the controller.
+    - id: S6D20
+      name: Start.Z/Y
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Automatically calculates start Z/Y coordinates from measurement and wheel data and writes them to tooth-1 start.
+    - id: S6D21
+      name: Start-Tip.Z
+      rec: Auto-calculated
+      range: mm
+      var: PROCESS[19]
+      text: Horizontal distance (Z) from relief wheel tip to dressing origin for auto start calculation.
+    - id: S6D22
+      name: Start-Tip.Y
+      rec: Auto-calculated
+      range: mm
+      var: PROCESS[20]
+      text: Vertical distance (Y) from relief wheel tip to dressing origin for auto start calculation.
+    - id: S6D23
+      name: Wheel Width Comp
+      rec: Per actual cylindrical wheel wall width
+      range: mm
+      var: PROCESS[23]
+      text: Wheel width compensation used for thickness-direction auto start position calculation.
+    - id: S6D24
+      name: Curr.Wheel Dia (Thickness)
+      rec: Keep synchronized with actual measured wheel diameter
+      range: '> 0'
+      unit: mm
+      var: PROCESS[22]
+      text: Current wheel diameter reference used for thickness-direction dressing and compensation calculations.
+    - id: S6D25
+      name: Start.X
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Automatically calculates and writes the X-axis grinding start position from measurement data.
+    - id: S6D26
+      name: Wheel Offs.X
+      rec: Auto-calculated
+      range: mm
+      var: PROCESS[21]
+      text: X-axis wheel datum offset for relief grinding start calculation.

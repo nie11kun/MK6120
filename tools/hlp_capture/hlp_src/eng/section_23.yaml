@@ -1,0 +1,117 @@
+title: Diamond Point Dressing Parameters
+head1: HMI Parameter Definitions
+refs: '[Wheel Dressing Main Screen](section_20.html) · [Diamond Dressing & Custom Profile Guide](section_32.html)'
+blocks:
+- img:
+    src: dress_diamond.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S23D1
+      name: Dress Pos.X
+      rec: Measured
+      range: Real number
+      var: LADAO[221]
+      text: Wheel 1 X-axis reference position during diamond point dressing.
+    - id: S23D2
+      name: Dress Datum.Y
+      rec: Measured
+      range: Read-only display
+      var: LADAO[222]
+      readonly: true
+      text: Wheel 1 Y-axis datum coordinate for diamond point dressing.
+    - id: S23D3
+      name: Dress Datum.Z
+      rec: Measured
+      range: Real number
+      var: LADAO[223]
+      text: Wheel 1 Z-axis datum coordinate for diamond point dressing.
+    - id: S23D4
+      name: Dress Pos.A
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[224]
+      text: Wheel 1 A-axis angle during diamond point dressing.
+    - id: S23D5
+      name: Dress Pos.B
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[225]
+      text: Wheel 1 B-axis angle during diamond point dressing.
+    - id: S23D6
+      name: Dress Pos.X
+      rec: Measured
+      range: Real number
+      var: LADAO[226]
+      text: Wheel 2 X-axis reference position during diamond point dressing.
+    - id: S23D7
+      name: Dress Datum.Y
+      rec: Measured
+      range: Read-only display
+      var: LADAO[227]
+      readonly: true
+      text: Wheel 2 Y-axis datum coordinate for diamond point dressing.
+    - id: S23D8
+      name: Dress Datum.Z
+      rec: Measured
+      range: Real number
+      var: LADAO[228]
+      text: Wheel 2 Z-axis datum coordinate for diamond point dressing.
+    - id: S23D9
+      name: Dress Pos.A
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[229]
+      text: Wheel 2 A-axis angle during diamond point dressing.
+    - id: S23D10
+      name: Dress Pos.B
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[230]
+      text: Wheel 2 B-axis angle during diamond point dressing.
+    - id: S23D11
+      name: Wheel Touch Roller.Y
+      rec: Enter or teach after manual touch-off
+      range: Within Y-axis travel
+      unit: mm
+      var: LADAO[233]
+      text: Actual trial touch Y coordinate entered before calculating the thickness-direction Y datum.
+    - id: S23D12
+      name: Actual Wheel Thk
+      rec: Measure current wheel thickness and enter
+      range: '> 0'
+      unit: mm
+      var: LADAO[234]
+      text: Measured current wheel thickness entered with the touch-off Y position to calibrate the thickness-direction dressing
+        datum.
+    - id: S23D13
+      name: Wheel Touch Roller.Y
+      rec: Enter or teach after manual touch-off
+      range: Within Y-axis travel
+      unit: mm
+      var: LADAO[231]
+      text: Actual trial touch Y coordinate entered before calculating the diameter-direction Y datum.
+    - id: S23D14
+      name: Actual Wheel Dia
+      rec: Measure current wheel OD and enter
+      range: '> 0'
+      unit: mm
+      var: LADAO[232]
+      text: Measured current wheel OD entered together with the diameter touch-off Y position to back-calculate the diameter
+        Y dressing datum.
+    - id: S23D15
+      name: Init Touch.Y
+      rec: Auto-calculated
+      range: Read-only display
+      unit: mm
+      var: WHEEL[13]
+      readonly: true
+      text: Estimated initial Y contact coordinate between diamond dresser and wheel.
+    - id: S23D16
+      name: Curr Touch.Y
+      rec: Updated in real time
+      range: Real number
+      unit: mm
+      var: WHEEL[11]
+      text: Final Y-axis contact height where the diamond dresser stops after dressing.

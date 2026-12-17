@@ -1,0 +1,23 @@
+title: Diamond Dressing & Custom Profile Guide
+head1: Machine Function Guide
+refs: '[Diamond Point Dressing Parameters](section_23.html) · [Wheel Dressing Main Screen](section_20.html) · [Dressing History
+  Log](section_24.html)'
+blocks:
+- h3: Diamond Dresser Datum Calculation
+  body:
+  - p: '[Diamond Point Dressing Parameters](section_23.html) supports both Diameter and Thickness dressing with direct datum
+      back-calculation from measured wheel size.'
+  - steps:
+    - t: Select Wheel 1 or Wheel 2 coordinates and confirm **Dress Pos X / A / B** and **Dress Datum Z**.
+    - t: '**Diameter Datum Back-Calculation**: Jog Y to lightly touch the wheel OD against the diamond tip and measure current
+        wheel diameter; enter **Wheel-Roller Y (Diameter Datum)** and **Actual Wheel Dia**, then trigger calculation to update
+        the diameter dressing Y datum.'
+    - t: '**Thickness Datum Back-Calculation**: Touch the diamond against the side face, measure actual wheel width, enter
+        **Wheel-Roller Y (Thickness Datum)** and **Actual Wheel Width**, and trigger calculation.'
+- h3: Custom Profile Programs & History Restore
+  body:
+  - steps:
+    - t: Store custom profile geometry files under Internal storage, USB, or CF card.
+    - t: Select **Prog Path**, **Prog Dir**, **Prog Name**, and **Tooth Height** in [Wheel Dressing Main Screen](section_20.html).
+    - t: Open [Dressing History Log](section_24.html) to browse the last 50 dressing profiles; enter **Restore Line Set**
+        and confirm to recall archived profile and arbor dimensions.

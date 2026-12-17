@@ -1,0 +1,154 @@
+title: 工件参数界面
+head1: HMI界面参数定义
+refs: '[磨削设定界面](section_2.html) · [拉刀磨削总览与通用安全流程](section_35.html)'
+blocks:
+- img:
+    src: workpiece.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S3D1
+      name: 总齿数
+      rec: 根据表格中定义的各组齿数自动累加
+      range: 正整数(由各组齿数自动累加)
+      var: RING[2]
+      readonly: true
+      text: "工件拉刀的总齿数\n\n                    由各组齿数自动累加计算"
+    - id: S3D2
+      name: 需加工齿数
+      rec: 自动计算
+      range: 正整数(自动计算)
+      var: LADAO[390]
+      readonly: true
+      text: 根据起始磨削齿和终止磨削齿自动计算得出的需要加工的齿数
+    - id: S3D3
+      name: 已加工齿数
+      rec: 自动计算
+      range: 只读
+      var: LADAO[391]
+      readonly: true
+      text: "当前已经加工完成的齿数\n\n                    加工过程中自动累加"
+    - id: S3D4
+      name: 全长齿升量
+      rec: 自动计算
+      range: 自动计算(mm)
+      unit: mm
+      var: LADAO[73]
+      readonly: true
+      text: "工件全长的齿升量总和\n\n                    由各组齿数乘以对应齿升量自动累加计算"
+    - id: S3D5
+      name: 全长齿距
+      rec: 自动计算
+      range: 自动计算(mm)
+      unit: mm
+      var: LADAO[370]
+      readonly: true
+      text: "工件全长的齿距总和\n\n                    由各组齿数乘以对应齿距自动累加计算"
+    - id: S3D6
+      name: 起始磨削齿
+      rec: 新工件1，返修工件已加工齿数+1
+      range: 1~总齿数
+      var: RING[3]
+      text: "设置从第几个齿开始磨削\n\n                    不能大于终止磨削齿"
+    - id: S3D7
+      name: 终止磨削齿
+      rec: 总齿数
+      range: 起始磨削齿~总齿数
+      var: RING[4]
+      text: "设置磨削到第几个齿结束\n\n                    不能小于起始磨削齿，不能大于总齿数"
+    - id: S3D8
+      name: 起始磨削槽
+      rec: 新工件1，返修工件已加工槽数+1
+      range: 1~槽数
+      var: LADAO[260]
+      text: "圆拉刀模式下设置从第几个槽开始磨削\n\n                    仅在圆拉刀模式下有效"
+    - id: S3D9
+      name: 终止磨削槽
+      rec: 槽数
+      range: 起始磨削槽~槽数
+      var: LADAO[261]
+      text: "圆拉刀模式下设置磨削到第几个槽结束\n\n                    仅在圆拉刀模式下有效"
+    - id: S3D10
+      name: 需加工槽数
+      rec: 自动计算
+      range: 只读(自动计算)
+      var: LADAO[388]
+      text: 圆拉刀模式下根据起始/终止磨削槽自动计算的需加工槽数
+    - id: S3D11
+      name: 已加工槽数
+      rec: 自动计算
+      range: 只读
+      var: LADAO[389]
+      text: 圆拉刀模式下当前已加工完成的槽数
+    - id: S3D12
+      name: 前角角度
+      rec: 根据工件图纸确定
+      range: 0~90度
+      unit: °
+      var: LADAO[31]
+      text: 工件齿形前角齿面和垂直方向的夹角
+    - id: S3D13
+      name: 齿背角度
+      rec: 根据工件图纸确定
+      range: 0~90度
+      unit: °
+      var: LADAO[32]
+      text: 工件齿背齿面和水平方向的夹角
+    - id: S3D14
+      name: 后角角度
+      rec: 根据工件图纸确定
+      range: 0~90度
+      unit: °
+      var: LADAO[34]
+      text: 工件齿顶后角齿面和水平方向的夹角
+    - id: S3D15
+      name: 齿厚
+      rec: 根据工件图纸确定
+      range: mm
+      unit: mm
+      var: LADAO[33]
+      text: 工件齿背的厚度参数
+    - id: S3D16
+      name: 齿深
+      rec: 根据工件图纸确定
+      range: mm
+      unit: mm
+      var: LADAO[36]
+      text: 工件的齿高(齿深)参数
+    - id: S3D17
+      name: 圆拉刀外径
+      rec: 根据工件图纸确定
+      range: '>= 0（mm(大于0)）'
+      var: LADAO[262]
+      text: "圆拉刀的外径尺寸\n\n                    仅在圆拉刀模式下有效"
+    - id: S3D18
+      name: 槽数
+      rec: 根据工件图纸确定
+      range: 0 ~ 50（正整数(大于0)）
+      var: LADAO[259]
+      text: "圆拉刀的槽数\n\n                    仅在圆拉刀模式下有效"
+    - id: S3D19
+      name: 磨削顺序 / 分度模式
+      rec: 从前往后
+      range: 0 = 从前往后，1 = 从后往前；1 = 头架正向，-1 = 头架负向
+      var: LADAO[471], LADAO[510]
+      text: "加工计数方向选择\n\n                    从前往后：递增计数方向加工，从前面的齿往后加工\n\n                    从后往前：递减计数方向加工，从后面的齿往前加工"
+    - id: S3D20
+      name: 拉刀每组齿数（第1~10组）
+      rec: 根据工件图纸确定
+      range: 0~(正整数)，最多10组
+      var: RING[12], RING[22], RING[32], RING[42], LADAO[101], LADAO[102], LADAO[103], LADAO[104], LADAO[105], LADAO[106]
+      text: "设置每一组的齿数\n\n                    最多支持10组齿数设置\n\n                    总齿数为各组齿数之和"
+    - id: S3D21
+      name: 拉刀每组齿升量（第1~10组）
+      rec: 根据工件图纸确定
+      range: mm
+      var: LADAO[8], LADAO[9], LADAO[10], LADAO[11], LADAO[107], LADAO[108], LADAO[109], LADAO[110], LADAO[111], LADAO[112]
+      text: "设置每一组的齿升量(Y方向)\n\n                    全长齿升量由各组齿数乘以对应齿升量累加"
+    - id: S3D22
+      name: 拉刀每组齿距（第1~10组）
+      rec: 根据工件图纸确定
+      range: mm
+      var: LADAO[302], LADAO[303], LADAO[304], LADAO[305], LADAO[306], LADAO[307], LADAO[308], LADAO[309], LADAO[310], LADAO[311]
+      text: "设置每一组的齿距(Z方向)\n\n                    全长齿距由各组齿数乘以对应齿距累加"

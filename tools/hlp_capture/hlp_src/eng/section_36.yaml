@@ -1,0 +1,23 @@
+title: Rake Face & Tooth Back Grinding Guide
+head1: Machine Function Guide
+refs: '[Rake Face Grinding Parameters](section_4.html) · [Tooth Back Grinding Parameters](section_5.html) · [Rake Face Process
+  Parameters](section_13.html) · [Tooth Back Process Parameters](section_14.html)'
+blocks:
+- h3: Rake Face Grinding (Bottom, Side & Back-Side Relief)
+  body:
+  - steps:
+    - t: Confirm **Grind Pos A / B** and **Work Mount C** on [Rake Face Grinding Parameters](section_4.html). Enable **CNC
+        Interp** only when scanning flat-broach profiles by contour program.
+    - t: Select **Pitch Mode** (Measured recommended after probing), **Tooth Rise**, and **Rise Setting** (Sync Rise / BtmOnly
+        / TopOnly).
+    - t: Use the auto-start calculation keys with **Tip-to-Wheel Offset Z / Y** and **Wheel Datum Shift X** to compute Tooth-1
+        Start positions, then refine **Start Offset Z / Y** after trial passes.
+    - t: Optionally enable **Back-Side Relief** (incompatible with **Inclined Feed**) to finish adjacent tooth backs during
+        batch rake side grinding; set **Tooth Width Comp** carefully.
+- h3: Tooth Back Grinding
+  body:
+  - steps:
+    - t: Set **Start X / End X**, **Grind Pos A / B**, and **Tooth1 Start Z / Y** on [Tooth Back Grinding Parameters](section_5.html).
+    - t: Configure **Inclined Feed** and **Inclined Angle** if plunging diagonally along the back slope.
+    - t: Monitor **Diff to Rake Y** on [Tooth Back Process Parameters](section_14.html) to keep back height aligned with rake
+        root datum.

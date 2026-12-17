@@ -1,0 +1,351 @@
+title: Auto Tool-Setting & Probe Calibration
+head1: HMI Parameter Definitions
+refs: '[Grinding & Measurement Data Tables](section_26.html) · [Datum & Probe Calibration Guide](section_33.html) · [Auto
+  & Manual Tool-Setting Guide](section_34.html)'
+blocks:
+- img:
+    src: auto_meas.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S25D1
+      name: Curr Meas Tooth
+      rec: Read-only display
+      range: 1 ~ Total Teeth
+      var: LADAO[28]
+      readonly: true
+      text: Live display of the tooth/flute index currently being measured.
+    - id: S25D2
+      name: 1st Meas.X
+      rec: Measured and taught
+      range: X-axis travel limit
+      var: LADAO[21]
+      text: Initial X-axis position for probing tooth 1, aligned safely with the first tooth gap.
+    - id: S25D3
+      name: 1st Meas.Y
+      rec: Measured and taught
+      range: Y-axis travel limit
+      var: LADAO[26]
+      text: Y-axis start height for probing tooth 1 so the stylus contacts the rake face cleanly.
+    - id: S25D4
+      name: 1st Meas.Z
+      rec: Measured and taught
+      range: Z-axis travel limit
+      var: LADAO[23]
+      text: Z-axis start position for probing tooth 1.
+    - id: S25D5
+      name: 1st Meas.A
+      rec: Determined by indexing pitch
+      range: -360° ~ +360°
+      var: LADAO[24]
+      text: A-axis angle during automatic tooth probing to align the stylus with the flute.
+    - id: S25D6
+      name: 1st Meas.B
+      rec: Per tooth profile angle
+      range: -360° ~ +360°
+      var: LADAO[25]
+      text: B-axis angle during automatic tooth probing.
+    - id: S25D7
+      name: 1st Meas.C
+      rec: Measured and taught
+      range: -360° ~ +360°
+      var: INI[88]
+      text: Applicable in round broach mode only; defines the starting C-axis indexing angle for probing tooth 1.
+    - id: S25D8
+      name: Probe Radius
+      rec: Nominal value
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[37]
+      text: Nominal ball radius of the active auto-probing stylus.
+    - id: S25D9
+      name: Probe Length
+      rec: Nominal value
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[239]
+      text: Total stylus assembly length from mounting flange to stylus ball center; key geometric constant for coordinate
+        mapping.
+    - id: S25D10
+      name: Safe Lift.Y
+      rec: 1.0 ~ 5.0 mm
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[22]
+      text: Safe Y-axis retract clearance between teeth during auto probing to avoid collisions.
+    - id: S25D11
+      name: Touch Retract
+      rec: 0.5 ~ 2.0 mm
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[132]
+      text: Reverse retract distance after initial probe trigger before slow precision second touch.
+    - id: S25D12
+      name: Meas Rake Offs.Z
+      rec: '0'
+      range: '>= 0 (± 50.0 mm)'
+      unit: mm
+      var: LADAO[131]
+      text: Z-axis approach offset relative to nominal rake face coordinate during auto probing.
+    - id: S25D13
+      name: Meas Root Offs.Z
+      rec: Set per part drawing
+      range: '>= 0 (± 100.0 mm)'
+      unit: mm
+      var: LADAO[29]
+      text: Z-axis offset from the rake contact point to the tooth root bottom probing target.
+    - id: S25D14
+      name: Meas Top Offs.Z
+      rec: Set per part drawing
+      range: ± 100.0 mm
+      unit: mm
+      var: LADAO[30]
+      text: Z-axis offset from the rake contact point to the tooth crest top probing target.
+    - id: S25D15
+      name: Last Back Offs.Z
+      rec: '0'
+      range: '>= 0 (± 50.0 mm)'
+      unit: mm
+      var: LADAO[184]
+      text: Z-axis offset applied specifically when probing the root/back of the final tooth or finishing teeth.
+    - id: S25D16
+      name: Probe Calib
+      rec: 'No'
+      range: 0 = No, 1 = Yes
+      var: LADAO[481]
+      text: Selects whether to run probe physical position calibration before auto tool-setting. Enable after stylus replacement,
+        reassembly, or suspected probe deflection.
+    - id: S25D17
+      name: Meas. Mode
+      rec: Full Measurement
+      range: 0 = Full, 1 = Rake Only, 2 = Rake+Root, 3 = Rake+Relief, 4 = Rake+Root+Rel
+      var: LADAO[94]
+      text: 'Defines which tooth surfaces are measured during auto probing:
+
+        All: full profile features.
+
+        Rake: rake face only.
+
+        Rake+Bottom / Rake+Relief / Rake+Btm+Rel: combined feature sets.'
+    - id: S25D18
+      name: Meas Teeth
+      rec: All Teeth
+      range: 0 = All Teeth, 1 = 1st Tooth
+      var: LADAO[337]
+      text: Controls whether auto probing measures all teeth along the broach or only tooth 1.
+    - id: S25D19
+      name: Meas 1st Datum / Measure Lead
+      rec: 'No'
+      range: 0 = No, 1 = Yes
+      var: LADAO[466], LADAO[514]
+      text: Enables side datum probing on tooth 1 prior to tooth measurements.
+    - id: S25D20
+      name: Meas Safe.Y / Offset Dist.Z
+      rec: Measured and taught
+      range: '>= 0 (up to Y-axis limit)'
+      var: TOOL_SET[49], LADAO[515]
+      text: Safety Y height during side/axial hard-datum probing transitions.
+    - id: S25D21
+      name: Meas Dir.X
+      rec: Forward
+      range: 1 = Positive, -1 = Negative
+      var: LADAO[336]
+      text: Selects X-axis probing approach direction (+1 positive or -1 negative) for datum detection.
+    - id: S25D22
+      name: Datum X Meas.X
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[467]
+      text: Target X coordinate when probing the tooth side datum point.
+    - id: S25D23
+      name: Datum X Meas.Y
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[468]
+      text: Target Y height when probing the tooth side datum point.
+    - id: S25D24
+      name: Datum X Meas.Z
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[470]
+      text: Target Z depth when probing the tooth side datum point.
+    - id: S25D25
+      name: Meas Angle
+      rec: '0'
+      range: 0 ~ 90°
+      unit: °
+      var: LADAO[490]
+      text: Probing angle for datum groove (0° probes vertical datum directly; nonzero uses standard pin diameter).
+    - id: S25D26
+      name: Gauge Pin Dia
+      rec: Enter per specification
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[491]
+      text: Diameter of the calibration pin placed in the datum groove when Meas Angle is nonzero.
+    - id: S25D27
+      name: Datum Y Meas
+      rec: 'No'
+      range: 0 = No, 1 = Yes
+      var: TOOL_SET[48]
+      text: Enables additional Y-axis datum probing for vertical reference zeroing.
+    - id: S25D28
+      name: Datum Y Meas.X
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[494]
+      text: X-axis reference coordinate when probing the Y datum plane.
+    - id: S25D29
+      name: Datum Y Meas.Y
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[495]
+      text: Y-axis start/reference coordinate when probing the Y datum plane.
+    - id: S25D30
+      name: Datum Y Meas.Z
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[496]
+      text: Z-axis reference depth when probing the Y datum plane.
+    - id: S25D31
+      name: Spline Accuracy
+      rec: Select as needed
+      range: 0 = No, 1 = Index, 2 = Straight
+      var: LADAO[324]
+      text: Optional accuracy inspection for round broaches/splines (Indexing error or OD straightness).
+    - id: S25D32
+      name: Flute Length
+      rec: Set per part drawing
+      range: Positive value (mm)
+      var: LADAO[325]
+      text: Axial Z scan length between the two measuring points during gear/spline accuracy probing.
+    - id: S25D33
+      name: Max Index Err
+      rec: Read-only display
+      range: Measured result display
+      var: LADAO[322]
+      text: Maximum circumferential indexing error measured across all flutes.
+    - id: S25D34
+      name: Max Lead Err
+      rec: Read-only display
+      range: Measured result display
+      var: LADAO[323]
+      text: Maximum flute lead/alignment error measured across tooth length.
+    - id: S25D35
+      name: Max Runout Err
+      rec: Read-only display
+      range: Measured result display
+      var: LADAO[334]
+      text: Measured maximum straightness deviation along the longitudinal scan path.
+    - id: S25D36
+      name: Meas Start.X
+      rec: Measured and taught
+      range: X-axis travel limit
+      var: LADAO[486]
+      text: X-axis start coordinate for dynamic calibration-pin probe calibration.
+    - id: S25D37
+      name: Meas Start.Y
+      rec: Measured and taught
+      range: Y-axis travel limit
+      var: LADAO[487]
+      text: Y-axis start coordinate for dynamic calibration-pin probe calibration.
+    - id: S25D38
+      name: Meas Start.Z
+      rec: Measured and taught
+      range: Z-axis travel limit
+      var: LADAO[488]
+      text: Z-axis start coordinate for dynamic calibration-pin probe calibration.
+    - id: S25D39
+      name: Ref Probe Rad
+      rec: Nominal value
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[485]
+      text: Nominal stylus ball radius of the reference calibration probe.
+    - id: S25D40
+      name: Ref Probe Len
+      rec: Nominal value
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[489]
+      text: Effective length of the reference calibration stylus from flange to ball center.
+    - id: S25D41
+      name: Pivot Datum.X
+      rec: Calculated automatically
+      range: Calculated result display (mm)
+      var: LADAO[482]
+      text: Calibrated X-axis offset of the probe ball center relative to the rotation center.
+    - id: S25D42
+      name: Pivot Datum.Y
+      rec: Calculated automatically
+      range: Calculated result display (mm)
+      var: LADAO[483]
+      text: Calibrated Y-axis offset of the probe ball center relative to the rotation center.
+    - id: S25D43
+      name: Pivot Datum.Z
+      rec: Calculated automatically
+      range: Calculated result display (mm)
+      var: LADAO[484]
+      text: Zero-stylus Z reference length relative to rotation center for dynamic probe length compensation.
+    - id: S25D44
+      name: Virtual Radius
+      rec: Calculated automatically
+      range: Read-only (mm)
+      var: LADAO[476]
+      readonly: true
+      text: Calculated virtual radial offset of the probe ball center relative to the rotation centerline in the XY plane.
+    - id: S25D45
+      name: Stylus Angle
+      rec: Calculated automatically
+      range: Read-only (°)
+      var: LADAO[477]
+      readonly: true
+      text: Angle between physical probe stylus centerline and virtual radial vector for multi-axis A-rotary compensation.
+    - id: S25D46
+      name: Vertical Angle
+      rec: Calculated automatically
+      range: Read-only (°)
+      var: LADAO[478]
+      readonly: true
+      text: Virtual radial reference angle pointing vertically downward during probing.
+    - id: S25D47
+      name: Datum Meas.X
+      rec: Read-only display
+      range: Within X-axis travel
+      unit: mm
+      var: LADAO[469]
+      readonly: true
+      text: Recorded X datum coordinate from auto measurement.
+    - id: S25D48
+      name: Datum Meas.Y
+      rec: Read-only display
+      range: Within Y-axis travel
+      unit: mm
+      var: LADAO[465]
+      readonly: true
+      text: Recorded Y datum coordinate from auto measurement.
+    - id: S25D49
+      name: Datum Meas.Z
+      rec: Read-only display
+      range: Within Z-axis travel
+      unit: mm
+      var: LADAO[464]
+      readonly: true
+      text: Recorded Z datum coordinate from auto measurement.
+    - id: S25D50
+      name: Rake Tip Datum.Y
+      rec: Read-only display
+      range: Within Y-axis travel
+      unit: mm
+      var: LADAO[364]
+      readonly: true
+      text: Calculated or recorded Y-axis datum of the rake tooth tip.
+    - id: S25D51
+      name: Rake Tip Datum.Z
+      rec: Read-only display
+      range: Within Z-axis travel
+      unit: mm
+      var: LADAO[363]
+      readonly: true
+      text: Calculated or recorded Z-axis datum of the rake tooth tip.

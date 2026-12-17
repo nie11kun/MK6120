@@ -1,0 +1,335 @@
+title: Grinding Datum & Reference Calibration
+head1: HMI Parameter Definitions
+refs: '[Auto Tool-Setting & Probe Calibration](section_25.html) · [Datum & Probe Calibration Guide](section_33.html)'
+blocks:
+- img:
+    src: datum_data.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S27D1
+      name: Wheel 1 Datum.X
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[371]
+      text: X-axis datum of Wheel 1 relative to workhead rotation center at B=0°, updated by calibration.
+    - id: S27D2
+      name: Wheel 1 Datum.Y
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[372]
+      text: Y-axis datum of Wheel 1 relative to workhead rotation center at B=0°.
+    - id: S27D3
+      name: Wheel 1 Datum.Z
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[373]
+      text: Z-axis datum of Wheel 1 relative to workhead rotation center at B=0°.
+    - id: S27D4
+      name: Wheel 2 Datum.X
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[374]
+      text: X-axis datum of Wheel 2 relative to workhead rotation center at B=0°.
+    - id: S27D5
+      name: Wheel 2 Datum.Y
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[375]
+      text: Y-axis datum of Wheel 2 relative to workhead rotation center at B=0°.
+    - id: S27D6
+      name: Wheel 2 Datum.Z
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[376]
+      text: Z-axis datum of Wheel 2 relative to workhead rotation center at B=0°.
+    - id: S27D7
+      name: Wheel 1 Datum.X
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[377]
+      text: X-axis datum of Wheel 1 relative to workhead center at B=90°.
+    - id: S27D8
+      name: Wheel 1 Datum.Y
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[378]
+      text: Y-axis datum of Wheel 1 relative to workhead center at B=90°.
+    - id: S27D9
+      name: Wheel 1 Datum.Z
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[379]
+      text: Z-axis datum of Wheel 1 relative to workhead center at B=90°.
+    - id: S27D10
+      name: Wheel 2 Datum.X
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[380]
+      text: X-axis datum of Wheel 2 relative to workhead center at B=-90°.
+    - id: S27D11
+      name: Wheel 2 Datum.Y
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[381]
+      text: Y-axis datum of Wheel 2 relative to workhead center at B=-90°.
+    - id: S27D12
+      name: Wheel 2 Datum.Z
+      rec: Calculated by system
+      range: Coordinate value (mm)
+      var: LADAO[382]
+      text: Z-axis datum of Wheel 2 relative to workhead center at B=-90°.
+    - id: S27D13
+      name: Radial Dist
+      rec: Calculated by system
+      range: '> 0 (mm)'
+      var: LADAO[383]
+      text: Radial distance between Probe 1 ball center and Wheel 1 working OD datum.
+    - id: S27D14
+      name: Axial Dist
+      rec: Calculated by system
+      range: '> 0 (mm)'
+      var: LADAO[384]
+      text: Axial Z distance between probe ball center and Wheel 1 datum face.
+    - id: S27D15
+      name: Vertical Dist
+      rec: Calculated by system
+      range: '> 0 (mm)'
+      var: LADAO[385]
+      text: Vertical height distance between probe ball center and Wheel 1 datum.
+    - id: S27D16
+      name: Radial Dist
+      rec: Calculated by system
+      range: '> 0 (mm)'
+      var: LADAO[392]
+      text: Radial distance between probe ball center and Wheel 2 datum.
+    - id: S27D17
+      name: Axial Dist
+      rec: Calculated by system
+      range: '> 0 (mm)'
+      var: LADAO[393]
+      text: Axial Z distance between probe ball center and Wheel 2 datum face.
+    - id: S27D18
+      name: Vertical Dist
+      rec: Calculated by system
+      range: '> 0 (mm)'
+      var: LADAO[394]
+      text: Vertical height distance between probe ball center and Wheel 2 datum.
+    - id: S27D19
+      name: Arbor Length
+      rec: Measured nominal value
+      range: '> 0 (mm)'
+      var: LADAO[314]
+      text: Length of the calibration datum arbor for Wheel 1 (must be longer than arbor 2).
+    - id: S27D20
+      name: Arbor Dia
+      rec: Measured nominal value
+      range: '> 0 (mm)'
+      var: LADAO[315]
+      text: Precision ground diameter of the calibration datum arbor.
+    - id: S27D21
+      name: B0_A0_FwdTouch.X
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[361]
+      text: Forward X-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.
+    - id: S27D22
+      name: B0_A0_LeftTouch.Z
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[316]
+      text: Leftward Z-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.
+    - id: S27D23
+      name: B0_A0_DownTouch.Y
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[317]
+      text: Downward Y-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=0°.
+    - id: S27D24
+      name: B0_A90_LeftTouch.Z
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[318]
+      text: Leftward Z-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=90°.
+    - id: S27D25
+      name: B0_A90_DownTouch.Y
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[319]
+      text: Downward Y-axis touch coordinate of Wheel 1 on the datum arbor at B=0°, A=90°.
+    - id: S27D26
+      name: Arbor L=0 Ref Len
+      rec: Read-only display
+      range: Calculated result (mm)
+      var: LADAO[326]
+      readonly: true
+      text: Calculated zero-arbor equivalent datum length for Wheel 1.
+    - id: S27D27
+      name: Arbor-Pivot Offs
+      rec: Read-only display
+      range: Calculated result (mm)
+      var: LADAO[327]
+      readonly: true
+      text: Calculated eccentricity offset of the calibration arbor relative to the workhead center.
+    - id: S27D28
+      name: Arbor Length
+      rec: Measured nominal value
+      range: '> 0 (mm)'
+      var: LADAO[328]
+      text: Length of the calibration datum arbor for Wheel 2.
+    - id: S27D29
+      name: Arbor Dia
+      rec: Measured nominal value
+      range: '> 0 (mm)'
+      var: LADAO[329]
+      text: Diameter of the calibration datum arbor for Wheel 2.
+    - id: S27D30
+      name: B0_A0_FwdTouch.X
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[362]
+      text: Forward X touch coordinate of Wheel 2 at B=0°, A=0°.
+    - id: S27D31
+      name: B180_A0_LeftTouch.Z
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[330]
+      text: Leftward Z touch coordinate of Wheel 2 at B=180°, A=0°.
+    - id: S27D32
+      name: B180_A0_DownTouch.Y
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[331]
+      text: Downward Y touch coordinate of Wheel 2 at B=180°, A=0°.
+    - id: S27D33
+      name: B180_A90_LeftTouch.Z
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[332]
+      text: Leftward Z touch coordinate of Wheel 2 at B=180°, A=90°.
+    - id: S27D34
+      name: B180_A90_DownTouch.Y
+      rec: Trial cut / measured
+      range: Coordinate value (mm)
+      var: LADAO[333]
+      text: Downward Y touch coordinate of Wheel 2 at B=180°, A=90°.
+    - id: S27D35
+      name: Arbor L=0 Ref Len
+      rec: Read-only display
+      range: Calculated result (mm)
+      var: LADAO[340]
+      readonly: true
+      text: Calculated zero-arbor equivalent datum length for Wheel 2.
+    - id: S27D36
+      name: Arbor-Pivot Offs
+      rec: Read-only display
+      range: Calculated result (mm)
+      var: LADAO[341]
+      readonly: true
+      text: Calculated eccentricity offset of Wheel 2 calibration arbor relative to the workhead center.
+    - id: S27D37
+      name: Angle 1
+      rec: '> 0°'
+      range: Angle value
+      var: LADAO[344]
+      text: First A-axis calibration angle (must be > 0°) used to calibrate the probe ball trajectory.
+    - id: S27D38
+      name: Angle 2
+      rec: Greater than Angle 1
+      range: Angle value
+      var: LADAO[345]
+      text: Second A-axis calibration angle (must be greater than Angle 1).
+    - id: S27D39
+      name: Probe Total Len
+      rec: Nominal value
+      range: '> 0 (mm)'
+      var: LADAO[342]
+      text: Total physical length of Probe 1 from flange face to tip.
+    - id: S27D40
+      name: Probe Radius
+      rec: Nominal value
+      range: '> 0 (mm)'
+      var: LADAO[343]
+      text: Nominal stylus ball radius of Probe 1.
+    - id: S27D41
+      name: B0_A1_FwdTouch.X
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[366]
+      text: X-axis contact coordinate recorded by Probe 1 at B0° and Angle 1.
+    - id: S27D42
+      name: B0_A1_RightTouch.Z
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[346]
+      text: Z-axis contact coordinate of Probe 1 at the calibration angle.
+    - id: S27D43
+      name: B0_A1_DownTouch.Y
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[347]
+      text: Y-axis contact coordinate of Probe 1 at the calibration angle.
+    - id: S27D44
+      name: Probe Total Len
+      rec: Nominal value
+      range: '> 0 (mm)'
+      var: LADAO[352]
+      text: Nominal physical length of Probe 2.
+    - id: S27D45
+      name: Probe Radius
+      rec: Nominal value
+      range: '> 0 (mm)'
+      var: LADAO[353]
+      text: Nominal stylus ball radius of Probe 2.
+    - id: S27D46
+      name: B0_A1_RightTouch.Z
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[354]
+      text: Z-axis contact coordinate of Probe 2 at Angle 1.
+    - id: S27D47
+      name: B0_A1_DownTouch.Y
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[355]
+      text: Y-axis contact coordinate of Probe 2 at Angle 1.
+    - id: S27D48
+      name: B0_A2_RightTouch.Z
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[356]
+      text: Z-axis contact coordinate of Probe 2 at Angle 2.
+    - id: S27D49
+      name: B0_A2_DownTouch.Y
+      rec: Measured and taught
+      range: Coordinate value
+      var: LADAO[357]
+      text: Y-axis contact coordinate of Probe 2 at Angle 2.
+    - id: S27D50
+      name: A0-Probe Vert Ang
+      rec: Read-only display
+      range: Calculated result (°)
+      var: LADAO[358]
+      readonly: true
+      text: Angle between probe stylus centerline and vertical axis when A=0°, computed by datum calibration.
+    - id: S27D51
+      name: Probe L=0 Ref Len
+      rec: Read-only display
+      range: Calculated result (mm)
+      var: LADAO[359]
+      readonly: true
+      text: Zero-stylus axial Z calibration reference of the probe assembly.
+    - id: S27D52
+      name: Probe-Pivot Offs
+      rec: Read-only display
+      range: Calculated result (mm)
+      var: LADAO[360]
+      readonly: true
+      text: Offset of the probe centerline relative to the rotation axis centerline.
+    - id: S27D53
+      name: Datum Calib
+      rec: 1 (Yes)
+      range: 0 = No, 1 = Yes
+      var: LADAO[313]
+      text: Triggers global relative datum recalculation between wheels, workhead, and probes when set to Yes.

@@ -1,0 +1,91 @@
+title: Grinding Setup
+head1: HMI Parameter Definitions
+refs: '[Broach Grinding Overview & Safety Workflow](section_35.html) · [Workpiece Parameters](section_3.html)'
+blocks:
+- img:
+    src: grind_setup.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S2D1
+      name: Retract Pos.X
+      rec: Retract near the positive X limit
+      range: X-axis travel range
+      var: LADAO[13]
+      text: 'X-axis park/retract position after machining.
+
+        Teachable from current X position.'
+    - id: S2D2
+      name: Retract Pos.Y
+      rec: Move upward near the positive Y limit
+      range: Y-axis travel range
+      var: INI[24]
+      text: 'Y-axis park/retract position after machining.
+
+        Teachable from current Y position.'
+    - id: S2D3
+      name: Retract Pos.Z
+      rec: Move near middle Z travel
+      range: Z-axis travel range
+      var: LADAO[472]
+      text: 'Z-axis park/retract position after machining.
+
+        Teachable from current Z position.'
+    - id: S2D4
+      name: Head Safe.C
+      rec: Convenient angle for loading/unloading
+      range: 0 ~ 360°
+      var: INI[28]
+      ac: 4
+      text: 'Safe C-axis park angle moved to at program end (round broach / rotary cradle only).
+
+        Teachable from current position.'
+    - id: S2D5
+      name: Broach Type
+      rec: Select per workpiece type
+      range: 0 = Flat Broach, 1 = Round Broach
+      var: LADAO[220]
+      text: Selects Flat Broach or Round Broach (C-axis indexing, OD, flute count enabled).
+    - id: S2D6
+      name: Process Select
+      rec: Select per process requirement
+      range: 0 = Rake Face, 1 = Through, 2 = Relief, 3 = Back-off, 4 = Tooth Back, 5 = Tooth End, 6 = Mag Chuck, 7 = ID Grind
+      var: LADAO[38]
+      text: Selects the active grinding operation and switches grinding/process screens accordingly.
+    - id: S2D7
+      name: Grind Mode
+      rec: Select per production demand
+      range: 0 = Single, 1 = Batch
+      var: INI[27]
+      text: 'Single Piece: for first-article setup or rework; resumes from the last active contact position.
+
+        Batch Prod: for series production; always starts from the programmed initial workpiece contact.'
+    - id: S2D8
+      name: Grind Dir
+      rec: Per workpiece mounting orientation
+      range: 1 = Left->Right, -1 = Right->Left
+      var: LADAO[99]
+      text: 'Machining feed direction along workpiece: Left to Right (+Z) or Right to Left (-Z).'
+    - id: S2D9
+      name: Spindle Load
+      rec: Read-only display
+      range: 0 ~ 150
+      unit: '%'
+      text: Live display of grinding spindle load percentage to monitor cutting force and touch-off contact.
+    - id: S2D10
+      name: Spindle RPM
+      rec: Read-only display
+      range: Read live by controller
+      unit: rpm
+      var: $R[299]
+      readonly: true
+      text: Live read-only display of actual grinding wheel spindle speed (rpm).
+    - id: S2D11
+      name: Dresser RPM
+      rec: Read-only display
+      range: Read live by controller
+      unit: rpm
+      var: $R[297]
+      readonly: true
+      text: Live read-only display of actual diamond dressing roller speed (rpm).

@@ -1,2 +1,13 @@
 *.bak
 .DS_Store
+tools/vm_bridge/out/
+tools/vm_bridge/packages/
+tools/vm_bridge/heartbeat.json
+tools/vm_bridge/cmd.json
+tools/vm_bridge/cmd.json.tmp
+tools/vm_bridge/resp_*.json
+tools/hlp_capture/raw/
+tools/hlp_capture/out/
+__pycache__/
+*.pyc
+

@@ -1,0 +1,39 @@
+title: Auto & Manual Tool-Setting Guide
+head1: Machine Function Guide
+refs: '[Auto Tool-Setting & Probe Calibration](section_25.html) · [Grinding & Measurement Data Tables](section_26.html) ·
+  [Grinding Setup](section_2.html)'
+blocks:
+- img:
+    src: auto_meas.png
+    h: 280
+- h3: Automatic Probing & Tool-Setting
+  body:
+  - steps:
+    - t: Enter accurate tooth/flute geometry on [Workpiece Parameters](section_3.html) first.
+    - t: Jog the probe to the recommended tooth-1 start gap and teach **Tooth1 Meas X / Y / Z / A / B** (plus **C** for round
+        broaches) on [Auto Tool-Setting & Probe Calibration](section_25.html).
+    - t: Verify **Probe Rad**, **Stylus Len**, **Safe Retract Y**, **Backoff Dist**, and Z probing offsets.
+    - t: Select **Meas Mode** (All / Rake / Rake+Bottom / Rake+Relief / Rake+Btm+Rel) and **Meas Teeth** (All Teeth or First
+        Tooth). For round-broach spline inspection, enable **Gear Acc Meas**.
+    - t: Select AUTO mode, engage the auto-probing trigger switch, and press Cycle Start. Live progress appears in **Curr
+        Meas Tooth**, and results populate [Grinding & Measurement Data Tables](section_26.html).
+- h3: Manual Tool-Setting
+  body:
+  - steps:
+    - t: Select the target **Process Choice** on [Grinding Setup](section_2.html), engage manual tool-setting mode, and start
+        the cycle.
+    - t: Once the prompt **Manual tool-set active, jog to touch** appears, use MPG handwheel carefully to bring the wheel
+        into light spark touch with tooth 1.
+    - t: Retract or confirm to store updated Z/Y/C starting contact coordinates.
+- h3: Tool-Setting Alarms
+  body:
+  - alarm: Auto-Probing Alarm Messages
+    items:
+    - t: '**Y safe height too low, check!** — Probe contacted a tooth crest while indexing along Z. Increase **Safe Retract
+        Y**.'
+    - t: '**Probe cannot enter tooth gap (Y)** — Stylus hit tooth wall entering the gullet. Verify tooth-1 Z position and
+        Z offsets.'
+    - t: '**Probe failed to detect rake face (Z)** / **Probe failed to detect tooth back (Z)** / **Probe failed to detect
+        root (Y)** / **Probe failed to detect relief face (Y)** — Search stroke finished without trigger. Check tooth pitch/depth
+        and I/O probe channel.'
+    - t: '**Probe failed to detect tooth (C)** / **OD runout > limit** — Re-indicate round broach concentricity before re-probing.'

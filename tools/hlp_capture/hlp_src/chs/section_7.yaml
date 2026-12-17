@@ -1,0 +1,277 @@
+title: 通磨磨削参数
+head1: HMI界面参数定义
+refs: '[通磨工艺参数](section_16.html) · [通磨与齿端平面磨削操作指南](section_38.html)'
+blocks:
+- img:
+    src: grind_through.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S7D1
+      name: 通磨起点.Z
+      rec: 根据实际确定
+      range: 机床Z轴行程范围
+      var: LADAO[41]
+      text: '通磨加工在 Z 轴方向的起始位置坐标
+
+        可通过坐标写入键将当前坐标写入'
+    - id: S7D2
+      name: 磨削起始.Y
+      rec: 根据实际确定
+      range: 机床Y轴行程范围
+      var: TECHNOLOGY[235]
+      text: '砂轮与工件表面在 Y 轴方向的初始接触位坐标
+
+        可通过坐标写入键将当前坐标写入'
+    - id: S7D3
+      name: 磨削起点.X
+      rec: 根据实际工件确定
+      range: 机床X轴行程范围
+      var: LADAO[40]
+      text: "通磨/平磨加工在 X 轴方向的起始位置坐标，如果砂轮宽度大于工件宽度，则磨削起点X和磨削终点X可以设置同一数值。\n\n                    可通过坐标写入键将当前坐标写入"
+    - id: S7D4
+      name: 磨削终点.X
+      rec: 根据实际工件确定
+      range: 机床X轴行程范围
+      var: LADAO[212]
+      text: "通磨/平磨加工在 X 轴方向的终点位置坐标，如果砂轮宽度大于工件宽度，则磨削起点X和磨削终点X可以设置同一数值。\n\n                    可通过坐标写入键将当前坐标写入"
+    - id: S7D5
+      name: 磨削位.A
+      rec: '0'
+      range: 角度值(°)
+      unit: °
+      var: LADAO[46]
+      text: '通磨加工时 A 轴的角度位置坐标
+
+        可通过坐标写入键将当前坐标写入'
+    - id: S7D6
+      name: 磨削位.B
+      rec: '90'
+      range: 角度值(°)
+      unit: °
+      var: LADAO[47]
+      text: '通磨加工时 B 轴的角度位置坐标
+
+        可通过坐标写入键将当前坐标写入'
+    - id: S7D7
+      name: 起始角.C
+      rec: '0'
+      range: 0~360°
+      unit: °
+      var: TECHNOLOGY[280]
+      text: 通磨加工开始时 C 轴(头架)的角度位置
+    - id: S7D8
+      name: 工件安装角.C
+      rec: '0'
+      range: 0~360°
+      unit: °
+      var: TECHNOLOGY[295]
+      text: 圆拉刀加工时 C 轴的机械安装参考角度
+    - id: S7D9
+      name: 安全抬高.Y
+      rec: 大于齿高
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[48]
+      text: '磨削循环中分度或退刀时的 Y 轴安全提升高度
+
+        确保砂轮在通磨过程中不碰撞工件'
+    - id: S7D10
+      name: 平移步距.X
+      rec: 根据精度确定
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[213]
+      text: "通磨加工过程中 X 轴方向的单步移动距离\n\n                    如果砂轮宽度小于工件宽度则需要通过设置步距来保证磨削到工件的整个宽度"
+    - id: S7D11
+      name: 起始偏置.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[247]
+      text: '磨削起始位置的Z轴偏置量
+
+        用于微调通磨起始位置'
+    - id: S7D12
+      name: 起始偏置.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[205]
+      text: '磨削起始位置的Y轴偏置量
+
+        用于微调通磨起始位置'
+    - id: S7D13
+      name: 起点补偿.Z
+      rec: '20'
+      range: mm
+      var: LADAO[136]
+      text: 用于在磨削起点外侧一定距离开始加工，设置值和Z轴方向一致。
+    - id: S7D14
+      name: 终点补偿.Z
+      rec: '20'
+      range: mm
+      var: LADAO[96]
+      text: 用于在磨削终点外侧一定距离结束加工，设置值和Z轴方向一致。
+    - id: S7D15
+      name: 轴向补偿.X
+      rec: 根据实际需要
+      range: mm
+      var: LADAO[137]
+      text: 通磨加工过程中 X 轴方向的整体偏移量
+    - id: S7D16
+      name: 轴向补偿系数.X
+      rec: '0'
+      range: 系数(0-1)
+      var: LADAO[312]
+      text: 当砂轮齿槽在x方向有一定偏移时需要设置，系数为1，则x移动轨迹和齿深量设置 1:1。
+    - id: S7D17
+      name: 起始角调整.C
+      rec: '0'
+      range: 角度值(°)
+      unit: °
+      var: LADAO[299]
+      text: C 轴起始位置的微调角度，只适用于圆拉刀
+    - id: S7D18
+      name: 齿距模式
+      rec: 标准
+      range: 0 = 测量，1 = 标准
+      var: LADAO[403]
+      text: 磨削时使用的齿距数据来源模式
+    - id: S7D19
+      name: 磨削类型
+      rec: 根据工件确定
+      range: 0 = 通磨槽，1 = 通磨外圆
+      var: LADAO[282]
+      text: "选择当前的通磨加工类型，只适用于圆拉刀模式\n\n                    通磨槽：磨削拉刀的齿槽，需要进行分度加工齿槽。\n\n                    通磨外圆：磨削拉刀的外圆，加工中头架一直旋转运行。"
+    - id: S7D20
+      name: 磨圆弧
+      rec: 否
+      range: 0 = 否，1 = 是
+      var: LADAO[458]
+      text: 通磨槽过程中是否启用圆弧磨削功能
+    - id: S7D21
+      name: 圆弧类型
+      rec: 根据图纸确定
+      range: 0 = 凸圆弧，1 = 凹圆弧
+      var: LADAO[459]
+      text: 定义要磨削的圆弧几何形状
+    - id: S7D22
+      name: 圆心偏移.Z
+      rec: '0'
+      range: mm
+      var: LADAO[460]
+      text: 圆弧中心相对于工件左端的水平偏移距离
+    - id: S7D23
+      name: 加工长度.Z
+      rec: 根据工艺确定
+      range: '>= 0（mm）'
+      var: LADAO[461]
+      text: 圆弧部分在 Z 轴方向的磨削长度
+    - id: S7D24
+      name: 圆弧半径
+      rec: 根据图纸确定
+      range: '>= 0（mm）'
+      var: LADAO[462]
+      text: 设置需要磨削的圆弧半径值
+    - id: S7D25
+      name: 半径补偿
+      rec: '0'
+      range: mm
+      var: LADAO[463]
+      text: 对圆弧半径进行的微调补偿量
+    - id: S7D26
+      name: 磨削当前.Y
+      rec: 无
+      range: 只读
+      var: GRIND_RESULT[901]
+      readonly: true
+      text: 当前计算出的首齿加工 Y 轴坐标
+    - id: S7D27
+      name: 新砂轮坐标校准
+      rec: 关
+      range: 0 = 关，1 = 开
+      var: TECH_ADDED[18]
+      text: '新砂轮修整后是否自动校准磨削位
+
+        开启后系统将在下次启动磨削程序自动计算并更新磨削起始位置'
+    - id: S7D28
+      name: 标记通磨起点.Z
+      rec: 无
+      range: 只读
+      var: TECH_ADDED[19]
+      readonly: true
+      text: 自动记录的通磨起始 Z 坐标
+    - id: S7D29
+      name: 标记磨削起点.Y
+      rec: 无
+      range: 只读
+      var: TECH_ADDED[20]
+      readonly: true
+      text: 自动记录的通磨起始 Y 坐标
+    - id: S7D30
+      name: 标记砂轮直径
+      rec: 无
+      range: 只读
+      var: TECH_ADDED[38]
+      readonly: true
+      text: 系统中当前记录的砂轮实际直径
+    - id: S7D31
+      name: 起点.Z
+      rec: 无
+      range: 0 = ↩，1 = ↩
+      text: 点击此按钮，将自动计算的 Z 轴坐标填入通磨起点 Z
+    - id: S7D32
+      name: 起点.X
+      rec: 无
+      range: 0 = ↩，1 = ↩
+      text: 点击此按钮，将自动计算的 X 轴坐标填入通磨起点 X
+    - id: S7D33
+      name: 砂轮基准偏移.X
+      rec: 按需输入
+      range: mm
+      var: LADAO[473]
+      text: 通磨自动计算起点 X 时，砂轮偏移自动计算的起点
+    - id: S7D34
+      name: 砂轮基准偏移.X
+      rec: 按需输入
+      range: mm
+      var: LADAO[387]
+      text: 砂轮几何中心相对于头架中心在 X 轴方向的偏移量
+    - id: S7D35
+      name: 起点.Y
+      rec: 无
+      range: 0 = ↩，1 = ↩
+      text: 点击此按钮，将自动计算的 Y 轴坐标填入接触位 Y
+    - id: S7D36
+      name: 砂轮基准偏移.Y
+      rec: 自动计算
+      range: mm
+      var: LADAO[283]
+      text: 通磨自动计算起点 Y 时，砂轮偏移自动计算的起点
+    - id: S7D37
+      name: 全长齿升量
+      rec: 自动计算
+      range: mm
+      var: LADAO[73]
+      text: 工件全长范围内累积的齿升量总和
+    - id: S7D38
+      name: 起点.Z/Y
+      rec: 无
+      range: 0 = ↩，1 = ↩
+      text: '圆拉刀-通磨外圆时有效，根据测量数据和砂轮参数自动计算磨削起始位置(Z和Y)
+
+        将计算结果写入首齿起始位置'
+    - id: S7D39
+      name: 起点到砂轮尖.Z
+      rec: 自动计算
+      range: mm
+      var: LADAO[320]
+      text: "通磨砂轮尖到修整起点的水平距离(Z方向)\n用于自动计算磨削位\n\n                    如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。"
+    - id: S7D40
+      name: 起点到砂轮尖.Y
+      rec: 自动计算
+      range: mm
+      var: LADAO[321]
+      text: "通磨砂轮尖到修整起点的垂直距离(Y方向)\n用于自动计算磨削位\n\n                    如果砂轮尖是一个圆角R，则需要找到圆角两端直线交点处作为基准点计算。"

@@ -1,0 +1,20 @@
+title: Through-Grinding & Tooth-End Face Guide
+head1: Machine Function Guide
+refs: '[Through-Grinding Parameters](section_7.html) · [Tooth-End Face Grinding Parameters](section_9.html) · [Through-Grinding
+  Process Parameters](section_16.html)'
+blocks:
+- h3: Through-Grinding (Slots, Round OD & Contoured Arcs)
+  body:
+  - steps:
+    - t: Select **Grind Type** (Through Flute or Through OD) on [Through-Grinding Parameters](section_7.html) and **Thru Slot
+        Mode** (By Flute or By Rev) on [Through-Grinding Process Parameters](section_16.html).
+    - t: Set **Thru Start Z**, **Grind Start Y**, **Start/End X**, and **Step-Over X** (< effective wheel width).
+    - t: To crown or dish along length, enable **Grind Arc**, choose **Convex/Concave Arc**, and set **Arc Center Offset Z**,
+        **Grind Len Z**, **Arc Radius**, and **Rad Comp**.
+- h3: Tooth-End Face Grinding
+  body:
+  - steps:
+    - t: Choose **Grind Pos** (First Tooth or Last Tooth) on [Tooth-End Face Grinding Parameters](section_9.html); review
+        auto-computed **Last Tooth Std/Meas Comp Z**.
+    - t: Set **Root Start Z**, **Grind Len Z**, and **Step-Over Z**, verify **Diff to First/Last Y** on [End-Face Process](section_18.html),
+        and run.

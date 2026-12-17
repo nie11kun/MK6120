@@ -1,0 +1,273 @@
+title: Roller Interpolation Dressing Parameters
+head1: HMI Parameter Definitions
+refs: '[Wheel Dressing Main Screen](section_20.html) · [Roller Interpolation & Plunge Dressing Guide](section_31.html)'
+blocks:
+- img:
+    src: dress_roller_interp.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S21D1
+      name: Dress Pos.X
+      rec: Measured / determined by touch-off
+      range: Read-only display
+      var: LADAO[5]
+      readonly: true
+      text: Wheel 1 X-axis coordinate during interpolation dressing.
+    - id: S21D2
+      name: Dress Datum.Y
+      rec: Measured
+      range: Read-only display
+      var: DRESSER[3]
+      readonly: true
+      text: Wheel 1 Y-axis datum coordinate for interpolation dressing.
+    - id: S21D3
+      name: Dress Datum.Z
+      rec: Measured
+      range: Read-only display
+      var: DRESSER[22]
+      readonly: true
+      text: Wheel 1 Z-axis datum coordinate for interpolation dressing.
+    - id: S21D4
+      name: Dress Pos.A
+      rec: Confirm via position teach
+      range: Real number
+      var: INI[154]
+      text: Wheel 1 A-axis dressing tilt angle during interpolation dressing.
+    - id: S21D5
+      name: Dress Pos.B
+      rec: Confirm via position teach
+      range: Real number
+      var: LADAO[7]
+      text: Wheel 1 B-axis dressing tilt angle during interpolation dressing.
+    - id: S21D6
+      name: Dress Pos.X
+      rec: Measured
+      range: Read-only display
+      var: LADAO[122]
+      readonly: true
+      text: Wheel 2 X-axis reference coordinate during interpolation dressing.
+    - id: S21D7
+      name: Dress Datum.Y
+      rec: Measured
+      range: Read-only display
+      var: LADAO[128]
+      readonly: true
+      text: Wheel 2 Y-axis datum coordinate for interpolation dressing.
+    - id: S21D8
+      name: Dress Datum.Z
+      rec: Measured
+      range: Read-only display
+      var: LADAO[124]
+      readonly: true
+      text: Wheel 2 Z-axis datum coordinate for interpolation dressing.
+    - id: S21D9
+      name: Dress Pos.A
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[116]
+      text: Wheel 2 A-axis dressing angle during interpolation dressing.
+    - id: S21D10
+      name: Dress Pos.B
+      rec: Teach current coordinate
+      range: Real number
+      var: LADAO[117]
+      text: Wheel 2 B-axis dressing angle during interpolation dressing.
+    - id: S21D11
+      name: Wheel Select
+      rec: Select per active dressing wheel
+      range: 0 = Wheel 1, 1 = Wheel 2
+      var: LADAO[285]
+      text: Selects the active grinding wheel (Wheel 1 or Wheel 2) for interpolation dressing setup.
+    - id: S21D12
+      name: Roller Select
+      rec: Select per physical roller mounting
+      range: 0 = Left-Front, 2 = Right-Front, 3 = Right-Rear
+      var: LADAO[153]
+      text: Selects the active physical interpolation dressing roller station.
+    - id: S21D13
+      name: Dress Datum.X
+      rec: Measured on selected roller
+      range: Real number
+      var: LADAO[155], LADAO[156], LADAO[267], LADAO[272]
+      text: Original X-axis dressing datum coordinate for the selected roller.
+    - id: S21D14
+      name: Dress Datum.Y
+      rec: Measured on selected roller
+      range: Real number
+      var: LADAO[235], LADAO[236], LADAO[268], LADAO[273]
+      text: Reference Y-axis dressing datum coordinate for the selected roller.
+    - id: S21D15
+      name: Face Datum.Z
+      rec: Determined by end-face touch-off
+      range: Real number
+      var: LADAO[198], LADAO[199], LADAO[269], LADAO[274]
+      text: Machine Z coordinate where the roller face aligns with the spindle datum face.
+    - id: S21D16
+      name: Dress Datum.X
+      rec: None
+      range: Real number
+      var: LADAO[286], LADAO[289], LADAO[292], LADAO[295]
+      text: Secondary/Wheel-2 X-axis interpolation dressing datum coordinate.
+    - id: S21D17
+      name: Dress Datum.Y
+      rec: None
+      range: Real number
+      var: LADAO[287], LADAO[290], LADAO[293], LADAO[296]
+      text: Secondary/Wheel-2 Y-axis interpolation dressing datum coordinate.
+    - id: S21D18
+      name: Face Datum.Z
+      rec: None
+      range: Real number
+      var: LADAO[288], LADAO[291], LADAO[294], LADAO[297]
+      text: Secondary/Wheel-2 Z-axis face datum coordinate for interpolation dressing.
+    - id: S21D19
+      name: Dress Datum.X
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[406], LADAO[412], LADAO[418], LADAO[424]
+      text: X-axis contact datum per roller station for Wheel 1 thickness dressing.
+    - id: S21D20
+      name: Dress Datum.Y
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[407], LADAO[413], LADAO[419], LADAO[425]
+      text: Y-axis contact datum per roller station for Wheel 1 thickness dressing.
+    - id: S21D21
+      name: Face Datum.Z
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[408], LADAO[414], LADAO[420], LADAO[426]
+      text: Z-axis thickness-dressing datum recorded when each roller face touches the Wheel 1 spindle datum face.
+    - id: S21D22
+      name: Dress Datum.X
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[409], LADAO[415], LADAO[421], LADAO[427]
+      text: X-axis contact datum per roller station for Wheel 2 thickness dressing.
+    - id: S21D23
+      name: Dress Datum.Y
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[410], LADAO[416], LADAO[422], LADAO[428]
+      text: Y-axis contact datum per roller station for Wheel 2 thickness dressing.
+    - id: S21D24
+      name: Face Datum.Z
+      rec: Teach after touch-off or trial dressing calibration
+      range: Real number
+      var: LADAO[411], LADAO[417], LADAO[423], LADAO[429]
+      text: Z-axis thickness-dressing datum recorded when each roller face touches the Wheel 2 spindle datum face.
+    - id: S21D25
+      name: Arc Radius
+      rec: Measured / certificate value
+      range: 0 ~ 10 mm
+      var: LADAO[263], LADAO[265], LADAO[270], LADAO[275]
+      text: Working corner arc radius of the dressing roller, directly affecting profile accuracy.
+    - id: S21D26
+      name: Roller Dia
+      rec: Measured value
+      range: 0 ~ 500 mm
+      var: LADAO[264], LADAO[266], LADAO[271], LADAO[276]
+      text: Actual outside diameter of the currently selected dressing roller.
+    - id: S21D27
+      name: Roller Spacer Thk
+      rec: Measured value
+      range: '>= 0'
+      var: LADAO[395], LADAO[396], LADAO[397], LADAO[398]
+      text: Spacer thickness mounted on the dressing roller spindle for Z centering calculation.
+    - id: S21D28
+      name: Roller Face to Arc
+      rec: Measured value
+      range: '>= 0'
+      var: LADAO[399], LADAO[400], LADAO[401], LADAO[402]
+      text: Axial distance from the dressing roller side face to its working arc center.
+    - id: S21D29
+      name: Roller Spacer Thk
+      rec: Measured value
+      range: Read-only display
+      unit: mm
+      var: LADAO[187]
+      readonly: true
+      text: Active roller spacer thickness referenced automatically during Z-datum calculation.
+    - id: S21D30
+      name: Roller Face to Arc
+      rec: Measured value
+      range: Read-only display
+      unit: mm
+      var: LADAO[188]
+      readonly: true
+      text: Active roller face-to-arc thickness referenced automatically during Z-datum calculation.
+    - id: S21D31
+      name: Arbor Length
+      rec: Measured value
+      range: Real number
+      unit: mm
+      var: LADAO[189]
+      text: Geometric length of the wheel arbor used for axial Z-position calculations.
+    - id: S21D32
+      name: Arbor Spacer Thk
+      rec: Measured value
+      range: Real number
+      unit: mm
+      var: LADAO[190]
+      text: Thickness of spacers mounted on the wheel arbor.
+    - id: S21D33
+      name: Wheel Thickness
+      rec: Measured value
+      range: Real number
+      unit: mm
+      var: LADAO[191]
+      text: Actual or nominal axial thickness of the installed grinding wheel.
+    - id: S21D34
+      name: Roller Dir
+      rec: Forward
+      range: 0 = Forward, 1 = Reverse
+      var: $R[295]
+      text: Selects dressing roller spindle direction (Forward or Reverse).
+    - id: S21D35
+      name: Arc Radius
+      rec: Per process requirement
+      range: 0 ~ 10
+      unit: mm
+      var: WHEEL[5]
+      readonly: true
+      text: Wheel tip corner radius parameter used by the dressing contour.
+    - id: S21D36
+      name: Init Touch.Y
+      rec: Auto-calculated
+      range: Read-only display
+      unit: mm
+      var: WHEEL[13]
+      readonly: true
+      text: Estimated initial Y contact coordinate between wheel and roller.
+    - id: S21D37
+      name: Curr Touch.Y
+      rec: None (read-only)
+      range: Real number
+      unit: mm
+      var: WHEEL[11]
+      text: Live Y-axis contact position updated continuously during interpolation dressing.
+    - id: S21D38
+      name: Roller Dia
+      rec: Measured value
+      range: 0 ~ 500 mm
+      unit: mm
+      var: WHEEL[1]
+      readonly: true
+      text: Active outside diameter of the selected interpolation dressing roller.
+    - id: S21D39
+      name: Roller Line Spd
+      rec: 15 ~ 40
+      range: 0 ~ 60 m/s
+      unit: m/s
+      var: WHEEL[2]
+      text: Peripheral tangential speed of the dressing roller during operation.
+    - id: S21D40
+      name: Roller RPM
+      rec: Auto-updated
+      range: '>= 0'
+      unit: rpm
+      var: WHEEL[20]
+      readonly: true
+      text: Dressing roller spindle RPM automatically calculated from surface speed and roller diameter.

@@ -1,0 +1,103 @@
+title: Through-Grinding Process Parameters
+head1: HMI Parameter Definitions
+refs: '[Through-Grinding Parameters](section_7.html) · [Through-Grinding & Tooth-End Face Guide](section_38.html)'
+blocks:
+- img:
+    src: proc_through.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S16D1
+      name: Rough
+      rec: Two-Way
+      range: 0 = 1-Way, 1 = 2-Way
+      var: TECH_ADDED[1], TECH_ADDED[11], TECH_ADDED[21], TECH_ADDED[31]
+      readonly: true
+      text: Sets One-Way or Two-Way pass mode for through-grinding stages.
+    - id: S16D2
+      name: Rough
+      rec: Determined by stock allowance
+      range: Positive integer (cycles)
+      var: TECH_ADDED[2], TECH_ADDED[12], TECH_ADDED[22], TECH_ADDED[32]
+      text: Number of passes per stage in through-grinding.
+    - id: S16D3
+      name: Rough
+      rec: 0.01 ~ 0.05
+      range: mm / pass
+      var: TECH_ADDED[3], TECH_ADDED[13], TECH_ADDED[23], TECH_ADDED[33]
+      text: Infeed per pass per stage during through-grinding.
+    - id: S16D4
+      name: Rough
+      rec: Per process control
+      range: mm/min
+      var: TECH_ADDED[4], TECH_ADDED[14], TECH_ADDED[24], TECH_ADDED[34]
+      text: Work feedrate per stage during through-grinding.
+    - id: S16D5
+      name: Rough
+      rec: Per wheel wear
+      range: Positive integer (cycles)
+      var: TECH_ADDED[5], TECH_ADDED[15], TECH_ADDED[25], TECH_ADDED[35]
+      text: Pass interval triggering automatic wheel dressing in through-grinding.
+    - id: S16D6
+      name: Rough
+      rec: Per wheel specification
+      range: '>= 0 (m/s)'
+      var: TECH_ADDED[6], TECH_ADDED[16], TECH_ADDED[26], TECH_ADDED[36]
+      readonly: true
+      text: Wheel peripheral surface speed per stage during through-grinding.
+    - id: S16D7
+      name: Rough
+      rec: Updated in real time
+      range: rpm (read-only)
+      var: TECHNOLOGY[290], TECHNOLOGY[291], TECHNOLOGY[292], TECHNOLOGY[293]
+      ac: 4
+      text: Workhead rotation speed during round broach through-grinding.
+    - id: S16D8
+      name: Rough
+      rec: Per wheel specification
+      range: '>= 0 (rpm)'
+      var: TECH_ADDED[7], TECH_ADDED[17], TECH_ADDED[27], TECH_ADDED[37]
+      readonly: true
+      text: Grinding wheel spindle RPM during through-grinding.
+    - id: S16D9
+      name: Total Ground Amt
+      rec: Updated in real time
+      range: mm (read-only)
+      var: TECH_ADDED[8]
+      readonly: true
+      text: Cumulative infeed stock removed so far during through-grinding.
+    - id: S16D10
+      name: Set Grind Amt
+      rec: Read-only display
+      range: Auto-summed from stage passes × infeed
+      unit: mm
+      var: PROCESS[114]
+      readonly: true
+      text: Total programmed infeed sum for the side-grinding stages.
+    - id: S16D11
+      name: Ground
+      rec: Actual processed count
+      range: Real number
+      unit: teeth
+      var: TECH_ADDED[9]
+      text: Completed tooth/flute counter for through-grinding.
+    - id: S16D12
+      name: Dress Set
+      rec: Per operator experience
+      range: Real number
+      unit: teeth
+      var: TECH_ADDED[10]
+      text: Automatic dressing interval based on completed workpiece/tooth count.
+    - id: S16D13
+      name: Through Mode
+      rec: '0'
+      range: 0 = By Flute, 1 = By Turn
+      var: LADAO[159]
+      text: 'Round broach through-grinding mode: By Flute (indexes flute by flute) or By Rev (continuous rotation).'
+    - id: S16D14
+      name: Spark-out after Dress
+      rec: 'Recommended: Yes after finish dressing'
+      range: 0 = No, 1 = Yes
+      var: LADAO[161]
+      text: Executes one zero-infeed spark-out pass immediately after in-cycle wheel dressing.

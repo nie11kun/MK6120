@@ -1,0 +1,273 @@
+title: 滚轮插补修整参数
+head1: HMI界面参数定义
+refs: '[砂轮修整主界面](section_20.html) · [滚轮插补修整与滚压修整操作指南](section_31.html)'
+blocks:
+- img:
+    src: dress_roller_interp.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S21D1
+      name: 修整位.X
+      rec: 实测/对刀确定
+      range: 只读显示
+      var: LADAO[5]
+      readonly: true
+      text: 砂轮1在进行插补修整时，X 轴所在的机械坐标位置。
+    - id: S21D2
+      name: 修整基准.Y
+      rec: 实测确定
+      range: 只读显示
+      var: DRESSER[3]
+      readonly: true
+      text: 砂轮1插补修整的 Y 轴起始参考基准位坐标。
+    - id: S21D3
+      name: 修整基准.Z
+      rec: 实测确定
+      range: 只读显示
+      var: DRESSER[22]
+      readonly: true
+      text: 砂轮1插补修整的 Z 轴起始参考基准位坐标。
+    - id: S21D4
+      name: 修整位.A
+      rec: 坐标写入确定
+      range: 实数
+      var: INI[154]
+      text: 砂轮1插补修整时 A 轴的角度姿态，用于补偿螺旋角或倾斜度。
+    - id: S21D5
+      name: 修整位.B
+      rec: 坐标写入确定
+      range: 实数
+      var: LADAO[7]
+      text: 砂轮1插补修整时 B 轴的角度姿态。
+    - id: S21D6
+      name: 修整位.X
+      rec: 实测确定
+      range: 只读显示
+      var: LADAO[122]
+      readonly: true
+      text: 砂轮2（通常为厚度方向砂轮）在插补修整时的 X 轴坐标位。
+    - id: S21D7
+      name: 修整基准.Y
+      rec: 实测确定
+      range: 只读显示
+      var: LADAO[128]
+      readonly: true
+      text: 砂轮2插补修整的 Y 轴起始参考基准位坐标。
+    - id: S21D8
+      name: 修整基准.Z
+      rec: 实测确定
+      range: 只读显示
+      var: LADAO[124]
+      readonly: true
+      text: 砂轮2插补修整的 Z 轴起始参考基准位坐标。
+    - id: S21D9
+      name: 修整位.A
+      rec: 坐标写入
+      range: 实数
+      var: LADAO[116]
+      text: 砂轮2插补修整时 A 轴的角度姿态。
+    - id: S21D10
+      name: 修整位.B
+      rec: 坐标写入
+      range: 实数
+      var: LADAO[117]
+      text: 砂轮2插补修整时 B 轴的角度姿态。
+    - id: S21D11
+      name: 砂轮选择
+      rec: 根据实修砂轮选
+      range: 0 = 砂轮一，1 = 砂轮二
+      var: LADAO[285]
+      text: 切换当前进行参数配置或执行动作的砂轮组。
+    - id: S21D12
+      name: 滚轮选择
+      rec: 根据物理配置选
+      range: 0 = 左-前，2 = 右-前，3 = 右-后
+      var: LADAO[153]
+      text: 选择激活使用的修整滚轮物理位置。
+    - id: S21D13
+      name: 修整基准.X
+      rec: 根据选定滚轮实测
+      range: 实数
+      var: LADAO[155], LADAO[156], LADAO[267], LADAO[272]
+      text: 当前选中滚轮在 X 轴方向的修整原始对刀点坐标。
+    - id: S21D14
+      name: 修整基准.Y
+      rec: 根据选定滚轮实测
+      range: 实数
+      var: LADAO[235], LADAO[236], LADAO[268], LADAO[273]
+      text: 当前选中滚轮在 Y 轴方向的修整基准参考坐标。
+    - id: S21D15
+      name: 端面基准.Z
+      rec: 端面碰触确定
+      range: 实数
+      var: LADAO[198], LADAO[199], LADAO[269], LADAO[274]
+      text: 滚轮端面与工件主轴端面重合时的 Z 轴机械坐标值，用于计算轴向修整零位。
+    - id: S21D16
+      name: 修整基准.X
+      rec: 无
+      range: 实数
+      var: LADAO[286], LADAO[289], LADAO[292], LADAO[295]
+      text: 针对特定工况或第二砂轮设定的 X 轴修整位置。
+    - id: S21D17
+      name: 修整基准.Y
+      rec: 无
+      range: 实数
+      var: LADAO[287], LADAO[290], LADAO[293], LADAO[296]
+      text: 针对特定工况或第二砂轮设定的 Y 轴修整位。
+    - id: S21D18
+      name: 端面基准.Z
+      rec: 无
+      range: 实数
+      var: LADAO[288], LADAO[291], LADAO[294], LADAO[297]
+      text: 针对特定工况或第二砂轮设定的 Z 轴端面基准。
+    - id: S21D19
+      name: 修整基准.X
+      rec: 对刀或试切标定后写入
+      range: 实数
+      var: LADAO[406], LADAO[412], LADAO[418], LADAO[424]
+      text: 各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮一时的 X 轴接触基准坐标。
+    - id: S21D20
+      name: 修整基准.Y
+      rec: 对刀或试切标定后写入
+      range: 实数
+      var: LADAO[407], LADAO[413], LADAO[419], LADAO[425]
+      text: 各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮一时的 Y 轴接触基准坐标。
+    - id: S21D21
+      name: 端面基准.Z
+      rec: 对刀或试切标定后写入
+      range: 实数
+      var: LADAO[408], LADAO[414], LADAO[420], LADAO[426]
+      text: 各工位滚轮端面轻触主轴（砂轮一）基准端面时记录的 Z 轴厚度修整零点坐标。
+    - id: S21D22
+      name: 修整基准.X
+      rec: 对刀或试切标定后写入
+      range: 实数
+      var: LADAO[409], LADAO[415], LADAO[421], LADAO[427]
+      text: 各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮二时的 X 轴接触基准坐标。
+    - id: S21D23
+      name: 修整基准.Y
+      rec: 对刀或试切标定后写入
+      range: 实数
+      var: LADAO[410], LADAO[416], LADAO[422], LADAO[428]
+      text: 各工位滚轮（左前/左后/右前/右后）在厚度方向修整砂轮二时的 Y 轴接触基准坐标。
+    - id: S21D24
+      name: 端面基准.Z
+      rec: 对刀或试切标定后写入
+      range: 实数
+      var: LADAO[411], LADAO[417], LADAO[423], LADAO[429]
+      text: 各工位滚轮端面轻触主轴（砂轮二）基准端面时记录的 Z 轴厚度修整零点坐标。
+    - id: S21D25
+      name: 圆弧半径
+      rec: 实测/证书值
+      range: 0 ~ 10 mm
+      var: LADAO[263], LADAO[265], LADAO[270], LADAO[275]
+      text: 修整滚轮工作面的圆弧几何半径，对修整精度有直接影响。
+    - id: S21D26
+      name: 修整轮直径
+      rec: 实测值
+      range: 0 ~ 500 mm
+      var: LADAO[264], LADAO[266], LADAO[271], LADAO[276]
+      text: 当前选中滚轮的实际外径值。
+    - id: S21D27
+      name: 滚轮垫圈厚度
+      rec: 实测值
+      range: '>= 0'
+      var: LADAO[395], LADAO[396], LADAO[397], LADAO[398]
+      text: 安装在滚轮座上的垫圈厚度，用于辅助计算轴向对中心位置。
+    - id: S21D28
+      name: 滚轮端面到圆弧厚度
+      rec: 实测值
+      range: '>= 0'
+      var: LADAO[399], LADAO[400], LADAO[401], LADAO[402]
+      text: 滚轮侧端面到其几何圆弧中心的轴向距离。
+    - id: S21D29
+      name: 滚轮垫圈厚度
+      rec: 实测值
+      range: 只读显示
+      unit: mm
+      var: LADAO[187]
+      readonly: true
+      text: 在进行 Z 轴基准自动计算时引用的全局滚轮垫圈配置参数。
+    - id: S21D30
+      name: 滚轮端面到圆弧厚度
+      rec: 实测值
+      range: 只读显示
+      unit: mm
+      var: LADAO[188]
+      readonly: true
+      text: 在进行 Z 轴基准自动计算时引用的全局端面到圆弧中心参数。
+    - id: S21D31
+      name: 磨杆长度
+      rec: 实测值
+      range: 实数
+      unit: mm
+      var: LADAO[189]
+      text: 安装砂轮的磨杆几何长度，用于辅助计算轴向位置。
+    - id: S21D32
+      name: 磨杆垫圈厚度
+      rec: 实测值
+      range: 实数
+      unit: mm
+      var: LADAO[190]
+      text: 磨杆上安装的垫圈厚度。
+    - id: S21D33
+      name: 砂轮厚度
+      rec: 实测值
+      range: 实数
+      unit: mm
+      var: LADAO[191]
+      text: 当前安装砂轮的标称轴向厚度或实测厚度。
+    - id: S21D34
+      name: 滚轮旋转方向
+      rec: 正向
+      range: 0 = 正向旋转，1 = 反向旋转
+      var: $R[295]
+      text: 设置修整滚轮的主轴旋转方向，需与砂轮旋向配合以达到最佳修整效果。
+    - id: S21D35
+      name: 圆弧半径
+      rec: 根据工艺要求
+      range: 0 ~ 10
+      unit: mm
+      var: WHEEL[5]
+      readonly: true
+      text: 砂轮齿形顶部的特定圆弧半径参数（非滚轮半径）。
+    - id: S21D36
+      name: 初始接触.Y
+      rec: 自动计算
+      range: 只读显示
+      unit: mm
+      var: WHEEL[13]
+      readonly: true
+      text: 系统根据修整基准、滚轮直径等参数预估的砂轮与滚轮初次接触的 Y 轴位置。
+    - id: S21D37
+      name: 当前接触.Y
+      rec: 无（只读）
+      range: 实数
+      unit: mm
+      var: WHEEL[11]
+      text: 随修整循环进行，实时更新的当前修整实际 Y 轴接触位置。
+    - id: S21D38
+      name: 修整轮直径
+      rec: 实测值
+      range: 0 ~ 500 mm
+      unit: mm
+      var: WHEEL[1]
+      readonly: true
+      text: 工作用修整轮（插补修整模式下）的实际外径。
+    - id: S21D39
+      name: 修整轮线速度
+      rec: 15~40
+      range: 0 ~ 60 m/s
+      unit: m/s
+      var: WHEEL[2]
+      text: 修整轮工作时的边缘切向速度。
+    - id: S21D40
+      name: 修整轮转速
+      rec: 自动更新
+      range: '>= 0'
+      unit: rpm
+      var: WHEEL[20]
+      readonly: true
+      text: 依据线速度和直径自动换算的修整轮主轴旋转转速。

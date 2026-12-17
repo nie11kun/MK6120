@@ -1,0 +1,65 @@
+title: Grinding & Measurement Data Tables
+head1: HMI Parameter Definitions
+refs: '[Auto Tool-Setting & Probe Calibration](section_25.html) · [Grinding Datum & Reference Calibration](section_27.html)
+  · [Auto & Manual Tool-Setting Guide](section_34.html)'
+blocks:
+- img:
+    src: grind_data.png
+    h: 260
+- h3: Grinding Data Tables (Contact Positions & Pitch)
+  body:
+  - p: The Grinding Data view displays 3 pages of per-tooth theoretical and active grinding contact coordinates and tooth
+      pitch values across rake, tooth-back, and relief grinding operations.
+  - params:
+    - id: S26D1
+      name: Rake & Tooth-Back Grinding Data (Page 1)
+      rec: Updated automatically during machining
+      range: Table display
+      unit: mm
+      readonly: true
+      nofield: true
+      text: Lists active root contact Y, rake face contact Z, and tooth-back contact Z coordinates per tooth, updating live
+        during the grinding cycle.
+    - id: S26D2
+      name: Relief & Auxiliary Grinding Data (Page 2)
+      rec: Check relief and end-face reference positions
+      range: Table display
+      unit: mm
+      readonly: true
+      nofield: true
+      text: Displays flat-blade relief grinding root/side contact positions and auxiliary reference data per tooth.
+    - id: S26D3
+      name: Full-Length Grouped Pitch Data (Page 3)
+      rec: Verify auto pitch indexing and compensation
+      range: Table display
+      unit: mm
+      readonly: true
+      nofield: true
+      text: Displays measured tooth pitches, nominal theoretical pitches, and cumulative distances relative to tooth 1 for
+        Measured Pitch mode grinding.
+- img:
+    src: meas_data.png
+    h: 260
+- img:
+    src: meas_flute_data.png
+    h: 260
+- h3: Measurement Data Tables (Probe & Helical Flute Deviations)
+  body:
+  - p: The Measurement Data view spans 4 pages displaying measured coordinates and error distributions captured during automatic
+      probing, synchronized with probe calibration and auto tool-setting.
+  - params:
+    - id: S26D4
+      name: Straight / Ring-Tooth Measurement Data (Pages 1–3)
+      rec: Written automatically after auto probing; review if authorized
+      range: Table display
+      unit: mm
+      nofield: true
+      text: Records measured rake Z, tooth-back Z, root Y, crest Y coordinates and measured pitch/rise distributions per tooth.
+    - id: S26D5
+      name: Helical Flute Indexing & Lead Data (Page 4)
+      rec: Updated automatically after helical probing
+      range: Table display
+      unit: mm / °
+      nofield: true
+      text: Displays measured lead, indexing angle, and rake/root deviations per flute start for Measured Lead / Indexing
+        helical grinding.

@@ -1,0 +1,261 @@
+title: Relief-Backing Grinding Parameters
+head1: HMI Parameter Definitions
+refs: '[Relief-Backing Process Parameters](section_17.html) · [Relief Face & Relief-Backing Grinding Guide](section_37.html)'
+blocks:
+- img:
+    src: grind_backoff.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S8D1
+      name: 1st Tooth Start.Z
+      rec: Per actual workpiece
+      range: Z-axis travel range (mm)
+      var: LADAO[71]
+      text: 'Z-axis start contact coordinate on the first tooth back face.
+
+        Teachable from current position.'
+    - id: S8D2
+      name: 1st Tooth Start.Y
+      rec: Per actual workpiece
+      range: Y-axis travel range (mm)
+      var: TECHNOLOGY[236]
+      text: 'Initial Y-axis contact coordinate at tooth 1 relief-backing root.
+
+        Teachable from current position.'
+    - id: S8D3
+      name: Grind Start.X
+      rec: Per actual workpiece
+      range: X-axis travel range (mm)
+      var: LADAO[72]
+      text: 'X-axis start coordinate for relief-backing; align with tooth center if form-ground.
+
+        Teachable.'
+    - id: S8D4
+      name: Grind End.X
+      rec: Per actual workpiece
+      range: X-axis travel range (mm)
+      var: LADAO[218]
+      text: 'X-axis end coordinate for relief-backing; align with tooth center if form-ground.
+
+        Teachable.'
+    - id: S8D5
+      name: Grind Pos.A
+      rec: Determined by process
+      range: Angle value (°)
+      unit: °
+      var: LADAO[68]
+      text: 'A-axis angle during relief-backing (typically 0°).
+
+        Teachable from current position.'
+    - id: S8D6
+      name: Grind Pos.B
+      rec: Per helix angle
+      range: Angle value (°)
+      unit: °
+      var: LADAO[69]
+      text: 'B-axis angle during relief-backing (typically 90° for flat broaches).
+
+        Teachable from current position.'
+    - id: S8D7
+      name: Start Angle.C
+      rec: Determined by touch-off
+      range: 0 ~ 360 (°)
+      unit: °
+      var: TECHNOLOGY[282]
+      text: 'C-axis start indexing angle for relief-backing grinding.
+
+        Teachable from current position.'
+    - id: S8D8
+      name: Safe Lift.Y
+      rec: 5 ~ 10
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[70]
+      text: Safe Y-axis clearance above tooth tips when indexing between teeth.
+    - id: S8D9
+      name: Work Setup Ang.C
+      rec: '0'
+      range: 0 ~ 360 (°)
+      unit: °
+      var: TECHNOLOGY[297]
+      text: Workpiece mounting C-axis angle adjustment.
+    - id: S8D10
+      name: Even Tooth Comp.C
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[301]
+      text: C-axis angular offset applied on even-numbered teeth during relief-backing grinding.
+    - id: S8D11
+      name: Shift Step.X
+      rec: Adjust per wheel width
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[219]
+      text: X-axis cross step-over during relief-backing when wheel width < land width.
+    - id: S8D12
+      name: Tooth Thk
+      rec: Per workpiece drawing
+      range: mm
+      var: LADAO[33]
+      readonly: true
+      text: Workpiece tooth thickness parameter used for cycle path offsets.
+    - id: S8D13
+      name: Start Offset.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[249]
+      text: Fine Z-axis start offset added before grinding.
+    - id: S8D14
+      name: Start Offset.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[206]
+      text: Fine Y-axis start offset added before grinding.
+    - id: S8D15
+      name: Front Comp.Z
+      rec: '0'
+      range: mm
+      var: LADAO[138]
+      text: Z-axis compensation offset at the tooth front edge.
+    - id: S8D16
+      name: Back Comp.Z
+      rec: '0'
+      range: mm
+      var: LADAO[139]
+      text: Z-axis compensation offset at the tooth rear edge.
+    - id: S8D17
+      name: Axial Comp.X
+      rec: '0'
+      range: mm
+      var: LADAO[140]
+      text: X-axis compensation offset for the grinding start position.
+    - id: S8D18
+      name: Axial Comp Coef.X
+      rec: '0'
+      range: Coefficient
+      var: LADAO[217]
+      text: X-axis compensation factor. Multiplied by the current tooth total rise to determine the X-axis shift per tooth.
+    - id: S8D19
+      name: Start Adj.C
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[300]
+      text: Fine adjustment angle for the C-axis start position.
+    - id: S8D20
+      name: Pitch Mode
+      rec: 1 (Standard)
+      range: 0 = Measured, 1 = Standard
+      var: LADAO[97]
+      text: 'Pitch mode: Standard (nominal pitch) or Measured (probed actual pitches).'
+    - id: S8D21
+      name: Tooth Rise
+      rec: 1 (Yes)
+      range: 0 = None, 1 = Enable
+      var: PROCESS[26]
+      text: Enables or disables tooth-rise stepping during relief-backing grinding.
+    - id: S8D22
+      name: Rise Mode
+      rec: 2 (Standard)
+      range: 0 = Relief Meas, 1 = Rake Meas, 2 = Standard
+      var: LADAO[405]
+      text: Selects tooth-rise source (Relief Meas, Rake Meas, or Standard) for relief-backing.
+    - id: S8D23
+      name: Feed Dir
+      rec: 0 Y Down
+      range: 0 = Y-, 1 = X+, -1 = X-
+      var: LADAO[503]
+      text: Infeed direction axis for flat-broach relief-backing grinding.
+    - id: S8D24
+      name: Back-off Dir
+      rec: Select per broach relief-backing mechanism
+      range: 0 = Z Dir, 1 = C Dir
+      var: LADAO[513]
+      ac: 4
+      text: Selects relief-backing feed axis direction (Z Dir or C Dir).
+    - id: S8D25
+      name: Index Mode
+      rec: Select per actual measurement setup
+      range: 0 = Standard, 1 = Measured
+      var: LADAO[509]
+      ac: 4
+      text: 'Indexing source for multi-flute machining: Standard uses equal theoretical spacing; Measured uses probed flute
+        positions.'
+    - id: S8D26
+      name: Starts
+      rec: Set to actual number of flutes / starts
+      range: 0 ~ 50
+      var: WORK[1]
+      ac: 4
+      text: Number of starts/flutes (up to 50) for helical or indexed broach grinding.
+    - id: S8D27
+      name: New Wheel Calib
+      rec: 'Off'
+      range: 0 = OFF, 1 = ON
+      var: TECH_ADDED[98]
+      text: Enables automatic grinding position update after dressing a new grinding wheel.
+    - id: S8D28
+      name: Mark 1st Init.Z
+      rec: None
+      range: Read-only (mm)
+      var: TECH_ADDED[99]
+      readonly: true
+      text: Marked actual tooth-1 start Z coordinate after calibration.
+    - id: S8D29
+      name: Mark 1st Init.Y
+      rec: None
+      range: Read-only (mm)
+      var: TECH_ADDED[100]
+      readonly: true
+      text: Marked actual tooth-1 start Y coordinate after calibration.
+    - id: S8D30
+      name: Marked Wheel Dia
+      rec: None
+      range: Read-only (mm)
+      var: TECH_ADDED[118]
+      readonly: true
+      text: Calculated active wheel diameter reference.
+    - id: S8D31
+      name: Start.Z
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Auto-calculates and writes the Z-axis grinding start coordinate from measurement datum and wheel offset.
+    - id: S8D32
+      name: Start.X
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Auto-calculates and writes the X-axis grinding start coordinate from measurement datum and wheel offset.
+    - id: S8D33
+      name: Wheel Offs.X
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[474]
+      text: X-axis probe-to-wheel center offset for relief start calculation.
+    - id: S8D34
+      name: Wheel Offs.X
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[475]
+      text: X-axis offset between wheel center and workhead centerline.
+    - id: S8D35
+      name: Start.Y
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Auto-calculates and writes the Y-axis grinding start coordinate from measurement datum and wheel offset.
+    - id: S8D36
+      name: Wheel Offs.Y
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[284]
+      text: Y-axis wheel datum offset for start calculation.
+    - id: S8D37
+      name: Total Tooth Rise
+      rec: Per workpiece
+      range: mm
+      readonly: true
+      text: Total tooth rise summed over the full broach length.

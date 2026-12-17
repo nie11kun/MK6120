@@ -1,0 +1,94 @@
+title: Parameter Backup & Restore Screen
+head1: HMI Parameter Definitions
+refs: '[Parameter Backup & Restore Guide](section_41.html)'
+blocks:
+- img:
+    src: backup_restore.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S28D1
+      name: Mode Select
+      rec: None
+      range: 0 = Grind, 1 = Backup, 2 = Restore
+      var: CHOICE
+      ac: 4
+      text: Select operation mode (Machining / Backup / Restore); always switch back to Machining afterwards.
+    - id: S28D2
+      name: Backup Path
+      rec: None
+      range: 0 = Internal SPF, 2 = Front USB, 3 = CF Card
+      var: BACKUP_POS
+      ac: 4
+      text: Selects backup destination (Internal SPF, Front USB, or CF Card).
+    - id: S28D3
+      name: Backup Dir
+      rec: None
+      range: Backup folder name
+      var: BACKUP_DIR
+      ac: 4
+      text: Backup folder name on the selected storage medium (created if absent).
+    - id: S28D4
+      name: File Name
+      rec: None
+      range: Backup filename
+      var: BACKUP_NAME
+      ac: 4
+      text: Name of the backup file (created automatically inside the backup folder if absent).
+    - id: S28D5
+      name: Backup Mode
+      rec: None
+      range: 0 = All Vars, 1 = Custom Vars
+      var: BACKUP_TYPE
+      ac: 4
+      text: Backup All Variables or a Custom Variable list file (requires List Dir, List Name, and List Lines).
+    - id: S28D6
+      name: List Dir
+      rec: None
+      range: Folder containing custom variable list
+      var: LIST_DIR
+      ac: 4
+      text: Directory containing the custom backup variable list file (see Parameter Backup & Restore Guide).
+    - id: S28D7
+      name: List File
+      rec: None
+      range: Custom variable list filename
+      var: LIST_NAME
+      ac: 4
+      text: Filename of the custom variable backup list (defaults to .txt extension; omit extension).
+    - id: S28D8
+      name: List Lines
+      rec: None
+      range: 0 ~ 790
+      var: FILE_LINE_COUNT
+      ac: 4
+      text: Number of variable entries in the custom backup list file (0–790).
+    - id: S28D9
+      name: Restore Path
+      rec: None
+      range: 0 = Internal SPF, 1 = Rear USB, 2 = Front USB, 3 = CF Card
+      var: RESTORE_POS
+      ac: 4
+      text: Selects restore source device (Internal SPF, Rear USB, Front USB, or CF Card).
+    - id: S28D10
+      name: Restore Dir
+      rec: None
+      range: Restore folder name
+      var: RESTORE_DIR
+      ac: 4
+      text: Directory containing the backup file to restore.
+    - id: S28D11
+      name: File Name
+      rec: None
+      range: Restore filename
+      var: RESTORE_NAME
+      ac: 4
+      text: Filename to restore from the selected restore directory.
+    - id: S28D12
+      name: Status & Prompt Message
+      rec: Read-only status display
+      range: Text message
+      var: BR_MSG
+      ac: 4
+      text: Displays live backup/restore progress, path confirmation messages, and error notifications.

@@ -1,0 +1,19 @@
+title: Relief Face & Relief-Backing Grinding Guide
+head1: Machine Function Guide
+refs: '[Flat-Blade Relief Grinding Parameters](section_6.html) · [Relief-Backing Grinding Parameters](section_8.html) · [Relief
+  Face Process Parameters](section_15.html)'
+blocks:
+- h3: Flat-Blade Relief Grinding
+  body:
+  - steps:
+    - t: Confirm **Grind Pos A / B**, **Safe Retract Y**, **Pitch Mode**, and **Rise Mode** (Relief Meas / Rake Meas / Standard)
+        on [Flat-Blade Relief Grinding Parameters](section_6.html).
+    - t: Verify **Wheel Width Comp**, **Marked Wheel Dia**, and **Curr.Wheel Dia** before computing start coordinates.
+    - t: Trim any slight height taper across length via **Axial Shift Y** and **Axial Comp Angle X / Z**.
+- h3: Relief-Backing Grinding
+  body:
+  - steps:
+    - t: Configure **Back-off Dir** (Z or C), **Work Starts**, **Index Mode**, and **Feed Dir** (Y- / X+ / X-) on [Relief-Backing
+        Grinding Parameters](section_8.html).
+    - t: Set **Even Tooth Comp C** if even-indexed teeth require subtle angular compensation, and verify **Front/Rear Tooth
+        Comp Z** to protect rake cutting edges.

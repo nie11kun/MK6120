@@ -1,0 +1,115 @@
+title: 金刚笔修整参数
+head1: HMI界面参数定义
+refs: '[砂轮修整主界面](section_20.html) · [金刚笔与自定义齿形修整操作指南](section_32.html)'
+blocks:
+- img:
+    src: dress_diamond.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S23D1
+      name: 修整位.X
+      rec: 实测确定
+      range: 实数
+      var: LADAO[221]
+      text: 砂轮1进行金刚笔修整时的 X 轴对刀参考位置。
+    - id: S23D2
+      name: 修整基准.Y
+      rec: 实测确定
+      range: 只读显示
+      var: LADAO[222]
+      readonly: true
+      text: 砂轮1金刚笔修整循环的 Y 轴起始参考基准位。
+    - id: S23D3
+      name: 修整基准.Z
+      rec: 实测确定
+      range: 实数
+      var: LADAO[223]
+      text: 砂轮1金刚笔修整循环的 Z 轴起始参考基准位。
+    - id: S23D4
+      name: 修整位.A
+      rec: 坐标写入
+      range: 实数
+      var: LADAO[224]
+      text: 砂轮1金刚笔修整时 A 轴的角度坐标。
+    - id: S23D5
+      name: 修整位.B
+      rec: 坐标写入
+      range: 实数
+      var: LADAO[225]
+      text: 砂轮1金刚笔修整时 B 轴的角度坐标。
+    - id: S23D6
+      name: 修整位.X
+      rec: 实测确定
+      range: 实数
+      var: LADAO[226]
+      text: 砂轮2进行金刚笔修整时的 X 轴对刀参考位置。
+    - id: S23D7
+      name: 修整基准.Y
+      rec: 实测确定
+      range: 只读显示
+      var: LADAO[227]
+      readonly: true
+      text: 砂轮2金刚笔修整循环的 Y 轴起始参考基准位。
+    - id: S23D8
+      name: 修整基准.Z
+      rec: 实测确定
+      range: 实数
+      var: LADAO[228]
+      text: 砂轮2金刚笔修整循环的 Z 轴起始参考基准位。
+    - id: S23D9
+      name: 修整位.A
+      rec: 坐标写入
+      range: 实数
+      var: LADAO[229]
+      text: 砂轮2金刚笔修整时 A 轴的角度坐标。
+    - id: S23D10
+      name: 修整位.B
+      rec: 坐标写入
+      range: 实数
+      var: LADAO[230]
+      text: 砂轮2金刚笔修整时 B 轴的角度坐标。
+    - id: S23D11
+      name: 砂轮实际接触滚轮.Y（厚度基准计算）
+      rec: 人工试切碰触后写入或输入
+      range: 机床Y轴有效行程内
+      unit: mm
+      var: LADAO[233]
+      text: 点击左侧“计算厚度方向基准.Y”前需先填入的试修实际接触Y坐标，用于反算滚轮修整Y向基准。
+    - id: S23D12
+      name: 砂轮实际厚度
+      rec: 实测当前砂轮厚度后输入
+      range: '> 0'
+      unit: mm
+      var: LADAO[234]
+      text: 与试修接触坐标配套输入的砂轮实测厚度，用于校准厚度方向修整基准。
+    - id: S23D13
+      name: 砂轮实际接触滚轮.Y（直径基准计算）
+      rec: 人工试切碰触后写入或输入
+      range: 机床Y轴有效行程内
+      unit: mm
+      var: LADAO[231]
+      text: 点击左侧“计算直径方向基准.Y”前需先填入的金刚笔碰触外径Y坐标，用于反算直径方向修整基准。
+    - id: S23D14
+      name: 砂轮实际直径
+      rec: 实测当前砂轮外径后输入
+      range: '> 0'
+      unit: mm
+      var: LADAO[232]
+      text: 与直径方向试修接触坐标配套输入的砂轮实测外径，用于反算直径方向Y轴修整基准。
+    - id: S23D15
+      name: 初始接触.Y
+      rec: 自动计算
+      range: 只读显示
+      unit: mm
+      var: WHEEL[13]
+      readonly: true
+      text: 金刚笔与砂轮初次接触的预估高度坐标。
+    - id: S23D16
+      name: 当前接触.Y
+      rec: 实时更新
+      range: 实数
+      unit: mm
+      var: WHEEL[11]
+      text: 当前修整循环完成后，金刚笔实际停留的接触高度坐标。

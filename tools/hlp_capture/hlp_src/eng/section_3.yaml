@@ -1,0 +1,158 @@
+title: Workpiece Parameters
+head1: HMI Parameter Definitions
+refs: '[Grinding Setup](section_2.html) · [Broach Grinding Overview & Safety Workflow](section_35.html)'
+blocks:
+- img:
+    src: workpiece.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S3D1
+      name: Total Teeth
+      rec: Automatically summed from groups
+      range: Positive integer (auto-summed across groups)
+      var: RING[2]
+      readonly: true
+      text: Total tooth count of the broach, automatically summed from all groups.
+    - id: S3D2
+      name: Req Teeth
+      rec: Auto-calculated
+      range: Positive integer (auto-calculated)
+      var: LADAO[390]
+      readonly: true
+      text: Total teeth to grind, automatically computed from Start Tooth and End Tooth.
+    - id: S3D3
+      name: Done Teeth
+      rec: Auto-calculated
+      range: Read-only
+      var: LADAO[391]
+      readonly: true
+      text: Number of teeth completed so far (increments automatically during grinding).
+    - id: S3D4
+      name: Total Tooth Rise
+      rec: Auto-calculated
+      range: Auto-calculated (mm)
+      unit: mm
+      var: LADAO[73]
+      readonly: true
+      text: Total rise over full broach length, automatically summed from all group tooth counts × rises.
+    - id: S3D5
+      name: Total Pitch
+      rec: Auto-calculated
+      range: Auto-calculated (mm)
+      unit: mm
+      var: LADAO[370]
+      readonly: true
+      text: Total pitch length over full broach, automatically summed from all group tooth counts × pitches.
+    - id: S3D6
+      name: Start Tooth
+      rec: 1 for new part; processed teeth + 1 for rework
+      range: 1 ~ Total Teeth
+      var: RING[3]
+      text: First tooth index to grind (must not exceed End Tooth).
+    - id: S3D7
+      name: End Tooth
+      rec: Total Teeth
+      range: Start Tooth ~ Total Teeth
+      var: RING[4]
+      text: Last tooth index to grind (between Start Tooth and Total Teeth).
+    - id: S3D8
+      name: Start Flute
+      rec: 1 for new part; processed flutes + 1 for rework
+      range: 1 ~ Number of Flutes
+      var: LADAO[260]
+      text: First flute index to start grinding from (round broach mode only).
+    - id: S3D9
+      name: End Flute
+      rec: Number of Flutes
+      range: Start Flute ~ Number of Flutes
+      var: LADAO[261]
+      text: Last flute index to finish grinding at (round broach mode only).
+    - id: S3D10
+      name: Req Flutes
+      rec: Auto-calculated
+      range: Read-only (auto-calculated)
+      var: LADAO[388]
+      text: Total flutes to grind in round broach mode, automatically computed from Start and End Flute numbers.
+    - id: S3D11
+      name: Done Flutes
+      rec: Auto-calculated
+      range: Read-only
+      var: LADAO[389]
+      text: Number of flutes already completed in round broach mode.
+    - id: S3D12
+      name: Rake Angle
+      rec: Per workpiece drawing
+      range: 0 ~ 90°
+      unit: °
+      var: LADAO[31]
+      text: Workpiece rake angle measured relative to the vertical axis.
+    - id: S3D13
+      name: Back Angle
+      rec: Per workpiece drawing
+      range: 0 ~ 90°
+      unit: °
+      var: LADAO[32]
+      text: Workpiece tooth-back angle relative to the horizontal plane.
+    - id: S3D14
+      name: Relief Angle
+      rec: Per workpiece drawing
+      range: 0 ~ 90°
+      unit: °
+      var: LADAO[34]
+      text: Workpiece tooth-crest relief angle relative to the horizontal plane.
+    - id: S3D15
+      name: Tooth Thk
+      rec: Per workpiece drawing
+      range: mm
+      unit: mm
+      var: LADAO[33]
+      text: Workpiece tooth-back thickness parameter.
+    - id: S3D16
+      name: Tooth Depth
+      rec: Per workpiece drawing
+      range: mm
+      unit: mm
+      var: LADAO[36]
+      text: Workpiece tooth height (gullet depth) parameter.
+    - id: S3D17
+      name: Broach OD
+      rec: Per workpiece drawing
+      range: '>= 0 (mm)'
+      var: LADAO[262]
+      text: Outside diameter of the round broach (round broach mode only).
+    - id: S3D18
+      name: Flutes
+      rec: Per workpiece drawing
+      range: 0 ~ 50 (positive integer)
+      var: LADAO[259]
+      text: Total number of longitudinal flutes on the round broach (round broach mode only).
+    - id: S3D19
+      name: Grind Order / Index Mode
+      rec: Front->Back
+      range: 0 = Front->Back, 1 = Back->Front; 1 = Head+, -1 = Head-
+      var: LADAO[471], LADAO[510]
+      text: 'Grinding tooth/flute progression order:
+
+        Front to Back: ascending order from front teeth rearward.
+
+        Back to Front: descending order from rear teeth forward.'
+    - id: S3D20
+      name: Teeth per Group (Groups 1~10)
+      rec: Per workpiece drawing
+      range: 0 ~ positive integer (max 10 groups)
+      var: RING[12], RING[22], RING[32], RING[42], LADAO[101], LADAO[102], LADAO[103], LADAO[104], LADAO[105], LADAO[106]
+      text: Tooth count per group (up to 10 groups); summed into Total Teeth.
+    - id: S3D21
+      name: Rise per Tooth (Groups 1~10)
+      rec: Per workpiece drawing
+      range: mm
+      var: LADAO[8], LADAO[9], LADAO[10], LADAO[11], LADAO[107], LADAO[108], LADAO[109], LADAO[110], LADAO[111], LADAO[112]
+      text: Tooth rise per tooth (Y) for each group; summed into Total Rise.
+    - id: S3D22
+      name: Pitch per Group (Groups 1~10)
+      rec: Per workpiece drawing
+      range: mm
+      var: LADAO[302], LADAO[303], LADAO[304], LADAO[305], LADAO[306], LADAO[307], LADAO[308], LADAO[309], LADAO[310], LADAO[311]
+      text: Tooth pitch (Z) per group; summed into Total Pitch.

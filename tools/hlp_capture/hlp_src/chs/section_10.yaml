@@ -1,0 +1,117 @@
+title: 吸铁台面磨削参数
+head1: HMI界面参数定义
+refs: '[齿端平面/吸铁台面/内圆工艺参数](section_18.html) · [吸铁台面与内圆加工操作指南](section_39.html)'
+blocks:
+- img:
+    src: grind_magchuck.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S10D1
+      name: 磨削起点.Z
+      rec: 根据实际工件确定
+      range: 机床Z轴行程范围 (mm)
+      var: LADAO[164]
+      text: '加工在 Z 轴方向的起始位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D2
+      name: 磨削终点.Z
+      rec: 根据实际工件确定
+      range: 机床Z轴行程范围 (mm)
+      var: LADAO[165]
+      text: '加工在 Z 轴方向的终点位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D3
+      name: 磨削起始.Y
+      rec: 根据实际工件确定
+      range: 机床Y轴行程范围 (mm)
+      var: LADAO[168]
+      text: '砂轮与工件表面在 Y 轴方向的初始接触位坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D4
+      name: 磨削起点.X
+      rec: 根据实际工件确定
+      range: 机床X轴行程范围 (mm)
+      var: LADAO[166]
+      text: '磨削的X轴起始位置。需要整个砂轮在工件外以防止干涉。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D5
+      name: 磨削终点.X
+      rec: 根据实际工件确定
+      range: 机床X轴行程范围 (mm)
+      var: LADAO[174]
+      text: '磨削的X轴终点位置。需要整个砂轮在工件外以防止干涉。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D6
+      name: 磨削位.A
+      rec: 根据工艺确定
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[169]
+      text: '加工时 A 轴的角度位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D7
+      name: 磨削位.B
+      rec: 根据工艺确定
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[170]
+      text: '加工时 B 轴的角度位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S10D8
+      name: 工件安装角.C
+      rec: '0'
+      range: 0 ~ 360（角度值 (°)）
+      unit: °
+      var: TECHNOLOGY[300]
+      text: 工件安装在头架上的 C 轴参考安装偏转角度。
+    - id: S10D9
+      name: 安全抬高.Y
+      rec: 5 ~ 10
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[167]
+      text: 加工过程中退刀时的 Y 轴安全提升高度量。
+    - id: S10D10
+      name: 平移步距.X
+      rec: 根据精度控制
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[171]
+      text: 加工过程中 X 轴往复循环时的侧向进给平移步距量。
+    - id: S10D11
+      name: 起始偏置.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[252]
+      text: 针对 Z 轴磨削起点的人为额外偏移量修正值。
+    - id: S10D12
+      name: 起始偏置.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[211]
+      text: 针对 Y 轴磨削接触位的人为额外偏移量修正值。
+    - id: S10D13
+      name: 锥度.Y
+      rec: '0'
+      range: 角度值 (°)
+      unit: mm
+      var: LADAO[173]
+      text: 用于调整平面加工时 Y 方向的微量锥度偏差值。
+    - id: S10D14
+      name: 磨削当前.Y
+      rec: 实时更新
+      range: mm (只读)
+      var: TECHNOLOGY[239]
+      readonly: true
+      text: 系统实时计算显示的当前实际磨削 Y 轴坐标。

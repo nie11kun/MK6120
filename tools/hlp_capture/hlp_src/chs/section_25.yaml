@@ -1,0 +1,343 @@
+title: 自动对刀与测头校准界面
+head1: HMI界面参数定义
+refs: '[磨削与测量数据表界面](section_26.html) · [基准校准与测头校准操作指南](section_33.html) · [自动对刀与手动对刀操作指南](section_34.html)'
+blocks:
+- img:
+    src: auto_meas.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S25D1
+      name: 当前测量齿
+      rec: 只读显示
+      range: 1 ~ 总齿数
+      var: LADAO[28]
+      readonly: true
+      text: 自动测量过程中实时显示当前正在测量的齿号/槽号，便于监控测量进度。
+    - id: S25D2
+      name: 首齿测量.X
+      rec: 实测写入
+      range: 机床X轴行程上限
+      var: LADAO[21]
+      text: 定义自动测量循环触发时，X轴的初始进给参考位。确保测针能安全对准首个待测齿槽。
+    - id: S25D3
+      name: 首齿测量.Y
+      rec: 实测写入
+      range: 机床Y轴行程上限
+      var: LADAO[26]
+      text: 定义前刃测量时的Y轴起始探测位。应确保此位置测针球部能准确接触前刃工作面。
+    - id: S25D4
+      name: 首齿测量.Z
+      rec: 实测写入
+      range: 机床Z轴行程上限
+      var: LADAO[23]
+      text: 定义第一个探测点在Z轴方向的起始基准位。
+    - id: S25D5
+      name: 首齿测量.A
+      rec: 根据分度确定
+      range: -360° ~ +360°
+      var: LADAO[24]
+      text: 测量触发时A轴的初始分度相位，确保测针轴线与齿槽对称线对正。
+    - id: S25D6
+      name: 首齿测量.B
+      rec: 根据齿形角确定
+      range: -360° ~ +360°
+      var: LADAO[25]
+      text: 测量触发时轴头的倾斜角度B。应与工件设计的前角或侧向角度相匹配。
+    - id: S25D7
+      name: 首齿测量.C
+      rec: 实测写入
+      range: -360° ~ +360°
+      var: INI[88]
+      text: 仅在圆拉刀模式下适用。定义头架分度轴C的起始测量相位。
+    - id: S25D8
+      name: 测头半径
+      rec: 标称值
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[37]
+      text: 输入当前安装测针球部的标称半径值，系统据此进行几何中心补偿。
+    - id: S25D9
+      name: 测量杆总长
+      rec: 标称值
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[239]
+      text: 从连接座端面到球头中心的测量系统总长度。它是测头中心与坐标系映射的关键常数。
+    - id: S25D10
+      name: 安全抬高.Y
+      rec: 1.0 ~ 5.0 mm
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[22]
+      text: 在逐齿测量循环中，测头从一个齿槽移动到下一个齿槽之前，Y轴向远离工件方向撤退的安全位移，防止划伤工件或损坏测头。
+    - id: S25D11
+      name: 接触反向距离
+      rec: 0.5 ~ 2.0 mm
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[132]
+      text: 当测头接收到触发信号后，系统停止并向相反方向快速回退的距离。确保测针在快速移动与精准探测之间能快速衔接。
+    - id: S25D12
+      name: 测量前角偏置.Z
+      rec: '0'
+      range: '>= 0（± 50.0 mm）'
+      unit: mm
+      var: LADAO[131]
+      text: 在执行前刃自动探测时，相对于预设Z基准的额外调整偏移量。
+    - id: S25D13
+      name: 测量底面偏置.Z
+      rec: 按图纸设定
+      range: '>= 0（± 100.0 mm）'
+      unit: mm
+      var: LADAO[29]
+      text: 定义欲探测齿向底面相对于当前前刃探测点的Z向距离。用于测量齿高方向或底平面的偏差。
+    - id: S25D14
+      name: 测量顶面偏置.Z
+      rec: 按图纸设定
+      range: ± 100.0 mm
+      unit: mm
+      var: LADAO[30]
+      text: 定义欲探测齿顶刃口相对于当前前刃探测点的Z向距离。用于获取顶面分度或直线度偏差。
+    - id: S25D15
+      name: 最后齿背底面偏置.Z
+      rec: '0'
+      range: '>= 0（± 50.0 mm）'
+      unit: mm
+      var: LADAO[184]
+      text: 专门针对整流齿或最后一个切削齿的背面探测设置的补偿值。
+    - id: S25D16
+      name: 测头校准
+      rec: 否
+      range: 0 = 否，1 = 是
+      var: LADAO[481]
+      text: 决定在执行自动对刀循环前，是否需要对测头的当前物理安装位置进行重标定。通常在更换测针、重新装配测量系统或怀疑测头由于撞击发生位移后选用。
+    - id: S25D17
+      name: 测量模式
+      rec: 全测
+      range: 0 = 全测，1 = 前角，2 = 前角+底面，3 = 前角+后角，4 = 前+底+后
+      var: LADAO[94]
+      text: "定义自动循环中探测针的接触目标面：\n\n                    - 全测：完整覆盖所有可测量齿形特征面。\n\n                    - 前角：仅探测前刃面，用于基准对正。\n\n\
+        \                    - 前角+底面/后角/顶面：根据工艺不同组合探测目标，以获取复合偏差数据。"
+    - id: S25D18
+      name: 测量齿数
+      rec: 全部齿
+      range: 0 = 全部齿，1 = 第一齿
+      var: LADAO[337]
+      text: 控制测量循环的完整度。选择“全部齿”时系统会对整把拉刀进行逐齿探测；选择“第一齿”则仅对首个可用齿槽进行探测，适用于快速预设或校验。
+    - id: S25D19
+      name: 测量第一齿基准 / 测量导程
+      rec: 否
+      range: 0 = 否，1 = 是
+      var: LADAO[466], LADAO[514]
+      text: 是否探测第一齿的侧向基准。该数据是通磨（侧磨）工艺计算起始位偏移量的核心依据。仅在需要高精度侧向定位时开启。
+    - id: S25D20
+      name: 测量安全位.Y / 偏置距离.Z
+      rec: 实测写入
+      range: '>= 0（机床Y轴行程上限）'
+      var: TOOL_SET[49], LADAO[515]
+      text: 在测量侧向/轴向硬基准坐标（XY平面）时，系统处于待机或过渡状态的全局安全高度。
+    - id: S25D21
+      name: 测量方向.X
+      rec: 正向
+      range: 1 = 正向，-1 = 负向
+      var: LADAO[336]
+      text: 指示测量系统在探测齿侧定位块或基准面时，X轴应向哪个方向逼近触发点。
+    - id: S25D22
+      name: 基准X测量.X
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[467]
+      text: 定义侧面偏差测量周期在X轴上的逼近目标点位。
+    - id: S25D23
+      name: 基准X测量.Y
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[468]
+      text: 定义侧面偏差测量周期在Y轴上的参考测点高度。
+    - id: S25D24
+      name: 基准X测量.Z
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[470]
+      text: 定义侧面偏差测量周期在Z轴上的探测深度位置。
+    - id: S25D25
+      name: 测量角度
+      rec: '0'
+      range: 0 ~ 90°
+      unit: °
+      var: LADAO[490]
+      text: "设置测针接触面的夹角特性：\n\n                    - 0度：直接测量垂直参照面。\n\n                    - 非0度：通过计算标准圆柱体（标准棒）的相关切面来拟合基准。此时必须填写标准棒直径。"
+    - id: S25D26
+      name: 标准棒直径
+      rec: 按规格输入
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[491]
+      text: 当“偏斜测量角”不为0时，输入放置在基准槽内的标准测量棒直径。用于反算测头球心的补偿向量。
+    - id: S25D27
+      name: 基准Y测量
+      rec: 否
+      range: 0 = 否，1 = 是
+      var: TOOL_SET[48]
+      text: 控制系统是否需要额外执行一次垂直方向（Y轴）的测头对零。通常仅在垂直基准（如0度基准面）探测时开启。
+    - id: S25D28
+      name: 基准Y测量.X
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[494]
+      text: 探测基准Y平面时的水平参考X位置。
+    - id: S25D29
+      name: 基准Y测量.Y
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[495]
+      text: 探测基准Y平面时的垂直参考Y起始点。
+    - id: S25D30
+      name: 基准Y测量.Z
+      rec: 实测写入
+      range: 坐标值
+      var: LADAO[496]
+      text: 探测基准Y平面时的轴向深度位。
+    - id: S25D31
+      name: 齿轮精度测量
+      rec: 根据需求选择
+      range: 0 = 否，1 = 分度，2 = 直线度
+      var: LADAO[324]
+      text: "该参数针对特定高精度零件（如齿轮轮廓）开启附加检测任务：\n\n                    - 分度误差：测量圆周分度累积偏差和齿向偏差。\n\n                    - 直线度：仅在通磨过程中探测外圆或平面的直线几何偏差。"
+    - id: S25D32
+      name: 齿槽长度
+      rec: 按图纸设定
+      range: 正值 (mm)
+      var: LADAO[325]
+      text: 执行“专机齿槽精度测量”时，测针沿轴线扫掠的有效工作行程长度。
+    - id: S25D33
+      name: 最大分度误差
+      rec: 只读
+      range: 显示测量结果
+      var: LADAO[322]
+      text: 系统执行分度测量后实时反馈的最大误差值（μm级）。
+    - id: S25D34
+      name: 最大齿向误差
+      rec: 只读
+      range: 显示测量结果
+      var: LADAO[323]
+      text: 系统执行齿向线扫掠后实时反馈的齿向偏差值。
+    - id: S25D35
+      name: 最大直线误差
+      rec: 只读
+      range: 显示测量结果
+      var: LADAO[334]
+      text: 反映工件在直线磨削扫描路径下的几何平整度误差。
+    - id: S25D36
+      name: 测量起始.X
+      rec: 实测写入
+      range: 机床X轴行程上限
+      var: LADAO[486]
+      text: 测头校准循环启动时的X轴起始探测目标位。需确保在此位置测针能安全避障并准确逼近校准基准面。
+    - id: S25D37
+      name: 测量起始.Y
+      rec: 实测写入
+      range: 机床Y轴行程上限
+      var: LADAO[487]
+      text: 测头校准循环启动时的Y轴起始探测目标位。应设定在校准平面的有效探测量程内。
+    - id: S25D38
+      name: 测量起始.Z
+      rec: 实测写入
+      range: 机床Z轴行程上限
+      var: LADAO[488]
+      text: 测头校准循环启动时的Z轴起始参考坐标。
+    - id: S25D39
+      name: 基准测头半径
+      rec: 标称值
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[485]
+      text: 当前用于校准的硬质合金探测球标称半径。系统将以此为基准消除探测过程中的接触厚度偏差。
+    - id: S25D40
+      name: 基准测量杆总长
+      rec: 标称值
+      range: '> 0 mm'
+      unit: mm
+      var: LADAO[489]
+      text: 探测系统从物理接口端面至球头的标称长度。它是计算Z轴回转中心基准的物理常数。
+    - id: S25D41
+      name: 回转中心基准.X
+      rec: 系统自动计算
+      range: 显示计算结果 (mm)
+      var: LADAO[482]
+      text: 由校准程序自动修正后的测头球心相对于机床砂轮回转中心在X轴方向的几何偏差。数值越小表示物理安装对中性越好。
+    - id: S25D42
+      name: 回转中心基准.Y
+      rec: 系统自动计算
+      range: 显示计算结果 (mm)
+      var: LADAO[483]
+      text: 由校准程序自动修正后的测头球心相对于机床砂轮回转中心在Y轴方向的几何偏差。
+    - id: S25D43
+      name: 回转中心基准.Z
+      rec: 系统自动计算
+      range: 显示计算结果 (mm)
+      var: LADAO[484]
+      text: 当测量杆长度定义为0时，探测触发平面相对于砂轮回转中心在Z轴方向的物理映射位。用于不同长度测杆的统一动态补偿。
+    - id: S25D44
+      name: 虚拟半径
+      rec: 系统自动计算
+      range: 只读 (mm)
+      var: LADAO[476]
+      readonly: true
+      text: 根据校准程序拟合出的测头球心相对于砂轮回转中心在XY平面上的矢量半径。该数值是实现跨轴联动测量补偿的数学核心。
+    - id: S25D45
+      name: 同测量杆夹角
+      rec: 系统自动计算
+      range: 只读 (°)
+      var: LADAO[477]
+      readonly: true
+      text: 反映物理测量杆中心线与系统虚拟径向矢量之间的相位偏差。该角度用于在旋转工作台（A轴）旋转时，实时校准测点坐标的投影精度。
+    - id: S25D46
+      name: 相对垂直夹角
+      rec: 系统自动计算
+      range: 只读 (°)
+      var: LADAO[478]
+      readonly: true
+      text: 指示测头在标准测量姿态（通常为虚拟半径垂直向下）时的初始相位角。它是多维坐标转换循环的起始零位参考。
+    - id: S25D47
+      name: 基准测量值.X
+      rec: 只读显示
+      range: 机床X轴有效行程内
+      unit: mm
+      var: LADAO[469]
+      readonly: true
+      text: 自动测量第一齿基准面或标准棒基准时记录的X轴实测坐标值。
+    - id: S25D48
+      name: 基准测量值.Y
+      rec: 只读显示
+      range: 机床Y轴有效行程内
+      unit: mm
+      var: LADAO[465]
+      readonly: true
+      text: 自动测量基准时记录的Y轴实测坐标值，用于前角尖高度基准折算。
+    - id: S25D49
+      name: 基准测量值.Z
+      rec: 只读显示
+      range: 机床Z轴有效行程内
+      unit: mm
+      var: LADAO[464]
+      readonly: true
+      text: 自动测量第一齿前刃基准或标准棒基准时记录的Z轴实测坐标值。
+    - id: S25D50
+      name: 前角尖基准.Y
+      rec: 只读显示
+      range: 机床Y轴有效行程内
+      unit: mm
+      var: LADAO[364]
+      readonly: true
+      text: 根据测量基准自动推算或记录的前角齿尖Y向基准坐标。
+    - id: S25D51
+      name: 前角尖基准.Z
+      rec: 只读显示
+      range: 机床Z轴有效行程内
+      unit: mm
+      var: LADAO[363]
+      readonly: true
+      text: 根据测量基准自动推算或记录的前角齿尖Z向基准坐标。

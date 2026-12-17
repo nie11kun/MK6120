@@ -1,0 +1,157 @@
+title: 齿端平面磨削参数
+head1: HMI界面参数定义
+refs: '[齿端平面/吸铁台面/内圆工艺参数](section_18.html) · [通磨与齿端平面磨削操作指南](section_38.html)'
+blocks:
+- img:
+    src: grind_toothend.png
+    h: 300
+- h3: 界面参数说明
+  body:
+  - params:
+    - id: S9D1
+      name: 齿根起点.Z
+      rec: 根据实际工件确定
+      range: 机床Z轴行程范围 (mm)
+      var: LADAO[141]
+      text: '齿端平面加工在 Z 轴方向的起始位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S9D2
+      name: 磨削起始.Y
+      rec: 根据实际工件确定
+      range: 机床Y轴行程范围 (mm)
+      var: LADAO[146]
+      text: '砂轮与工件表面在 Y 轴方向的初始接触位坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S9D3
+      name: 磨削起点.X
+      rec: 根据实际工件确定
+      range: 机床X轴行程范围 (mm)
+      var: LADAO[143]
+      text: '齿端平面磨削的X轴起始位置。需要整个砂轮在工件外以防止干涉。起始位置通常设置在工件后方（X轴正方向）。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S9D4
+      name: 磨削终点.X
+      rec: 根据实际工件确定
+      range: 机床X轴行程范围 (mm)
+      var: LADAO[144]
+      text: '齿端平面磨削的X轴终点位置。需要整个砂轮在工件外以防止干涉。终点位置通常设置在工件前方（X轴负方向）。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S9D5
+      name: 磨削位.A
+      rec: 根据工艺确定
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[147]
+      text: '齿端平面加工时 A 轴的角度位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S9D6
+      name: 磨削位.B
+      rec: 根据工艺确定
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[148]
+      text: '齿端平面加工时 B 轴的角度位置坐标。
+
+        可通过坐标写入键将当前坐标写入。'
+    - id: S9D7
+      name: 安全抬高.Y
+      rec: 大于齿高
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[145]
+      text: 砂轮在往复运动或回程时，在 Y 轴方向退刀的安全抬高距离值。
+    - id: S9D8
+      name: 磨削长度.Z
+      rec: 根据工件确定
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[142]
+      text: 设定从起点 Z 位开始，实际执行磨削加工的总长度。
+    - id: S9D9
+      name: 平移步距.Z
+      rec: 根据精度确定
+      range: '>= 0（mm）'
+      unit: mm
+      var: LADAO[149]
+      text: 在磨削模式下，每次往复进给在 Z 轴方向的平移移动量。
+    - id: S9D10
+      name: 工件安装角.C
+      rec: '0'
+      range: 0 ~ 360（角度值 (°)）
+      unit: °
+      var: TECHNOLOGY[299]
+      text: 工件安装在夹具上的初始旋转角度基准。
+    - id: S9D11
+      name: 起始偏置.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[251]
+      text: 在大循环开始前，对 Z 轴起始位置的人为微调补偿量。
+    - id: S9D12
+      name: 起始偏置.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[210]
+      text: 在大循环开始前，对 Y 轴起始位置的人为微调补偿量。
+    - id: S9D13
+      name: 轴向偏移角.Y
+      rec: '0'
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[151]
+      text: '磨削X方向的锥度调整角度，用于加工X方向齿面倾斜的工件。加工中需要Y轴配合上下移动。
+
+        X终点大于X起点，角度值为正；X终点小于X起点，角度值为负。'
+    - id: S9D14
+      name: 轴向补偿角.X
+      rec: 实测修正
+      range: 角度值 (°)
+      unit: °
+      var: LADAO[177]
+      text: 针对 X 轴进给轨迹的微小角度偏差进行的角度补偿值。
+    - id: S9D15
+      name: 轴向补偿角.Z
+      rec: 实测修正
+      range: 角度值 (°)
+      unit: °
+      var: TECH_ADDED[218]
+      text: 针对 Z 轴进给轨迹的微小角度偏差进行的角度补偿值。
+    - id: S9D16
+      name: 磨削位置
+      rec: 根据实际确定
+      range: 1 = 首齿平面，-1 = 尾齿平面
+      var: LADAO[152]
+      text: 定义当前平面加工是参考首齿位置还是尾齿位置。
+    - id: S9D17
+      name: 尾齿标准补偿.Z
+      rec: 根据实际确定
+      range: mm
+      readonly: true
+      text: 尾齿位置在 Z 轴方向的标准理论偏差补偿值。
+    - id: S9D18
+      name: 尾齿测量补偿.Z
+      rec: 根据实际确定
+      range: mm
+      readonly: true
+      text: 通过实际测量得到的尾齿 Z 轴偏差校正值。
+    - id: S9D19
+      name: 全长齿升量
+      rec: 根据工艺确定
+      range: mm
+      var: LADAO[73]
+      readonly: true
+      text: 设定从首齿到尾齿，由于锥度或台阶导致的整体进给高度变化总量。
+    - id: S9D20
+      name: 磨削当前.Y
+      rec: 实时更新
+      range: mm
+      var: TECHNOLOGY[238]
+      readonly: true
+      text: 当前程序执行中，实时计算出的 Y 轴实际磨削进给坐标。

@@ -1,0 +1,271 @@
+title: Through-Grinding Parameters
+head1: HMI Parameter Definitions
+refs: '[Through-Grinding Process Parameters](section_16.html) · [Through-Grinding & Tooth-End Face Guide](section_38.html)'
+blocks:
+- img:
+    src: grind_through.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S7D1
+      name: Through Start.Z
+      rec: Per actual setup
+      range: Z-axis travel range
+      var: LADAO[41]
+      text: 'Z-axis start coordinate for through-grinding.
+
+        Teachable from current Z position.'
+    - id: S7D2
+      name: Grind Start.Y
+      rec: Per actual setup
+      range: Y-axis travel range
+      var: TECHNOLOGY[235]
+      text: 'Initial Y-axis wheel-to-workpiece contact coordinate.
+
+        Teachable from current position.'
+    - id: S7D3
+      name: Grind Start.X
+      rec: Per actual workpiece
+      range: X-axis travel range
+      var: LADAO[40]
+      text: 'X-axis stroke start coordinate for through-grinding.
+
+        Teachable from current position.'
+    - id: S7D4
+      name: Grind End.X
+      rec: Per actual workpiece
+      range: X-axis travel range
+      var: LADAO[212]
+      text: 'X-axis stroke end coordinate for through-grinding (same as start X if wheel is wider than workpiece).
+
+        Teachable.'
+    - id: S7D5
+      name: Grind Pos.A
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[46]
+      text: 'A-axis angle during through-grinding.
+
+        Teachable from current A position.'
+    - id: S7D6
+      name: Grind Pos.B
+      rec: '90'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[47]
+      text: 'B-axis angle during through-grinding.
+
+        Teachable from current B position.'
+    - id: S7D7
+      name: Start Angle.C
+      rec: '0'
+      range: 0 ~ 360°
+      unit: °
+      var: TECHNOLOGY[280]
+      text: C-axis start indexing angle for through-grinding.
+    - id: S7D8
+      name: Work Setup Ang.C
+      rec: '0'
+      range: 0 ~ 360°
+      unit: °
+      var: TECHNOLOGY[295]
+      text: Workhead C-axis mounting reference angle for round broach machining.
+    - id: S7D9
+      name: Safe Lift.Y
+      rec: Greater than tooth height
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[48]
+      text: Safe Y-axis retract clearance during through-grinding indexing moves.
+    - id: S7D10
+      name: Shift Step.X
+      rec: Per precision requirement
+      range: '>= 0 (mm)'
+      unit: mm
+      var: LADAO[213]
+      text: X-axis step-over distance per pass; must be smaller than effective wheel width.
+    - id: S7D11
+      name: Start Offset.Z
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[247]
+      text: Fine Z-axis start offset for through-grinding.
+    - id: S7D12
+      name: Start Offset.Y
+      rec: '0'
+      range: mm
+      unit: mm
+      var: LADAO[205]
+      text: Fine Y-axis start offset for through-grinding.
+    - id: S7D13
+      name: Start Comp.Z
+      rec: '20'
+      range: mm
+      var: LADAO[136]
+      text: Z-axis stroke approach offset before the nominal start coordinate.
+    - id: S7D14
+      name: End Comp.Z
+      rec: '20'
+      range: mm
+      var: LADAO[96]
+      text: Z-axis stroke extension offset beyond the nominal end coordinate.
+    - id: S7D15
+      name: Axial Comp.X
+      rec: As required
+      range: mm
+      var: LADAO[137]
+      text: Axial X compensation offset relative to total tooth rise.
+    - id: S7D16
+      name: Axial Comp Coef.X
+      rec: '0'
+      range: Coefficient (0 ~ 1)
+      var: LADAO[312]
+      text: Axial X compensation factor relative to total rise (1.0 gives a 1:1 X shift vs rise).
+    - id: S7D17
+      name: Start Adj.C
+      rec: '0'
+      range: Angle value (°)
+      unit: °
+      var: LADAO[299]
+      text: Fine adjustment angle for the C-axis start position (round broach mode only).
+    - id: S7D18
+      name: Pitch Mode
+      rec: Standard
+      range: 0 = Measured, 1 = Standard
+      var: LADAO[403]
+      text: Selects whether grinding pitch indexing uses Measured or Standard values.
+    - id: S7D19
+      name: Grind Type
+      rec: Per workpiece
+      range: 0 = Through Groove, 1 = Through OD
+      var: LADAO[282]
+      text: 'Through-grinding type (round broach only): Through Flute (indexed) or Through OD (continuous C rotation).'
+    - id: S7D20
+      name: Grind Arc
+      rec: 'No'
+      range: 0 = No, 1 = Yes
+      var: LADAO[458]
+      text: Enables arc profile grinding during through-grinding.
+    - id: S7D21
+      name: Arc Type
+      rec: Set per drawing
+      range: 0 = Convex Arc, 1 = Concave Arc
+      var: LADAO[459]
+      text: Selects convex or concave arc profile for through-grinding.
+    - id: S7D22
+      name: Center Offs.Z
+      rec: '0'
+      range: mm
+      var: LADAO[460]
+      text: Horizontal Z offset of the arc center relative to the workpiece left reference.
+    - id: S7D23
+      name: Grind Len.Z
+      rec: Determined by process
+      range: '>= 0 (mm)'
+      var: LADAO[461]
+      text: Z-axis grinding stroke length of the contoured arc segment.
+    - id: S7D24
+      name: Arc Radius
+      rec: Set per drawing
+      range: '>= 0 (mm)'
+      var: LADAO[462]
+      text: Arc radius setpoint for through-grinding arc profile.
+    - id: S7D25
+      name: Radius Comp
+      rec: '0'
+      range: mm
+      var: LADAO[463]
+      text: Fine compensation value applied to the through-grinding arc radius.
+    - id: S7D26
+      name: Grind Curr.Y
+      rec: None
+      range: Read-only
+      var: GRIND_RESULT[901]
+      readonly: true
+      text: Current active Y-axis contact position for tooth 1.
+    - id: S7D27
+      name: New Wheel Calib
+      rec: 'Off'
+      range: 0 = OFF, 1 = ON
+      var: TECH_ADDED[18]
+      text: Enables automatic recalibration of start positions after a wheel change or new-wheel dressing.
+    - id: S7D28
+      name: Mark Thru Start.Z
+      rec: None
+      range: Read-only
+      var: TECH_ADDED[19]
+      readonly: true
+      text: Marked actual through-grinding start Z coordinate.
+    - id: S7D29
+      name: Mark Grind Start.Y
+      rec: None
+      range: Read-only
+      var: TECH_ADDED[20]
+      readonly: true
+      text: Marked actual through-grinding start Y coordinate.
+    - id: S7D30
+      name: Marked Wheel Dia
+      rec: None
+      range: Read-only
+      var: TECH_ADDED[38]
+      readonly: true
+      text: Marked active grinding wheel diameter snapshot.
+    - id: S7D31
+      name: Start.Z
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Calculates and writes the auto start Z position.
+    - id: S7D32
+      name: Start.X
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Calculates and writes the auto start X position.
+    - id: S7D33
+      name: Wheel Offs.X
+      rec: Enter as required
+      range: mm
+      var: LADAO[473]
+      text: Wheel X datum offset used in through-grind auto start X calculation.
+    - id: S7D34
+      name: Wheel Offs.X
+      rec: Enter as required
+      range: mm
+      var: LADAO[387]
+      text: X-axis offset between wheel center and workhead centerline.
+    - id: S7D35
+      name: Start.Y
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: Calculates and writes the auto start Y contact position.
+    - id: S7D36
+      name: Wheel Offs.Y
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[283]
+      text: Wheel Y datum offset used in through-grind auto start Y calculation.
+    - id: S7D37
+      name: Total Tooth Rise
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[73]
+      text: Total accumulated rise across all broach teeth.
+    - id: S7D38
+      name: Start.Z/Y
+      rec: None
+      range: 0 = ↩, 1 = ↩
+      text: 'For round broach OD grinding: calculates and writes start Z/Y coordinates from measurement and wheel data.'
+    - id: S7D39
+      name: Start-Tip.Z
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[320]
+      text: Horizontal Z offset from through-grind wheel tip to dressing origin for auto start calculation.
+    - id: S7D40
+      name: Start-Tip.Y
+      rec: Auto-calculated
+      range: mm
+      var: LADAO[321]
+      text: Vertical Y offset from through-grind wheel tip to dressing origin for auto start calculation.

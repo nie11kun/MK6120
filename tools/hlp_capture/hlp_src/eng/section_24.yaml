@@ -1,0 +1,32 @@
+title: Dressing History Log
+head1: HMI Parameter Definitions
+refs: '[Wheel Dressing Main Screen](section_20.html) · [Wheel Dressing Overview & General Workflow](section_30.html)'
+blocks:
+- img:
+    src: dress_history.png
+    h: 300
+- h3: Screen Parameter Definitions
+  body:
+  - params:
+    - id: S24D1
+      name: Current Row
+      rec: Assigned automatically
+      range: 0 ~ 50
+      var: CUR_SHAPE
+      text: Active dressing history record index (1–50). Automatically stores parameters upon completion of a new profile.
+    - id: S24D2
+      name: Restore Row No.
+      rec: Specify manually
+      range: 0 ~ 50
+      var: LADAO[500]
+      text: 'Target dressing history index (1–50) to restore geometry and arbor parameters. Important: wheel state is reset
+        to New Wheel upon restore; verify datum before running.'
+    - id: S24D3
+      name: History Table & Restore Confirmation
+      rec: Verify profile name, height, lift, and wheel dimensions before restoring
+      range: Read-only table / confirmation dialog
+      ac: 4
+      nofield: true
+      text: Displays up to 50 recent wheel-profile dressing records. Enter the target line number to restore and press the
+        Restore softkey; confirm the prompt to load the archived profile and wheel parameters back into the active dressing
+        screen.
