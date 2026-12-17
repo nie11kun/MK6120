@@ -6,12 +6,30 @@ PROC B_BACKUP DISPLOF
 DEF INT ERR
 DEF STRING[50] BACKUP_PATH
 
-MSG("当前执行程序-参数备份");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Program: Parameter Backup")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая УП: Резервное копирование")
+    ELSE
+        MSG("当前执行程序-参数备份")
+    ENDIF
+ENDIF
 M0
 STOPRE
 
-MSG("正在备份数据,请稍后...")
-BR_MSG="正在备份数据,请稍后...";
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Backing up data, wait...")
+    BR_MSG="Backing up data, wait..."
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Резерв. копирование, ждите...")
+        BR_MSG="Копирование, ждите..."
+    ELSE
+        MSG("正在备份数据,请稍后...")
+        BR_MSG="正在备份数据,请稍后..."
+    ENDIF
+ENDIF
 
 ; "LOCAL_DRIVE" 为本地 cf 卡预定义路径，无需在 extdev.ini 中定义, 直接通过 "LOCAL_DRIVE/path/to/file" 定义文件路径即可
 ;前面板 USB 或网络地址需要在 extdev.ini 中定义对应的逻辑设备名称
@@ -23,7 +41,15 @@ IF BACKUP_POS==0;备份位置(0内置/1后USB/2前USB/3 CF卡)
         Delete(ERR,BACKUP_PATH)
     ENDIF
     C_BACKUP_PARA(BACKUP_PATH)
-    BR_MSG="数据保存完成";
+    IF $AN_LANGUAGE_ON_HMI==3
+        BR_MSG="Data saved"
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            BR_MSG="Сохранено"
+        ELSE
+            BR_MSG="数据保存完成"
+        ENDIF
+    ENDIF
 ELSE
     IF BACKUP_POS==1
 
@@ -34,10 +60,28 @@ ELSE
             IF ERR==0
                 C_BACKUP_PARA(BACKUP_PATH)
                 EXTCLOSE(ERR,BACKUP_PATH)
-                BR_MSG="数据保存完成";
+                IF $AN_LANGUAGE_ON_HMI==3
+                    BR_MSG="Data saved"
+                ELSE
+                    IF $AN_LANGUAGE_ON_HMI==57
+                        BR_MSG="Сохранено"
+                    ELSE
+                        BR_MSG="数据保存完成"
+                    ENDIF
+                ENDIF
             ELSE
-                MSG("文件打开出错")
-                BR_MSG="文件打开出错";
+                IF $AN_LANGUAGE_ON_HMI==3
+                    MSG("File open error")
+                    BR_MSG="File open error"
+                ELSE
+                    IF $AN_LANGUAGE_ON_HMI==57
+                        MSG("Ошибка открытия файла")
+                        BR_MSG="Ошибка открытия файла"
+                    ELSE
+                        MSG("文件打开出错")
+                        BR_MSG="文件打开出错"
+                    ENDIF
+                ENDIF
                 M0
             ENDIF
         ELSE
@@ -46,10 +90,28 @@ ELSE
             IF ERR==0
                 C_BACKUP_PARA(BACKUP_PATH)
                 EXTCLOSE(ERR,BACKUP_PATH)
-                BR_MSG="数据保存完成";
+                IF $AN_LANGUAGE_ON_HMI==3
+                    BR_MSG="Data saved"
+                ELSE
+                    IF $AN_LANGUAGE_ON_HMI==57
+                        BR_MSG="Сохранено"
+                    ELSE
+                        BR_MSG="数据保存完成"
+                    ENDIF
+                ENDIF
             ELSE
-                MSG("文件打开出错")
-                BR_MSG="文件打开出错";
+                IF $AN_LANGUAGE_ON_HMI==3
+                    MSG("File open error")
+                    BR_MSG="File open error"
+                ELSE
+                    IF $AN_LANGUAGE_ON_HMI==57
+                        MSG("Ошибка открытия файла")
+                        BR_MSG="Ошибка открытия файла"
+                    ELSE
+                        MSG("文件打开出错")
+                        BR_MSG="文件打开出错"
+                    ENDIF
+                ENDIF
                 M0
             ENDIF
         ENDIF

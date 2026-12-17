@@ -27,12 +27,12 @@ ENDIF
 
 IF (PROCESS[3]==1) OR (LADAO[37]==8);需要修整,砂轮退出工件 螺旋槽每次都退出来
 ;
-	;MSG("砂轮正在退出工件"); ifIsCHS
+	;MSG("砂轮正在退出工件")
 	G90 G01 Y=POSITION-$AC_DRF[Y] Z=Z_START_INIT F=INI[55]/2;双向磨削结束,需要修砂轮,X退刀
 ENDIF
 IF(TECH_TIME[0]+TECH_TIME[1]+TECH_TIME[2]+TECH_TIME[3]+TECH_TIME[4]==TECHNOLOGY[10]+TECHNOLOGY[11]+TECHNOLOGY[12]+TECHNOLOGY[13]+DIY[1]) AND ((((CEMIAN_COUNT==0) OR (LADAO[18]==1)) AND ((LADAO[37]<>0) OR (RING[2]+RING[5]==1) OR (TECHNOLOGY[347]==0) OR (LADAO[159]==1))) OR ((LADAO[37]<>0) AND (LADAO[37]<>4)))
 ;
-	;MSG("砂轮正在退出工件");双向磨削结束,次数已到设定次数,X退刀 ifIsCHS
+	;MSG("砂轮正在退出工件");双向磨削结束,次数已到设定次数,X退刀
 	G90 G01 Y=POSITION-$AC_DRF[Y] Z=Z_START_INIT F=INI[55]/2
 ENDIF
 

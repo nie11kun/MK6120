@@ -5,12 +5,30 @@ PROC B_RESTORE DISPLOF
 
 DEF STRING[50] RESTORE_PATH
 
-MSG("当前执行程序-参数恢复");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Program: Parameter Restore")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая УП: Восстановление")
+    ELSE
+        MSG("当前执行程序-参数恢复")
+    ENDIF
+ENDIF
 M0
 STOPRE
 
-MSG("正在恢复数据,请稍后...")
-BR_MSG="正在恢复数据,请稍后...";
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Restoring data, wait...")
+    BR_MSG="Restoring data, wait..."
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Восстановление, ждите...")
+        BR_MSG="Восстановление, ждите..."
+    ELSE
+        MSG("正在恢复数据,请稍后...")
+        BR_MSG="正在恢复数据,请稍后..."
+    ENDIF
+ENDIF
 
 ;前置USB接口路径为:"USB:",后部USB接口需要在 调试-HMI-逻辑驱动器中定义
 ;本地驱动器："LOCAL_DRIVE:"，;CF 卡："CF_CARD:"，两者可互换使用都是表示 cf 卡路径
@@ -35,7 +53,15 @@ ELSE
 ENDIF
 
 STOPRE
-BR_MSG="恢复完成!";
+IF $AN_LANGUAGE_ON_HMI==3
+    BR_MSG="Restore completed!"
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        BR_MSG="Восстановление завершено!"
+    ELSE
+        BR_MSG="恢复完成!"
+    ENDIF
+ENDIF
 
 RET
 

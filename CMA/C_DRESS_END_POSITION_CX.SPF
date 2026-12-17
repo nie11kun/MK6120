@@ -4,7 +4,15 @@ PROC C_DRESS_END_POSITION_CX DISPLOF
 ;****************************
 
 ;
-MSG("修整轮运行至起始位置"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Dresser moving to start pos")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Правка к начальной поз.")
+    ELSE
+        MSG("修整轮运行至起始位置")
+    ENDIF
+ENDIF
 F_FLIN_FNORM_MOVE("Y",WHEEL[10]+INI[132],TECHNOLOGY[28],INI[55],TECHNOLOGY[29]);多退刀一点，防止齿高过大抬刀不够
 ;
 IF LADAO[38]==0;砂轮类型
@@ -22,7 +30,15 @@ F_FLIN_FNORM_MOVE("X",LADAO[12],TECHNOLOGY[28],LADAO[2],TECHNOLOGY[29]);;x轴快
 
 C_ROTATE_ANGLE(INI[20],LADAO[5]);螺旋升角
 
-MSG("台面离开中"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Table retracting")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Отвод стола")
+    ELSE
+        MSG("台面离开中")
+    ENDIF
+ENDIF
 
 F_FLIN_FNORM_MOVE("Z",INI[6],TECHNOLOGY[28],INI[56],TECHNOLOGY[29]);;z轴快速离开
 

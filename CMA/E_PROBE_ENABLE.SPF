@@ -24,10 +24,26 @@ WHILE(CETOU_ENABLE==1);测头控制继电器故障检测(M97测头信号有效�
 	ENDIF
 
 	IF ENABLE_COUNT>=5
-		MSG("测头无法使能,请检查电箱内控制继电器模块是否损坏")
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe enable failed, check relay module")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не включается, проверьте реле")
+		    ELSE
+		        MSG("测头无法使能,请检查电箱内控制继电器模块是否损坏")
+		    ENDIF
+		ENDIF
 		M0;
 	ENDIF
-	MSG("等待测头继电器检测信号")
+	IF $AN_LANGUAGE_ON_HMI==3
+	    MSG("Waiting for probe relay signal")
+	ELSE
+	    IF $AN_LANGUAGE_ON_HMI==57
+	        MSG("Ожидание сигнала реле щупа")
+	    ELSE
+	        MSG("等待测头继电器检测信号")
+	    ENDIF
+	ENDIF
 	G4 F0.2
 	STOPRE
 	ENABLE_COUNT=ENABLE_COUNT+1

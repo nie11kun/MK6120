@@ -24,7 +24,15 @@ G90 G01 Y=LADAO[25]+LADAO[21] F=LADAO[236]*3;Y轴到安全位置
 G90 G01 Z=LADAO[22] F=2000;Z轴到安全位置
 G90 G01 C=DC(ANG_NOW) F=INI[59]*4;
 
-MSG("正在测量第 "<<LADAO[27]<<" 头")
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Measuring start "<<LADAO[27])
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Измерение захода "<<LADAO[27])
+    ELSE
+        MSG("正在测量第 "<<LADAO[27]<<" 头")
+    ENDIF
+ENDIF
 
 Y_INI_POSITION=-LADAO[21]
 
@@ -34,7 +42,15 @@ E_PROBE_DETECTING_YMOVE(Y_INI_POSITION,LADAO[236]);测头进入齿内
 F_PROBE_AC_MEA(TOOL_SET[52])
 IF TOOL_SET[53]==1;碰到外沿
 	DRESSER[6]=5;测头无法进入孔内
-	MSG("测头Y轴方向无法进入齿内");
+	IF $AN_LANGUAGE_ON_HMI==3
+	    MSG("Probe cannot enter tooth gap (Y)")
+	ELSE
+	    IF $AN_LANGUAGE_ON_HMI==57
+	        MSG("Щуп не может войти во впадину по Y")
+	    ELSE
+	        MSG("测头Y轴方向无法进入齿内")
+	    ENDIF
+	ENDIF
 	M0;
 	GOTOF OPERATION_END
 ENDIF
@@ -43,7 +59,15 @@ D_PROBE_DETECT_CPOSITION(ANG_SLICE*2*MEAS_DIRECTION,-1*MEAS_DIRECTION,TOOL_SET[2
 F_PROBE_AC_MEA(TOOL_SET[52])
 IF TOOL_SET[53]==0;没碰到
 	DRESSER[6]=5;
-	MSG("测头C轴方向无法检测到齿");
+	IF $AN_LANGUAGE_ON_HMI==3
+	    MSG("Probe failed to detect tooth (C)")
+	ELSE
+	    IF $AN_LANGUAGE_ON_HMI==57
+	        MSG("Щуп не находит зуб по оси C")
+	    ELSE
+	        MSG("测头C轴方向无法检测到齿")
+	    ENDIF
+	ENDIF
 	M0;
 	GOTOF OPERATION_END
 ENDIF
@@ -74,7 +98,15 @@ IF LADAO[513]==1;自动对刀-螺旋槽-测量导程(0否1是)
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==1;碰到外沿
 		DRESSER[6]=5;测头无法进入孔内
-		MSG("测头Y轴方向无法进入齿内");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe cannot enter tooth gap (Y)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не может войти во впадину по Y")
+		    ELSE
+		        MSG("测头Y轴方向无法进入齿内")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF
@@ -83,7 +115,15 @@ IF LADAO[513]==1;自动对刀-螺旋槽-测量导程(0否1是)
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
 		DRESSER[6]=5;
-		MSG("测头C轴方向无法检测到齿");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe failed to detect tooth (C)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не находит зуб по оси C")
+		    ELSE
+		        MSG("测头C轴方向无法检测到齿")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF

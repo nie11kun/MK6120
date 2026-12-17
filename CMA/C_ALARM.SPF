@@ -8,62 +8,158 @@ CASE DRESSER[6] OF 1 GOTOF ALARM_1 2 GOTOF ALARM_2 3 GOTOF ALARM_3 4 GOTOF ALARM
 
 ALARM_1:
 ;
-MSG("工件左端坐标>工件右端坐标"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Workpiece left pos > right pos!")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Лев. коорд. заготовки > прав. коорд.!")
+    ELSE
+        MSG("工件左端坐标>工件右端坐标")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_2:
 ;
-MSG("砂轮过小,请更换新砂轮!"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Wheel too small, replace wheel!")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Круг мал, замените круг!")
+    ELSE
+        MSG("砂轮过小,请更换新砂轮!")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_3:
 ;
-MSG("砂轮过大,请将砂轮修整到小于最大磨削直径!"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Wheel too large, dress below max dia!")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Круг велик, уменьшите диаметр правкой!")
+    ELSE
+        MSG("砂轮过大,请将砂轮修整到小于最大磨削直径!")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_4:
 ;
-MSG("测头Y轴方向检测不到后角"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect relief face (Y)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит задний угол по оси Y")
+    ELSE
+        MSG("测头Y轴方向检测不到后角")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_5:
 ;
-MSG("测头Y轴方向无法进入齿内"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe cannot enter tooth gap (Y)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не может войти во впадину по Y")
+    ELSE
+        MSG("测头Y轴方向无法进入齿内")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_6:
 ;
-MSG("测头Z轴方向检测不到前角"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect rake face (Z)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит передний угол по оси Z")
+    ELSE
+        MSG("测头Z轴方向检测不到前角")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_7:
 ;
-MSG("测头Z轴方向检测不到齿背"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect tooth back (Z)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит спинку зуба по оси Z")
+    ELSE
+        MSG("测头Z轴方向检测不到齿背")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_8:
 ;
-MSG("测头Y轴方向检测不到齿底"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Probe failed to detect root (Y)")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Щуп не находит дно впадины по оси Y")
+    ELSE
+        MSG("测头Y轴方向检测不到齿底")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_9:
 ;
-MSG("前角底部R检测中,检测不到垂线方向前角面"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Rake R meas: vertical rake face not found")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Изм. R: не найдена верт. перед. грань")
+    ELSE
+        MSG("前角底部R检测中,检测不到垂线方向前角面")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_10:
 ;
-MSG("前角底部R检测中,检测不到R"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Rake R meas: fillet R not found")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Изм. R: галтель R не найдена")
+    ELSE
+        MSG("前角底部R检测中,检测不到R")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_11:
 ;
-MSG("外圆跳动:"<<INI[133]<<"mm,工件圆度过大!阈值:"<<INI[127]<<"mm"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("OD runout: "<<INI[133]<<"mm > limit: "<<INI[127]<<"mm")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Биение: "<<INI[133]<<"mm > порога: "<<INI[127]<<"mm")
+    ELSE
+        MSG("外圆跳动:"<<INI[133]<<"mm,工件圆度过大!阈值:"<<INI[127]<<"mm")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_12:
 ;
-MSG("工件右端过长，检查是否放置有误或重新设置右端磨削位置"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Work right end too long, check setup/pos")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Прав. край длинный, проверьте установку")
+    ELSE
+        MSG("工件右端过长，检查是否放置有误或重新设置右端磨削位置")
+    ENDIF
+ENDIF
 GOTOF ALARM_DELAY
 
 ALARM_DELAY:

@@ -37,7 +37,15 @@ ELSE
             ENDIF
         ENDFOR
     ELSE
-        MSG("参数读取错误,错误码:"<<ERR)
+        IF $AN_LANGUAGE_ON_HMI==3
+            MSG("Param read error, code: "<<ERR)
+        ELSE
+            IF $AN_LANGUAGE_ON_HMI==57
+                MSG("Ошибка чтения парам., код: "<<ERR)
+            ELSE
+                MSG("参数读取错误,错误码:"<<ERR)
+            ENDIF
+        ENDIF
         M0
     ENDIF
 ENDIF

@@ -4,7 +4,15 @@ PROC C_EXITWORK DISPLOF
 ;****************************
 
 ;
-MSG("退刀中,请勿复位程序!"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Retracting, do NOT reset!")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Отвод, НЕ сбрасывайте УП!")
+    ELSE
+        MSG("退刀中,请勿复位程序!")
+    ENDIF
+ENDIF
 IF GRIND[2]<>2;不对刀,手动,或自动+手动
     IF $AA_IM[Y]<INI[23]
         G01 G90 Y=INI[23] F=INI[54];退刀时的Y值

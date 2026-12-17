@@ -6,7 +6,15 @@ PROC C_DRESS_INIT_POSITION_CX DISPLOF
 F_FLIN_FNORM_MOVE("Y",INI[23],TECHNOLOGY[28],INI[55],TECHNOLOGY[29]);;Y轴到安全位置
 F_FLIN_FNORM_MOVE("X",LADAO[12],TECHNOLOGY[28],LADAO[2],TECHNOLOGY[29]);;X轴到安全位置
 
-MSG("台面到位中"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Table moving into pos")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Выход стола в позицию")
+    ELSE
+        MSG("台面到位中")
+    ENDIF
+ENDIF
 IF LADAO[38]==0;砂轮类型
     F_FLIN_FNORM_MOVE("Z",LADAO[124]+LADAO[184],TECHNOLOGY[28],INI[56],TECHNOLOGY[29])
 ELSE
@@ -25,7 +33,15 @@ M8;修整冷却开
 
 G90 G1 Y=WHEEL[10]+INI[132] F=INI[55];多退刀一点，防止齿高过大抬刀不够
 ;
-MSG("台面到位中"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Table moving into pos")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Выход стола в позицию")
+    ELSE
+        MSG("台面到位中")
+    ENDIF
+ENDIF
 IF LADAO[38]==0;砂轮类型
     F_FLIN_FNORM_MOVE("Z",LADAO[124],TECHNOLOGY[28],INI[56],TECHNOLOGY[29])
 ELSE
@@ -33,7 +49,15 @@ ELSE
 ENDIF
 
 ;
-MSG("修整轮运行至修整位置"); ifIsCHS
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Dresser moving to dress pos")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Выход правки в рабочую поз.")
+    ELSE
+        MSG("修整轮运行至修整位置")
+    ENDIF
+ENDIF
 F_FLIN_FNORM_MOVE("Y",WHEEL[10]+1,TECHNOLOGY[28],INI[55],TECHNOLOGY[29])
 G90 G1 Y=WHEEL[10]+0.1 F=200
 G90 G1 Y=WHEEL[10] F=6;慢速移动到接触位

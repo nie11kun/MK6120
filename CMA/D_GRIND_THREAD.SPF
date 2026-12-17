@@ -145,11 +145,11 @@ WHILE(WORK[1]<LADAO[260])
 		F_ZC_START(1)
 
 		;*********************
-		E_DOUBLEGRIND_XBACK(PROCESS[16]);外螺纹   ifIsExternal
+		E_DOUBLEGRIND_XBACK(PROCESS[16]);外螺纹
 		;*********************
 	ELSE
 		;*********************
-		E_SINGLEGRIND_XZBACK(PROCESS[16]);外螺纹   ifIsExternal
+		E_SINGLEGRIND_XZBACK(PROCESS[16]);外螺纹
 		;*********************
 		STOPRE
 		INI[47]=1;磨削中不正常退出标记

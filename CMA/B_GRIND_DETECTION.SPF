@@ -18,67 +18,179 @@ ELSE
 ENDIF
 
 IF (RING[1]>=150) OR (LADAO[258]>=150);总齿数大于等于150
-    MSG("工件最大齿数不可超过149齿,请修改工件参数");
+    IF $AN_LANGUAGE_ON_HMI==3
+        MSG("Max teeth <= 149, modify workpiece params")
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            MSG("Макс. зубьев <= 149, измените парам.")
+        ELSE
+            MSG("工件最大齿数不可超过149齿,请修改工件参数")
+        ENDIF
+    ENDIF
     M0
     G4 F99999
     STOPRE
 ENDIF
 
 IF DBB_DRESS<>0;修整
-    MSG("当前加工工序-砂轮修整");
+    IF $AN_LANGUAGE_ON_HMI==3
+        MSG("Current Process: Wheel Dressing")
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            MSG("Текущая операция: Правка круга")
+        ELSE
+            MSG("当前加工工序-砂轮修整")
+        ENDIF
+    ENDIF
     GOTOF WAIT_START
 ENDIF
 
 IF DBB_DUIDAO<>0;手动对刀
-    MSG("当前加工工序-手动对刀");
+    IF $AN_LANGUAGE_ON_HMI==3
+        MSG("Current Process: Manual Tool Set")
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            MSG("Текущая операция: Ручная привязка")
+        ELSE
+            MSG("当前加工工序-手动对刀")
+        ENDIF
+    ENDIF
     GOTOF WAIT_START
 ENDIF
 
 IF DBB_AUTO<>0;自动对刀
-    MSG("当前加工工序-自动对刀");
+    IF $AN_LANGUAGE_ON_HMI==3
+        MSG("Current Process: Auto Measure")
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            MSG("Текущая операция: Автоизмерение")
+        ELSE
+            MSG("当前加工工序-自动对刀")
+        ENDIF
+    ENDIF
     GOTOF WAIT_START
 ENDIF
 
 CASE LADAO[37] OF 0 GOTOF GRIND_0 1 GOTOF GRIND_1 2 GOTOF GRIND_2 3 GOTOF GRIND_3 4 GOTOF GRIND_4 5 GOTOF GRIND_5 6 GOTOF GRIND_6 7 GOTOF GRIND_7 8 GOTOF GRIND_8 DEFAULT GOTOF GRIND_ERROR
 
 GRIND_0:
-MSG("当前加工工序-前角");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Rake Face")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Передний угол")
+    ELSE
+        MSG("当前加工工序-前角")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_1:
-MSG("当前加工工序-通磨");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Through Grind")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Сплошное шлиф.")
+    ELSE
+        MSG("当前加工工序-通磨")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_2:
-MSG("当前加工工序-平刃后角");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Relief Face")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Задний угол")
+    ELSE
+        MSG("当前加工工序-平刃后角")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_3:
-MSG("当前加工工序-铲背");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Back-off")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Затылование")
+    ELSE
+        MSG("当前加工工序-铲背")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_4:
-MSG("当前加工工序-齿背");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Tooth Back")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Спинка зуба")
+    ELSE
+        MSG("当前加工工序-齿背")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_5:
-MSG("当前加工工序-齿端平面");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Tooth End Face")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Торец зуба")
+    ELSE
+        MSG("当前加工工序-齿端平面")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_6:
-MSG("当前加工工序-吸铁台面");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Mag Chuck")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Магнитный стол")
+    ELSE
+        MSG("当前加工工序-吸铁台面")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_7:
-MSG("当前加工工序-内圆");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: ID Grinding")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Внутр. шлиф.")
+    ELSE
+        MSG("当前加工工序-内圆")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_8:
-MSG("当前加工工序-螺纹");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Process: Helical Flute")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая операция: Винтовая канавка")
+    ELSE
+        MSG("当前加工工序-螺纹")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 GRIND_ERROR:
-MSG("当前加工工序-未知工序,请检查参数设置");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Unknown process, check settings!")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Неизвестная операция, проверьте парам.!")
+    ELSE
+        MSG("当前加工工序-未知工序,请检查参数设置")
+    ENDIF
+ENDIF
 GOTOF WAIT_START
 
 WAIT_START:
@@ -87,7 +199,15 @@ STOPRE
 
 IF (LADAO[256]==1) AND (LADAO[219]==0);有圆拉刀且在磨平面拉刀
     IF XIPAN_READY==0;
-        MSG("吸盘充磁未完成，请检查");
+        IF $AN_LANGUAGE_ON_HMI==3
+            MSG("Mag chuck not magnetized, check!")
+        ELSE
+            IF $AN_LANGUAGE_ON_HMI==57
+                MSG("Магнитный стол не намагничен, проверьте!")
+            ELSE
+                MSG("吸盘充磁未完成，请检查")
+            ENDIF
+        ENDIF
         M0
         STOPRE
     ENDIF

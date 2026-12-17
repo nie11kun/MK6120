@@ -17,7 +17,15 @@ G90 G01 Y=LADAO[25]+LADAO[21] F=LADAO[236]*3;Y轴到安全位置
 G90 G01 Z=LADAO[22] F=2000;Z轴到安全位置
 G90 G01 C=ACP(ANG_NOW) F=INI[59];
 
-MSG("正在测量第 "<<LADAO[27]<<" 齿 - 最大分度偏差:" << LADAO[321] << " - 最大齿内偏差:" << LADAO[322])
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Meas tooth "<<LADAO[27]<<" MaxIdxErr:"<<LADAO[321]<<" MaxRunErr:"<<LADAO[322])
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Изм. зуб "<<LADAO[27]<<" ОшДел:"<<LADAO[321]<<" ОшНапр:"<<LADAO[322])
+    ELSE
+        MSG("正在测量第 "<<LADAO[27]<<" 齿 - 最大分度偏差:" << LADAO[321] << " - 最大齿内偏差:" << LADAO[322])
+    ENDIF
+ENDIF
 
 Y_INI_POSITION=-LADAO[21]
 
@@ -27,7 +35,15 @@ E_PROBE_DETECTING_YMOVE(Y_INI_POSITION,LADAO[236]);测头进入齿内
 F_PROBE_AC_MEA(TOOL_SET[52])
 IF TOOL_SET[53]==1;碰到外沿
 	DRESSER[6]=5;测头无法进入孔内
-	MSG("测头Y轴方向无法进入齿内");
+	IF $AN_LANGUAGE_ON_HMI==3
+	    MSG("Probe cannot enter tooth gap (Y)")
+	ELSE
+	    IF $AN_LANGUAGE_ON_HMI==57
+	        MSG("Щуп не может войти во впадину по Y")
+	    ELSE
+	        MSG("测头Y轴方向无法进入齿内")
+	    ENDIF
+	ENDIF
 	M0;
 	GOTOF OPERATION_END
 ENDIF
@@ -36,7 +52,15 @@ D_PROBE_DETECT_CPOSITION(ANG_SLICE*2,-1,TOOL_SET[23],TOOL_SET[69],GEAR_1[LADAO[2
 F_PROBE_AC_MEA(TOOL_SET[52])
 IF TOOL_SET[53]==0;没碰到
 	DRESSER[6]=5;
-	MSG("测头C轴方向无法检测到齿");
+	IF $AN_LANGUAGE_ON_HMI==3
+	    MSG("Probe failed to detect tooth (C)")
+	ELSE
+	    IF $AN_LANGUAGE_ON_HMI==57
+	        MSG("Щуп не находит зуб по оси C")
+	    ELSE
+	        MSG("测头C轴方向无法检测到齿")
+	    ENDIF
+	ENDIF
 	M0;
 	GOTOF OPERATION_END
 ENDIF
@@ -47,7 +71,15 @@ D_PROBE_DETECT_CPOSITION(ANG_SLICE*2,-1,TOOL_SET[23],TOOL_SET[69],GEAR_1[150+LAD
 F_PROBE_AC_MEA(TOOL_SET[52])
 IF TOOL_SET[53]==0;没碰到
 	DRESSER[6]=5;测头无法进入孔内
-	MSG("测头C轴方向无法检测到齿");
+	IF $AN_LANGUAGE_ON_HMI==3
+	    MSG("Probe failed to detect tooth (C)")
+	ELSE
+	    IF $AN_LANGUAGE_ON_HMI==57
+	        MSG("Щуп не находит зуб по оси C")
+	    ELSE
+	        MSG("测头C轴方向无法检测到齿")
+	    ENDIF
+	ENDIF
 	M0;
 	GOTOF OPERATION_END
 ENDIF

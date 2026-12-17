@@ -12,7 +12,15 @@ DEF REAL AERFA_1,AERFA_3,AERFA_4,AERFA_5,AERFA_6,AERFA_7,AERFA_8,AERFA_9
 DEF REAL L_A,L_B,L_C,L_D
 DEF REAL TEMP[20]
 
-MSG("当前执行程序-测头-砂轮-相对坐标校准");
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Current Program: Probe-Wheel Datum Calib")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Текущая УП: Калибровка Щуп-Круг")
+    ELSE
+        MSG("当前执行程序-测头-砂轮-相对坐标校准")
+    ENDIF
+ENDIF
 M0
 STOPRE
 

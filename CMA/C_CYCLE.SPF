@@ -33,7 +33,6 @@ C_ROTATE_ANGLE(INI[20],LADAO[5]);螺旋升角
 IF (INI[72]==1) OR (LADAO[162]==1);第一次磨削或者修整后的磨削
     LADAO[162]=0;首次启动程序标记
     ;**********************
-    ;ifIsExternalBegin
 
     IF LADAO[256]==1;是否有圆拉刀(0无1有)
         IF (LADAO[219]==0) AND (LADAO[37]<>7) AND (LADAO[37]<>8);平面拉刀且不是内圆加工和螺旋槽
@@ -57,7 +56,6 @@ IF (INI[72]==1) OR (LADAO[162]==1);第一次磨削或者修整后的磨削
         D_GRIND_INIT_POSITION(Z_START_INIT,LADAO[199],PROCESS[16],INI[56],LADAO[2],INI[55]);外螺纹
     ENDIF
 
-    ;ifIsExternalEnd
 
     ;
     ;*********************

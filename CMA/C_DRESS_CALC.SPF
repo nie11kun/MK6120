@@ -31,7 +31,15 @@ IF DRESSER[20]<DRESSER[13];抬刀部分当前次数判断
         ENDIF
         DRESSER[10]=DRESSER[16];修整速度赋值
 ;
-        MSG("抬刀部分修型中-->正在进行第"<<DRESSER[20]<<"次,还剩"<<DRESSER[13]-DRESSER[20]<<"次完成,进给量:"<<DRESSER[14]<<"mm"); ifIsCHS
+        IF $AN_LANGUAGE_ON_HMI==3
+            MSG("New wheel lift dress "<<DRESSER[20]<<", rem "<<DRESSER[13]-DRESSER[20]<<", feed:"<<DRESSER[14]<<"mm")
+        ELSE
+            IF $AN_LANGUAGE_ON_HMI==57
+                MSG("Правка прип. "<<DRESSER[20]<<", ост."<<DRESSER[13]-DRESSER[20]<<", под.:"<<DRESSER[14]<<"mm")
+            ELSE
+                MSG("抬刀部分修型中-->正在进行第"<<DRESSER[20]<<"次,还剩"<<DRESSER[13]-DRESSER[20]<<"次完成,进给量:"<<DRESSER[14]<<"mm")
+            ENDIF
+        ENDIF
     ELSE
         IF DRESSER[133]==0;新砂轮修整模式(0抬齿高/1偏半个砂轮宽度)
             D_DRESS_TOUCH_CURNT(DRESSER[15]);当前接触位置
@@ -40,7 +48,15 @@ IF DRESSER[20]<DRESSER[13];抬刀部分当前次数判断
         ENDIF
         DRESSER[10]=DRESSER[17]
 ;
-        MSG("抬刀部分修型中-->正在进行第"<<DRESSER[20]<<"次,还剩"<<DRESSER[13]-DRESSER[20]<<"次完成,进给量:"<<DRESSER[15]<<"mm"); ifIsCHS
+        IF $AN_LANGUAGE_ON_HMI==3
+            MSG("New wheel lift dress "<<DRESSER[20]<<", rem "<<DRESSER[13]-DRESSER[20]<<", feed:"<<DRESSER[15]<<"mm")
+        ELSE
+            IF $AN_LANGUAGE_ON_HMI==57
+                MSG("Правка прип. "<<DRESSER[20]<<", ост."<<DRESSER[13]-DRESSER[20]<<", под.:"<<DRESSER[15]<<"mm")
+            ELSE
+                MSG("抬刀部分修型中-->正在进行第"<<DRESSER[20]<<"次,还剩"<<DRESSER[13]-DRESSER[20]<<"次完成,进给量:"<<DRESSER[15]<<"mm")
+            ENDIF
+        ENDIF
     ENDIF
 ELSE
     IF DRESSER[18]<DRESSER[11]
@@ -119,7 +135,15 @@ ELSE
             ENDIF
         ENDIF
 ;
-        MSG("粗修整中-->正在进行第"<<DRESSER[18]<<"次,还剩"<<DRESSER[11]-DRESSER[18]<<"次完成,进给量:"<<DRESSER[14]<<"mm"); ifIsCHS
+        IF $AN_LANGUAGE_ON_HMI==3
+            MSG("Rough dress "<<DRESSER[18]<<", rem "<<DRESSER[11]-DRESSER[18]<<", feed:"<<DRESSER[14]<<"mm")
+        ELSE
+            IF $AN_LANGUAGE_ON_HMI==57
+                MSG("Черн. правка "<<DRESSER[18]<<", ост."<<DRESSER[11]-DRESSER[18]<<", под.:"<<DRESSER[14]<<"mm")
+            ELSE
+                MSG("粗修整中-->正在进行第"<<DRESSER[18]<<"次,还剩"<<DRESSER[11]-DRESSER[18]<<"次完成,进给量:"<<DRESSER[14]<<"mm")
+            ENDIF
+        ENDIF
     ELSE
         IF DRESSER[19]<DRESSER[12]
             DRESSER[19]=DRESSER[19]+1
@@ -197,7 +221,15 @@ ELSE
                 ENDIF
             ENDIF
 ;
-            MSG("精修整中-->正在进行第"<<DRESSER[19]<<"次,还剩"<<DRESSER[12]-DRESSER[19]<<"次完成,进给量:"<<DRESSER[15]<<"mm"); ifIsCHS
+            IF $AN_LANGUAGE_ON_HMI==3
+                MSG("Fine dress "<<DRESSER[19]<<", rem "<<DRESSER[12]-DRESSER[19]<<", feed:"<<DRESSER[15]<<"mm")
+            ELSE
+                IF $AN_LANGUAGE_ON_HMI==57
+                    MSG("Чист. правка "<<DRESSER[19]<<", ост."<<DRESSER[12]-DRESSER[19]<<", под.:"<<DRESSER[15]<<"mm")
+                ELSE
+                    MSG("精修整中-->正在进行第"<<DRESSER[19]<<"次,还剩"<<DRESSER[12]-DRESSER[19]<<"次完成,进给量:"<<DRESSER[15]<<"mm")
+                ENDIF
+            ENDIF
         ELSE
             DRESSER[19]=DRESSER[19]+1
         ENDIF

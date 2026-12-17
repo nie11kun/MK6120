@@ -17,7 +17,15 @@ Y_SAFE_CURR=LADAO[25]+LADAO[21]+Y_RELATED
 
 D_RING_Z_RELATED_POS(LADAO[27],LADAO[157],LADAO[34]);计算当前齿的齿距和距离第一齿标准齿距的距离
 
-MSG("正在测量第 "<<LADAO[27]<<" 齿...")
+IF $AN_LANGUAGE_ON_HMI==3
+    MSG("Measuring tooth "<<LADAO[27]<<"...")
+ELSE
+    IF $AN_LANGUAGE_ON_HMI==57
+        MSG("Измерение зуба "<<LADAO[27]<<"...")
+    ELSE
+        MSG("正在测量第 "<<LADAO[27]<<" 齿...")
+    ENDIF
+ENDIF
 
 IF (LADAO[27]<=LADAO[337]) OR (LADAO[93]==0);不是最后齿背或测全型
 
@@ -31,7 +39,15 @@ IF (LADAO[27]<=LADAO[337]) OR (LADAO[93]==0);不是最后齿背或测全型
 			F_PROBE_AC_MEA(TOOL_SET[52])
 		ENDIF
 		IF TOOL_SET[53]==1;碰到外沿
-			MSG("Y轴安全高度过低,请检查")
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Y safe height too low, check!")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Безоп. высота Y слишком мала!")
+			    ELSE
+			        MSG("Y轴安全高度过低,请检查")
+			    ENDIF
+			ENDIF
 			M0;
 		ENDIF
 	ENDIF
@@ -44,7 +60,15 @@ IF (LADAO[27]<=LADAO[337]) OR (LADAO[93]==0);不是最后齿背或测全型
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==1;碰到外沿
 		DRESSER[6]=5;测头无法进入孔内
-		MSG("测头Y轴方向无法进入齿内"); ifIsCHS
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe cannot enter tooth gap (Y)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не может войти во впадину по Y")
+		    ELSE
+		        MSG("测头Y轴方向无法进入齿内")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF
@@ -56,7 +80,15 @@ IF LADAO[27]<=LADAO[337];不是最后一个齿背
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
 		DRESSER[6]=6;没有测量到前刃面
-		MSG("测头Z轴方向检测不到前角"); ifIsCHS
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe failed to detect rake face (Z)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не находит передний угол по оси Z")
+		    ELSE
+		        MSG("测头Z轴方向检测不到前角")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF
@@ -69,7 +101,15 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
 			DRESSER[6]=7;没有测量到后背面
-			MSG("测头Z轴方向检测不到齿背"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe failed to detect tooth back (Z)")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Щуп не находит спинку зуба по оси Z")
+			    ELSE
+			        MSG("测头Z轴方向检测不到齿背")
+			    ENDIF
+			ENDIF
 			M0;
 			GOTOF OPERATION_END
 		ENDIF
@@ -86,7 +126,15 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
 		DRESSER[6]=8;没有测量到底面
-		MSG("测头Y轴方向检测不到齿底"); ifIsCHS
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe failed to detect root (Y)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не находит дно впадины по оси Y")
+		    ELSE
+		        MSG("测头Y轴方向检测不到齿底")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF
@@ -99,7 +147,15 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
 			DRESSER[6]=9;没有测量到底面
-			MSG("前角底部R检测中,检测不到垂线方向前角面"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Rake R meas: vertical rake face not found")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Изм. R: не найдена верт. перед. грань")
+			    ELSE
+			        MSG("前角底部R检测中,检测不到垂线方向前角面")
+			    ENDIF
+			ENDIF
 			M0;
 			GOTOF OPERATION_END
 		ENDIF
@@ -113,7 +169,15 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
 			DRESSER[6]=10;没有测量到底面
-			MSG("前角底部R检测中,检测不到R"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Rake R meas: fillet R not found")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Изм. R: галтель R не найдена")
+			    ELSE
+			        MSG("前角底部R检测中,检测不到R")
+			    ENDIF
+			ENDIF
 			M0;
 			GOTOF OPERATION_END
 		ENDIF
@@ -126,7 +190,15 @@ IF LADAO[93]==0;自动测量-测量位置(0全测/1前刃/2前刃and底面)
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
 			DRESSER[6]=4;没有测量到顶
-			MSG("测头Y轴方向检测不到后角"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe failed to detect relief face (Y)")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Щуп не находит задний угол по оси Y")
+			    ELSE
+			        MSG("测头Y轴方向检测不到后角")
+			    ENDIF
+			ENDIF
 			M0;
 			GOTOF OPERATION_END
 		ENDIF
@@ -142,7 +214,15 @@ IF (LADAO[93]==2) OR (LADAO[93]==4);自动测量-测量位置(0全测/1前刃/2�
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
 			DRESSER[6]=8;没有测量到底面
-			MSG("测头Y轴方向检测不到齿底"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe failed to detect root (Y)")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Щуп не находит дно впадины по оси Y")
+			    ELSE
+			        MSG("测头Y轴方向检测不到齿底")
+			    ENDIF
+			ENDIF
 			M0;
 			GOTOF OPERATION_END
 		ENDIF
@@ -159,7 +239,15 @@ IF (LADAO[93]==3) OR (LADAO[93]==4);自动测量-测量位置(0全测/1前刃/2�
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
 			DRESSER[6]=4;没有测量到顶
-			MSG("测头Y轴方向检测不到后角"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe failed to detect relief face (Y)")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Щуп не находит задний угол по оси Y")
+			    ELSE
+			        MSG("测头Y轴方向检测不到后角")
+			    ENDIF
+			ENDIF
 			M0;
 			GOTOF OPERATION_END
 		ENDIF
@@ -179,7 +267,15 @@ IF (LADAO[27]==1) AND (LADAO[465]==1);测量第一齿且测量齿侧面
 		E_PROBE_DISABLE
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==1;碰到外沿
-			MSG("测头Y轴方向无法测量"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe cannot measure along Y")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Ошибка измерения щупом по оси Y")
+			    ELSE
+			        MSG("测头Y轴方向无法测量")
+			    ENDIF
+			ENDIF
 			M0;
 			G4 F999999
 		ENDIF
@@ -188,7 +284,15 @@ IF (LADAO[27]==1) AND (LADAO[465]==1);测量第一齿且测量齿侧面
 		D_PROBE_DETECT_YPOSITION(Y_INI_POSITION*3,LADAO[131],LADAO[236],LADAO[237],LADAO[496],LADAO[497]);测头接触顶部
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
-			MSG("测头Y轴方向检测不到后角"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe failed to detect relief face (Y)")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Щуп не находит задний угол по оси Y")
+			    ELSE
+			        MSG("测头Y轴方向检测不到后角")
+			    ENDIF
+			ENDIF
 			M0;
 			G4 F999999
 		ENDIF
@@ -206,7 +310,15 @@ IF (LADAO[27]==1) AND (LADAO[465]==1);测量第一齿且测量齿侧面
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==1;碰到外沿
 		DRESSER[6]=5;测头无法进入孔内
-		MSG("测头Y轴方向无法测量"); ifIsCHS
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe cannot measure along Y")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Ошибка измерения щупом по оси Y")
+		    ELSE
+		        MSG("测头Y轴方向无法测量")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF
@@ -215,7 +327,15 @@ IF (LADAO[27]==1) AND (LADAO[465]==1);测量第一齿且测量齿侧面
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
 		DRESSER[6]=4;没有测量到顶
-		MSG("测头X轴方向检测不到工件"); ifIsCHS
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe failed to detect workpiece (X)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не находит деталь по оси X")
+		    ELSE
+		        MSG("测头X轴方向检测不到工件")
+		    ENDIF
+		ENDIF
 		M0;
 		GOTOF OPERATION_END
 	ENDIF
@@ -227,7 +347,15 @@ IF (LADAO[27]==1) AND (LADAO[465]==1);测量第一齿且测量齿侧面
 		D_PROBE_DETECT_YPOSITION(-LADAO[490],LADAO[131],LADAO[236],LADAO[237],LADAO[491],LADAO[492]);测头接触顶部
 		F_PROBE_AC_MEA(TOOL_SET[52])
 		IF TOOL_SET[53]==0;没碰到
-			MSG("测头Y轴方向检测不到量棒"); ifIsCHS
+			IF $AN_LANGUAGE_ON_HMI==3
+			    MSG("Probe failed to detect gauge pin (Y)")
+			ELSE
+			    IF $AN_LANGUAGE_ON_HMI==57
+			        MSG("Щуп не находит калибр по оси Y")
+			    ELSE
+			        MSG("测头Y轴方向检测不到量棒")
+			    ENDIF
+			ENDIF
 			M0;
 			G4 F999999
 		ENDIF

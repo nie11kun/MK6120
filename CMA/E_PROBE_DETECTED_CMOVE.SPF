@@ -15,7 +15,15 @@ ELSE
 ENDIF
 WHILE(TOOL_SET[54]==1);如果触碰到
 	IF BACK_COUNT>=4
-		MSG("测头回退出错,请检查")
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe retract error, check!")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Ошибка отвода щупа, проверьте!")
+		    ELSE
+		        MSG("测头回退出错,请检查")
+		    ENDIF
+		ENDIF
 		M0;
 	ENDIF
 	G91 G01 C=C_ANG F=SPEED

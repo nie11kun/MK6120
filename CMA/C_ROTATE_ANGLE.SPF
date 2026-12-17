@@ -31,7 +31,7 @@ IF INI[16]==1
 		ENDWHILE
 		G4 F1
 ;
-		;MSG("螺旋升角到位中"); ifIsCHS
+		;MSG("螺旋升角到位中")
 		G90 G01 A=(A_ANG+1) F=INI[60]
 		G4 F0.2
 		G90 G01 A=(A_ANG) F=INI[60]/2
@@ -58,7 +58,7 @@ IF INI[16]==1
 		ENDWHILE
 		G4 F1
 ;
-		;MSG("螺旋升角到位中"); ifIsCHS
+		;MSG("螺旋升角到位中")
 		G90 G01 B=(B_ANG+1) F=INI[60]
 		G4 F0.2
 		G90 G01 B=(B_ANG) F=INI[60]/2

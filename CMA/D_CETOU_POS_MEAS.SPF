@@ -18,7 +18,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     G90 G01 X=LADAO[485] F=LADAO[2];X轴到安全位置
     G90 G01 Y=LADAO[486]+Y_SAFE_UP F=INI[55];Y轴到安全位置
 
-    MSG("正在校准测头...")
+    IF $AN_LANGUAGE_ON_HMI==3
+        MSG("Calibrating probe...")
+    ELSE
+        IF $AN_LANGUAGE_ON_HMI==57
+            MSG("Калибровка щупа...")
+        ELSE
+            MSG("正在校准测头...")
+        ENDIF
+    ENDIF
 
     Y_INI_POSITION=-Y_SAFE_UP
 
@@ -31,7 +39,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
 	E_PROBE_DETECTING_YMOVE(Y_INI_POSITION,LADAO[236]);测头进入齿内
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==1;碰到外沿
-		MSG("测头Y轴方向无法进入测量位置");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe cannot reach meas pos (Y)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не входит в поз. измер. по Y")
+		    ELSE
+		        MSG("测头Y轴方向无法进入测量位置")
+		    ENDIF
+		ENDIF
 		M0;
 		G4 F999999
 	ENDIF
@@ -39,7 +55,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     D_PROBE_DETECT_XPOSITION(-20,1*LADAO[131],LADAO[236],LADAO[237],MEAS_X1)
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
-		MSG("测头X轴方向检测不到测头");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe signal not detected (X)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Нет сигнала щупа по оси X")
+		    ELSE
+		        MSG("测头X轴方向检测不到测头")
+		    ENDIF
+		ENDIF
 		M0;
 		G4 F999999
 	ENDIF
@@ -50,7 +74,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     E_PROBE_DETECTING_YMOVE(Y_INI_POSITION,LADAO[236]);测头进入齿内
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==1;碰到外沿
-		MSG("测头Y轴方向无法进入测量位置");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe cannot reach meas pos (Y)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не входит в поз. измер. по Y")
+		    ELSE
+		        MSG("测头Y轴方向无法进入测量位置")
+		    ENDIF
+		ENDIF
 		M0;
 		G4 F999999
 	ENDIF
@@ -58,7 +90,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     D_PROBE_DETECT_XPOSITION(20,-1*LADAO[131],LADAO[236],LADAO[237],MEAS_X2)
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
-		MSG("测头X轴方向检测不到测头");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe signal not detected (X)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Нет сигнала щупа по оси X")
+		    ELSE
+		        MSG("测头X轴方向检测不到测头")
+		    ENDIF
+		ENDIF
 		M0;
 		G4 F999999
 	ENDIF
@@ -70,7 +110,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     E_PROBE_DETECTING_YMOVE(Y_INI_POSITION,LADAO[236]);测头进入齿内
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==1;碰到外沿
-		MSG("测头Y轴方向无法进入测量位置");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe cannot reach meas pos (Y)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Щуп не входит в поз. измер. по Y")
+		    ELSE
+		        MSG("测头Y轴方向无法进入测量位置")
+		    ENDIF
+		ENDIF
 		M0;
 		G4 F999999
 	ENDIF
@@ -80,7 +128,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     D_PROBE_DETECT_ZPOSITION(-15,LADAO[131],LADAO[236],LADAO[237],MEAS_Z1,MEAS_Y1)
 	F_PROBE_AC_MEA(TOOL_SET[52])
 	IF TOOL_SET[53]==0;没碰到
-		MSG("测头Z轴方向检测不到测头");
+		IF $AN_LANGUAGE_ON_HMI==3
+		    MSG("Probe signal not detected (Z)")
+		ELSE
+		    IF $AN_LANGUAGE_ON_HMI==57
+		        MSG("Нет сигнала щупа по оси Z")
+		    ELSE
+		        MSG("测头Z轴方向检测不到测头")
+		    ENDIF
+		ENDIF
 		M0;
 		G4 F999999
 	ENDIF
@@ -98,7 +154,15 @@ IF LADAO[480]==1;测头实际位置校准(0否1是)
     D_PROBE_DETECT_YPOSITION(-20,LADAO[131],LADAO[236],LADAO[237],MEAS_Z2,MEAS_Y2);
     F_PROBE_AC_MEA(TOOL_SET[52])
     IF TOOL_SET[53]==0;没碰到
-        MSG("测头Y轴方向检测不到测头");
+        IF $AN_LANGUAGE_ON_HMI==3
+            MSG("Probe signal not detected (Y)")
+        ELSE
+            IF $AN_LANGUAGE_ON_HMI==57
+                MSG("Нет сигнала щупа по оси Y")
+            ELSE
+                MSG("测头Y轴方向检测不到测头")
+            ENDIF
+        ENDIF
         M0;
         G4 F999999
     ENDIF
