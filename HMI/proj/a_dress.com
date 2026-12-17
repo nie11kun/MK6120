@@ -217,15 +217,20 @@
 	CHANGE(VAR13);新砂轮直径
 		call("UP5")
 		call("UP1")
+		call("ROTATE_LINE")
 	END_CHANGE
 
 	CHANGE(VAR12);
 		call("UP5")
 		call("UP1")
+		call("UP2")
+		call("ROTATE_LINE")
 	END_CHANGE
 
 	CHANGE(VAR4);砂轮状态
 		call("UP1")
+		call("UP2")
+		call("ROTATE_LINE")
 	END_CHANGE
 
 	CHANGE(VAR14);VAR14
@@ -394,7 +399,7 @@
 	END_SUB
 
 	SUB(ROTATE_LINE)
-		IF SHALUN_LEIXIN==0
+		IF SHALUN_LEIXIN.VAL==0
 			IF WHEEL_RUN_MODE.VAL==0
 				IF VAR14.VAL>0
 					VAR16.VAL=VAR15.VAL*60000/(PI*VAR14.VAL);修整时砂轮转速计算

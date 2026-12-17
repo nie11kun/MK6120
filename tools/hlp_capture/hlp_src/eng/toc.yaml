@@ -3,7 +3,6 @@ book: User Guide
 header:
 - 'Machine Model: MK6120'
 - 'Machine Name: CNC Broach Grinder'
-- 'Software Version: MK6120'
 parts:
 - title: HMI Parameter Definitions
   entries:

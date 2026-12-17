@@ -3,7 +3,6 @@ book: 用户手册
 header:
 - '机床型号: MK6120'
 - '机床名称: 数控拉刀磨床'
-- '软件版本: MK6120'
 parts:
 - title: HMI界面参数定义
   entries:

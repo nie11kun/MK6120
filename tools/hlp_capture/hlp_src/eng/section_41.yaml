@@ -13,7 +13,7 @@ blocks:
   - steps:
     - t: Open [Parameter Backup & Restore](section_28.html) and set **Mode Select** to **Backup**.
     - t: Choose **Backup Path** (Internal SPF / Front USB / CF Card), enter an **existing Backup Dir** (NC will NOT auto-create missing folders), and an ASCII **File Name** without extension (100-byte path buffer).
-    - t: 'Choose **Backup Mode**: **All Vars** saves core settings, R0–R299, Measure/Grind data tables, Dressing History, and CNC profile names (excluding only transient `GEAR_1` and backup-control flags); **Custom Vars** reads **List Dir / List File / List Lines** (must be the EXACT total line count including `;` comments and blank lines).'
+    - t: 'Choose **Backup Mode**: **All Vars** saves core settings, R0–R299, Dressing History, and CNC profile names (Internal SPF skips `MEASURE_RESULT`/`GRIND_RESULT` to stay within MD11420=100 KB, while Front USB/CF Card includes them; only `GEAR_1` and backup-control flags are excluded); **Custom Vars** reads **List Dir / List File / List Lines** (must be the EXACT total line count including `;` comments and blank lines).'
     - t: Run the main program in AUTO until **Data saved** appears, then switch **Mode Select** back to **Grind**.
 - h3: Restore Procedure & Cautions
   body:

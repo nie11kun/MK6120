@@ -26,7 +26,7 @@
                     <ol class="list">
                         <li>打开<a href="section_28.html" class="highlight">参数备份与恢复界面</a>，将<b class="highlight">模式选择</b>设为“备份”。</li>
                         <li>选择<b class="highlight">备份路径</b>（内部 SPF / 前 USB / CF 卡），输入<b class="highlight">必须已真实存在的备份目录</b>与纯 ASCII <b class="highlight">文件名称</b>（不含扩展名；路径缓冲区为 100 字节）。</li>
-                        <li>选择<b class="highlight">备份模式</b>：“所有变量”备份核心配置、R0~R299、测量/磨削数据表、修整历史及 CNC 齿形文件名（仅临时数组 <b>GEAR_1</b> 与备份控制标志不纳入）；“自定义变量”则按<b class="highlight">列表目录 / 列表名称 / 列表行数</b>（须为含 <b>;</b> 注释与空行的精确总行数）读取清单备份。</li>
+                        <li>选择<b class="highlight">备份模式</b>：“所有变量”备份核心配置、R0~R299、修整历史及 CNC 齿形文件名（内置 SPF 受 MD11420=100KB 限制自动跳过 <b>MEASURE_RESULT</b>/<b>GRIND_RESULT</b>，前置 USB/CF 卡备份完整包含；临时数组 <b>GEAR_1</b> 与备份控制标志不纳入）；“自定义变量”则按<b class="highlight">列表目录 / 列表名称 / 列表行数</b>（须为含 <b>;</b> 注释与空行的精确总行数）读取清单备份。</li>
                         <li>在自动方式下启动主程序执行备份，状态栏提示“数据保存完成”；结束后务必将<b class="highlight">模式选择</b>切回“加工”。</li>
                     </ol>
                 </div>

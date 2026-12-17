@@ -94,7 +94,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            <b class="highlight">All Vars</b> archives core GUD configuration, R0–R299, Measure/Grind data tables (<b>MEASURE_RESULT</b>/<b>GRIND_RESULT</b>), Dressing History, and CNC profile names (excluding only transient <b>GEAR_1</b> and backup-control flags); <b class="highlight">Custom Vars</b> reads the explicit variable list below.<br>
+                            <b class="highlight">All Vars</b> archives core GUD configuration, R0–R299, Dressing History, and CNC profile names. Due to the internal NC file size limit (MD11420=100 KB), Internal SPF backup automatically skips the large <b>MEASURE_RESULT</b>/<b>GRIND_RESULT</b> tables, while Front USB / CF Card backup includes them in full (only transient <b>GEAR_1</b> and backup-control flags are excluded); <b class="highlight">Custom Vars</b> reads the explicit variable list below.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
