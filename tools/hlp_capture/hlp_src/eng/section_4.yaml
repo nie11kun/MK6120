@@ -5,6 +5,9 @@ blocks:
 - img:
     src: grind_rake.png
     h: 300
+- img:
+    src: grind_rake_cnc.png
+    h: 300
 - h3: Screen Parameter Definitions
   body:
   - params:
@@ -13,33 +16,33 @@ blocks:
       rec: Per actual workpiece
       range: Z-axis travel range
       var: INI[3]
-      text: |-
-        Z-axis start position where the wheel contacts the first tooth rake face.
-        Teachable from current position.
+      text: 'Z-axis start position where the wheel contacts the first tooth rake face.
+
+        Teachable from current position.'
     - id: S4D2
       name: 1st Tooth Start.Y
       rec: Per actual workpiece
       range: Y-axis travel range
       var: TECHNOLOGY[232]
-      text: |-
-        Initial Y-axis contact coordinate at tooth 1 rake root.
-        Teachable from current position.
+      text: 'Initial Y-axis contact coordinate at tooth 1 rake root.
+
+        Teachable from current position.'
     - id: S4D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[1]
-      text: |-
-        X-axis stroke start coordinate for rake grinding; place fully clear behind the workpiece (+X side).
-        Teachable from current position.
+      text: 'X-axis stroke start coordinate for rake grinding; place fully clear behind the workpiece (+X side).
+
+        Teachable from current position.'
     - id: S4D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[2]
-      text: |-
-        X-axis stroke end coordinate for rake grinding; place fully clear of the workpiece front (-X side) to prevent interference.
-        Teachable from current position; hidden in round broach mode.
+      text: 'X-axis stroke end coordinate for rake grinding; place fully clear of the workpiece front (-X side) to prevent interference.
+
+        Teachable from current position; hidden in round broach mode.'
     - id: S4D5
       name: Grind Pos.A
       rec: Set per rake angle and dressed wheel profile
@@ -53,9 +56,9 @@ blocks:
       range: Angle value (°)
       unit: °
       var: LADAO[44]
-      text: |-
-        B-axis angle during rake grinding (typically 0° for flat broaches; set per helix angle and dressed shape for round broaches).
-        Can be taught from current position.
+      text: 'B-axis angle during rake grinding (typically 0° for flat broaches; set per helix angle and dressed shape for round broaches).
+
+        Can be taught from current position.'
     - id: S4D7
       name: Safe Lift.Y
       rec: Greater than tooth height
@@ -141,28 +144,31 @@ blocks:
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[253]
-      text: |-
-        Enables inclined synchronized infeed for rake face grinding.
-        Cannot be used simultaneously with Back-Side Relief grinding.
+      text: 'Enables inclined synchronized infeed for rake face grinding.
+
+        Cannot be used simultaneously with Back-Side Relief grinding.'
     - id: S4D20
       name: Pitch Mode
       rec: Standard
       range: 0 = Measured, 1 = Standard
       var: LADAO[97]
-      text: |-
-        Pitch mode:
+      text: 'Pitch mode:
+
         Standard: uniform nominal tooth pitch.
-        Measured: actual per-tooth pitch from auto probing.
+
+        Measured: actual per-tooth pitch from auto probing.'
     - id: S4D21
       name: Rise/Tooth Mode
       rec: Sync Rise
       range: 0 = Sync Rise, 1 = Root Only, -1 = Top Only
       var: LADAO[348]
-      text: |-
-        Top/Root rise mode:
+      text: 'Top/Root rise mode:
+
         Sync Rise: applies tooth rise to both crest and root.
+
         BtmOnly: rise on bottom root only.
-        TopOnly: rise on crest only.
+
+        TopOnly: rise on crest only.'
     - id: S4D22
       name: Back Touch
       rec: 'No'
@@ -201,17 +207,17 @@ blocks:
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[201]
-      text: |-
-        Enables CNC contour interpolation for rake face grinding.
-        Requires profile program path and radius settings; unavailable in round broach mode.
+      text: 'Enables CNC contour interpolation for rake face grinding.
+
+        Requires profile program path and radius settings; unavailable in round broach mode.'
     - id: S4D28
       name: Profile Path
       rec: Internal
       range: 0 = Internal, 1 = Rear USB, 2 = Front USB, 3 = CF Card
       var: LADAO[204]
-      text: |-
-        Storage device where the CNC interpolation profile program resides.
-        Active only when CNC interpolation grinding is enabled.
+      text: 'Storage device where the CNC interpolation profile program resides.
+
+        Active only when CNC interpolation grinding is enabled.'
     - id: S4D29
       name: Profile Dir
       rec: None
@@ -230,9 +236,9 @@ blocks:
       range: mm
       unit: mm
       var: LADAO[214]
-      text: |-
-        Dressed profile tooth height.
-        Used for CNC interpolation tooth profile calculations.
+      text: 'Dressed profile tooth height.
+
+        Used for CNC interpolation tooth profile calculations.'
     - id: S4D32
       name: Grind Mode
       rec: Per process requirements

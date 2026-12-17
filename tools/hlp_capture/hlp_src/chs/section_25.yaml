@@ -5,6 +5,15 @@ blocks:
 - img:
     src: auto_meas.png
     h: 300
+- img:
+    src: auto_meas_base.png
+    h: 300
+- img:
+    src: probe_calib.png
+    h: 300
+- img:
+    src: meas_coords.png
+    h: 300
 - h3: 界面参数说明
   body:
   - params:
@@ -181,12 +190,7 @@ blocks:
       range: 0 ~ 90°
       unit: °
       var: LADAO[490]
-      text: |-
-        设置测针接触面的夹角特性：
-
-                            - 0度：直接测量垂直参照面。
-
-                            - 非0度：通过计算标准圆柱体（标准棒）的相关切面来拟合基准。此时必须填写标准棒直径。
+      text: "设置测针接触面的夹角特性：\n\n                    - 0度：直接测量垂直参照面。\n\n                    - 非0度：通过计算标准圆柱体（标准棒）的相关切面来拟合基准。此时必须填写标准棒直径。"
     - id: S25D26
       name: 标准棒直径
       rec: 按规格输入

@@ -16,7 +16,7 @@
 ;85014 0 0 "\\P_002.png"  ;
 85013 0 0 "OFF"  ;
 85014 0 0 "ON"  ;
-85015 0 0 "Machine%nConfig"  ;
+85015 0 0 "Mach.%nConfig"  ;
 85016 0 0 "Reset Config"  ;
 ;85017 0 0 "\\P_005.png"  ;
 85017 0 0 "↩"  ;
@@ -186,8 +186,8 @@
 85179 0 0 "End Comp.Z"  ;
 85180 0 0 "Head Center.X"  ;
 85181 0 0 "Broach Type"  ;
-85182 0 0 "Flat Broach"  ;
-85183 0 0 "Round Broach"  ;
+85182 0 0 "Flat"  ;
+85183 0 0 "Round"  ;
 85184 0 0 "Flutes"  ;
 85185 0 0 "Start Flute"  ;
 85186 0 0 "End Flute"  ;

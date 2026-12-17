@@ -5,6 +5,15 @@ blocks:
 - img:
     src: auto_meas.png
     h: 300
+- img:
+    src: auto_meas_base.png
+    h: 300
+- img:
+    src: probe_calib.png
+    h: 300
+- img:
+    src: meas_coords.png
+    h: 300
 - h3: Описание параметров экрана
   body:
   - params:

@@ -5,6 +5,9 @@ blocks:
 - img:
     src: grind_setup.png
     h: 300
+- img:
+    src: grind_setup_round.png
+    h: 300
 - h3: Screen Parameter Definitions
   body:
   - params:
@@ -13,25 +16,25 @@ blocks:
       rec: Retract near the positive X limit
       range: X-axis travel range
       var: LADAO[13]
-      text: |-
-        X-axis park/retract position after machining.
-        Teachable from current X position.
+      text: 'X-axis park/retract position after machining.
+
+        Teachable from current X position.'
     - id: S2D2
       name: Retract Pos.Y
       rec: Move upward near the positive Y limit
       range: Y-axis travel range
       var: INI[24]
-      text: |-
-        Y-axis park/retract position after machining.
-        Teachable from current Y position.
+      text: 'Y-axis park/retract position after machining.
+
+        Teachable from current Y position.'
     - id: S2D3
       name: Retract Pos.Z
       rec: Move near middle Z travel
       range: Z-axis travel range
       var: LADAO[472]
-      text: |-
-        Z-axis park/retract position after machining.
-        Teachable from current Z position.
+      text: 'Z-axis park/retract position after machining.
+
+        Teachable from current Z position.'
     - id: S2D4
       name: Head Safe.C
       rec: Convenient angle for loading/unloading
@@ -42,7 +45,7 @@ blocks:
     - id: S2D5
       name: Broach Type
       rec: Select per workpiece type
-      range: 0 = Flat Broach, 1 = Round Broach
+      range: 0 = Flat, 1 = Round
       var: LADAO[220]
       text: Selects Flat Broach or Round Broach (C-axis indexing, OD, flute count enabled).
     - id: S2D6
@@ -56,9 +59,9 @@ blocks:
       rec: Select per production demand
       range: 0 = Single, 1 = Batch
       var: INI[27]
-      text: |-
-        Single Piece: for first-article setup or rework; resumes from the last active contact position.
-        Batch Prod: for series production; always starts from the programmed initial workpiece contact.
+      text: 'Single Piece: for first-article setup or rework; resumes from the last active contact position.
+
+        Batch Prod: for series production; always starts from the programmed initial workpiece contact.'
     - id: S2D8
       name: Grind Dir
       rec: Per workpiece mounting orientation

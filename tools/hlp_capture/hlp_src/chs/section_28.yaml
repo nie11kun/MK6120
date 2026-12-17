@@ -5,6 +5,9 @@ blocks:
 - img:
     src: backup_restore.png
     h: 300
+- img:
+    src: backup_restore_rec.png
+    h: 300
 - h3: 界面参数说明
   body:
   - params:
@@ -14,20 +17,14 @@ blocks:
       range: 0 = 加工，1 = 备份，2 = 恢复
       var: CHOICE
       ac: 4
-      text: |-
-        设置为需要进行的选项
-
-                            备份恢复完成后需要切换回加工
+      text: "设置为需要进行的选项\n\n                    备份恢复完成后需要切换回加工"
     - id: S28D2
       name: 备份路径
       rec: 无
       range: 0 = 内部SPF，2 = 前USB，3 = CF卡
       var: BACKUP_POS
       ac: 4
-      text: |-
-        设置需要将备份文件存储在那个地方
-
-                            如需备份到前置USB，需要将配置文件 extdev.ini 放入 oem 或 user 系统目录下: /oem/sinumerik/nck，并重启系统。测试无法备份到后置 USB
+      text: "设置需要将备份文件存储在那个地方\n\n                    如需备份到前置USB，需要将配置文件 extdev.ini 放入 oem 或 user 系统目录下: /oem/sinumerik/nck，并重启系统。测试无法备份到后置 USB"
     - id: S28D3
       name: 备份目录
       rec: 无
@@ -55,20 +52,14 @@ blocks:
       range: 自定义变量备份表所在文件夹
       var: LIST_DIR
       ac: 4
-      text: |-
-        此文件夹需要定义在系统子程序路径下
-
-                            具体列表规则参考参数备份恢复
+      text: "此文件夹需要定义在系统子程序路径下\n\n                    具体列表规则参考参数备份恢复"
     - id: S28D7
       name: 列表名称
       rec: 无
       range: 自定义变量备份表名称
       var: LIST_NAME
       ac: 4
-      text: |-
-        默认为txt文档，无需写后缀
-
-                            具体列表规则参考参数备份恢复
+      text: "默认为txt文档，无需写后缀\n\n                    具体列表规则参考参数备份恢复"
     - id: S28D8
       name: 列表行数
       rec: 无
@@ -82,10 +73,7 @@ blocks:
       range: 0 = 内部SPF，1 = 后USB，2 = 前USB，3 = CF卡
       var: RESTORE_POS
       ac: 4
-      text: |-
-        设置需要恢复的变量备份文件存储在那个地方
-
-                            如需恢复存储在后置USB的文件，需要在逻辑驱动器中配置好，名称设置为：//DEV_3
+      text: "设置需要恢复的变量备份文件存储在那个地方\n\n                    如需恢复存储在后置USB的文件，需要在逻辑驱动器中配置好，名称设置为：//DEV_3"
     - id: S28D10
       name: 恢复目录
       rec: 无

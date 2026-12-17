@@ -5,6 +5,9 @@ blocks:
 - img:
     src: dress_main.png
     h: 300
+- img:
+    src: dress_main_dia.png
+    h: 300
 - note: 直径方向参数区用于控制沿砂轮外径截面的进给与圆弧过渡；厚度方向参数区用于控制修整安全距离与厚度方向计算直径。
 - h3: 界面参数说明
   body:

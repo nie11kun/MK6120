@@ -5,6 +5,9 @@ blocks:
 - img:
     src: backup_restore.png
     h: 300
+- img:
+    src: backup_restore_rec.png
+    h: 300
 - h3: Screen Parameter Definitions
   body:
   - params:

@@ -5,6 +5,9 @@ blocks:
 - img:
     src: workpiece.png
     h: 300
+- img:
+    src: workpiece_round.png
+    h: 300
 - h3: 界面参数说明
   body:
   - params:
@@ -28,10 +31,7 @@ blocks:
       range: 只读
       var: LADAO[391]
       readonly: true
-      text: |-
-        当前已经加工完成的齿数
-
-                            加工过程中自动累加
+      text: "当前已经加工完成的齿数\n\n                    加工过程中自动累加"
     - id: S3D4
       name: 全长齿升量
       rec: 自动计算
@@ -65,19 +65,13 @@ blocks:
       rec: 新工件1，返修工件已加工槽数+1
       range: 1~槽数
       var: LADAO[260]
-      text: |-
-        圆拉刀模式下设置从第几个槽开始磨削
-
-                            仅在圆拉刀模式下有效
+      text: "圆拉刀模式下设置从第几个槽开始磨削\n\n                    仅在圆拉刀模式下有效"
     - id: S3D9
       name: 终止磨削槽
       rec: 槽数
       range: 起始磨削槽~槽数
       var: LADAO[261]
-      text: |-
-        圆拉刀模式下设置磨削到第几个槽结束
-
-                            仅在圆拉刀模式下有效
+      text: "圆拉刀模式下设置磨削到第几个槽结束\n\n                    仅在圆拉刀模式下有效"
     - id: S3D10
       name: 需加工槽数
       rec: 自动计算
@@ -130,19 +124,13 @@ blocks:
       rec: 根据工件图纸确定
       range: '>= 0（mm(大于0)）'
       var: LADAO[262]
-      text: |-
-        圆拉刀的外径尺寸
-
-                            仅在圆拉刀模式下有效
+      text: "圆拉刀的外径尺寸\n\n                    仅在圆拉刀模式下有效"
     - id: S3D18
       name: 槽数
       rec: 根据工件图纸确定
       range: 0 ~ 50（正整数(大于0)）
       var: LADAO[259]
-      text: |-
-        圆拉刀的槽数
-
-                            仅在圆拉刀模式下有效
+      text: "圆拉刀的槽数\n\n                    仅在圆拉刀模式下有效"
     - id: S3D19
       name: 磨削顺序
       rec: 从前往后
@@ -160,12 +148,7 @@ blocks:
       rec: 根据工件图纸确定
       range: 0~(正整数)，最多10组
       var: RING[12], RING[22], RING[32], RING[42], LADAO[101], LADAO[102], LADAO[103], LADAO[104], LADAO[105], LADAO[106]
-      text: |-
-        设置每一组的齿数
-
-                            最多支持10组齿数设置
-
-                            总齿数为各组齿数之和
+      text: "设置每一组的齿数\n\n                    最多支持10组齿数设置\n\n                    总齿数为各组齿数之和"
     - id: S3D21
       name: 拉刀每组齿升量（第1~10组）
       rec: 根据工件图纸确定

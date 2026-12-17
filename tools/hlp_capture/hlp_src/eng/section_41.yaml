@@ -17,6 +17,9 @@ blocks:
     - t: Run the main program in AUTO until **Data saved** appears, then switch **Mode Select** back to **Grind**.
 - h3: Restore Procedure & Cautions
   body:
+  - img:
+      src: backup_restore_rec.png
+      h: 280
   - steps:
     - t: Set **Mode Select** to **Restore**, choose **Restore Path** (Internal SPF / Rear USB / Front USB / CF Card), and enter **Restore Dir** and **File Name**.
     - t: Run the main program in AUTO until **Restore completed!** appears; verify whether global datums were overwritten based on the backup set scope.

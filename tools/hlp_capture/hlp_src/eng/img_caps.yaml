@@ -1,3 +1,17 @@
 welcome_main.png: 'Red box: Right vertical softkeys open Machine Info, Backup Restore, and >> extend menu (Machine Config); bottom User Menu enters grinding screens'
 dress_main.png: 'Red box: Standalone rough/finish dressing parameters and wheel diameter/thickness setup fields'
 proc_rake_root.png: 'Red box: Process parameter table across Rough, Semi-Fin, Fine, and Finish stages'
+welcome_ext.png: Welcome extended menu (press bottom-right >>, requires user password level; provides "Mach. Config" entry)
+grind_setup_round.png: 'Round-broach config enabled (Round Broach Option = Yes, Broach Type = Round): reveals C: readout, Head Safe.C, Broach Type, and Spindle Load'
+workpiece_round.png: 'Round-broach mode expansion: reveals Broach OD, Flutes, Index Mode, Start/End Flute, and Req/Done Flutes'
+grind_rake_cnc.png: 'Flat broach with CNC Interpol. = Yes: reveals profile path/dir/name, Tooth Height, Grind Mode, Wheel Corner R, and Grind Step.X'
+grind_through_round.png: 'Round-broach Thru Groove with Grind Arc = Yes: reveals C:, Start Angle.C, Start Adj.C, Grind Type, and the 5 arc parameters'
+grind_backoff_round.png: 'Round-broach Back-off expansion: reveals C:, Start Angle.C, Even Comp.C, Start Adj.C, Back-off Dir, Index Mode, and Starts'
+dress_main_dia.png: 'Dressing main screen in Diameter mode: left panel switches to New Wheel Dia, Curr Wheel Dia, and Min Wheel Dia'
+auto_meas_base.png: 'Round-broach config with Meas 1st Datum = Yes and Datum Y Meas = Yes: reveals dual-probe indicators, C:/1st Meas.C, Meas Safe.Y, Meas Dir.X, and Datum X/Y coords'
+probe_calib.png: '"Probe Calib" sub-screen opened from the Auto Measure vertical softkey (reference sphere coordinates and dynamic calibration results)'
+meas_coords.png: '"Meas Coords" sub-screen opened from the Auto Measure vertical softkey (datum face and rake-datum measurement results)'
+datum_data_round.png: 'Grinding Datum Data with Round Broach Option = Yes: upper panel reveals reserved B=0°/90°/-90° headstock-to-wheel datum fields'
+datum_calib.png: Datum Calibration sub-screen upper half (Wheel 1 / Wheel 2 reference arbor calibration data)
+datum_calib_probe.png: Datum Calibration sub-screen scrolled lower half (probe dual-angle A-axis calibration and probe datum offsets)
+backup_restore_rec.png: 'Mode Select = Restore: reveals Restore Path, Restore Dir, and File Name fields'

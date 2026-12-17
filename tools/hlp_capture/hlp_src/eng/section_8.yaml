@@ -5,6 +5,9 @@ blocks:
 - img:
     src: grind_backoff.png
     h: 300
+- img:
+    src: grind_backoff_round.png
+    h: 300
 - h3: Screen Parameter Definitions
   body:
   - params:
@@ -13,60 +16,60 @@ blocks:
       rec: Per actual workpiece
       range: Z-axis travel range (mm)
       var: LADAO[71]
-      text: |-
-        Z-axis start contact coordinate on the first tooth back face.
-        Teachable from current position.
+      text: 'Z-axis start contact coordinate on the first tooth back face.
+
+        Teachable from current position.'
     - id: S8D2
       name: 1st Tooth Start.Y
       rec: Per actual workpiece
       range: Y-axis travel range (mm)
       var: TECHNOLOGY[236]
-      text: |-
-        Initial Y-axis contact coordinate at tooth 1 relief-backing root.
-        Teachable from current position.
+      text: 'Initial Y-axis contact coordinate at tooth 1 relief-backing root.
+
+        Teachable from current position.'
     - id: S8D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range (mm)
       var: LADAO[72]
-      text: |-
-        X-axis start coordinate for relief-backing; align with tooth center if form-ground.
-        Teachable.
+      text: 'X-axis start coordinate for relief-backing; align with tooth center if form-ground.
+
+        Teachable.'
     - id: S8D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range (mm)
       var: LADAO[218]
-      text: |-
-        X-axis end coordinate for relief-backing; align with tooth center if form-ground.
-        Teachable.
+      text: 'X-axis end coordinate for relief-backing; align with tooth center if form-ground.
+
+        Teachable.'
     - id: S8D5
       name: Grind Pos.A
       rec: Determined by process
       range: Angle value (°)
       unit: °
       var: LADAO[68]
-      text: |-
-        A-axis angle during relief-backing (typically 0°).
-        Teachable from current position.
+      text: 'A-axis angle during relief-backing (typically 0°).
+
+        Teachable from current position.'
     - id: S8D6
       name: Grind Pos.B
       rec: Per helix angle
       range: Angle value (°)
       unit: °
       var: LADAO[69]
-      text: |-
-        B-axis angle during relief-backing (typically 90° for flat broaches).
-        Teachable from current position.
+      text: 'B-axis angle during relief-backing (typically 90° for flat broaches).
+
+        Teachable from current position.'
     - id: S8D7
       name: Start Angle.C
       rec: Determined by touch-off
       range: 0 ~ 360 (°)
       unit: °
       var: TECHNOLOGY[282]
-      text: |-
-        C-axis start indexing angle for relief-backing grinding.
-        Teachable from current position.
+      text: 'C-axis start indexing angle for relief-backing grinding.
+
+        Teachable from current position.'
     - id: S8D8
       name: Safe Lift.Y
       rec: 5 ~ 10

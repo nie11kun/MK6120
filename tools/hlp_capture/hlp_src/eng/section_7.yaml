@@ -5,6 +5,9 @@ blocks:
 - img:
     src: grind_through.png
     h: 300
+- img:
+    src: grind_through_round.png
+    h: 300
 - h3: Screen Parameter Definitions
   body:
   - params:
@@ -13,51 +16,51 @@ blocks:
       rec: Per actual setup
       range: Z-axis travel range
       var: LADAO[41]
-      text: |-
-        Z-axis start coordinate for through-grinding.
-        Teachable from current Z position.
+      text: 'Z-axis start coordinate for through-grinding.
+
+        Teachable from current Z position.'
     - id: S7D2
       name: Grind Start.Y
       rec: Per actual setup
       range: Y-axis travel range
       var: TECHNOLOGY[235]
-      text: |-
-        Initial Y-axis wheel-to-workpiece contact coordinate.
-        Teachable from current position.
+      text: 'Initial Y-axis wheel-to-workpiece contact coordinate.
+
+        Teachable from current position.'
     - id: S7D3
       name: Grind Start.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[40]
-      text: |-
-        X-axis stroke start coordinate for through-grinding.
-        Teachable from current position.
+      text: 'X-axis stroke start coordinate for through-grinding.
+
+        Teachable from current position.'
     - id: S7D4
       name: Grind End.X
       rec: Per actual workpiece
       range: X-axis travel range
       var: LADAO[212]
-      text: |-
-        X-axis stroke end coordinate for through-grinding (same as start X if wheel is wider than workpiece).
-        Teachable.
+      text: 'X-axis stroke end coordinate for through-grinding (same as start X if wheel is wider than workpiece).
+
+        Teachable.'
     - id: S7D5
       name: Grind Pos.A
       rec: '0'
       range: Angle value (°)
       unit: °
       var: LADAO[46]
-      text: |-
-        A-axis angle during through-grinding.
-        Teachable from current A position.
+      text: 'A-axis angle during through-grinding.
+
+        Teachable from current A position.'
     - id: S7D6
       name: Grind Pos.B
       rec: '90'
       range: Angle value (°)
       unit: °
       var: LADAO[47]
-      text: |-
-        B-axis angle during through-grinding.
-        Teachable from current B position.
+      text: 'B-axis angle during through-grinding.
+
+        Teachable from current B position.'
     - id: S7D7
       name: Start Angle.C
       rec: '0'

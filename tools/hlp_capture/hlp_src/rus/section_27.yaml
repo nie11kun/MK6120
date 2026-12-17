@@ -5,6 +5,15 @@ blocks:
 - img:
     src: datum_data.png
     h: 300
+- img:
+    src: datum_data_round.png
+    h: 300
+- img:
+    src: datum_calib.png
+    h: 300
+- img:
+    src: datum_calib_probe.png
+    h: 300
 - h3: Описание параметров экрана
   body:
   - params:

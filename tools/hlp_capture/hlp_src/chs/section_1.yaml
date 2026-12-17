@@ -5,6 +5,9 @@ blocks:
 - img:
     src: welcome_main.png
     h: 300
+- img:
+    src: welcome_ext.png
+    h: 300
 - h3: 欢迎页与主导航软键
   body:
   - p: 欢迎页用于展示机床型号标识（MK6120 数控拉刀磨床）并提供各核心功能模块的快速入口。按下底部软键进入加工参数主菜单，或通过右侧垂直软键直接进入专项辅助页面。

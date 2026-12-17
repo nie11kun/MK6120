@@ -5,6 +5,9 @@ blocks:
 - img:
     src: datum_calib.png
     h: 280
+- img:
+    src: datum_calib_probe.png
+    h: 280
 - h3: When Datum Calibration Is Required
   body:
   - p: 'Datum calibration establishes the exact spatial relationship between **Wheel 1 / Wheel 2 spindle centers** and the **probe ball center**. Recalibrate whenever:'
@@ -21,6 +24,9 @@ blocks:
     - t: Set **Datum Calib** (top-right) to Yes, run the main program in AUTO mode (**press Cycle Start twice**), verify the updated Probe-Wheel distances, and manually reset **Datum Calib** back to No.
 - h3: Dynamic Probe Calibration (Fixed Reference Sphere)
   body:
+  - img:
+      src: probe_calib.png
+      h: 280
   - p: On the **Probe Calib** tab of [Auto Tool-Setting](section_25.html), configure the fixed reference sphere's **Meas Start X/Y/Z**, **Ref Probe Radius**, **Ref Probe Length**, and **manual Pivot Center Ref X/Y/Z** (Pin Dia is NOT used here; if 2nd Ref Probe is enabled in Machine Config, X/Y calibration uses probe channel 2 while Z calibration uses probe channel 1).
   - steps:
     - t: Verify the fixed reference sphere is clean and burr-free, and the probe start position has safe clearance.

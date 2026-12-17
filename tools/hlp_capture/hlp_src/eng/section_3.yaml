@@ -5,6 +5,9 @@ blocks:
 - img:
     src: workpiece.png
     h: 300
+- img:
+    src: workpiece_round.png
+    h: 300
 - h3: Screen Parameter Definitions
   body:
   - params:

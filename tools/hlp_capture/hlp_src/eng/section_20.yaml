@@ -5,6 +5,9 @@ blocks:
 - img:
     src: dress_main.png
     h: 300
+- img:
+    src: dress_main_dia.png
+    h: 300
 - note: The Diameter-Direction area controls infeed and tip arc radius along the wheel OD profile; the Thickness-Direction area sets the dressing safety clearance and axial calculation diameter.
 - h3: Screen Parameter Definitions
   body:

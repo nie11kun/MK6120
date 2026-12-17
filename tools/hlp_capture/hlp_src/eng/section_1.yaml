@@ -5,6 +5,9 @@ blocks:
 - img:
     src: welcome_main.png
     h: 300
+- img:
+    src: welcome_ext.png
+    h: 300
 - h3: Welcome Screen & Main Navigation Softkeys
   body:
   - p: The Welcome screen identifies the machine model (MK6120 CNC Broach Grinder) and provides direct entry to all functional modules. Use the bottom softkeys to open the main grinding menu, or the right-hand vertical softkeys for auxiliary screens.
