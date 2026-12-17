@@ -34,11 +34,11 @@
 85029 0 0 "Backup%nRestore"  ;
 85030 0 0 "Restore Row No."  ;
 85031 0 0 "Restore%nDress Data"  ;
-85032 0 0 "Confirm restoring selected dressing profile data?"  ;
+85032 0 0 "Restore selected dressing profile?"  ;
 85033 0 0 "Confirm Restore"  ;
 85034 0 0 "Cancel"  ;
 85035 0 0 "OK"  ;
-85036 0 0 "Run NC program to restore workpiece data, then press OK"  ;
+85036 0 0 "Run NC to restore work data, then OK"  ;
 85037 0 0 "History"  ;
 85038 0 0 "Current Row"  ;
 85039 0 0 "<-"  ;
@@ -100,7 +100,7 @@
 85095 0 0 "Lead Mode"  ;
 85096 0 0 "Standard"  ;
 85097 0 0 "Measured"  ;
-85098 0 0 "Side Relief"  ;
+85098 0 0 "Back Touch"  ;
 85099 0 0 "Grind%nDatum"  ;
 ;*******************
 85100 0 0 ""  ;
@@ -112,7 +112,7 @@
 85106 0 0 "Retract Pos.Y"  ;
 85107 0 0 ""  ;
 85108 0 0 "Work Start.Z"  ;
-85109 0 0 "Rise/Tooth Mode"  ;
+85109 0 0 "Rise Mode"  ;
 85110 0 0 "Sync Rise"  ;
 85111 0 0 "Root Only"  ;
 85112 0 0 "Top Only"  ;
@@ -126,7 +126,7 @@
 85120 0 0 "C:"  ;
 85121 0 0 "B:"  ;
 85122 0 0 "A:"  ;
-85123 0 0 "\\\\panel_51_0_eng.png"  ;
+85123 0 0 "\\panel_51_0_eng.png"  ;
 85124 0 0 "Right"  ;
 85125 0 0 "Left"  ;
 85126 0 0 "Y:"  ;
@@ -205,9 +205,9 @@
 85198 0 0 "Start Offset.Y"  ;
 85199 0 0 "Start Offset.Z"  ;
 ;*******************
-85200 0 0 "\\\\panel_2_0_eng.png"  ;
+85200 0 0 "\\panel_2_0_eng.png"  ;
 85201 0 0 ""  ;
-85202 0 0 "\\\\panel_11_0_eng.png"  ;
+85202 0 0 "\\panel_11_0_eng.png"  ;
 85203 0 0 "Rough"  ;
 85204 0 0 "Semi-Fin"  ;
 85205 0 0 "Fine"  ;
@@ -227,7 +227,7 @@
 85219 0 0 "Set Grind Amt"  ;
 85220 0 0 "Head RPM"  ;
 85221 0 0 "Wheel RPM"  ;
-85222 0 0 "Total Ground Amt"  ;
+85222 0 0 "Total Ground"  ;
 85223 0 0 ""  ;
 85224 0 0 ""  ;
 85225 0 0 ""  ;
@@ -256,7 +256,7 @@
 85248 0 0 "Through%nGrind"  ;
 85249 0 0 "Back-%noff"  ;
 85250 0 0 "Diff to Rake.Y"  ;
-85251 0 0 "Side%nRelief"  ;
+85251 0 0 "Back%nTouch"  ;
 85252 0 0 "Diff 1st Tooth.Y"  ;
 85253 0 0 "Diff Last Tooth.Y"  ;
 85254 0 0 "1st Tooth Cumul."  ;
@@ -270,8 +270,8 @@
 85262 0 0 "Relief Meas"  ;
 85263 0 0 "Retract Pos.Z"  ;
 85264 0 0 "Spindle Load"  ;
-85265 0 0 "Spindle RPM"  ;
-85266 0 0 "Dresser RPM"  ;
+85265 0 0 "Spindle"  ;
+85266 0 0 "Dresser"  ;
 85267 0 0 "Roller Dir"  ;
 85268 0 0 "Forward"  ;
 85269 0 0 "Reverse"  ;
@@ -282,22 +282,22 @@
 85274 0 0 "No"  ;
 85275 0 0 "Yes"  ;
 85276 0 0 "Arc Type"  ;
-85277 0 0 "Convex Arc"  ;
-85278 0 0 "Concave Arc"  ;
-85279 0 0 "\\\\panel_10_0_eng.png"  ;
+85277 0 0 "Convex"  ;
+85278 0 0 "Concave"  ;
+85279 0 0 "\\panel_10_0_eng.png"  ;
 85280 0 0 ""  ;
 85281 0 0 "Arc Center.Z"  ;
 85282 0 0 "Arc Center.X"  ;
 85283 0 0 "Arc Center.Y"  ;
 85284 0 0 "Right Touch.Z"  ;
 85285 0 0 "Grind Depth.Y"  ;
-85286 0 0 "Grind Passes"  ;
+85286 0 0 "Grind Turns"  ;
 85287 0 0 "Rough Feed Max"  ;
 85288 0 0 "Rough Feed Min"  ;
 85289 0 0 ""  ;
 85290 0 0 "Head Safe.C"  ;
 85291 0 0 "Grind Type"  ;
-85292 0 0 "Through Groove"  ;
+85292 0 0 "Thru Groove"  ;
 85293 0 0 "Through OD"  ;
 85294 0 0 ""  ;
 85295 0 0 ""  ;
@@ -585,7 +585,7 @@
 85574 0 0 "1st Meas.B"  ;
 85575 0 0 "1st Meas.Y"  ;
 85576 0 0 ""  ;
-85577 0 0 "Curr Meas Tooth"  ;
+85577 0 0 "Meas. Tooth"  ;
 85578 0 0 "Relief Meas.Y"  ;
 85579 0 0 "Relief Offs.Y"  ;
 85580 0 0 "Meas Root Offs.Z"  ;
@@ -648,8 +648,8 @@
 85636 0 0 "Dress Pos.B"  ;
 85637 0 0 "New Wheel Lift"  ;
 85638 0 0 "Roller Select"  ;
-85639 0 0 "Left-Front"  ;
-85640 0 0 "Left-Rear"  ;
+85639 0 0 "L-Front"  ;
+85640 0 0 "L-Rear"  ;
 85641 0 0 "Dress Datum.X"  ;
 85642 0 0 ""  ;
 85643 0 0 "Calc Thk Datum.Y:"  ;
@@ -676,8 +676,8 @@
 85664 0 0 "Offset Dist.Z"  ;
 85665 0 0 "Last Tooth.Z"  ;
 85666 0 0 "Last Tooth.Y"  ;
-85667 0 0 "Right-Front"  ;
-85668 0 0 "Right-Rear"  ;
+85667 0 0 "R-Front"  ;
+85668 0 0 "R-Rear"  ;
 85669 0 0 "Wheel Select"  ;
 85670 0 0 "Wheel 1"  ;
 85671 0 0 "Wheel 2"  ;
@@ -686,15 +686,15 @@
 85674 0 0 "Relief Cumul.Y"  ;
 85675 0 0 "Start.Z"  ;
 85676 0 0 "Probe Length"  ;
-85677 0 0 "Rake+Root+Rel"  ;
+85677 0 0 "Rake+Rt+Rel"  ;
 85678 0 0 "Root Cumul.Y"  ;
 85679 0 0 "Meas 1st Datum"  ;
 85680 0 0 "Datum X Meas.X"  ;
 85681 0 0 "Datum X Meas.Y"  ;
 85682 0 0 "Datum Meas.X"  ;
 85683 0 0 "Grind Order"  ;
-85684 0 0 "Front->Back"  ;
-85685 0 0 "Back->Front"  ;
+85684 0 0 "1st->Last"  ;
+85685 0 0 "Last->1st"  ;
 85686 0 0 "Datum X Meas.Z"  ;
 85687 0 0 "Wheel Offs.X"  ;
 85688 0 0 "Auto Start Pos:"  ;
@@ -747,7 +747,7 @@
 85734 0 0 ""  ;
 85735 0 0 "Max Index Err"  ;
 85736 0 0 "Max Lead Err"  ;
-85737 0 0 "Max Runout Err"  ;
+85737 0 0 "Max Straight"  ;
 85738 0 0 "Index"  ;
 85739 0 0 "Straight"  ;
 85740 0 0 "Head-Wheel B=0 deg:"  ;
@@ -1004,14 +1004,14 @@
 85989 0 0 "Stack Comp"  ;
 85990 0 0 "Angle Comp.A"  ;
 85991 0 0 "Start Adj.C"  ;
-85992 0 0 "Even Tooth Comp.C"  ;
+85992 0 0 "Even Comp.C"  ;
 85993 0 0 "Work Setup Ang.C"  ;
 85994 0 0 "Helix Comp.B"  ;
 85995 0 0 "Axial Comp Coef.X"  ;
 85996 0 0 "Total Pitch"  ;
 85997 0 0 "Last Std Comp.Z"  ;
 85998 0 0 "Last Meas Comp.Z"  ;
-85999 0 0 "Tooth Width Comp"  ;
+85999 0 0 "Width Comp"  ;
 ;*******************
 86000 0 0 "Helical Back-off"  ;
 86001 0 0 "Flutes"  ;
@@ -1217,7 +1217,7 @@
 
 ;*******************Machine Configuration;*******************
 87300 0 0 "Password"  ;
-87301 0 0 "Reset data to machine default config?"  ;
+87301 0 0 "Reset to default config?"  ;
 87302 0 0 "Confirm Reset"  ;
 87303 0 0 "---------------------------------------"  ;
 87304 0 0 "Basic Configuration"  ;
@@ -1239,6 +1239,6 @@
 87320 0 0 "Data reset cancelled"  ;
 87321 0 0 "Data restored. Check dressing/roller parameters!"  ;
 87322 0 0 "Data restore cancelled"  ;
-87323 0 0 "\\\\panel_12_0_eng.png"  ;
+87323 0 0 "\\panel_12_0_eng.png"  ;
 
 89899 0 0 ""  ;

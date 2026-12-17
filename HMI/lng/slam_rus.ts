@@ -5,14 +5,14 @@
 		<name>USER_DEF</name>
 		<message>
 			<source>USER</source>
-			<translation>пользователь</translation>
+			<translation>Пользователь</translation>
 		</message>
 	</context>
 	<context>
 		<name>SlAmAreaMenu</name>
 		<message>
 			<source>USER</source>
-			<translation>пользователь</translation>
+			<translation>Пользователь</translation>
 		</message>
 	</context>
 </TS>

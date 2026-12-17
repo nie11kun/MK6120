@@ -46,15 +46,7 @@ IF (DRESSER[0]==1) OR (DRESSER[0]==4);1插补 4成型
 
         SHAPE_INFO[0]=0;清空
     ELSE
-        IF $AN_LANGUAGE_ON_HMI==3
-            SHAPE_NAME[CUR_SHAPE]="FormWheel"
-        ELSE
-            IF $AN_LANGUAGE_ON_HMI==57
-                SHAPE_NAME[CUR_SHAPE]="Фас_круг"
-            ELSE
-                SHAPE_NAME[CUR_SHAPE]="成型轮"
-            ENDIF
-        ENDIF
+        SHAPE_NAME[CUR_SHAPE]="FORM_WHEEL";ASCII filename for NCK path
         SHAPE_INFO[CUR_SHAPE]=DRESSER[1];成型齿高
         SHAPE_INFO[CUR_SHAPE+100]=0
         SHAPE_INFO[CUR_SHAPE+200]=DRESSER[24];当前砂轮直径
