@@ -125,12 +125,12 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（mm(大于0)）（单位：mm）</td>
+                                <td>&gt;= 0（mm(大于0)，运行前自动限幅不小于齿深）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            磨削过程中砂轮在齿间移动时Y轴的安全抬高量<br>
-                            确保砂轮在分度移动时不碰撞工件<br>
+                            磨削过程中砂轮在齿间移动时Y轴的安全抬高量，确保砂轮在分度移动时不碰撞工件。<br>
+                            启动加工时若本参数小于<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">齿深</b>，系统会自动将其抬高并覆盖为齿深值。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -141,11 +141,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>前角角度 ~ (90° - 齿背角度)（相对竖直方向）（单位：°）</td>
+                                <td>前角角度 ~ (90° - 齿背角度)（相对竖直方向；启用斜线进刀时不可为 0°）（单位：°）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            启用斜线进刀时的斜向切入角（以竖直方向为基准；因前角以竖直面为基准而齿背角以水平面为基准，合理范围介于前角角度与 90°-齿背角度 之间）。<br>
+                            启用斜线进刀时的斜向切入角（以竖直方向为基准；因前角以竖直面为基准而齿背角以水平面为基准，合理范围介于前角角度与 90°-齿背角度 之间）。当<b class="highlight">斜线进刀 = 是</b>时严禁设为 0°，否则侧面进刀会触发除零报警。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -367,7 +367,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设为“是”时，在前角侧面批量磨削时按工艺配置顺带修磨相邻齿背表面。<br>
+                            设为“是”时，在前角侧面加工后按工艺配置顺带修磨相邻齿背表面（第 1 齿自动跳过；若开启 <b class="highlight">CNC插补</b> 或 <b class="highlight">斜线进刀</b>，本功能自动静默禁用）。<br>
+                            当<b class="highlight">终止磨削齿</b>设为「总齿数 + 1」时，系统自动跳过末齿+1的前角常规磨削，直接执行末齿背面修磨；仅在<b class="highlight">批量生产</b>模式下磨完侧面会自动后退前角侧面总量再靠磨后背（单件调整模式下不自动后退）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -508,8 +509,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            修整齿形的齿高参数<br>
-                            用于CNC插补磨削的齿形计算<br>
+                            修整齿形的齿高参数，用于 CNC 插补磨削的齿形计算与安全抬高。<br>
+                            每次插补结束后砂轮抬刀高度为「齿高 + 1 mm」，严禁填 0 或小于实际廓形深度，否则横移回退会撞伤工件。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -524,7 +525,9 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            CNC插补磨削类型选择<br>
+                            CNC插补磨削类型选择：<br>
+                            - <b class="highlight">0 = 顶尖圆弧.YZ</b>：在 YZ 平面使用左刀补（G41）按「磨削步距.X」步进磨削，启动时系统自动将起止磨削齿强制锁定为仅第 1 齿。<br>
+                            - <b class="highlight">1 = 砂轮半径.YX</b>：在 YX 平面使用右刀补（G42）按「当前砂轮直径/2 + 半径补偿」仅走单刀，并忽略磨削步距.X、X向行程、轴向偏移角.Y、轴向补偿角.Z 与砂轮圆弧半径。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -554,7 +557,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            CNC插补磨削时X方向的步距<br>
+                            CNC插补磨削（顶尖圆弧.YZ 模式）时 X 方向的步距；设为 0 时仅在磨削终点 X 坐标走 1 刀，设为负值将不执行磨削。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -569,7 +572,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮在直径方向当前实际外径。修整和磨削过程中系统会自动累减该值；换装或手动校验后需确认其与实际直径一致。<br>
+                            砂轮在直径方向当前实际外径。仅在完成修整循环后由系统自动累减更新（不因纯磨削而递减）；换装或手动校验后需确认其与实际直径一致。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

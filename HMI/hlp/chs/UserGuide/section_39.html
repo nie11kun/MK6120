@@ -33,8 +33,8 @@
                     </p>
                     <ol class="list">
                         <li>将内孔工件按竖直孔轴线装夹找正，测量孔中心在水平 X/Z 的坐标及孔顶面起始 Y 坐标，并手动输入<b class="highlight">圆心.X / Y / Z</b>。</li>
-                        <li>手动将砂轮靠至内孔 <b class="highlight">+Z 侧</b>孔壁并录入<b class="highlight">右侧磨削接触.Z</b>（系统以此定位水平行星半径，注意每次工艺进给都会自动向右+Z扩孔更新该值），再设定沿 <b class="highlight">-Y</b> 向孔深的轴向总深<b class="highlight">磨削深度.Y</b>（mm）及<b class="highlight">磨削圈数</b>。</li>
-                        <li>手动设定<b class="highlight">磨削位.A / B</b> 使砂轮轴与竖直内孔安全对正（不得误将砂轮水平摆入），空运行确认孔内切入及退回中心无碰撞后启动。</li>
+                        <li>手动将砂轮靠至内孔 <b class="highlight">+Z 侧</b>孔壁并录入<b class="highlight">右侧磨削接触.Z</b>（必须严格大于<b class="highlight">圆心.Z</b>，引入从 <b>右侧磨削接触.Z - 1 mm</b> 开始且每次工艺进给自动向 +Z 扩孔更新），再设定沿 <b class="highlight">-Y</b> 向孔深的轴向总深<b class="highlight">磨削深度.Y</b>（mm）及<b class="highlight">磨削圈数</b>（必须 ≥ 1）。</li>
+                        <li>手动设定<b class="highlight">磨削位.A / B</b> 使砂轮轴与竖直内孔安全对正（不得误将砂轮水平摆入），空运行确认孔内切入及退回中心无碰撞后启动。注意<b class="highlight">齿端平面、吸铁台面与内圆加工共用同一套[通用工艺参数](section_18.html)</b>，切换工序后务必重新核对次数、切深与速度。</li>
                     </ol>
                 </div>
             </div>

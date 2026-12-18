@@ -61,10 +61,10 @@ blocks:
     - id: S9D7
       name: Safe Lift.Y
       rec: Greater than tooth height
-      range: '>= 0 (mm)'
+      range: '>= 0 (mm, clamped >= Tooth Depth at start)'
       unit: mm
       var: LADAO[145]
-      text: Safe Y-axis retract height during index and return strokes.
+      text: Safe Y-axis retract height during index and return strokes. On startup, if set lower than [Workpiece Parameters](section_3.html) **Tooth Depth**, NC automatically raises and overwrites it to Tooth Depth.
     - id: S9D8
       name: Grind Len.Z
       rec: Per workpiece
@@ -75,10 +75,10 @@ blocks:
     - id: S9D9
       name: Shift Step.Z
       rec: Per precision requirement
-      range: '> 0 (mm)'
+      range: '>= 0 (mm, > 0 for stepped coverage)'
       unit: mm
       var: LADAO[149]
-      text: Z step size for land grinding; must be strictly > 0 to avoid divide-by-zero.
+      text: Z step size for land grinding; setting <= 0 does not divide by zero, but executes only 1 pass at the **end Z** position — enter a positive value (> 0) for full stepped surface coverage.
     - id: S9D10
       name: Work Setup Ang.C
       rec: '0'

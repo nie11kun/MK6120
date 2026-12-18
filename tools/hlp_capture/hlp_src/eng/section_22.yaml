@@ -244,11 +244,11 @@ blocks:
     - id: S22D37
       name: Roller Dia
       rec: Measured value
-      range: 0 ~ 500
+      range: '> 0 ~ 500 (must NOT be 0)'
       unit: mm
       var: LADAO[127]
       readonly: true
-      text: Forming roller diameter used for surface speed to RPM conversion.
+      text: Forming roller diameter used for surface speed to RPM conversion (**must NOT be 0** — 0 triggers a divide-by-zero alarm).
     - id: S22D38
       name: Roller Line Spd
       rec: 10 ~ 30
@@ -259,8 +259,8 @@ blocks:
     - id: S22D39
       name: Roller RPM
       rec: Auto-updated
-      range: '>= 0'
+      range: '>= 0 (NC cap 3000 rpm)'
       unit: rpm
       var: WHEEL[20]
       readonly: true
-      text: Target roller RPM automatically computed from surface speed and diameter.
+      text: Target roller RPM automatically computed from surface speed and diameter (always derived from line speed even in constant wheel-RPM mode; hard-capped at 3000 rpm by NC).

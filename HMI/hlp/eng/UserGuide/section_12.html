@@ -15,6 +15,11 @@
                 </p>
                 <hr>
                 <img src="resources/img/grind_helical.png" height="300"><br>
+                <p class="parameterExplain">
+                    Key Rules:<br>
+                    1. <b class="highlight">Lead &gt;= 10000 mm (Straight-Flute Handling)</b>: When total lead (Starts × Std Helix Lead) or measured lead &gt;= 10000 mm, C-axis rotation during each grinding pass is forcibly locked to 0° (linear straight-flute stroke while still indexing normally between flutes), start Z offsets and mid-cycle handwheel Z offsets no longer add C-axis shift, and <b class="highlight">Helical Back-off</b> is automatically bypassed (falls back to regular straight-flute cutting); auto tool-setting forces the helix angle to 90° and writes it back to <b class="highlight">Grind Pos.B</b>.<br>
+                    2. <b class="highlight">Auto Feedrate &amp; 15000 mm/min Cap</b>: Bottom/Side grinding feedrates in <a href="section_19.html" class="highlight">Helical Flute Process Parameters</a> are always computed as <b>Head RPM × Std Helix Lead × Starts</b> and hard-capped at <b class="highlight">15000 mm/min</b>. When using Lead = 10000 for straight flutes, set <b class="highlight">Head RPM</b> to a tiny decimal and verify the computed feedrate on the Process screen before starting.<br>
+                </p>
                 <div class="head3">Screen Parameter Definitions
                     <hr>
                     <div class="parameterCell">
@@ -44,7 +49,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Selects Standard theoretical lead or Measured probed lead per start.<br>
+                            Selects Standard (Starts × Std Helix Lead) or Measured probed lead per start (measured lead must be &gt; 0). In either mode, whenever lead &gt;= 10000 mm, C-axis motion during the grinding stroke locks to 0° (straight flute).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -76,7 +81,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Selects side infeed axis for helical flute grinding (Z Dir or X Dir).<br>
+                            Selects side infeed axis for helical flute grinding (Z Dir or X Dir). In X Dir mode, side step direction follows <a href="section_3.html" class="highlight">Workpiece Parameters</a> <b class="highlight">Index Mode</b> (+1/-1), not the machining direction.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -108,7 +113,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Y-axis taper angle along Z travel when Total Teeth = 1.<br>
+                            Y-axis taper angle along Z travel; applies to the <b class="highlight">End Comp.Z</b> segment and (when Total Teeth &lt;= 1) to start Y offset (ignored in start Y offset when Total Teeth &gt; 1).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -135,11 +140,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 50</td>
+                                <td>1 ~ 50 (0 ~ 50)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Number of starts/flutes (up to 50) for helical or indexed broach grinding.<br>
+                            Number of starts/flutes (up to 50; must not be 0, or divide-by-zero occurs). Editing this field automatically syncs with <b class="highlight">Flutes</b> on <a href="section_3.html" class="highlight">Workpiece Parameters</a> and vice versa.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -147,15 +152,17 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S12D8">Std Helix Lead</a></td>
-                                <td>Recommended setting: Set per drawing</td>
+                                <td>Recommended setting: Set per drawing (10000 for straight flute)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt; 0 (mm, axial pitch)</td>
+                                <td>&gt; 0 (mm, axial pitch; &gt;= 10000 = straight flute)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Enter single-start axial <b class="highlight">pitch</b> (Lead / Starts). NC multiplies Starts * Pitch internally to obtain total lead — do NOT enter total lead directly on multi-start broaches.<br>
+                            Enter single-start axial <b class="highlight">pitch</b> (Lead / Starts; must be &gt; 0). NC multiplies Starts × Pitch internally for standard lead — do NOT enter total lead directly on multi-start broaches.<br>
+                            - <b class="highlight">Lead &gt;= 10000 mm (Straight-Flute Mode)</b>: When total standard lead (or measured lead) &gt;= 10000 mm (e.g., entering 10000 for straight flutes), C-axis rotation during Z–C interpolation is forced to 0° (straight linear cut with normal flute indexing between flutes), start Z offsets and mid-cycle handwheel Z offsets add no C-axis shift, <b class="highlight">Helical Back-off</b> is automatically bypassed (falls back to regular straight-flute cut), and auto tool-setting forces the helix angle to <b class="highlight">90°</b>.<br>
+                            - <b class="highlight">Feedrate Cap Linkage</b>: Large pitch values (such as 10000) still multiply directly into the grinding speed formula in <a href="section_19.html" class="highlight">Helical Flute Process Parameters</a> (capped at <b class="highlight">15000 mm/min</b>); reduce Head RPM to a small decimal accordingly.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -238,8 +245,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            B-axis angle during helical flute grinding.<br>
-                            Teachable from current position.<br>
+                            B-axis angle during helical flute grinding (teachable from current position).<br>
+                            Helical auto tool-setting automatically overwrites this parameter with Flute 1's helix angle (90° when lead &gt;= 10000 mm). At B = 90°, helical dressing angle-difference compensation automatically attenuates to 0° (radial Y wear compensation only).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -250,11 +257,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm)</td>
+                                <td>&gt;= 0 (mm, clamped &gt;= Tooth Depth at start)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis retract distance during machining cycles.<br>
+                            Safe Y-axis retract distance during machining cycles. On startup, if set lower than <a href="section_3.html" class="highlight">Workpiece Parameters</a> <b class="highlight">Tooth Depth</b>, NC automatically raises and overwrites it to Tooth Depth.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -266,11 +273,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Real number (unit: °)</td>
+                                <td>Real number (nonzero when Inclined Feed = Yes) (unit: °)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Inclination angle used for inclined infeed moves in helical flute grinding.<br>
+                            Inclination angle used for inclined infeed moves in helical flute grinding. Must NOT be 0° when <b class="highlight">Inclined Feed = Yes</b> (causes divide-by-zero alarm during side infeed).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -330,7 +337,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            End Z extension past the last tooth in multi-tooth mode; when Total Teeth = 1 (continuous flute), directly sets total Z stroke length.<br>
+                            End Z extension past the last tooth in multi-tooth mode (uses absolute value, so negative input still extends stroke; multi-tooth Z segments use <b class="highlight">Std Helix Lead</b>); when Total Teeth = 1 (continuous flute), directly sets total Z stroke length.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -397,7 +404,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S12D22">Helical Back-off</a></td>
-                                <td>Recommended setting: Per workpiece</td>
+                                <td>Recommended setting: Per workpiece (auto-bypassed when lead &gt;= 10000)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -406,6 +413,7 @@
                         </table>
                         <p class="parameterExplain">
                             Enables or disables helical relief-backing grinding. Off: continuous helical flute grinding; On: synchronized radial relief stroke.<br>
+                            <b class="highlight">Note</b>: When lead &gt;= 10000 mm (straight flute), this option is <b class="highlight">automatically bypassed</b> and NC executes a normal straight-flute stroke (C-axis locked at 0°); when enabled with lead &lt; 10000 mm, <b class="highlight">Flutes</b> must be &gt; 0, B axis must not be at 90°, and B angle must not equal <b class="highlight">Flute Helix Ang</b> when hand matches.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>

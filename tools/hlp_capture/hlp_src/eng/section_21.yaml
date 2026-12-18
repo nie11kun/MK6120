@@ -167,9 +167,9 @@ blocks:
     - id: S21D26
       name: Roller Dia
       rec: Measured value
-      range: 0 ~ 500 mm
+      range: '> 0 ~ 500 mm (must NOT be 0)'
       var: LADAO[264], LADAO[266], LADAO[271], LADAO[276]
-      text: Actual outside diameter of the currently selected dressing roller.
+      text: Actual outside diameter of the currently selected dressing roller (**must NOT be 0** — 0 triggers a divide-by-zero alarm during RPM calculation).
     - id: S21D27
       name: Roller Spacer Thk
       rec: Measured value
@@ -251,11 +251,11 @@ blocks:
     - id: S21D38
       name: Roller Dia
       rec: Measured value
-      range: 0 ~ 500 mm
+      range: '> 0 ~ 500 mm (must NOT be 0)'
       unit: mm
       var: WHEEL[1]
       readonly: true
-      text: Active outside diameter of the selected interpolation dressing roller.
+      text: Active outside diameter of the selected interpolation dressing roller (must be > 0 to avoid divide-by-zero).
     - id: S21D39
       name: Roller Line Spd
       rec: 15 ~ 40
@@ -266,8 +266,8 @@ blocks:
     - id: S21D40
       name: Roller RPM
       rec: Auto-updated
-      range: '>= 0'
+      range: '>= 0 (NC cap 3000 rpm)'
       unit: rpm
       var: WHEEL[20]
       readonly: true
-      text: Dressing roller spindle RPM automatically calculated from surface speed and roller diameter.
+      text: Dressing roller spindle RPM automatically calculated from surface speed and roller diameter (always derived from line speed even in constant wheel-RPM mode; hard-capped at 3000 rpm by NC).

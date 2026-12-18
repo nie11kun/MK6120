@@ -38,7 +38,10 @@
                         <li>Trigger dressing and press Cycle Start in AUTO mode; NC performs rough/fine passes, updates wear coordinates, and resets <b class="highlight">Wheel State</b> to <b class="highlight">Used Whl</b>.</li>
                     </ol>
                     <p class="parameterExplain">
-                        Mid-cycle automatic dressing always executes Fine dressing parameters (no rough passes).<br>
+                        Important Notes:<br>
+                        - Mid-cycle automatic dressing always executes Fine dressing parameters (no rough passes).<br>
+                        - If Rough Times + Fine Times = 0, dressing (including new-wheel lift-off) is skipped completely; whenever dressing runs, the active dress depth <b class="highlight">must NOT be 0</b> (0 triggers a divide-by-zero alarm even on old wheels) and Roller Dia must be &gt; 0.<br>
+                        - NC hard-caps wheel speed at <b class="highlight">12000 rpm</b> and dresser roller speed at <b class="highlight">3000 rpm</b> (roller always uses line speed); NC also forecasts total planned dress reduction before start and alarms in advance if projected size falls below minimum.<br>
                     </p>
                 </div>
                 <div class="head3">Common Alarms &amp; Recovery

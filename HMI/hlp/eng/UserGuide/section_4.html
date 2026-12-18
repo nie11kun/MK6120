@@ -121,11 +121,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                                <td>&gt;= 0 (mm, clamped &gt;= Tooth Depth at start) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis clearance above tooth tips when indexing between teeth.<br>
+                            Safe Y-axis clearance above tooth tips when indexing between teeth. On startup, if set lower than <a href="section_3.html" class="highlight">Workpiece Parameters</a> <b class="highlight">Tooth Depth</b>, NC automatically raises and overwrites it to Tooth Depth.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -136,11 +136,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Rake Angle ~ (90 deg - Back Angle) from vertical (unit: °)</td>
+                                <td>Rake Angle ~ (90 deg - Back Angle) from vertical (nonzero if Inclined Feed = Yes) (unit: °)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal).<br>
+                            Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal). Must NOT be 0° when <b class="highlight">Inclined Feed = Yes</b> (causes divide-by-zero alarm).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -356,7 +356,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            When Yes, performs adjacent tooth-back finish touch during rake side grinding.<br>
+                            When Yes, performs adjacent tooth-back finish touch after rake side grinding (Tooth 1 is automatically skipped; silently disabled if <b class="highlight">CNC Interp</b> or <b class="highlight">Inclined Feed</b> is ON).<br>
+                            Setting <b class="highlight">End Tooth = Total Teeth + 1</b> skips standard rake grinding on that virtual tooth and grinds the last tooth's back directly; automatic flank-stock Z retract occurs in <b class="highlight">Batch</b> mode only (skipped in <b class="highlight">Single</b> mode).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -496,8 +497,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Dressed profile tooth height.<br>
-                            Used for CNC interpolation tooth profile calculations.<br>
+                            Dressed profile tooth height used for CNC interpolation profile and clearance calculations. Post-pass retract lift is <b>Tooth Height + 1 mm</b> — entering 0 or less than actual profile depth risks crashing into the part.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -512,7 +512,9 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Selects the geometry plane/mode for CNC interpolation grinding.<br>
+                            Selects the geometry plane/mode for CNC interpolation grinding:<br>
+                            - <b class="highlight">0 = Tip Arc.YZ</b>: steps across X by <b class="highlight">Grind Step.X</b> using G41 left cutter comp in YZ, and forcibly locks Start/End Tooth to Tooth 1 only.<br>
+                            - <b class="highlight">1 = Wheel R.YX</b>: runs a single pass using G42 right cutter comp in YX with effective radius <b>Curr.Wheel Dia / 2 + Radius Comp</b>, ignoring Grind Step.X, X stroke, Y taper, Z comp, and Wheel Corner R.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -542,7 +544,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            X-axis step-over distance per pass during CNC interpolation grinding.<br>
+                            X-axis step-over distance per pass during CNC interpolation grinding (Tip Arc.YZ mode); setting 0 runs 1 pass at the <b class="highlight">end X</b> coordinate, and negative runs 0 passes.<br>
                         </p>
                     </div>
                     <div class="parameterCell">

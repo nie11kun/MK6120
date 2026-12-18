@@ -33,7 +33,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮在粗修程序中进行的往返修整循环总次数。<br>
+                            砂轮在粗修程序中进行的往返修整循环总次数（若粗修次数与精修次数之和为 0，将跳过整个修整流程，包括新砂轮预修型抬刀）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -48,7 +48,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            粗修整时，修整器每次切入砂轮的单次进刀深度。<br>
+                            粗修整时，修整器每次切入砂轮的单次进刀深度。<b class="highlight">防除零提示</b>：只要粗修次数 &gt; 0，本参数<b class="highlight">严禁设为 0</b>（即使旧砂轮空修也会触发除零报警）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -78,7 +78,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮在精修程序中进行的修整循环次数，用于确保砂轮的最终几何精度。<br>
+                            砂轮在精修程序中进行的修整循环次数，用于确保砂轮的最终几何精度（与粗修次数均为 0 时跳过全部修整）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -93,7 +93,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            精修整时，修整工具对砂轮极少量的单次切入深度。<br>
+                            精修整时，修整工具对砂轮极少量的单次切入深度。<b class="highlight">防除零提示</b>：当粗修次数 = 0 且精修次数 &gt; 0 时，本参数<b class="highlight">严禁设为 0</b>（即使旧砂轮空修也会触发除零报警）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -134,11 +134,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（依据机床配置）（单位：rpm）</td>
+                                <td>&gt;= 0（依据机床配置，NC 上限 12000 rpm）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮主轴在修整时的旋转速度；线速度模式下为只读实时换算显示，启用恒转速模式后可手动编辑。<br>
+                            砂轮主轴在修整时的旋转速度；线速度模式下为只读实时换算显示，启用恒转速模式后可手动编辑（实际输出转速由 NC 硬限幅为最高 12000 rpm；线速度模式下若当前直径 ≤ 0 则指令转速为 0 rpm）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -319,7 +319,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮允许被修整到的最小临界直径值，触及此值系统将强制更换提示。<br>
+                            砂轮允许被修整到的最小临界直径值，触及此值系统将强制更换提示。修整启动前（以及界面工艺加工前）NC 会预先扣减本次计划总修整量（直径模式按 2 倍扣减），若预测修后尺寸低于本下限将提前报警禁止启动。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -380,7 +380,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮允许被修整到的最小临界厚度极限值。<br>
+                            砂轮允许被修整到的最小临界厚度极限值。修整前与加工前系统均会预先扣减计划总修整量（厚度模式按 1 倍扣减），预测低于本值将提前报警提示更换。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

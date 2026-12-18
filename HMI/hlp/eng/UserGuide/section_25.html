@@ -183,7 +183,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Reverse retract distance after initial probe trigger before slow precision second touch.<br>
+                            Reverse retract distance after initial probe trigger before slow precision second touch (<b class="highlight">must NOT be 0 or negative</b> — 0 performs no retract and negative drives into the part; slow re-probe travel is capped at 3 × Touch Retract).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -273,7 +273,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Target surfaces to probe (only Mode 0 probes tooth back, fillet R, and true tooth height).<br>
+                            Target surfaces to probe: only Mode 0 computes geometric line intersections, true tooth height, and root fillet R; Modes 1–4 store raw ball-compensated contact points only (even Mode 4 does NOT compute tooth height or fillet R).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -288,7 +288,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Controls whether auto probing measures all teeth along the broach or only tooth 1.<br>
+                            Controls probing span: <b class="highlight">All Teeth</b> probes Total Teeth + 1 positions (including last tooth back); <b class="highlight">1st Tooth</b> actually executes 2 consecutive tooth probes (1 + 1) to evaluate tooth 1 back/pitch.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -310,7 +310,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D52">Measure Lead</a></td>
-                                <td>Recommended setting: Yes for helical flute lead check</td>
+                                <td>Recommended setting: Yes for helical lead check; No for straight flute (lead &gt;= 10000)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -318,7 +318,9 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Round Helical mode only: enables automated two-point helical lead, helix angle, and index error probing.<br>
+                            Round Helical mode only (on entry, HMI forces and locks <b class="highlight">Probe Calib = No</b>, <b class="highlight">Meas. Mode = Rake Only</b>, <b class="highlight">Meas Teeth = All Teeth</b>, and <b class="highlight">Meas 1st Datum = No</b>):<br>
+                            - <b class="highlight">Lead &gt;= 10000 mm Handling</b>: Whether set to No (standard lead <b>Starts × Std Helix Lead</b>) or Yes (probed two-point lead), any flute with lead <b class="highlight">&gt;= 10000 mm</b> forces its B-axis helix angle to <b class="highlight">90°</b> (for both hands) in <a href="section_26.html" class="highlight">Flute Measure</a>, and Flute 1's angle automatically overwrites <b class="highlight">Grind Pos.B</b> on <a href="section_12.html" class="highlight">Helical Flute Grinding Parameters</a>.<br>
+                            - <b class="highlight">Straight-Flute Warning</b>: Keep <b class="highlight">Measure Lead = No</b> when probing straight flutes (lead &gt;= 10000) so only indexing is probed and helix angle defaults to 90°; enabling Yes on a zero-twist straight flute triggers divide-by-zero or 360° wrap errors!<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -340,7 +342,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D53">Offset Dist.Z</a></td>
-                                <td>Recommended setting: Per flute length (e.g. 20~50 mm)</td>
+                                <td>Recommended setting: Per flute length (must be &lt; 1x total lead)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
@@ -348,7 +350,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Round Helical mode only: Z sampling span between two probe touches for lead and helix angle calculation.<br>
+                            Round Helical mode only: Z sampling span between two probe touches for lead and helix angle calculation. <b class="highlight">Must be less than 1× total lead</b> (so C rotation &lt; 360°, otherwise full turns are lost); disable <b class="highlight">Measure Lead</b> on straight flutes.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -591,7 +593,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            X-axis start coordinate for dynamic calibration-pin probe calibration.<br>
+                            X-axis start coordinate for dynamic calibration-pin probe calibration (hard search limits from start position are <b class="highlight">X ±20 mm, Y -20 mm, Z -15 mm</b>; on failure halt, press Reset rather than Cycle Start).<br>
                         </p>
                     </div>
                     <div class="parameterCell">

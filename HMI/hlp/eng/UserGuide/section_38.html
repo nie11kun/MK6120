@@ -22,8 +22,8 @@
                     <ol class="list">
                         <li>Select <b class="highlight">Thru Groove</b> or <b class="highlight">OD Grind</b>; for round-broach grooves select <b class="highlight">By Groove</b> (finish each flute before indexing) vs <b class="highlight">By Turn</b> (1 pass per flute per layer) in <a href="section_16.html" class="highlight">Through Process</a> and set <b class="highlight">Start/End Flute</b> in <a href="section_3.html" class="highlight">Workpiece</a>.</li>
                         <li>Set <b class="highlight">Through Start.Z</b>, <b class="highlight">Grind Start.Y</b>, X range, and <b class="highlight">Shift Step.X</b> (&lt; effective wheel width).</li>
-                        <li>For curved profiles, enable <b class="highlight">Arc Grind</b>, select <b class="highlight">Convex / Concave</b>, and enter <b class="highlight">Center Offs.Z</b>, <b class="highlight">Grind Len.Z</b>, <b class="highlight">Arc Radius</b>, and <b class="highlight">Radius Comp</b>.</li>
-                        <li>Keep <b class="highlight">Start Comp.Z</b> and <b class="highlight">End Comp.Z</b> OPPOSITE signs (e.g. negative <b>-20</b> Start / positive <b>+20</b> End for Left-&gt;Right), and tune <b class="highlight">Axial Comp Coef.X</b> proportional to tooth rise.</li>
+                        <li>For curved profiles, enable <b class="highlight">Arc Grind</b>, select <b class="highlight">Convex / Concave</b>, and enter <b class="highlight">Center Offs.Z</b>, <b class="highlight">Grind Len.Z</b>, <b class="highlight">Arc Radius</b>, and <b class="highlight">Radius Comp</b> (bypasses all 10-group pitch/rise/X-comp settings; keep effective radius &gt; 0 and endpoint <b>|Z|</b> &lt;= radius; Start/End Comp.Z swap ends in Right-&gt;Left mode).</li>
+                        <li>Keep <b class="highlight">Start Comp.Z</b> and <b class="highlight">End Comp.Z</b> OPPOSITE signs (e.g. negative <b>-20</b> Start / positive <b>+20</b> End for Left-&gt;Right), tune <b class="highlight">Axial Comp Coef.X</b> proportional to tooth rise, and ensure Group 1 and last active group pitches in <a href="section_3.html" class="highlight">Workpiece Parameters</a> are nonzero (even in Measured Pitch mode).</li>
                     </ol>
                 </div>
                 <div class="head3">Tooth-End Land Grinding Workflow
@@ -33,7 +33,7 @@
                     </p>
                     <ol class="list">
                         <li>Select <b class="highlight">1st Face</b> or <b class="highlight">Last Face</b> in <b class="highlight">Grind Position</b>; bottom-left <b class="highlight">Last Std/Meas Comp.Z</b> are read-only reference values (NOT auto-added by NC).</li>
-                        <li>Set <b class="highlight">Root Start.Z</b>, <b class="highlight">Grind Len.Z</b>, and <b class="highlight">Shift Step.Z &gt; 0</b> (never leave 0).</li>
+                        <li>Set <b class="highlight">Root Start.Z</b>, <b class="highlight">Grind Len.Z</b>, and <b class="highlight">Shift Step.Z</b> (enter <b>&gt; 0</b> for stepped surface coverage; <b>&lt;= 0</b> runs 1 single pass at the end Z position).</li>
                         <li>Verify <b class="highlight">Diff 1st / Last Tooth.Y</b> (and Head RPM in Round mode) in <a href="section_18.html" class="highlight">Common Process</a> before starting.</li>
                     </ol>
                 </div>

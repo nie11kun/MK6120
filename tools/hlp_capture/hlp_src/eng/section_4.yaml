@@ -62,16 +62,16 @@ blocks:
     - id: S4D7
       name: Safe Lift.Y
       rec: Greater than tooth height
-      range: '>= 0 (mm)'
+      range: '>= 0 (mm, clamped >= Tooth Depth at start)'
       unit: mm
       var: LADAO[45]
-      text: Safe Y-axis clearance above tooth tips when indexing between teeth.
+      text: Safe Y-axis clearance above tooth tips when indexing between teeth. On startup, if set lower than [Workpiece Parameters](section_3.html) **Tooth Depth**, NC automatically raises and overwrites it to Tooth Depth.
     - id: S4D8
       name: Inclined Angle
       rec: Between rake angle and back-face angle
-      range: Rake Angle ~ (90 deg - Back Angle) from vertical
+      range: Rake Angle ~ (90 deg - Back Angle) from vertical (nonzero if Inclined Feed = Yes)
       var: LADAO[100]
-      text: Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal).
+      text: Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal). Must NOT be 0° when **Inclined Feed = Yes** (causes divide-by-zero alarm).
       unit: °
     - id: S4D9
       name: Work Setup Ang.C
@@ -174,7 +174,9 @@ blocks:
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: TECHNOLOGY[348]
-      text: When Yes, performs adjacent tooth-back finish touch during rake side grinding.
+      text: |-
+        When Yes, performs adjacent tooth-back finish touch after rake side grinding (Tooth 1 is automatically skipped; silently disabled if **CNC Interp** or **Inclined Feed** is ON).
+        Setting **End Tooth = Total Teeth + 1** skips standard rake grinding on that virtual tooth and grinds the last tooth's back directly; automatic flank-stock Z retract occurs in **Batch** mode only (skipped in **Single** mode).
     - id: S4D23
       name: New Wheel Calib
       rec: 'Off'
@@ -236,15 +238,16 @@ blocks:
       range: mm
       unit: mm
       var: LADAO[214]
-      text: 'Dressed profile tooth height.
-
-        Used for CNC interpolation tooth profile calculations.'
+      text: Dressed profile tooth height used for CNC interpolation profile and clearance calculations. Post-pass retract lift is `Tooth Height + 1 mm` — entering 0 or less than actual profile depth risks crashing into the part.
     - id: S4D32
       name: Grind Mode
       rec: Per process requirements
       range: 0 = Tip Arc.YZ, 1 = Wheel R.YX
       var: LADAO[215]
-      text: Selects the geometry plane/mode for CNC interpolation grinding.
+      text: |-
+        Selects the geometry plane/mode for CNC interpolation grinding:
+        - **0 = Tip Arc.YZ**: steps across X by **Grind Step.X** using G41 left cutter comp in YZ, and forcibly locks Start/End Tooth to Tooth 1 only.
+        - **1 = Wheel R.YX**: runs a single pass using G42 right cutter comp in YX with effective radius `Curr.Wheel Dia / 2 + Radius Comp`, ignoring Grind Step.X, X stroke, Y taper, Z comp, and Wheel Corner R.
     - id: S4D33
       name: Wheel Corner R
       rec: Per wheel specification
@@ -258,7 +261,7 @@ blocks:
       range: mm
       unit: mm
       var: LADAO[203]
-      text: X-axis step-over distance per pass during CNC interpolation grinding.
+      text: X-axis step-over distance per pass during CNC interpolation grinding (Tip Arc.YZ mode); setting 0 runs 1 pass at the **end X** coordinate, and negative runs 0 passes.
     - id: S4D35
       name: Curr.Wheel Dia (Diameter)
       rec: Keep synchronized with actual measured wheel diameter

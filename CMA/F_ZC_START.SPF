@@ -74,7 +74,7 @@ ELSE
     GRIND_C_11=0
 ENDIF
 
-IF SCREW_TAP[0]==1;螺纹0/丝锥1
+IF (SCREW_TAP[0]==1) AND (INI[5]<10000);螺纹0/丝锥1(导程>=10000直槽自动关闭铲磨)
     IF SCREW_TAP[2]==0;直槽0/螺旋槽1
         SCREW_TAP[16]=SCREW_TAP[1]
     ELSE;螺旋槽
@@ -94,7 +94,7 @@ IF GRIND_MODE==0;从起点到终点
     FOR COUNT=1 TO 11
         EXECSTRING("TEMP_1=GRIND_Z_" << COUNT)
         IF TEMP_1<>0
-            IF SCREW_TAP[0]==0;螺纹0/丝锥1
+            IF (SCREW_TAP[0]==0) OR (INI[5]>=10000);螺纹0/丝锥1(导程>=10000按直槽走刀)
                 EXECSTRING("G91 Y=GRIND_Y_" << COUNT << " Z=GRIND_Z_" << COUNT << " C=GRIND_C_" << COUNT)
             ELSE
                 EXECSTRING("TEMP_2=1/SCREW_TAP[16]*360*(GRIND_C_" << COUNT << "/ABS(GRIND_C_" << COUNT << "))");一个铲磨动作走的C角度(区分正负)
@@ -121,7 +121,7 @@ ELSE
         COUNT_DOWN=12-COUNT
         EXECSTRING("TEMP_1=GRIND_Z_" << COUNT_DOWN)
         IF TEMP_1<>0
-            IF SCREW_TAP[0]==0;螺纹0/丝锥1
+            IF (SCREW_TAP[0]==0) OR (INI[5]>=10000);螺纹0/丝锥1(导程>=10000按直槽走刀)
                 EXECSTRING("G91 Y=-GRIND_Y_" << COUNT_DOWN << " Z=-GRIND_Z_" << COUNT_DOWN << " C=-GRIND_C_" << COUNT_DOWN)
             ELSE
                 EXECSTRING("TEMP_2=1/SCREW_TAP[16]*360*(GRIND_C_" << COUNT_DOWN << "/ABS(GRIND_C_" << COUNT_DOWN << "))");一个铲磨动作走的C角度(区分正负)

@@ -86,7 +86,7 @@ blocks:
       range: Non-negative integer (teeth)
       unit: teeth
       var: TECH_ADDED[10]
-      text: Automatic dressing interval based on completed workpiece/tooth count.
+      text: Automatic dressing interval based on completed flutes. **Active ONLY in Round Broach + Thru Groove + By Flute mode**; in Flat Broach, Through OD, or By Turn mode, NC resets both this parameter and **Ground** to 0 at cycle start (use **Dress Set** per stage passes instead).
     - id: S16D13
       name: Through Mode
       rec: '0'

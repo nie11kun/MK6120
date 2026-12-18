@@ -194,7 +194,7 @@ blocks:
     - id: S13D29
       name: Grind Speed (Back Touch)
       rec: Determined by process
-      range: Positive integer (cycles)
+      range: Real > 0 (mm/min)
       var: TECH_ADDED[244], TECH_ADDED[254], TECH_ADDED[264], TECH_ADDED[274]
       text: Work feedrate per stage in Back-Side Relief grinding.
     - id: S13D30
@@ -234,13 +234,13 @@ blocks:
     - id: S13D35
       name: Rough Feed Max
       rec: '0.05'
-      range: 0 ~ 1 (mm)
+      range: '> 0 ~ 1 (mm)'
       var: LADAO[280]
-      text: Upper infeed-per-pass limit used solely by Back Touch roughing auto-calculation.
+      text: 'Upper infeed-per-pass limit used solely by Back Touch roughing auto-calculation (**must be > 0**: <= 0 disables the limit and removes ALL roughing stock in **1 single pass**; roughing is auto-skipped if stock <= Semi-Fin + Fine + Finish; Workpiece **Back Angle** must be > 0°).'
     - id: S13D36
       name: Rough Feed Min
       rec: 0.01 (read-only)
       range: 0 ~ 1 (mm)
       var: LADAO[281]
       readonly: true
-      text: Lower infeed-per-pass limit used solely by Back Touch roughing auto-calculation (read-only, 0.01 mm).
+      text: Lower infeed-per-pass limit used solely by Back Touch roughing auto-calculation (read-only, 0.01 mm; if higher than Rough Feed Max, the lower limit wins and may exceed Max).

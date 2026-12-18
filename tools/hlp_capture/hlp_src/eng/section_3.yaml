@@ -17,7 +17,7 @@ blocks:
       range: 1 ~ 149 (auto-summed)
       var: RING[2]
       readonly: true
-      text: Total tooth count summed across Groups 1–10; hard NC upper limit is 149 teeth (read-only).
+      text: Total tooth count summed across Groups 1–10; hard NC upper limit is 149 teeth (read-only). Startup validation checks BOTH Total Teeth and round-broach Flutes (< 150); either >= 150 halts until Reset.
     - id: S3D2
       name: Req Teeth
       rec: Auto-calculated
@@ -53,25 +53,25 @@ blocks:
       rec: 1 for new part; processed teeth + 1 for rework
       range: 1 ~ Total Teeth (Total Teeth + 1 allowed in non-CNC Rake)
       var: RING[3]
-      text: First tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.
+      text: First tooth index to grind (HMI caps to Total Teeth, or Total Teeth + 1 in non-CNC Rake for last-tooth back touch). If Start > End, NC silently skips grinding.
     - id: S3D7
       name: End Tooth
       rec: Total Teeth
       range: Start Tooth ~ Total Teeth (Total Teeth + 1 allowed in non-CNC Rake)
       var: RING[4]
-      text: Last tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.
+      text: Last tooth index to grind (HMI enforces >= Start Tooth; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch).
     - id: S3D8
       name: Start Flute
       rec: 1 for new part; processed flutes + 1 for rework
       range: 1 ~ Number of Flutes
       var: LADAO[260]
-      text: First flute index to start grinding from (round broach mode only).
+      text: First flute index to start grinding from (round broach mode only; HMI clamps <= Flutes, and forces reset to 1 in Flat Broach or Round Broach OD mode).
     - id: S3D9
       name: End Flute
       rec: Number of Flutes
       range: Start Flute ~ Number of Flutes
       var: LADAO[261]
-      text: Last flute index to finish grinding at (round broach mode only).
+      text: Last flute index to finish grinding at (round broach mode only; HMI enforces Start Flute <= End Flute <= Flutes).
     - id: S3D10
       name: Req Flutes
       rec: Auto-calculated
@@ -97,7 +97,7 @@ blocks:
       range: 0 ~ 90°
       unit: °
       var: LADAO[32]
-      text: Workpiece tooth-back angle relative to the horizontal plane.
+      text: Workpiece tooth-back angle relative to the horizontal plane. Must be > 0° when using Rake **Back Touch** or Auto **Full Measurement** (0° causes tangent overflow / divide-by-zero).
     - id: S3D14
       name: Relief Angle
       rec: Per workpiece drawing
@@ -128,9 +128,9 @@ blocks:
     - id: S3D18
       name: Flutes
       rec: Per workpiece drawing
-      range: 0 ~ 50 (positive integer)
+      range: 1 ~ 50 (0 ~ 50, positive integer)
       var: LADAO[259]
-      text: Total number of longitudinal flutes on the round broach (round broach mode only).
+      text: Total number of longitudinal flutes on the round broach (round broach mode only; HMI clamps <= 0 up to 1, max 50; 0 in NC causes divide-by-zero). Automatically syncs bidirectionally with **Starts** on [Helical Flute Grinding Parameters](section_12.html).
     - id: S3D19
       name: Grind Order
       rec: 1st->Last
@@ -148,7 +148,7 @@ blocks:
       rec: Per workpiece drawing
       range: 0 ~ positive integer (max 10 groups)
       var: RING[12], RING[22], RING[32], RING[42], LADAO[101], LADAO[102], LADAO[103], LADAO[104], LADAO[105], LADAO[106]
-      text: Tooth count per group (up to 10 groups); summed into Total Teeth.
+      text: 'Tooth count per group (up to 10 groups; summed into Total Teeth). **Important**: enter groups contiguously starting from Group 1 (**Group 1 Teeth MUST be >= 1**, with NO zero gaps between active groups), or tail-tooth extrapolation and measured through-grinding will fall back to Group 1 values.'
     - id: S3D21
       name: Rise per Tooth (Groups 1~10)
       rec: Per workpiece drawing
@@ -160,4 +160,4 @@ blocks:
       rec: Per workpiece drawing
       range: mm
       var: LADAO[302], LADAO[303], LADAO[304], LADAO[305], LADAO[306], LADAO[307], LADAO[308], LADAO[309], LADAO[310], LADAO[311]
-      text: Theoretical axial Z pitch per tooth for Groups 1–10 (Group 1 spans Group 1 Teeth - 1 intervals).
+      text: Theoretical axial Z pitch per tooth for Groups 1–10 (Group 1 spans Group 1 Teeth - 1 intervals). In **Through Grinding** (even in Measured Pitch mode), Group 1 and the last active group pitch must NOT be 0 (or start/end compensation triggers divide-by-zero).

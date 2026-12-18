@@ -183,7 +183,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当测头接收到触发信号后，系统停止并向相反方向快速回退的距离。确保测针在快速移动与精准探测之间能快速衔接。<br>
+                            当测头接收到触发信号后，系统停止并向相反方向快速回退的距离（<b class="highlight">严禁填 0 或负值</b>，填 0 不回退、负值会继续压向工件撞针；二次慢速复测搜索上限固定为 3 × 本参数）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -273,7 +273,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            定义自动探测覆盖目标面：<b class="highlight">全测</b>（前角/圆弧/底面/顶面/齿背及齿高完整探测，最全最准）；<b class="highlight">前角</b> / <b class="highlight">前角+底面</b> / <b class="highlight">前角+后角</b> / <b class="highlight">前+底+后</b>（仅探测对应面；注意纯前角或前角+底面不测齿顶面）。<br>
+                            定义自动探测覆盖目标面：<b class="highlight">全测</b>（唯一完整计算前后角尖交点、齿高与槽底 R 圆弧的几何拟合模式）；<b class="highlight">前角</b> / <b class="highlight">前角+底面</b> / <b class="highlight">前角+后角</b> / <b class="highlight">前+底+后</b>（仅记录测球补偿后的原始触点坐标，<b class="highlight">不计算齿高与槽底 R</b>）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -288,7 +288,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            控制测量循环的完整度。选择“全部齿”时系统会对整把拉刀进行逐齿探测；选择“第一齿”则仅对首个可用齿槽进行探测，适用于快速预设或校验。<br>
+                            控制测量循环的完整度。选择“全部齿”时系统会对整把拉刀进行逐齿探测（含尾齿背面共总齿数 + 1 次探测）；选择“第一齿”则实际连续探测 2 齿（第 1 齿与第 2 齿前刃）以换算第 1 齿齿背/齿距基准。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -310,7 +310,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D52">测量导程</a></td>
-                                <td>推荐设置：螺旋槽测量导程时设为 是</td>
+                                <td>推荐设置：螺旋槽测导程选 是；直槽（导程 &gt;= 10000）必须选 否</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -318,7 +318,9 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            仅在圆拉刀螺旋槽模式下显示：设为“是”后，自动测量循环沿各螺旋槽按 Z 向偏置距离测量实际导程、螺旋角及分度误差。<br>
+                            仅在圆拉刀螺旋槽模式下显示（进入该模式时系统会自动将<b class="highlight">测头校准=否</b>、<b class="highlight">测量模式=前角</b>、<b class="highlight">测量齿数=全部齿</b>、<b class="highlight">测量第一齿基准=否</b>强制锁定为只读）：<br>
+                            - <b class="highlight">导程 ≥ 10000 mm（直槽）自动对刀逻辑</b>：无论本项选“否”（采用标准导程 = 工件头数 × 标准螺旋距）还是选“是”（两点实测反算导程），只要某槽导程 <b class="highlight">≥ 10000 mm</b>，系统均自动将该槽 B 轴螺旋角强制置为 <b class="highlight">90°</b>（左/右旋均为 90°）并写入<a href="section_26.html" class="highlight">磨削与测量数据表界面</a>；测量结束后，自动将第 1 槽螺旋角回写覆盖至<a href="section_12.html" class="highlight">螺旋槽磨削参数</a>的<b class="highlight">磨削位.B</b>。<br>
+                            - <b class="highlight">直槽禁忌</b>：测量无螺旋扭转的直槽（如标准螺旋距设为 10000）时，<b class="highlight">必须设为“否”</b>（仅测分度，螺旋角自动记为 90°）；若对直槽开启“是”，因两点间 C 角差为 0° 会触发除零报警或 360° 跨圈误算！<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -340,7 +342,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S25D53">偏置距离.Z</a></td>
-                                <td>推荐设置：按槽长设定（如 20~50 mm）</td>
+                                <td>推荐设置：按槽长设定（须小于 1 倍总导程）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -348,7 +350,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            仅在圆拉刀螺旋槽模式下显示：执行「测量导程」时测头沿 Z 轴采样两点间距，用于反算实测螺旋导程与螺旋角。<br>
+                            仅在圆拉刀螺旋槽模式下显示：执行「测量导程」时测头沿 Z 轴采样两点间距，用于反算实测螺旋导程与螺旋角。<b class="highlight">必须小于 1 倍总导程</b>（确保两点间 C 轴转角 &lt; 360°，否则丢失整圈数导致导程算错）；测直槽时应关闭「测量导程」。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -595,7 +597,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            测头校准循环启动时的X轴起始探测目标位。需确保在此位置测针能安全避障并准确逼近校准基准面。<br>
+                            测头校准循环启动时的X轴起始探测目标位。需确保在此位置测针能安全避障并准确逼近校准基准面（校准搜索行程硬限制为 X ±20 mm、Y -20 mm、Z -15 mm，超限报错停机后须按复位键退出，勿直接按循环启动）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

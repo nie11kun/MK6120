@@ -406,11 +406,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 500 mm</td>
+                                <td>&gt; 0 ~ 500 mm (must NOT be 0)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Actual outside diameter of the currently selected dressing roller.<br>
+                            Actual outside diameter of the currently selected dressing roller (<b class="highlight">must NOT be 0</b> — 0 triggers a divide-by-zero alarm during RPM calculation).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -590,11 +590,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 500 mm (unit: mm)</td>
+                                <td>&gt; 0 ~ 500 mm (must NOT be 0) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Active outside diameter of the selected interpolation dressing roller.<br>
+                            Active outside diameter of the selected interpolation dressing roller (must be &gt; 0 to avoid divide-by-zero).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -621,11 +621,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (unit: rpm)</td>
+                                <td>&gt;= 0 (NC cap 3000 rpm) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Dressing roller spindle RPM automatically calculated from surface speed and roller diameter.<br>
+                            Dressing roller spindle RPM automatically calculated from surface speed and roller diameter (always derived from line speed even in constant wheel-RPM mode; hard-capped at 3000 rpm by NC).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>

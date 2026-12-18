@@ -456,7 +456,7 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>正整数（次）</td>
+                                <td>实数 &gt; 0（mm/min）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
@@ -548,11 +548,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 ~ 1（mm）</td>
+                                <td>&gt; 0 ~ 1（mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            仅用于“靠磨后背”粗磨自动计算的单次最大切深上限。<br>
+                            仅用于“靠磨后背”粗磨自动计算的单次最大切深上限（<b class="highlight">严禁设为 0</b>：≤ 0 会关闭上限约束，导致全部粗磨余量被合并为 <b class="highlight">1 刀切完</b>；若计算总余量 ≤ 半精+精+终磨总和则自动跳过粗磨；此外<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">齿背角度</b>必须 &gt; 0°）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -567,7 +567,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            仅用于“靠磨后背”粗磨自动计算的单次最小切深下限（界面只读显示，默认 0.01 mm）。<br>
+                            仅用于“靠磨后背”粗磨自动计算的单次最小切深下限（界面只读显示，默认 0.01 mm；若下限高于粗磨进给上限，优先按满足下限执行，可能会突破上限限制）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>

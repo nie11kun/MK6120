@@ -17,7 +17,7 @@ blocks:
       range: 0 = Grind, 1 = Backup, 2 = Restore
       var: CHOICE
       ac: 4
-      text: Select operation mode (Machining / Backup / Restore); always switch back to Machining afterwards.
+      text: Select operation mode (Grind / Backup / Restore). Pressing the **Return** softkey automatically resets this to `0 = Grind`; if leaving the screen by another path, manually switch back to Grind before Cycle Start.
     - id: S28D2
       name: Backup Path
       rec: None

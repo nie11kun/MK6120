@@ -40,7 +40,8 @@
                         <li><b class="highlight">设定退刀与方向</b>：在<a href="section_2.html" class="highlight">磨削设定界面</a>示教并核对<b class="highlight">退刀位置.X / Y / Z</b>（确保每次自动回退无碰撞），确认<b class="highlight">拉刀类型</b>、<b class="highlight">加工模式</b>（单件调整 / 批量生产）、<b class="highlight">加工方向</b>与<b class="highlight">磨削顺序</b>（从前往后 / 从后往前）。</li>
                         <li><b class="highlight">单件调整 vs 批量生产</b>：单件调整用于首件试切与坐标摸索，可逐阶段开启循环次数并微调偏置；确认首件尺寸合格后切至批量生产，每件从对刀初始位置完整重磨。</li>
                         <li><b class="highlight">安全检查与启动</b>：确认冷却液就绪，单段试运行首齿/首槽确认空切高度及 X 向行程无干涉后，切至全自动运行。</li>
-                        <li><b class="highlight">中途中断退出</b>：如需紧急中止，按下退刀键系统将抬刀退回安全位并结束循环；继续前核对已加工齿数与起止齿号，避免漏齿或重复余量。</li>
+                        <li><b class="highlight">中途中断与报警停机</b>：如需紧急中止，按下退刀键系统将抬刀退回安全位并结束循环；若加工中触发系统报警，系统会立即关冷却并停止砂轮/修整轮后<b class="highlight">原位停机（不自动退回安全位、不计工件数）</b>，须先手动安全退刀再按复位键。注意除螺旋槽垂直退刀外，其余工序在启动或按退刀键退出时均会按工件参数中的「前角角度」与「齿深」执行 <b class="highlight">Y+Z 斜向退刀</b>，因此即使在吸铁台面或内圆加工下也请确保该两项处于安全合理值。</li>
+                        <li><b class="highlight">主轴限速与线速度刷新时机</b>：砂轮主轴实际输出转速硬上限为 <b class="highlight">12000 rpm</b>（修整滚轮上限 <b class="highlight">3000 rpm</b>）；在磨削循环中途修改工艺界面的砂轮线速度，仅会在各阶段第 1 刀或触发自动修整后刷新生效。</li>
                     </ol>
                 </div>
             </div>

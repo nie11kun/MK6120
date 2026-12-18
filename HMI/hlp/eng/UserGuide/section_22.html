@@ -574,11 +574,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 500 (unit: mm)</td>
+                                <td>&gt; 0 ~ 500 (must NOT be 0) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Forming roller diameter used for surface speed to RPM conversion.<br>
+                            Forming roller diameter used for surface speed to RPM conversion (<b class="highlight">must NOT be 0</b> — 0 triggers a divide-by-zero alarm).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -605,11 +605,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (unit: rpm)</td>
+                                <td>&gt;= 0 (NC cap 3000 rpm) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Target roller RPM automatically computed from surface speed and diameter.<br>
+                            Target roller RPM automatically computed from surface speed and diameter (always derived from line speed even in constant wheel-RPM mode; hard-capped at 3000 rpm by NC).<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>

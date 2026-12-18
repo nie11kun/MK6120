@@ -152,11 +152,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                                <td>&gt;= 0 (mm, clamped &gt;= Tooth Depth at start) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis retract clearance during through-grinding indexing moves.<br>
+                            Safe Y-axis retract clearance during through-grinding indexing moves. On startup, if set lower than <a href="section_3.html" class="highlight">Workpiece Parameters</a> <b class="highlight">Tooth Depth</b>, NC automatically raises and overwrites it to Tooth Depth.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -171,7 +171,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            X-axis step-over distance per pass; must be smaller than effective wheel width.<br>
+                            X-axis step-over distance per pass; must be smaller than effective wheel width. Setting 0 runs 1 single pass at the <b class="highlight">End X</b> coordinate (not Start X); negative runs 0 passes.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -321,7 +321,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Enables arc profile grinding during through-grinding.<br>
+                            Enables arc profile grinding during through-grinding (active only in Round Broach + Thru Groove mode; bypasses all 10-group pitch/rise/X-comp parameters). Ensure <b>Arc Radius + Radius Comp &gt; 0</b> and endpoint <b>|Z|</b> offsets from center &lt;= effective radius (otherwise alarms, pauses, and skips the arc pass). In Right-&gt;Left direction, <b class="highlight">Start Comp.Z</b> and <b class="highlight">End Comp.Z</b> swap ends (raw sign: negative extends left, positive extends right).<br>
                         </p>
                     </div>
                     <div class="parameterCell">

@@ -172,7 +172,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            C-axis angular offset applied on even-numbered teeth during relief-backing grinding.<br>
+                            C-axis angular offset applied on even-numbered teeth during relief-backing grinding (active only when <b class="highlight">Index Mode = Standard</b>; silently ignored in Measured mode).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -187,7 +187,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            X-axis cross step-over during relief-backing when wheel width &lt; land width.<br>
+                            X-axis cross step-over during relief-backing when wheel width &lt; land width. Setting 0 runs 1 pass at <b class="highlight">End X</b> (not Start X); negative runs 0 passes.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -248,7 +248,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Front clearance in mm (Z mode / flat broach); switches to Front Comp.C in degrees when Round Broach Back-off Dir = C Dir.<br>
+                            Front clearance in mm (Z mode / flat broach); when Round Broach Back-off Dir = C Dir, switches to <b class="highlight">Front Comp.C</b> in degrees (°) to shift start C phase (along with <b class="highlight">Back Comp.C</b> and Workpiece <b class="highlight">Tooth Thk</b> treated in degrees for arc-length relief drop).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -263,7 +263,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Rear clearance in mm (Z mode / flat broach); switches to Back Comp.C in degrees when Round Broach Back-off Dir = C Dir.<br>
+                            Rear clearance in mm (Z mode / flat broach); when Round Broach Back-off Dir = C Dir, switches to <b class="highlight">Back Comp.C</b> in degrees (°), directly setting the C-axis cutting sweep angle as well as contributing to arc-length relief drop.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -368,7 +368,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Infeed direction axis for flat-broach relief-backing grinding.<br>
+                            Infeed direction axis for flat-broach relief-backing grinding (automatically forced to 0 = Y- when hidden by machine configuration or when Round Broach mode is active).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -383,7 +383,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Round broach mode only: selects Z-axis or C-axis back-off motion (flat broach always uses Z).<br>
+                            Round broach mode only: selects Z-axis or C-axis back-off motion (in C Dir, <b class="highlight">Front Comp.C</b>, <b class="highlight">Back Comp.C</b>, and Workpiece <b class="highlight">Tooth Thk</b> are all treated in degrees for arc-length relief drop, and actual C cutting sweep equals <b class="highlight">Back Comp.C</b> alone; flat broach always uses Z).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>

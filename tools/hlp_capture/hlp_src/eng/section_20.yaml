@@ -17,14 +17,14 @@ blocks:
       rec: 5 ~ 20
       range: 0 ~ 1000 passes
       var: DRESSER[26]
-      text: Number of rough dressing passes during standalone wheel dressing.
+      text: Number of rough dressing passes during standalone wheel dressing (if Rough Times + Fine Times = 0, the entire dressing cycle including new-wheel lift-off is skipped).
     - id: S20D2
       name: Rough Depth
       rec: 0.01 ~ 0.03
       range: 0 ~ 0.5
       unit: mm
       var: DRESSER[28]
-      text: Radial/axial infeed per pass during rough dressing.
+      text: 'Radial/axial infeed per pass during rough dressing. **Divide-by-zero warning**: whenever Rough Times > 0, this MUST NOT be 0 (even on old-wheel spark-out passes, 0 triggers a divide-by-zero alarm).'
     - id: S20D3
       name: Rough Speed
       rec: 300 ~ 600
@@ -37,14 +37,14 @@ blocks:
       rec: 2 ~ 5
       range: 0 ~ 1000 passes
       var: DRESSER[27]
-      text: Number of finish dressing passes during standalone wheel dressing.
+      text: Number of finish dressing passes during standalone wheel dressing (0 total passes skips dressing completely).
     - id: S20D5
       name: Fine Depth
       rec: 0.005 ~ 0.01
       range: 0 ~ 0.5
       unit: mm
       var: DRESSER[29]
-      text: Fine infeed per pass during finish dressing.
+      text: 'Fine infeed per pass during finish dressing. **Divide-by-zero warning**: when Rough Times = 0 and Fine Times > 0, this MUST NOT be 0 (triggers divide-by-zero even on old-wheel air passes).'
     - id: S20D6
       name: Fine Speed
       rec: 100 ~ 300
@@ -62,10 +62,10 @@ blocks:
     - id: S20D8
       name: Wheel RPM
       rec: Auto / Manual
-      range: '>= 0 (per machine config)'
+      range: '>= 0 (per machine config; NC cap 12000 rpm)'
       unit: rpm
       var: DRESSER[37]
-      text: Dressing spindle RPM; read-only auto-computed in constant-line-speed mode, manually editable in constant-RPM mode.
+      text: Dressing spindle RPM; read-only auto-computed in constant-line-speed mode, manually editable in constant-RPM mode (NC hard-caps actual spindle speed at 12000 rpm; commands 0 rpm if active diameter <= 0 in line-speed mode).
     - id: S20D9
       name: Program Path
       rec: Internal
@@ -145,7 +145,7 @@ blocks:
       range: 0 ~ 1000
       unit: mm
       var: DRESSER[36]
-      text: Minimum allowable grinding wheel diameter limit; reaching this raises a wheel-replacement alarm.
+      text: Minimum allowable grinding wheel diameter limit; reaching this raises a wheel-replacement alarm. Before dressing (or grinding) starts, NC forecasts total planned reduction (2× in Diameter mode) and alarms in advance if projected size falls below this limit.
     - id: S20D21
       name: Tip Arc Radius
       rec: Set per part drawing
@@ -174,7 +174,7 @@ blocks:
       range: Real number
       unit: mm
       var: LADAO[114]
-      text: Minimum allowable grinding wheel thickness limit; triggering below this stops dressing.
+      text: Minimum allowable grinding wheel thickness limit; triggering below this stops dressing (NC also checks projected 1× reduction before dressing/grinding and alarms in advance if below this limit).
     - id: S20D25
       name: Ref Wheel Dia
       rec: Datum value

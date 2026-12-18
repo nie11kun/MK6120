@@ -33,7 +33,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Number of rough dressing passes during standalone wheel dressing.<br>
+                            Number of rough dressing passes during standalone wheel dressing (if Rough Times + Fine Times = 0, the entire dressing cycle including new-wheel lift-off is skipped).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -48,7 +48,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Radial/axial infeed per pass during rough dressing.<br>
+                            Radial/axial infeed per pass during rough dressing. <b class="highlight">Divide-by-zero warning</b>: whenever Rough Times &gt; 0, this MUST NOT be 0 (even on old-wheel spark-out passes, 0 triggers a divide-by-zero alarm).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -78,7 +78,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Number of finish dressing passes during standalone wheel dressing.<br>
+                            Number of finish dressing passes during standalone wheel dressing (0 total passes skips dressing completely).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -93,7 +93,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Fine infeed per pass during finish dressing.<br>
+                            Fine infeed per pass during finish dressing. <b class="highlight">Divide-by-zero warning</b>: when Rough Times = 0 and Fine Times &gt; 0, this MUST NOT be 0 (triggers divide-by-zero even on old-wheel air passes).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -134,11 +134,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (per machine config) (unit: rpm)</td>
+                                <td>&gt;= 0 (per machine config; NC cap 12000 rpm) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Dressing spindle RPM; read-only auto-computed in constant-line-speed mode, manually editable in constant-RPM mode.<br>
+                            Dressing spindle RPM; read-only auto-computed in constant-line-speed mode, manually editable in constant-RPM mode (NC hard-caps actual spindle speed at 12000 rpm; commands 0 rpm if active diameter &lt;= 0 in line-speed mode).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -319,7 +319,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Minimum allowable grinding wheel diameter limit; reaching this raises a wheel-replacement alarm.<br>
+                            Minimum allowable grinding wheel diameter limit; reaching this raises a wheel-replacement alarm. Before dressing (or grinding) starts, NC forecasts total planned reduction (2× in Diameter mode) and alarms in advance if projected size falls below this limit.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -380,7 +380,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Minimum allowable grinding wheel thickness limit; triggering below this stops dressing.<br>
+                            Minimum allowable grinding wheel thickness limit; triggering below this stops dressing (NC also checks projected 1× reduction before dressing/grinding and alarms in advance if below this limit).<br>
                         </p>
                     </div>
                     <div class="parameterCell">

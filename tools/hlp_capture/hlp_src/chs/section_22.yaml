@@ -244,11 +244,11 @@ blocks:
     - id: S22D37
       name: 修整轮直径
       rec: 实测值
-      range: 0 ~ 500
+      range: '> 0 ~ 500（严禁填 0）'
       unit: mm
       var: LADAO[127]
       readonly: true
-      text: 用于线速度换算的滚压轮参考直径。
+      text: 用于线速度换算的滚压轮参考直径（**严禁设为 0**，否则启动修整换算转速会触发除零报警）。
     - id: S22D38
       name: 修整轮线速度
       rec: 10~30
@@ -259,8 +259,8 @@ blocks:
     - id: S22D39
       name: 修整轮转速
       rec: 自动更新
-      range: '>= 0'
+      range: '>= 0（NC 上限 3000 rpm）'
       unit: rpm
       var: WHEEL[20]
       readonly: true
-      text: 根据线速度和直径自动计算出的目标转速。
+      text: 根据线速度和直径自动计算出的目标转速（即使砂轮启用恒转速模式，修整轮仍始终按线速度换算，且 NC 硬限幅为最高 3000 rpm）。

@@ -69,15 +69,15 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S11D4">Right Touch.Z</a></td>
-                                <td>Recommended setting: Per actual setup</td>
+                                <td>Recommended setting: Per actual setup (must be &gt; Arc Center.Z)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>mm</td>
+                                <td>&gt; Arc Center.Z (mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Current contact Z coordinate on the +Z side of bore center; defines planetary orbit radius (|Contact.Z - Center.Z|) and increments outward after each pass.<br>
+                            Current contact Z coordinate on the +Z side of bore center (<b class="highlight">must strictly exceed Arc Center.Z</b>; lead-in starts at <b>Right Touch.Z - 1 mm</b> and expands outward toward +Z after each pass — setting &lt; Arc Center.Z approaches from outside the bore wall and shrinks radius, risking collision).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -103,11 +103,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Positive integer (cycles)</td>
+                                <td>Positive integer &gt;= 1 (cycles)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Number of full planetary helical revolutions performed down the Y bore depth per pass.<br>
+                            Number of full planetary helical revolutions performed down the Y bore depth per pass (<b class="highlight">must be &gt;= 1</b>; entering 0 triggers a negative-turns NC alarm).<br>
                         </p>
                     </div>
                     <div class="parameterCell">

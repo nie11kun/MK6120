@@ -120,11 +120,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                                <td>&gt;= 0 (mm, clamped &gt;= Tooth Depth at start) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis clearance above tooth tips when indexing between teeth.<br>
+                            Safe Y-axis clearance above tooth tips when indexing between teeth. On startup, if set lower than <a href="section_3.html" class="highlight">Workpiece Parameters</a> <b class="highlight">Tooth Depth</b>, NC automatically raises and overwrites it to Tooth Depth.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -135,11 +135,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Rake Angle ~ (90 deg - Back Angle) from vertical (unit: °)</td>
+                                <td>Rake Angle ~ (90 deg - Back Angle) from vertical (nonzero if Inclined Feed = Yes) (unit: °)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal).<br>
+                            Oblique feed angle measured from vertical (must lie between Rake Angle and 90 deg - Back Angle, since Back Angle is referenced from horizontal). Must NOT be 0° when <b class="highlight">Inclined Feed = Yes</b> (causes divide-by-zero alarm).<br>
                         </p>
                     </div>
                     <div class="parameterCell">

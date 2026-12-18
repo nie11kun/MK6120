@@ -167,9 +167,9 @@ blocks:
     - id: S21D26
       name: 修整轮直径
       rec: 实测值
-      range: 0 ~ 500 mm
+      range: '> 0 ~ 500 mm（严禁填 0）'
       var: LADAO[264], LADAO[266], LADAO[271], LADAO[276]
-      text: 当前选中滚轮的实际外径值。
+      text: 当前选中滚轮的实际外径值（**严禁设为 0**，否则修整轮转速换算会引发除零报警）。
     - id: S21D27
       name: 滚轮垫圈厚度
       rec: 实测值
@@ -251,11 +251,11 @@ blocks:
     - id: S21D38
       name: 修整轮直径
       rec: 实测值
-      range: 0 ~ 500 mm
+      range: '> 0 ~ 500 mm（严禁填 0）'
       unit: mm
       var: WHEEL[1]
       readonly: true
-      text: 工作用修整轮（插补修整模式下）的实际外径。
+      text: 工作用修整轮（插补修整模式下）的实际外径（不得为 0，否则触发除零报警）。
     - id: S21D39
       name: 修整轮线速度
       rec: 15~40
@@ -266,8 +266,8 @@ blocks:
     - id: S21D40
       name: 修整轮转速
       rec: 自动更新
-      range: '>= 0'
+      range: '>= 0（NC 上限 3000 rpm）'
       unit: rpm
       var: WHEEL[20]
       readonly: true
-      text: 依据线速度和直径自动换算的修整轮主轴旋转转速。
+      text: 依据线速度和直径自动换算的修整轮主轴旋转转速（即使砂轮启用恒转速模式，修整轮仍始终按线速度换算，且 NC 硬限幅为最高 3000 rpm）。

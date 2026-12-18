@@ -86,7 +86,7 @@ blocks:
       range: '>= 0 (mm)'
       unit: mm
       var: LADAO[171]
-      text: Cross-feed step-over along X axis between passes.
+      text: Cross-feed step-over along X axis between passes. Setting 0 runs 1 pass at **End X** (and return pass at **Start X** in 2-Way mode); negative runs 0 passes.
     - id: S10D11
       name: Start Offset.Z
       rec: '0'

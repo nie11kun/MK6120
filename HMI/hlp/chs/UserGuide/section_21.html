@@ -406,11 +406,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 ~ 500 mm</td>
+                                <td>&gt; 0 ~ 500 mm（严禁填 0）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            当前选中滚轮的实际外径值。<br>
+                            当前选中滚轮的实际外径值（<b class="highlight">严禁设为 0</b>，否则修整轮转速换算会引发除零报警）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -590,11 +590,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 ~ 500 mm（单位：mm）</td>
+                                <td>&gt; 0 ~ 500 mm（严禁填 0）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工作用修整轮（插补修整模式下）的实际外径。<br>
+                            工作用修整轮（插补修整模式下）的实际外径（不得为 0，否则触发除零报警）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -621,11 +621,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（单位：rpm）</td>
+                                <td>&gt;= 0（NC 上限 3000 rpm）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            依据线速度和直径自动换算的修整轮主轴旋转转速。<br>
+                            依据线速度和直径自动换算的修整轮主轴旋转转速（即使砂轮启用恒转速模式，修整轮仍始终按线速度换算，且 NC 硬限幅为最高 3000 rpm）。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>

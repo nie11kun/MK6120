@@ -33,8 +33,8 @@
                     </p>
                     <ol class="list">
                         <li>Indicate the vertical bore center X/Z and top surface height Y, and enter <b class="highlight">Arc Center.X / Y / Z</b> manually.</li>
-                        <li>Touch the <b class="highlight">+Z side</b> bore wall to enter <b class="highlight">Right Touch.Z</b> (orbit radius = |Touch.Z - Center.Z|, incremented outward after each pass), then set vertical downward bore depth <b class="highlight">Grind Depth.Y</b> (mm along -Y) and <b class="highlight">Grind Turns</b>.</li>
-                        <li>Enter <b class="highlight">Grind Pos.A / B</b> manually for vertical bore clearance (never align horizontally into the bore), dry-run center approach/retract, and start.</li>
+                        <li>Touch the <b class="highlight">+Z side</b> bore wall to enter <b class="highlight">Right Touch.Z</b> (must strictly exceed <b class="highlight">Arc Center.Z</b>; lead-in starts at <b>Right Touch.Z - 1 mm</b> and increments outward toward +Z after each pass), then set vertical downward bore depth <b class="highlight">Grind Depth.Y</b> (mm along -Y) and <b class="highlight">Grind Turns</b> (&gt;= 1).</li>
+                        <li>Enter <b class="highlight">Grind Pos.A / B</b> manually for vertical bore clearance (never align horizontally into the bore), dry-run center approach/retract, and start. Note that <b class="highlight">Tooth-End Face, Magnetic Chuck, and ID Grinding share the same [Common Process](section_18.html) table</b> — always re-verify passes, depths, and speeds after switching between them.</li>
                     </ol>
                 </div>
             </div>

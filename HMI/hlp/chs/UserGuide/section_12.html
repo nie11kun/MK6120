@@ -15,6 +15,11 @@
                 </p>
                 <hr>
                 <img src="resources/img/grind_helical.png" height="300"><br>
+                <p class="parameterExplain">
+                    重点提示：<br>
+                    1. <b class="highlight">导程 ≥ 10000 mm（直槽特殊处理）</b>：当标准导程（工件头数 × 标准螺旋距）或实测导程 ≥ 10000 mm 时，磨削走刀过程中头架 C 轴转角强制锁止为 0°（按直槽直线磨削、各槽之间正常分度），起点 Z 偏置与途经手轮 Z 偏刀也不再折算附加 C 角偏移，且<b class="highlight">螺旋铲磨</b>自动失效（按普通直槽走刀）；自动对刀中对应的螺旋角强制置为 90° 并自动回写至「磨削位.B」。<br>
+                    2. <b class="highlight">磨削速度自动换算与 15000 mm/min 最高限制</b>：<a href="section_19.html" class="highlight">螺旋槽工艺参数</a>中的底面与侧面磨削速度固定按「头架转速 × 标准螺旋距 × 工件头数」自动计算，并强制限幅为最高 <b class="highlight">15000 mm/min</b>。将导程设为 10000 等大值磨直槽时，必须将头架转速设为极小小数并在工艺界面核对实际速度显示，防止顶满限速撞刀。<br>
+                </p>
                 <div class="head3">界面参数说明
                     <hr>
                     <div class="parameterCell">
@@ -44,7 +49,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            选择螺旋槽加工使用的导程来源：标准使用图纸设定的标准螺旋距，测量则调用测头实测导程数组。<br>
+                            选择螺旋槽加工使用的导程来源：标准使用「工件头数 × 标准螺旋距」，测量则按各槽调用测头实测导程数组（须确保实测导程 &gt; 0）。无论哪种模式，只要导程 ≥ 10000 mm，走刀中 C 轴联动转角均锁止为 0°（直槽磨削）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -76,7 +81,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            选择螺旋槽侧面粗/精磨削时的进给偏移方向：0 为沿 Z 轴进刀，1 为沿 X 轴进刀。<br>
+                            选择螺旋槽侧面粗/精磨削时的进给偏移方向：0 为沿 Z 轴进刀，1 为沿 X 轴进刀。设为 X 向时，侧向进刀方向跟随<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">分度模式</b>（头架正/反向），而不受加工方向控制。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -107,7 +112,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            单槽连续螺旋槽（总齿数=1）加工时，沿 Z 轴行程方向产生的 Y 轴径向锥度倾角。<br>
+                            沿 Z 轴方向产生的 Y 轴径向锥度倾角：作用于「终点补偿.Z」所在连续磨削段；仅当工件总齿数 &lt;= 1 时才同时计入磨削起始 Y 偏置，总齿数 &gt; 1 时起始 Y 偏置忽略本参数。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -134,11 +139,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 ~ 50</td>
+                                <td>1 ~ 50（0 ~ 50）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽或圆拉刀分度磨削的总头数（槽数），最多支持 50 头。<br>
+                            螺旋槽或圆拉刀分度磨削的总头数（槽数），最多支持 50 头（不得设为 0，否则引发除零出错）。修改本参数会与<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">槽数</b>自动双向同步。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -146,15 +151,17 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S12D8">标准螺旋距</a></td>
-                                <td>推荐设置：根据图纸确定</td>
+                                <td>推荐设置：根据图纸确定（直槽可设 10000）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt; 0（mm，单槽螺距）</td>
+                                <td>&gt; 0（mm，单槽螺距；&gt;= 10000 按直槽处理）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            单条槽的轴向<b class="highlight">螺距</b>（螺距 = 螺旋导程 ÷ 工件头数）。系统内部自动用“工件头数 × 本参数”换算实际螺旋导程，切勿直接填入总导程。<br>
+                            单条槽的轴向<b class="highlight">螺距</b>（螺距 = 螺旋导程 ÷ 工件头数，严禁设为 0）。系统内部自动按「工件头数 × 标准螺旋距」换算实际标准导程，多头工件切勿直接填入总导程。<br>
+                            - <b class="highlight">导程 ≥ 10000 mm（直槽特殊处理）</b>：当计算出的标准导程（或实测导程）≥ 10000 mm 时（例如磨直槽时直接设为 10000），Z–C 联动走刀中 C 轴旋转增量强制清零（C 轴静止不转、仅直线走刀，槽间仍正常分度），起点 Z 偏置与加工途中手轮 Z 偏刀均不再折算 C 角偏移，<b class="highlight">螺旋铲磨</b>自动失效并按普通直槽走刀，且自动对刀时螺旋角自动设为 <b class="highlight">90°</b>。<br>
+                            - <b class="highlight">速度限幅联动提醒</b>：大螺距数值（如 10000）仍会直接参与<a href="section_19.html" class="highlight">螺旋槽工艺参数</a>中的磨削速度换算（上限 <b class="highlight">15000 mm/min</b>），务必相应将头架转速设为极小小数并核对只读磨削速度。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -237,8 +244,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽磨削时 B 轴的角度位置坐标。<br>
-                            可通过坐标写入键将当前坐标写入。<br>
+                            螺旋槽磨削时 B 轴的角度位置坐标（可通过坐标写入键录入）。<br>
+                            执行螺旋槽自动对刀后，系统自动用第 1 槽螺旋角（导程 ≥ 10000 mm 时为 90°）覆盖本参数；当 B 轴处于 90° 时，修整角度差补偿会自动衰减归零（仅保留 Y 向径向修整补偿）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -249,11 +256,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（mm）</td>
+                                <td>&gt;= 0（mm，运行前自动限幅不小于齿高）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            程序运行中，在退刀循环时砂轮的安全抬高坐标或增量位置。<br>
+                            程序运行中，在退刀循环时砂轮的安全抬高坐标或增量位置。启动加工时若本参数小于<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">齿深</b>，系统会自动将其抬高并覆盖为齿深值。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -265,11 +272,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>实数（单位：°）</td>
+                                <td>实数（启用斜线进刀时不可为 0°）（单位：°）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            启用螺旋槽斜线进刀功能时，每次进给沿斜面切入的倾斜角度。<br>
+                            启用螺旋槽斜线进刀功能时，每次进给沿斜面切入的倾斜角度。当<b class="highlight">斜线进刀 = 是</b>时严禁设为 0°，否则侧面进刀会触发除零报警。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -329,7 +336,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            按分组齿数正常磨削时为末齿末端的 Z 向走出延伸长度；当工件总齿数设为 1（整长连续螺旋槽）时，本参数直接决定整条槽的 Z 向有效磨削行程长度。<br>
+                            按分组齿数正常磨削时为末齿末端的 Z 向走出延伸长度（系统取绝对值延伸，填负值同样向外延伸而不会缩短行程；各分组齿段的 Z 轴位移固定使用<b class="highlight">标准螺旋距</b>）；当工件总齿数设为 1（整长连续螺旋槽）时，本参数直接决定整条槽的 Z 向有效磨削行程长度。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -396,7 +403,7 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S12D22">螺旋铲磨</a></td>
-                                <td>推荐设置：根据工件确定</td>
+                                <td>推荐设置：根据工件确定（导程 &gt;= 10000 时自动无效）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
@@ -405,6 +412,7 @@
                         </table>
                         <p class="parameterExplain">
                             面向类丝锥多刃螺旋后背铲磨的开关（与一般平/圆拉刀齿顶铲背不同）：启用后头架 C 轴联动 Y 轴按螺旋槽升角周期性退让铲削。<br>
+                            <b class="highlight">注意事项</b>：当导程 ≥ 10000 mm（直槽）时本功能<b class="highlight">自动失效</b>，系统直接按普通直槽（C 轴静止）安全走刀；在导程 &lt; 10000 mm 启用时，<b class="highlight">槽数</b>须 &gt; 0，B 轴位置不可处于 90°，且旋向相同时 B 轴角度不可等于<b class="highlight">螺旋槽升角</b>。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>

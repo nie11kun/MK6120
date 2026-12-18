@@ -23,8 +23,8 @@
                     <ol class="list">
                         <li>在<a href="section_3.html" class="highlight">工件参数界面</a>准确填写总齿数（最大 149 齿）、分组齿数/齿升/齿距或槽数等工件几何参数。</li>
                         <li>进入<a href="section_25.html" class="highlight">自动对刀与测头校准界面</a>，手动移动测头对准第一齿推荐位置后录入<b class="highlight">首齿测量.X / Y / Z / A / B（及圆拉刀 C）</b>。</li>
-                        <li>核对<b class="highlight">测头半径</b>、<b class="highlight">测量杆总长</b>（含球头半径）、<b class="highlight">安全抬高.Y</b>、<b class="highlight">接触反向距离</b>以及正值的<b class="highlight">测量前角偏置.Z</b>（须 &gt; 0，切勿填 0 以免第 2 齿下探撞针）与底面/顶面 Z 偏置。</li>
-                        <li>合理选择<b class="highlight">测量模式</b>：仅<b class="highlight">全测</b>完整探测齿背、前刃圆弧与顶面并计算真实齿高与前后角尖基准；前角或前角+底面不探测顶面。按需设<b class="highlight">测量齿数</b>（全部齿 / 第一齿）；圆拉刀通磨直槽可开<b class="highlight">齿轮精度测量</b>，螺旋槽可开<b class="highlight">测量导程</b>。</li>
+                        <li>核对<b class="highlight">测头半径</b>、<b class="highlight">测量杆总长</b>（含球头半径）、<b class="highlight">安全抬高.Y</b>、正值的<b class="highlight">接触反向距离</b>（须 &gt; 0，0 或负值会撞针）以及正值的<b class="highlight">测量前角偏置.Z</b>（须 &gt; 0，切勿填 0 以免第 2 齿下探撞针）与底面/顶面 Z 偏置；测头校准搜索行程限制为 <b class="highlight">X ±20 / Y -20 / Z -15 mm</b>。</li>
+                        <li>合理选择<b class="highlight">测量模式</b>：仅<b class="highlight">全测</b>完整探测齿背、前刃圆弧与顶面并计算真实齿高与前后角尖基准；其他模式均不计算齿高与圆弧 R。按需设<b class="highlight">测量齿数</b>（“第一齿”实际执行 1+1=2 齿探测）；圆拉刀通磨直槽可开<b class="highlight">齿轮精度测量</b>。螺旋槽测量时：若导程 ≥ 10000 mm（直槽）须设<b class="highlight">测量导程 = 否</b>（系统自动将螺旋角置为 90° 并回写<b class="highlight">磨削位.B</b>），若测真实螺旋导程须保证<b class="highlight">偏置距离.Z &lt; 1 倍总导程</b>。</li>
                         <li>当使用<b class="highlight">测量第一齿基准</b>且<b class="highlight">测量角度 ≠ 0°</b> 探测标准棒时，务必先确认<b class="highlight">测量安全位.Y</b> 与棒顶间距小于 <b class="highlight">1 倍标准棒直径</b>（Y 向搜索行程固定等于 1 倍棒径）。</li>
                         <li>在自动方式下按下自动测量触发键并按循环启动；结束后实测数据写入<a href="section_26.html" class="highlight">磨削与测量数据表界面</a>。</li>
                     </ol>

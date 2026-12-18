@@ -121,11 +121,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（mm）（单位：mm）</td>
+                                <td>&gt;= 0（mm，运行前自动限幅不小于齿深）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮在往复运动或回程时，在 Y 轴方向退刀的安全抬高距离值。<br>
+                            砂轮在往复运动或回程时，在 Y 轴方向退刀的安全抬高距离值。启动加工时若本参数小于<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">齿深</b>，系统会自动将其抬高并覆盖为齿深值。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -151,11 +151,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt; 0（mm）（单位：mm）</td>
+                                <td>&gt;= 0（mm，整面平扫须 &gt; 0）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            齿端平面 Z 向步进平移距；实际加工时必须大于 0（填 0 会引发除零出错）。<br>
+                            齿端平面 Z 向步进平移距；设为 ≤ 0 时不会触发除零，但仅在<b class="highlight">终点 Z 位置</b>走 1 刀（不会步进覆盖整面）；完整平扫齿端面须输入正值（&gt; 0）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

@@ -78,17 +78,17 @@ blocks:
     - id: S7D9
       name: Safe Lift.Y
       rec: Greater than tooth height
-      range: '>= 0 (mm)'
+      range: '>= 0 (mm, clamped >= Tooth Depth at start)'
       unit: mm
       var: LADAO[48]
-      text: Safe Y-axis retract clearance during through-grinding indexing moves.
+      text: Safe Y-axis retract clearance during through-grinding indexing moves. On startup, if set lower than [Workpiece Parameters](section_3.html) **Tooth Depth**, NC automatically raises and overwrites it to Tooth Depth.
     - id: S7D10
       name: Shift Step.X
       rec: Per precision requirement
       range: '>= 0 (mm)'
       unit: mm
       var: LADAO[213]
-      text: X-axis step-over distance per pass; must be smaller than effective wheel width.
+      text: X-axis step-over distance per pass; must be smaller than effective wheel width. Setting 0 runs 1 single pass at the **End X** coordinate (not Start X); negative runs 0 passes.
     - id: S7D11
       name: Start Offset.Z
       rec: '0'
@@ -151,7 +151,7 @@ blocks:
       rec: 'No'
       range: 0 = No, 1 = Yes
       var: LADAO[458]
-      text: Enables arc profile grinding during through-grinding.
+      text: 'Enables arc profile grinding during through-grinding (active only in Round Broach + Thru Groove mode; bypasses all 10-group pitch/rise/X-comp parameters). Ensure `Arc Radius + Radius Comp > 0` and endpoint `|Z|` offsets from center <= effective radius (otherwise alarms, pauses, and skips the arc pass). In Right->Left direction, **Start Comp.Z** and **End Comp.Z** swap ends (raw sign: negative extends left, positive extends right).'
     - id: S7D21
       name: Arc Type
       rec: Set per drawing

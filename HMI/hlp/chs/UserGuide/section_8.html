@@ -169,7 +169,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀铲背加工中针对偶数齿的C轴偏置补偿角。<br>
+                            圆拉刀铲背加工中针对偶数齿的C轴偏置补偿角（仅在<b class="highlight">分度模式 = 标准</b>时有效；设为“测量”模式时静默忽略）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -184,7 +184,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            铲背磨削时X轴的平移步距，用于加工砂轮宽度小于铲背宽度的工件。<br>
+                            铲背磨削时X轴的平移步距，用于加工砂轮宽度小于铲背宽度的工件。设为 0 时仅在<b class="highlight">磨削终点.X</b>（非起点）走 1 刀；设为负值将不执行磨削。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -245,7 +245,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            在 Z 向铲背及平拉刀模式下表示单齿前端安全预留补偿 (mm)；当圆拉刀切换为“铲背方向 = C向”时界面自动变为 齿前补偿.C（单位：°）。<br>
+                            在 Z 向铲背及平拉刀模式下表示单齿前端安全预留补偿 (mm)；当圆拉刀切换为“铲背方向 = C向”时界面自动变为 <b class="highlight">齿前补偿.C</b>（与<b class="highlight">齿后补偿.C</b>及工件<b class="highlight">齿厚</b>均按<b class="highlight">角度 °</b> 换算圆周弧长来计算铲背下探深度，本参数仅用于偏置起始 C 相位）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -260,7 +260,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            在 Z 向铲背及平拉刀模式下表示单齿后端安全预留补偿 (mm)；当圆拉刀切换为“铲背方向 = C向”时界面自动变为 齿后补偿.C（单位：°）。<br>
+                            在 Z 向铲背及平拉刀模式下表示单齿后端安全预留补偿 (mm)；当圆拉刀切换为“铲背方向 = C向”时界面自动变为 <b class="highlight">齿后补偿.C</b>（按<b class="highlight">角度 °</b> 换算弧长并直接决定实际铲背旋转的 C 轴扫掠角度）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -365,7 +365,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            平拉刀铲背时的进刀轴向选择。<br>
+                            平拉刀铲背时的进刀轴向选择（若机床配置隐藏本项或切换为圆拉刀模式，界面自动将其强制复位为 0 = Y负向）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -380,7 +380,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            仅圆拉刀模式下启用并显示：0 为沿 Z 轴铲背，1 为绕头架 C 轴分度旋转铲背；平拉刀固定沿 Z 轴执行。<br>
+                            仅圆拉刀模式下启用并显示：0 为沿 Z 轴铲背，1 为绕头架 C 轴分度旋转铲背（切换为 C 向时，<b class="highlight">齿前补偿.C</b>、<b class="highlight">齿后补偿.C</b> 与工件<b class="highlight">齿厚</b>均按角度 ° 计算弧长下探量，实际 C 轴切削行程仅等于<b class="highlight">齿后补偿.C</b>）；平拉刀固定沿 Z 轴执行。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>

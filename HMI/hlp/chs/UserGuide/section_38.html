@@ -22,8 +22,8 @@
                     <ol class="list">
                         <li>在<b class="highlight">磨削类型</b>中选择“通磨槽”或“通磨外圆”；若为圆拉刀通磨槽，可在<a href="section_16.html" class="highlight">通磨工艺参数</a>选择<b class="highlight">通磨槽模式</b>（<b class="highlight">按槽计数</b>：单槽磨完所有阶段再分度下一槽；<b class="highlight">按圈计数</b>：逐层转完一圈再进深下一刀），并在<a href="section_3.html" class="highlight">工件参数界面</a>设定<b class="highlight">起始/终止磨削槽</b>。</li>
                         <li>设定<b class="highlight">通磨起点.Z</b>、<b class="highlight">磨削起始.Y</b>、起止.X 及<b class="highlight">平移步距.X</b>（步距须小于砂轮有效宽度以确保重叠光顺）。</li>
-                        <li>如需叠加圆弧母线轮廓，开启<b class="highlight">磨圆弧</b>并选择<b class="highlight">圆弧类型</b>（凸圆弧 / 凹圆弧），正确填写<b class="highlight">圆心偏移.Z</b>、<b class="highlight">加工长度.Z</b>、<b class="highlight">圆弧半径</b>与<b class="highlight">半径补偿</b>。</li>
-                        <li>设置两端延伸时务必确保<b class="highlight">起点补偿.Z</b> 与<b class="highlight">终点补偿.Z</b> 符号相反（如从左到右时起点填负值 <b>-20</b>、终点填正值 <b>+20</b>），并可用<b class="highlight">轴向补偿系数.X</b> 按齿升量同比修正斜度。</li>
+                        <li>如需叠加圆弧母线轮廓，开启<b class="highlight">磨圆弧</b>并选择<b class="highlight">圆弧类型</b>（凸圆弧 / 凹圆弧），正确填写<b class="highlight">圆心偏移.Z</b>、<b class="highlight">加工长度.Z</b>、<b class="highlight">圆弧半径</b>与<b class="highlight">半径补偿</b>（开启后将旁路 10 组齿距/齿升/X补偿；确保有效半径 &gt; 0 且两端 |Z| 偏移不超过半径，从右到左时起终点补偿互换作用端）。</li>
+                        <li>设置两端延伸时务必确保<b class="highlight">起点补偿.Z</b> 与<b class="highlight">终点补偿.Z</b> 符号相反（如从左到右时起点填负值 <b>-20</b>、终点填正值 <b>+20</b>），并可用<b class="highlight">轴向补偿系数.X</b> 按齿升量同比修正斜度；同时确保<a href="section_3.html" class="highlight">工件参数界面</a>第 1 组与最后有效组齿距不为 0（即使在测量齿距模式下也是如此）。</li>
                     </ol>
                 </div>
                 <div class="head3">齿端平面磨削操作流程
@@ -33,7 +33,7 @@
                     </p>
                     <ol class="list">
                         <li>在<b class="highlight">磨削位置</b>中选择“首齿平面”或“尾齿平面”。屏幕左下角会只读显示<b class="highlight">尾齿标准补偿.Z</b> 与<b class="highlight">尾齿测量补偿.Z</b> 供手动换算参考（系统不会自动累加到齿根起点）。</li>
-                        <li>设定<b class="highlight">齿根起点.Z</b>、<b class="highlight">磨削长度.Z</b> 及严格大于 0 的<b class="highlight">平移步距.Z</b>（步进平扫齿端底部平面，不可填 0）。</li>
+                        <li>设定<b class="highlight">齿根起点.Z</b>、<b class="highlight">磨削长度.Z</b> 及<b class="highlight">平移步距.Z</b>（若设为 ≤ 0 则仅在终点 Z 位置走 1 刀，整面平扫须输入 &gt; 0）。</li>
                         <li>在<a href="section_18.html" class="highlight">通用工艺参数</a>核对<b class="highlight">与首齿差值.Y / 与尾齿差值.Y</b>（以及圆拉刀下的头架转速）后执行磨削。</li>
                     </ol>
                 </div>

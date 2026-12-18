@@ -30,7 +30,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            系统自动累加各分组齿数得到的拉刀总齿数，NC 程序硬上限为 149 齿（只读）。<br>
+                            系统自动累加各分组齿数得到的拉刀总齿数，NC 程序硬上限为 149 齿（只读）。注意启动校验会同时检查<b class="highlight">总齿数</b>与圆拉刀<b class="highlight">槽数</b>均须 &lt; 150，任意一项 ≥ 150 均会暂停锁定并须按复位键退出。<br>
                             <i>界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -112,7 +112,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设定本次循环起始磨削齿号；在非 CNC 插补的前角磨削下允许填至 总齿数+1，用于配合最后齿背磨削。<br>
+                            设定本次循环起始磨削齿号（界面自动限制上限为总齿数，或非 CNC 前角磨削下允许填至总齿数+1，用于配合最后齿背磨削）；若起始齿号大于终止齿号，NC 将不执行磨削。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -127,7 +127,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设定本次循环终止磨削齿号；正常全长加工设至总齿数，前角末齿靠磨后背可延至 总齿数+1。<br>
+                            设定本次循环终止磨削齿号（界面自动保证不小于起始磨削齿；正常全长加工设至总齿数，前角末齿靠磨后背可延至总齿数+1）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -142,9 +142,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀模式下设置从第几个槽开始磨削<br>
-                            <br>
-                                                仅在圆拉刀模式下有效<br>
+                            圆拉刀模式下设置从第几个槽开始磨削（界面自动限制不超过槽数）。<br>
+                            仅在圆拉刀且按槽磨削模式下有效；平面拉刀或通磨外圆模式下系统强制复位为 1。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -159,9 +158,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀模式下设置磨削到第几个槽结束<br>
-                            <br>
-                                                仅在圆拉刀模式下有效<br>
+                            圆拉刀模式下设置磨削到第几个槽结束（界面自动保证不小于起始磨削槽且不超过槽数）。<br>
+                            仅在圆拉刀模式下有效。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -221,7 +219,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            工件齿背齿面和水平方向的夹角<br>
+                            工件齿背齿面和水平方向的夹角。启用前角<b class="highlight">靠磨后背</b>或自动对刀<b class="highlight">全测</b>时，本角度必须大于 0°（填 0° 会引发正切溢出或除零报警）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -294,13 +292,12 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>0 ~ 50（正整数(大于0)）</td>
+                                <td>1 ~ 50（0 ~ 50，正整数(大于0)）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀的槽数<br>
-                            <br>
-                                                仅在圆拉刀模式下有效<br>
+                            圆拉刀的槽数（仅在圆拉刀模式下有效；界面修改 ≤ 0 时自动限幅为 1，上限 50；若直接运行而槽数为 0 会引发分度除零报警）。<br>
+                            修改本参数会自动双向同步<a href="section_12.html" class="highlight">螺旋槽磨削参数</a>的<b class="highlight">工件头数</b>。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -345,11 +342,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            设置每一组的齿数<br>
-                            <br>
-                                                最多支持10组齿数设置<br>
-                            <br>
-                                                总齿数为各组齿数之和<br>
+                            设置每一组的齿数（最多支持 10 组，总齿数为各组齿数之和）。<br>
+                            <b class="highlight">重要规则</b>：分组必须从第 1 组起连续填写（<b class="highlight">第 1 组齿数必须 ≥ 1</b>，有效分组之间严禁留空或填 0），否则在尾齿外推或测量齿距通磨时会错读第 1 组参数。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -379,7 +373,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            分别设置第 1~10 组相邻两齿沿 Z 轴的理论中心距（第1组包含 组齿数 - 1 个间隔）。<br>
+                            分别设置第 1~10 组相邻两齿沿 Z 轴的理论中心距（第1组包含 组齿数 - 1 个间隔）。注意在<b class="highlight">通磨</b>工序中（即使齿距模式设为“测量”），第 1 组与最后有效分组的齿距均<b class="highlight">严禁为 0</b>，否则起终点补偿斜率换算会触发除零报警。<br>
                         </p>
                     </div>
                 </div>

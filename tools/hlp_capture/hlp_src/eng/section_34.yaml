@@ -11,8 +11,8 @@ blocks:
   - steps:
     - t: Enter total teeth (max 149), grouped tooth/rise/pitch values, and flutes in [Workpiece Parameters](section_3.html).
     - t: Jog the probe to Tooth 1 on [Auto Tool-Setting](section_25.html) and record **1st Meas X / Y / Z / A / B (and C for round broaches)**.
-    - t: Verify **Probe Radius**, **Probe Length** (base to ball tip INCLUDING ball radius), **Safe Lift.Y**, **Touch Retract**, and strictly positive **Meas Rake Offs.Z** (MUST be > 0; 0 causes a tooth crash on tooth 2+).
-    - t: 'Select **Meas. Mode**: only **0 = All** probes tooth back, fillet R, top land, and computes true tooth height & rake-tip datum (Modes 1–2 do not probe the top land). Select **All Teeth / 1st Tooth**, plus Gear/Straightness or **Meas Lead** where applicable.'
+    - t: Verify **Probe Radius**, **Probe Length** (base to ball tip INCLUDING ball radius), **Safe Lift.Y**, strictly positive **Touch Retract** (> 0; 0/negative risks probe crash), and strictly positive **Meas Rake Offs.Z** (MUST be > 0; 0 causes a tooth crash on tooth 2+). Probe calibration search travel is limited to **X ±20 / Y -20 / Z -15 mm**.
+    - t: 'Select **Meas. Mode**: only **0 = All** computes geometric intersections, true tooth height, and fillet R (other modes store raw touch points only). Select **Meas Teeth** (**1st Tooth** executes 1+1=2 consecutive probes); enable Gear/Straightness where applicable. In Helical Flute probing: keep **Measure Lead = No** for straight flutes (lead >= 10000 forces **90°** and writes **Grind Pos.B**); when measuring real helical lead, keep **Offset Dist.Z < 1× total lead**.'
     - t: When using **Meas 1st Datum** with **Meas Angle != 0**, ensure **Safe Y** is within **1x Pin Dia** above the pin top (search stroke = 1x Pin Dia).
     - t: Press Auto Measure and Cycle Start in AUTO; results populate [Measure Data](section_26.html).
 - h3: Safe Manual Touch-Off (Jog + Coordinate Write ↩)

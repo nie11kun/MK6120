@@ -154,12 +154,12 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（mm）（单位：mm）</td>
+                                <td>&gt;= 0（mm，运行前自动限幅不小于齿深）（单位：mm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            磨削循环中分度或退刀时的 Y 轴安全提升高度<br>
-                            确保砂轮在通磨过程中不碰撞工件<br>
+                            磨削循环中分度或退刀时的 Y 轴安全提升高度，确保砂轮在通磨过程中不碰撞工件。<br>
+                            启动加工时若本参数小于<a href="section_3.html" class="highlight">工件参数界面</a>的<b class="highlight">齿深</b>，系统会自动将其抬高并覆盖为齿深值。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -174,9 +174,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通磨加工过程中 X 轴方向的单步移动距离<br>
-                            <br>
-                                                如果砂轮宽度小于工件宽度则需要通过设置步距来保证磨削到工件的整个宽度<br>
+                            通磨加工过程中 X 轴方向的单步移动距离（如果砂轮宽度小于工件宽度，须设正值步距以覆盖整个宽度）。设为 0 时仅在<b class="highlight">磨削终点.X</b>（非起点）走 1 刀；设为负值将不执行磨削。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -332,7 +330,8 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            通磨槽过程中是否启用圆弧磨削功能<br>
+                            通磨槽过程中是否启用圆弧磨削功能（仅在「圆拉刀 + 通磨槽」模式下生效）。<br>
+                            开启后将<b class="highlight">旁路全部 10 组齿距/齿升/X 轴向补偿参数</b>；须确保「圆弧半径 + 半径补偿 &gt; 0」且两端点相对圆心 Z 偏移的绝对值均不超过有效半径（否则报错暂停并跳过该圆弧走刀）；此外在<b class="highlight">从右到左</b>加工时，<b class="highlight">起点补偿.Z</b> 与<b class="highlight">终点补偿.Z</b> 会互换作用端（按原始正负号叠加：负值向左延、正值向右延）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

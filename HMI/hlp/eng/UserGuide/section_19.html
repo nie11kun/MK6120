@@ -17,6 +17,9 @@
                 <img src="resources/img/proc_helical_root.png" height="300"><br>
                 <p class="parameterExplain">
                     Separated into Flute Root and Flute Side tabs with independent Rough, Semi-Fin, Fine, and Finish stages.<br>
+                    <b class="highlight">Important — Auto Feedrate Formula &amp; 15000 mm/min Speed Cap</b>:<br>
+                    - Both Flute Root and Flute Side <b class="highlight">Grind Speed</b> fields are read-only and auto-computed (both on HMI Head RPM edit and on every NC cycle startup) as <b class="highlight">`Head RPM × Std Helix Lead × Starts`</b> (always using nominal standard lead, unaffected by Measured Lead), and <b class="highlight">hard-capped at 15000 mm/min</b>.<br>
+                    - <b class="highlight">Straight-Flute Warning (Lead &gt;= 10000 mm)</b>: When <b class="highlight">Std Helix Lead</b> on <a href="section_12.html" class="highlight">Helical Flute Grinding Parameters</a> is set to 10000 for straight flutes, the speed formula still uses 10000! Leaving normal Head RPM values will saturate the 15000 mm/min cap. Set Head RPM to a tiny decimal (<b>Target Speed ÷ (Std Helix Lead × Starts)</b>, e.g., <b>0.1 rpm</b> for <b>1000 mm/min</b> at Lead <b>10000</b>) and verify the read-only Grind Speed before starting.<br>
                 </p>
                 <div class="head3">Screen Parameter Definitions
                     <hr>
@@ -76,11 +79,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Read-only display</td>
+                                <td>Read-only display (capped at 15000 mm/min)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Feedrate (mm/min) for helical flute bottom grinding.<br>
+                            Feedrate (mm/min) for helical flute bottom grinding. Auto-computed in both HMI and NC startup as <b>Head RPM × Std Helix Lead × Starts</b> (always nominal standard lead) and hard-capped at <b class="highlight">15000 mm/min</b>. After editing <b class="highlight">Std Helix Lead</b> or <b class="highlight">Starts</b> on <a href="section_12.html" class="highlight">Helical Flute Grinding Parameters</a>, re-confirm Head RPM here to refresh the HMI readout (NC also recomputes and caps at cycle start).<br>
                             <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -120,15 +123,16 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D7">Head RPM (Root)</a></td>
-                                <td>Recommended setting: Manual RPM for round broach</td>
+                                <td>Recommended setting: Target speed ÷ lead (tiny decimal for lead &gt;= 10000)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (manual input) (unit: rpm)</td>
+                                <td>&gt; 0 (manual input) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).<br>
+                            Sets Root grinding feedrate via <b>Head RPM × Std Helix Lead × Starts</b> (capped at 15000 mm/min; <b class="highlight">entering 0 yields 0 mm/min feedrate and prevents motion</b>).<br>
+                            When <b class="highlight">Std Helix Lead</b> is set to 10000 for straight-flute grinding, enter a tiny decimal (e.g. <b>0.1</b> for <b>1000 mm/min</b>) to avoid hitting the 15000 mm/min ceiling.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -140,11 +144,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0</td>
+                                <td>&gt;= 0 (NC cap 12000 rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.<br>
+                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode (NC caps actual spindle speed at 12000 rpm).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -251,11 +255,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>Read-only display</td>
+                                <td>Read-only display (capped at 15000 mm/min)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Feedrate per stage for helical flute side grinding.<br>
+                            Feedrate (mm/min) per stage for helical flute side grinding. Auto-computed in both HMI and NC startup as <b>Head RPM × Std Helix Lead × Starts</b> (always nominal standard lead) and hard-capped at <b class="highlight">15000 mm/min</b>. After editing <b class="highlight">Std Helix Lead</b> or <b class="highlight">Starts</b>, re-confirm Head RPM here to refresh the readout.<br>
                             <i>Access level: key switch position 3 or higher; Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -295,15 +299,16 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D18">Head RPM (Side)</a></td>
-                                <td>Recommended setting: Manual RPM for round broach</td>
+                                <td>Recommended setting: Target speed ÷ lead (tiny decimal for lead &gt;= 10000)</td>
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (manual input) (unit: rpm)</td>
+                                <td>&gt; 0 (manual input) (unit: rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).<br>
+                            Sets Side grinding feedrate via <b>Head RPM × Std Helix Lead × Starts</b> (capped at 15000 mm/min; <b class="highlight">entering 0 yields 0 mm/min feedrate and prevents motion</b>).<br>
+                            When <b class="highlight">Std Helix Lead</b> is set to 10000 for straight-flute grinding, enter a tiny decimal (e.g. <b>0.1</b>) to stay below the 15000 mm/min ceiling.<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>
@@ -315,11 +320,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0</td>
+                                <td>&gt;= 0 (NC cap 12000 rpm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.<br>
+                            Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode (NC caps actual spindle speed at 12000 rpm).<br>
                             <i>Access level: key switch position 3 or higher</i><br>
                         </p>
                     </div>

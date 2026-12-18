@@ -5,6 +5,7 @@ blocks:
 - img:
     src: proc_common.png
     h: 300
+- note: '**Important — Shared Process Table**: [Tooth-End Face](section_9.html), [Magnetic Chuck Surface](section_10.html), and [Internal Grinding](section_11.html) **share the exact same underlying process table** (1/2-Way mode, passes, feeds, speeds, dress interval, and wheel speed). Editing values in any of the three operations overwrites the others — always re-verify this screen before switching between these operations!'
 - h3: Screen Parameter Definitions
   body:
   - params:

@@ -121,11 +121,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt;= 0 (mm) (unit: mm)</td>
+                                <td>&gt;= 0 (mm, clamped &gt;= Tooth Depth at start) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Safe Y-axis retract height during index and return strokes.<br>
+                            Safe Y-axis retract height during index and return strokes. On startup, if set lower than <a href="section_3.html" class="highlight">Workpiece Parameters</a> <b class="highlight">Tooth Depth</b>, NC automatically raises and overwrites it to Tooth Depth.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -151,11 +151,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>&gt; 0 (mm) (unit: mm)</td>
+                                <td>&gt;= 0 (mm, &gt; 0 for stepped coverage) (unit: mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Z step size for land grinding; must be strictly &gt; 0 to avoid divide-by-zero.<br>
+                            Z step size for land grinding; setting &lt;= 0 does not divide by zero, but executes only 1 pass at the <b class="highlight">end Z</b> position — enter a positive value (&gt; 0) for full stepped surface coverage.<br>
                         </p>
                     </div>
                     <div class="parameterCell">

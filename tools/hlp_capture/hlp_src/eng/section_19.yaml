@@ -5,7 +5,11 @@ blocks:
 - img:
     src: proc_helical_root.png
     h: 300
-- note: Separated into Flute Root and Flute Side tabs with independent Rough, Semi-Fin, Fine, and Finish stages.
+- note: |-
+    Separated into Flute Root and Flute Side tabs with independent Rough, Semi-Fin, Fine, and Finish stages.
+    **Important — Auto Feedrate Formula & 15000 mm/min Speed Cap**:
+    - Both Flute Root and Flute Side **Grind Speed** fields are read-only and auto-computed (both on HMI Head RPM edit and on every NC cycle startup) as **`Head RPM × Std Helix Lead × Starts`** (always using nominal standard lead, unaffected by Measured Lead), and **hard-capped at 15000 mm/min**.
+    - **Straight-Flute Warning (Lead >= 10000 mm)**: When **Std Helix Lead** on [Helical Flute Grinding Parameters](section_12.html) is set to 10000 for straight flutes, the speed formula still uses 10000! Leaving normal Head RPM values will saturate the 15000 mm/min cap. Set Head RPM to a tiny decimal (`Target Speed ÷ (Std Helix Lead × Starts)`, e.g., `0.1 rpm` for `1000 mm/min` at Lead `10000`) and verify the read-only Grind Speed before starting.
 - h3: Screen Parameter Definitions
   body:
   - params:
@@ -33,11 +37,11 @@ blocks:
     - id: S19D4
       name: Grind Speed (Root)
       rec: Per process plan
-      range: Read-only display
+      range: Read-only display (capped at 15000 mm/min)
       var: TECHNOLOGY[91], TECHNOLOGY[92], TECHNOLOGY[93], TECHNOLOGY[94]
       ac: 4
       readonly: true
-      text: Feedrate (mm/min) for helical flute bottom grinding.
+      text: Feedrate (mm/min) for helical flute bottom grinding. Auto-computed in both HMI and NC startup as `Head RPM × Std Helix Lead × Starts` (always nominal standard lead) and hard-capped at **15000 mm/min**. After editing **Std Helix Lead** or **Starts** on [Helical Flute Grinding Parameters](section_12.html), re-confirm Head RPM here to refresh the HMI readout (NC also recomputes and caps at cycle start).
     - id: S19D5
       name: Dress Set (Root)
       rec: Per wear
@@ -54,19 +58,21 @@ blocks:
       text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S19D7
       name: Head RPM (Root)
-      rec: Manual RPM for round broach
-      range: '>= 0 (manual input)'
+      rec: Target speed ÷ lead (tiny decimal for lead >= 10000)
+      range: '> 0 (manual input)'
       var: TECHNOLOGY[103], TECHNOLOGY[104], TECHNOLOGY[105], TECHNOLOGY[106]
       ac: 4
-      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      text: |-
+        Sets Root grinding feedrate via `Head RPM × Std Helix Lead × Starts` (capped at 15000 mm/min; **entering 0 yields 0 mm/min feedrate and prevents motion**).
+        When **Std Helix Lead** is set to 10000 for straight-flute grinding, enter a tiny decimal (e.g. `0.1` for `1000 mm/min`) to avoid hitting the 15000 mm/min ceiling.
       unit: rpm
     - id: S19D8
       name: Wheel RPM (Root)
       rec: Per wheel
-      range: '>= 0'
+      range: '>= 0 (NC cap 12000 rpm)'
       var: TECHNOLOGY[107], TECHNOLOGY[108], TECHNOLOGY[109], TECHNOLOGY[110]
       ac: 4
-      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode (NC caps actual spindle speed at 12000 rpm).
     - id: S19D9
       name: Total Ground
       rec: Read-only display
@@ -113,11 +119,11 @@ blocks:
     - id: S19D15
       name: Grind Speed (Side)
       rec: Per process plan
-      range: Read-only display
+      range: Read-only display (capped at 15000 mm/min)
       var: TECHNOLOGY[328], TECHNOLOGY[329], TECHNOLOGY[330], TECHNOLOGY[331]
       ac: 4
       readonly: true
-      text: Feedrate per stage for helical flute side grinding.
+      text: Feedrate (mm/min) per stage for helical flute side grinding. Auto-computed in both HMI and NC startup as `Head RPM × Std Helix Lead × Starts` (always nominal standard lead) and hard-capped at **15000 mm/min**. After editing **Std Helix Lead** or **Starts**, re-confirm Head RPM here to refresh the readout.
     - id: S19D16
       name: Dress Set (Side)
       rec: Per wear
@@ -134,19 +140,21 @@ blocks:
       text: Wheel surface speed; editable in constant-line-speed mode, read-only and derived from Wheel RPM in constant-RPM mode.
     - id: S19D18
       name: Head RPM (Side)
-      rec: Manual RPM for round broach
-      range: '>= 0 (manual input)'
+      rec: Target speed ÷ lead (tiny decimal for lead >= 10000)
+      range: '> 0 (manual input)'
       var: TECHNOLOGY[340], TECHNOLOGY[341], TECHNOLOGY[342], TECHNOLOGY[343]
       ac: 4
-      text: Workhead spindle speed in Round Broach / rotary mode (manual input; leaving 0 keeps the workhead stationary).
+      text: |-
+        Sets Side grinding feedrate via `Head RPM × Std Helix Lead × Starts` (capped at 15000 mm/min; **entering 0 yields 0 mm/min feedrate and prevents motion**).
+        When **Std Helix Lead** is set to 10000 for straight-flute grinding, enter a tiny decimal (e.g. `0.1`) to stay below the 15000 mm/min ceiling.
       unit: rpm
     - id: S19D19
       name: Wheel RPM (Side)
       rec: Per wheel
-      range: '>= 0'
+      range: '>= 0 (NC cap 12000 rpm)'
       var: TECHNOLOGY[344], TECHNOLOGY[345], TECHNOLOGY[346], TECHNOLOGY[347]
       ac: 4
-      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode.
+      text: Wheel spindle RPM; read-only in constant-line-speed mode (auto-computed from line speed and current diameter), editable in constant-RPM mode (NC caps actual spindle speed at 12000 rpm).
     - id: S19D20
       name: Total Ground
       rec: Read-only display

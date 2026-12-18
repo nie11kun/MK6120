@@ -17,6 +17,9 @@
                 <img src="resources/img/proc_helical_root.png" height="300"><br>
                 <p class="parameterExplain">
                     本界面分为螺旋槽底面（槽底）与侧面两套独立工艺标签页，支持分别设定粗磨、半精磨、精磨、终磨参数。<br>
+                    <b class="highlight">重点提示 — 磨削速度自动换算与 15000 mm/min 最高限制</b>：<br>
+                    - 底面与侧面各阶段的<b class="highlight">磨削速度</b>均为只读自动计算项：在 HMI 界面修改头架转速时以及 NC 每次启动加工初始化时，均按 <b class="highlight">`头架转速 (rpm) × 标准螺旋距 (mm) × 工件头数`</b>（固定按标准导程计算，不受“测量导程”影响）自动换算，超过 <b class="highlight">15000 mm/min</b> 时强制限幅为 <b class="highlight">15000 mm/min</b>。<br>
+                    - <b class="highlight">导程 ≥ 10000 mm 直槽配速警告</b>：当<a href="section_12.html" class="highlight">螺旋槽磨削参数</a>的<b class="highlight">标准螺旋距</b>设为 10000 等大值磨直槽时，尽管走刀中 C 轴静止，但磨削速度仍按上述公式换算！沿用常规头架转速会直接顶满 15000 mm/min 上限导致高速飞车风险。务必按 <b>目标进给速度 ÷ (标准螺旋距 × 工件头数)</b> 设定极小小数头架转速（例如导程 10000、目标速度 1000 mm/min 时填 <b>0.1 rpm</b>），并核对本页只读磨削速度无误后再启动。<br>
                 </p>
                 <div class="head3">界面参数说明
                     <hr>
@@ -76,11 +79,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>只读显示</td>
+                                <td>只读显示（最高限制 15000 mm/min）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽底面磨削时的进给速度(mm/min)。<br>
+                            螺旋槽底面磨削时的工作进给速度(mm/min)。由 HMI 界面输入头架转速时及 NC 启动初始化时双重按「头架转速 × 标准螺旋距 × 工件头数」自动换算（始终按标准导程），最高限幅为 <b class="highlight">15000 mm/min</b>。若在<a href="section_12.html" class="highlight">螺旋槽磨削参数</a>修改了标准螺旋距或工件头数，可在本页重新确认一次头架转速以刷新界面显示（NC 启动时亦会重新换算并限幅）。<br>
                             <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -120,15 +123,16 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D7">底面头架转速</a></td>
-                                <td>推荐设置：按圆拉刀工艺手动输入</td>
+                                <td>推荐设置：按目标速度÷导程设定（直槽大螺距填极小小数）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（手动输入）（单位：rpm）</td>
+                                <td>&gt; 0（手动输入）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。<br>
+                            用于按「头架转速 × 标准螺旋距 × 工件头数」换算底面各阶段磨削速度（上限 15000 mm/min；<b class="highlight">置 0 将导致磨削速度为 0 mm/min，无法进给</b>）。<br>
+                            当<b class="highlight">标准螺旋距</b>设为 10000 等大值加工直槽时，必须输入极小小数（例如目标速度 1000 mm/min 时填 <b>0.1</b>），以免磨削速度顶满 15000 mm/min 上限。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -140,11 +144,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0</td>
+                                <td>&gt;= 0（NC 上限 12000 rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑（实际输出转速由 NC 硬限幅为最高 12000 rpm）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -251,11 +255,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>只读显示</td>
+                                <td>只读显示（最高限制 15000 mm/min）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            螺旋槽侧面磨削时的进给速度。<br>
+                            螺旋槽侧面磨削时的工作进给速度(mm/min)。由 HMI 界面输入侧面头架转速时及 NC 启动初始化时双重按「头架转速 × 标准螺旋距 × 工件头数」自动换算（始终按标准导程），最高限幅为 <b class="highlight">15000 mm/min</b>。若修改了标准螺旋距或工件头数，可在本页重新确认一次头架转速以刷新界面显示。<br>
                             <i>修改权限：钥匙开关3档及以上；界面只读显示，由程序自动写入</i><br>
                         </p>
                     </div>
@@ -295,15 +299,16 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S19D18">侧面头架转速</a></td>
-                                <td>推荐设置：按圆拉刀工艺手动输入</td>
+                                <td>推荐设置：按目标速度÷导程设定（直槽大螺距填极小小数）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0（手动输入）（单位：rpm）</td>
+                                <td>&gt; 0（手动输入）（单位：rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            圆拉刀/分度旋转模式下头架主轴的工作转速（手动输入项，置 0 将导致头架不旋转）。<br>
+                            用于按「头架转速 × 标准螺旋距 × 工件头数」换算侧面各阶段磨削速度（上限 15000 mm/min；<b class="highlight">置 0 将导致磨削速度为 0 mm/min，无法进给</b>）。<br>
+                            当<b class="highlight">标准螺旋距</b>设为 10000 等大值加工直槽时，必须输入极小小数（如 <b>0.1</b>），以免磨削速度顶满 15000 mm/min 上限。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>
@@ -315,11 +320,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>&gt;= 0</td>
+                                <td>&gt;= 0（NC 上限 12000 rpm）</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑。<br>
+                            砂轮主轴转速；线速度模式下为只读并随线速度与当前直径自动换算，仅在启用恒转速模式时可编辑（实际输出转速由 NC 硬限幅为最高 12000 rpm）。<br>
                             <i>修改权限：钥匙开关3档及以上</i><br>
                         </p>
                     </div>

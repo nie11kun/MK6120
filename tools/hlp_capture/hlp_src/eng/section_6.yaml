@@ -59,10 +59,10 @@ blocks:
     - id: S6D7
       name: Safe Lift.Y
       rec: Greater than tooth height
-      range: '>= 0 (mm)'
+      range: '>= 0 (mm, clamped >= Tooth Depth at start)'
       unit: mm
       var: LADAO[51]
-      text: Safe Y-axis clearance above tooth tips when indexing between teeth.
+      text: Safe Y-axis clearance above tooth tips when indexing between teeth. On startup, if set lower than [Workpiece Parameters](section_3.html) **Tooth Depth**, NC automatically raises and overwrites it to Tooth Depth.
     - id: S6D8
       name: Work Setup Ang.C
       rec: '0'

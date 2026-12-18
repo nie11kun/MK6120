@@ -69,15 +69,15 @@
                         <table border="1" cellspacing="0" cellpadding="2" width="100%">
                             <tr>
                                 <td><a class="var_mark" name="S11D4">右侧磨削接触.Z</a></td>
-                                <td>推荐设置：根据实际确定</td>
+                                <td>推荐设置：根据实际确定（必须 &gt; 圆心.Z）</td>
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>mm</td>
+                                <td>&gt; 圆心.Z (mm)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            位于圆心 +Z 一侧的当前内孔侧壁磨削接触位置；系统按该值与圆心.Z 之差计算行星轨迹半径，并在每次工艺进给后自动向外扩孔叠加更新。<br>
+                            位于圆心 +Z 一侧的当前内孔侧壁磨削接触位置（<b class="highlight">严格要求大于 圆心.Z</b>，引入点从 <b>右侧磨削接触.Z - 1 mm</b> 靠近并每次工艺进给后自动向 +Z 扩孔叠加；若误设小于圆心.Z，砂轮会从孔壁外侧逼近并向内缩孔造成撞机）；手动输入。<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -103,11 +103,11 @@
                             </tr>
                             <tr>
                                 <td>取值范围</td>
-                                <td>正整数 (次)</td>
+                                <td>正整数 &gt;= 1 (次)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            每轮行星螺旋插补从上至下向下螺旋走刀的完整圈数。<br>
+                            每轮行星螺旋插补从上至下向下螺旋走刀的完整圈数（<b class="highlight">必须为 ≥ 1 的正整数</b>，填 0 会引发圆弧圈数负数报警）。<br>
                         </p>
                     </div>
                     <div class="parameterCell">

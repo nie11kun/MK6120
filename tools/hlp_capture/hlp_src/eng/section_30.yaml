@@ -34,7 +34,11 @@ blocks:
     - t: Configure **Rough Times / Depth / Speed**, **Fine Times / Depth / Speed**, and **Wheel Line Spd** (or **Wheel RPM** in constant-RPM mode).
     - t: In the active sub-screen, verify **Wheel Select**, **Roller Select**, the Diameter/Thickness datum columns, and A/B angles.
     - t: Trigger dressing and press Cycle Start in AUTO mode; NC performs rough/fine passes, updates wear coordinates, and resets **Wheel State** to **Used Whl**.
-  - note: Mid-cycle automatic dressing always executes Fine dressing parameters (no rough passes).
+  - note: |-
+      Important Notes:
+      - Mid-cycle automatic dressing always executes Fine dressing parameters (no rough passes).
+      - If Rough Times + Fine Times = 0, dressing (including new-wheel lift-off) is skipped completely; whenever dressing runs, the active dress depth **must NOT be 0** (0 triggers a divide-by-zero alarm even on old wheels) and Roller Dia must be > 0.
+      - NC hard-caps wheel speed at **12000 rpm** and dresser roller speed at **3000 rpm** (roller always uses line speed); NC also forecasts total planned dress reduction before start and alarms in advance if projected size falls below minimum.
 - h3: Common Alarms & Recovery
   body:
   - alarm: Wheel Size Alarms

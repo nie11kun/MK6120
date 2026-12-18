@@ -87,7 +87,7 @@ blocks:
       range: '> 0 mm'
       unit: mm
       var: LADAO[132]
-      text: Reverse retract distance after initial probe trigger before slow precision second touch.
+      text: Reverse retract distance after initial probe trigger before slow precision second touch (**must NOT be 0 or negative** — 0 performs no retract and negative drives into the part; slow re-probe travel is capped at 3 × Touch Retract).
     - id: S25D12
       name: Meas Rake Offs.Z
       rec: 3.0 ~ 5.0
@@ -127,13 +127,13 @@ blocks:
       rec: Full Measurement
       range: 0 = Full, 1 = Rake Only, 2 = Rake+Root, 3 = Rake+Relief, 4 = Rake+Rt+Rel
       var: LADAO[94]
-      text: Target surfaces to probe (only Mode 0 probes tooth back, fillet R, and true tooth height).
+      text: 'Target surfaces to probe: only Mode 0 computes geometric line intersections, true tooth height, and root fillet R; Modes 1–4 store raw ball-compensated contact points only (even Mode 4 does NOT compute tooth height or fillet R).'
     - id: S25D18
       name: Meas Teeth
       rec: All Teeth
       range: 0 = All Teeth, 1 = 1st Tooth
       var: LADAO[337]
-      text: Controls whether auto probing measures all teeth along the broach or only tooth 1.
+      text: 'Controls probing span: **All Teeth** probes Total Teeth + 1 positions (including last tooth back); **1st Tooth** actually executes 2 consecutive tooth probes (1 + 1) to evaluate tooth 1 back/pitch.'
     - id: S25D19
       name: Meas 1st Datum
       rec: 'No'
@@ -142,10 +142,13 @@ blocks:
       text: Enables probing the 1st-tooth X/rake datum for through-grind start offset.
     - id: S25D52
       name: Measure Lead
-      rec: Yes for helical flute lead check
+      rec: Yes for helical lead check; No for straight flute (lead >= 10000)
       range: 0 = No, 1 = Yes
       var: LADAO[514]
-      text: 'Round Helical mode only: enables automated two-point helical lead, helix angle, and index error probing.'
+      text: |-
+        Round Helical mode only (on entry, HMI forces and locks **Probe Calib = No**, **Meas. Mode = Rake Only**, **Meas Teeth = All Teeth**, and **Meas 1st Datum = No**):
+        - **Lead >= 10000 mm Handling**: Whether set to No (standard lead `Starts × Std Helix Lead`) or Yes (probed two-point lead), any flute with lead **>= 10000 mm** forces its B-axis helix angle to **90°** (for both hands) in [Flute Measure](section_26.html), and Flute 1's angle automatically overwrites **Grind Pos.B** on [Helical Flute Grinding Parameters](section_12.html).
+        - **Straight-Flute Warning**: Keep **Measure Lead = No** when probing straight flutes (lead >= 10000) so only indexing is probed and helix angle defaults to 90°; enabling Yes on a zero-twist straight flute triggers divide-by-zero or 360° wrap errors!
     - id: S25D20
       name: Safe Y
       rec: Measured and taught
@@ -154,11 +157,11 @@ blocks:
       text: Safe Y retract height for X/Y datum probing (when Measure Angle != 0 deg, gauge-pin Y search stroke is limited to 1x Pin Dia).
     - id: S25D53
       name: Offset Dist.Z
-      rec: Per flute length (e.g. 20~50 mm)
+      rec: Per flute length (must be < 1x total lead)
       range: '>= 0'
       unit: mm
       var: LADAO[515]
-      text: 'Round Helical mode only: Z sampling span between two probe touches for lead and helix angle calculation.'
+      text: 'Round Helical mode only: Z sampling span between two probe touches for lead and helix angle calculation. **Must be less than 1× total lead** (so C rotation < 360°, otherwise full turns are lost); disable **Measure Lead** on straight flutes.'
     - id: S25D21
       name: Meas Dir.X
       rec: Forward
@@ -262,7 +265,7 @@ blocks:
       rec: Measured and taught
       range: X-axis travel limit
       var: LADAO[486]
-      text: X-axis start coordinate for dynamic calibration-pin probe calibration.
+      text: X-axis start coordinate for dynamic calibration-pin probe calibration (hard search limits from start position are **X ±20 mm, Y -20 mm, Z -15 mm**; on failure halt, press Reset rather than Cycle Start).
     - id: S25D37
       name: Meas Start.Y
       rec: Measured and taught

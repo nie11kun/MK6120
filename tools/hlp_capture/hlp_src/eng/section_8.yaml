@@ -90,14 +90,14 @@ blocks:
       range: Angle value (°)
       unit: °
       var: LADAO[301]
-      text: C-axis angular offset applied on even-numbered teeth during relief-backing grinding.
+      text: C-axis angular offset applied on even-numbered teeth during relief-backing grinding (active only when **Index Mode = Standard**; silently ignored in Measured mode).
     - id: S8D11
       name: Shift Step.X
       rec: Adjust per wheel width
       range: '>= 0 (mm)'
       unit: mm
       var: LADAO[219]
-      text: X-axis cross step-over during relief-backing when wheel width < land width.
+      text: X-axis cross step-over during relief-backing when wheel width < land width. Setting 0 runs 1 pass at **End X** (not Start X); negative runs 0 passes.
     - id: S8D12
       name: Tooth Thk
       rec: Per workpiece drawing
@@ -124,13 +124,13 @@ blocks:
       rec: '0'
       range: mm
       var: LADAO[138]
-      text: Front clearance in mm (Z mode / flat broach); switches to Front Comp.C in degrees when Round Broach Back-off Dir = C Dir.
+      text: Front clearance in mm (Z mode / flat broach); when Round Broach Back-off Dir = C Dir, switches to **Front Comp.C** in degrees (°) to shift start C phase (along with **Back Comp.C** and Workpiece **Tooth Thk** treated in degrees for arc-length relief drop).
     - id: S8D16
       name: Back Comp.Z / Back Comp.C
       rec: '0'
       range: mm
       var: LADAO[139]
-      text: Rear clearance in mm (Z mode / flat broach); switches to Back Comp.C in degrees when Round Broach Back-off Dir = C Dir.
+      text: Rear clearance in mm (Z mode / flat broach); when Round Broach Back-off Dir = C Dir, switches to **Back Comp.C** in degrees (°), directly setting the C-axis cutting sweep angle as well as contributing to arc-length relief drop.
     - id: S8D17
       name: Axial Comp.X
       rec: '0'
@@ -173,14 +173,14 @@ blocks:
       rec: 0 Y Down
       range: 0 = Y-, 1 = X+, -1 = X-
       var: LADAO[503]
-      text: Infeed direction axis for flat-broach relief-backing grinding.
+      text: Infeed direction axis for flat-broach relief-backing grinding (automatically forced to 0 = Y- when hidden by machine configuration or when Round Broach mode is active).
     - id: S8D24
       name: Back-off Dir
       rec: Select per broach relief-backing mechanism
       range: 0 = Z Dir, 1 = C Dir
       var: LADAO[513]
       ac: 4
-      text: 'Round broach mode only: selects Z-axis or C-axis back-off motion (flat broach always uses Z).'
+      text: 'Round broach mode only: selects Z-axis or C-axis back-off motion (in C Dir, **Front Comp.C**, **Back Comp.C**, and Workpiece **Tooth Thk** are all treated in degrees for arc-length relief drop, and actual C cutting sweep equals **Back Comp.C** alone; flat broach always uses Z).'
     - id: S8D25
       name: Index Mode
       rec: Select per actual measurement setup

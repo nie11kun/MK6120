@@ -30,7 +30,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total tooth count summed across Groups 1–10; hard NC upper limit is 149 teeth (read-only).<br>
+                            Total tooth count summed across Groups 1–10; hard NC upper limit is 149 teeth (read-only). Startup validation checks BOTH Total Teeth and round-broach Flutes (&lt; 150); either &gt;= 150 halts until Reset.<br>
                             <i>Read-only on the screen, written automatically by the program</i><br>
                         </p>
                     </div>
@@ -110,7 +110,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            First tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.<br>
+                            First tooth index to grind (HMI caps to Total Teeth, or Total Teeth + 1 in non-CNC Rake for last-tooth back touch). If Start &gt; End, NC silently skips grinding.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -125,7 +125,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Last tooth index to grind; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch.<br>
+                            Last tooth index to grind (HMI enforces &gt;= Start Tooth; non-CNC rake grinding allows Total Teeth + 1 for last-tooth back touch).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -140,7 +140,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            First flute index to start grinding from (round broach mode only).<br>
+                            First flute index to start grinding from (round broach mode only; HMI clamps &lt;= Flutes, and forces reset to 1 in Flat Broach or Round Broach OD mode).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -155,7 +155,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Last flute index to finish grinding at (round broach mode only).<br>
+                            Last flute index to finish grinding at (round broach mode only; HMI enforces Start Flute &lt;= End Flute &lt;= Flutes).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -215,7 +215,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Workpiece tooth-back angle relative to the horizontal plane.<br>
+                            Workpiece tooth-back angle relative to the horizontal plane. Must be &gt; 0° when using Rake <b class="highlight">Back Touch</b> or Auto <b class="highlight">Full Measurement</b> (0° causes tangent overflow / divide-by-zero).<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -286,11 +286,11 @@
                             </tr>
                             <tr>
                                 <td>Value range</td>
-                                <td>0 ~ 50 (positive integer)</td>
+                                <td>1 ~ 50 (0 ~ 50, positive integer)</td>
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Total number of longitudinal flutes on the round broach (round broach mode only).<br>
+                            Total number of longitudinal flutes on the round broach (round broach mode only; HMI clamps &lt;= 0 up to 1, max 50; 0 in NC causes divide-by-zero). Automatically syncs bidirectionally with <b class="highlight">Starts</b> on <a href="section_12.html" class="highlight">Helical Flute Grinding Parameters</a>.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -335,7 +335,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Tooth count per group (up to 10 groups); summed into Total Teeth.<br>
+                            Tooth count per group (up to 10 groups; summed into Total Teeth). <b class="highlight">Important</b>: enter groups contiguously starting from Group 1 (<b class="highlight">Group 1 Teeth MUST be &gt;= 1</b>, with NO zero gaps between active groups), or tail-tooth extrapolation and measured through-grinding will fall back to Group 1 values.<br>
                         </p>
                     </div>
                     <div class="parameterCell">
@@ -365,7 +365,7 @@
                             </tr>
                         </table>
                         <p class="parameterExplain">
-                            Theoretical axial Z pitch per tooth for Groups 1–10 (Group 1 spans Group 1 Teeth - 1 intervals).<br>
+                            Theoretical axial Z pitch per tooth for Groups 1–10 (Group 1 spans Group 1 Teeth - 1 intervals). In <b class="highlight">Through Grinding</b> (even in Measured Pitch mode), Group 1 and the last active group pitch must NOT be 0 (or start/end compensation triggers divide-by-zero).<br>
                         </p>
                     </div>
                 </div>

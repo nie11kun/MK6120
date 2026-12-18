@@ -29,10 +29,10 @@ blocks:
       text: Horizontal Z coordinate of the vertical bore center (entered manually).
     - id: S11D4
       name: Right Touch.Z
-      rec: Per actual setup
-      range: mm
+      rec: Per actual setup (must be > Arc Center.Z)
+      range: '> Arc Center.Z (mm)'
       var: LADAO[243]
-      text: Current contact Z coordinate on the +Z side of bore center; defines planetary orbit radius (|Contact.Z - Center.Z|) and increments outward after each pass.
+      text: Current contact Z coordinate on the +Z side of bore center (**must strictly exceed Arc Center.Z**; lead-in starts at `Right Touch.Z - 1 mm` and expands outward toward +Z after each pass — setting < Arc Center.Z approaches from outside the bore wall and shrinks radius, risking collision).
     - id: S11D5
       name: Grind Depth.Y
       rec: Determined by process
@@ -42,9 +42,9 @@ blocks:
     - id: S11D6
       name: Grind Turns
       rec: Determined by process
-      range: Positive integer (cycles)
+      range: Positive integer >= 1 (cycles)
       var: LADAO[245]
-      text: Number of full planetary helical revolutions performed down the Y bore depth per pass.
+      text: Number of full planetary helical revolutions performed down the Y bore depth per pass (**must be >= 1**; entering 0 triggers a negative-turns NC alarm).
     - id: S11D7
       name: Grind Pos.A
       rec: Determined by process

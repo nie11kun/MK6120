@@ -15,5 +15,5 @@ blocks:
   - p: '[Internal Grinding](section_11.html) executes **vertical Y-axis planetary helical bore grinding**: the bore axis is **vertical along Y**, while the wheel orbits horizontally in the **X–Z plane** feeding downward in **-Y** across **Grind Turns** (workhead C stays stationary).'
   - steps:
     - t: Indicate the vertical bore center X/Z and top surface height Y, and enter **Arc Center.X / Y / Z** manually.
-    - t: Touch the **+Z side** bore wall to enter **Right Touch.Z** (orbit radius = |Touch.Z - Center.Z|, incremented outward after each pass), then set vertical downward bore depth **Grind Depth.Y** (mm along -Y) and **Grind Turns**.
-    - t: Enter **Grind Pos.A / B** manually for vertical bore clearance (never align horizontally into the bore), dry-run center approach/retract, and start.
+    - t: Touch the **+Z side** bore wall to enter **Right Touch.Z** (must strictly exceed **Arc Center.Z**; lead-in starts at `Right Touch.Z - 1 mm` and increments outward toward +Z after each pass), then set vertical downward bore depth **Grind Depth.Y** (mm along -Y) and **Grind Turns** (>= 1).
+    - t: Enter **Grind Pos.A / B** manually for vertical bore clearance (never align horizontally into the bore), dry-run center approach/retract, and start. Note that **Tooth-End Face, Magnetic Chuck, and ID Grinding share the same [Common Process](section_18.html) table** — always re-verify passes, depths, and speeds after switching between them.
